@@ -155,8 +155,8 @@ function floorLine(X0, X1, Y, a = 1) {
 const Q = {};
 Q.sit = { head: [30, -490], sh: [20, -400], bk: [10, -220], hip: [0, -40], k: [-180, -240], f: [-300, -25], t: [-385, -22], e: [-40, -260], h: [-150, -220] };
 Q.good = { head: [185, -480], sh: [150, -390], bk: [75, -215], hip: [0, -40], k: [-160, -300], f: [-430, -300], t: [-445, -360], e: [70, -250], h: [-80, -172] };
-Q.bad = { head: [150, -405], sh: [200, -330], bk: [240, -150], hip: [30, -35], k: [-190, -230], f: [-410, -430], t: [-455, -470], e: [70, -330], h: [-90, -360] };
-Q.sunk = { head: [195, -370], sh: [245, -295], bk: [280, -120], hip: [65, -25], k: [-155, -215], f: [-375, -405], t: [-420, -445], e: [110, -300], h: [-55, -330] };
+Q.bad = { head: [160, -412], sh: [200, -330], bk: [175, -175], hip: [30, -35], k: [-190, -230], f: [-410, -430], t: [-455, -470], e: [70, -330], h: [-90, -360] };
+Q.sunk = { head: [205, -378], sh: [245, -295], bk: [210, -145], hip: [65, -25], k: [-155, -215], f: [-375, -405], t: [-420, -445], e: [110, -300], h: [-55, -330] };
 Q.long = { head: [185, -480], sh: [150, -390], bk: [75, -215], hip: [0, -40], k: [-200, -265], f: [-400, -490], t: [-450, -525], e: [60, -240], h: [-100, -152] };
 const lowBack = (J) => { const [hx, hy] = J("hip"), [bx, by] = J("bk"); return [lerp(hx, bx, 0.55), lerp(hy, by, 0.55)]; };
 function boat(X, Y, p, s, color, o = {}) {
@@ -275,7 +275,7 @@ function drawInk(t) {
     const J = boat(PX, FY, pose3(from, Q.good, 1, Lf, 1), SC, GREEN, { back: Lf > 0.5 ? GREEN : RED });
     const [sx, sy] = J("sh"), [hx, hy] = J("h");
     arrow(sx + 90, sy + 80, sx + 90, sy - 90, GREEN, Lf, 12);
-    tag("CHEST UP", 820, 660, GREEN, on("s5", "chest", u, 0.05, 0.2), 42);
+    tag("CHEST UP", 840, 585, GREEN, on("s5", "chest", u, 0.05, 0.2), 42);
     ring(hx, hy, 50, GREEN, Hd, 9);
     tag("HOLD THE THIGHS", 300, 610, GREEN, on("s5", "thighs", u, 0.05, 0.2), 40);
     check(800, FY + 60, 0.5, sm(at("s5", "thighs") + 0.1, at("s5", "thighs") + 0.4, u));
@@ -287,7 +287,7 @@ function drawInk(t) {
     const J = boat(PX, FY, pose(Q.good, Q.long, Sg), SC, GREEN);
     const [hx, hy] = J("hip"), [sx, sy] = J("sh");
     line2([lerp(hx, sx, -0.1) + 70, lerp(hy, sy, -0.1)], [lerp(hx, sx, 1.15) + 70, lerp(hy, sy, 1.15)], GREEN, Lg, 10);
-    tag("ONLY IF", 300, 610, VIOLET, on("s6", "only", u, 0.05, 0.2), 44);
+    tag("ONLY IF", 330, 565, VIOLET, on("s6", "only", u, 0.05, 0.2), 44);
     tag("BACK STAYS LONG", 760, FY + 95, GREEN, on("s6", "back", u, 0.05, 0.2), 38);
     check(860, 640, 0.5, sm(at("s6", "long"), at("s6", "long") + 0.3, u));
   }
