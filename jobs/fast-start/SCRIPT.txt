@@ -1,0 +1,8 @@
+s1|Your fast didn't start when you woke up.
+s2|Most people start the timer in the morning.
+s3|But your fast started at your last bite, last night.
+s4|Dinner at 8, breakfast at noon. That's 16 hours, not 4.
+s5|So log the real start time, not your wake-up time.
+s6|In DoFast, you can move the start back to your last bite.
+s7|Your last bite starts the clock. Not your alarm.
+s8|DoFast, link in bio. General info, not medical advice.
