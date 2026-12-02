@@ -1,0 +1,8 @@
+s1|Does your morning coffee break your fast?
+s2|Milk, sugar and creamers add calories.
+s3|Many fasting plans count that as eating.
+s4|Black coffee, plain tea and water are fine on most plans.
+s5|Not sure? Keep it plain until your window opens.
+s6|Save the latte for your first meal.
+s7|Keep it plain. Until your window opens.
+s8|DoFast, link in bio. General info, not medical advice.
