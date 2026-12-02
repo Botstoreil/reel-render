@@ -1,0 +1,68 @@
+[
+  {
+    "text": "Send",
+    "start": 0.1,
+    "end": 0.25,
+    "id": "w0"
+  },
+  {
+    "text": "this",
+    "start": 0.25,
+    "end": 0.5,
+    "id": "w1"
+  },
+  {
+    "text": "to",
+    "start": 0.5,
+    "end": 0.62,
+    "id": "w2"
+  },
+  {
+    "text": "a",
+    "start": 0.62,
+    "end": 0.68,
+    "id": "w3"
+  },
+  {
+    "text": "yoga",
+    "start": 0.68,
+    "end": 0.92,
+    "id": "w4"
+  },
+  {
+    "text": "teacher",
+    "start": 0.93,
+    "end": 1.38,
+    "id": "w5"
+  },
+  {
+    "text": "you",
+    "start": 1.38,
+    "end": 1.56,
+    "id": "w6"
+  },
+  {
+    "text": "know.",
+    "start": 1.56,
+    "end": 1.92,
+    "id": "w7"
+  },
+  {
+    "text": "Get",
+    "start": 2.02,
+    "end": 2.12,
+    "id": "w8"
+  },
+  {
+    "text": "yoga",
+    "start": 2.12,
+    "end": 2.39,
+    "id": "w9"
+  },
+  {
+    "text": "flow.",
+    "start": 2.39,
+    "end": 2.84,
+    "id": "w10"
+  }
+]
