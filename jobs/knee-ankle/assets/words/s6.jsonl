@@ -1,0 +1,4 @@
+{"type":"words","model":"small.en","words":[{"text":"Want","start":0,"end":0.308},{"text":"it","start":0.308,"end":0.462},{"text":"deeper.","start":0.462,"end":1}],"through":1}
+{"type":"words","model":"small.en","words":[{"text":"Widen","start":1,"end":1.313},{"text":"your","start":1.313,"end":1.563},{"text":"stance.","start":1.563,"end":2}],"through":2}
+{"type":"words","model":"small.en","words":[{"text":"Don't","start":2,"end":2.171},{"text":"push","start":2.171,"end":2.307},{"text":"the","start":2.307,"end":2.409},{"text":"knee.","start":2.409,"end":2.58}],"through":2.58}
+{"type":"words","model":"small.en","words":[],"through":2.605125}
