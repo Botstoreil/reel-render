@@ -1,0 +1,44 @@
+[
+  {
+    "text": "Fresh",
+    "start": 0.04,
+    "end": 0.29,
+    "id": "w0"
+  },
+  {
+    "text": "lid",
+    "start": 0.29,
+    "end": 0.41,
+    "id": "w1"
+  },
+  {
+    "text": "from",
+    "start": 0.49,
+    "end": 0.69,
+    "id": "w2"
+  },
+  {
+    "text": "ClearLink,",
+    "start": 0.69,
+    "end": 1.27,
+    "id": "w3"
+  },
+  {
+    "text": "tap",
+    "start": 1.35,
+    "end": 1.49,
+    "id": "w4"
+  },
+  {
+    "text": "Shop",
+    "start": 1.49,
+    "end": 1.72,
+    "id": "w5"
+  },
+  {
+    "text": "Now.",
+    "start": 1.72,
+    "end": 1.96,
+    "id": "w6"
+  }
+]
