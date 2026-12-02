@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/"
+      } }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #080622; }
+      #world { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="27.593" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="27.593" data-track-index="1" style="position:absolute;inset:0"><canvas id="world" width="1080" height="1920" data-layout-allow-overflow></canvas></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="27.593" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 10"></div>
+      <audio id="vo-s1" class="clip" src="assets/vo/s1.wav" data-start="0.050" data-duration="4.096" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s2" class="clip" src="assets/vo/s2.wav" data-start="4.316" data-duration="3.3706666666666667" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s3" class="clip" src="assets/vo/s3.wav" data-start="7.857" data-duration="3.3706666666666667" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s4" class="clip" src="assets/vo/s4.wav" data-start="11.398" data-duration="2.8586666666666667" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s5" class="clip" src="assets/vo/s5.wav" data-start="14.427" data-duration="2.538666666666667" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s6" class="clip" src="assets/vo/s6.wav" data-start="17.136" data-duration="3.648" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s7" class="clip" src="assets/vo/s7.wav" data-start="20.954" data-duration="2.304" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s8" class="clip" src="assets/vo/s8.wav" data-start="23.428" data-duration="2.965333333333333" data-track-index="3" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__EV = {"S":{"s1":[0,4.266],"s2":[4.266,3.541],"s3":[7.807,3.541],"s4":[11.348,3.029],"s5":[14.377,2.709],"s6":[17.086,3.818],"s7":[20.904,2.474],"s8":[23.378,4.215]},"W":{"s1":{"dur":4.096,"words":[{"text":"A","start":0,"end":0.068},{"text":"single","start":0.068,"end":0.471},{"text":"screw","start":0.471,"end":0.808},{"text":"in","start":0.808,"end":0.943},{"text":"the","start":0.943,"end":1.145},{"text":"wall","start":1.145,"end":1.415},{"text":"facing","start":1.415,"end":1.818},{"text":"your","start":1.818,"end":2.087},{"text":"bed,","start":2.087,"end":2.29},{"text":"holding","start":2.29,"end":2.761},{"text":"nothing?","start":2.761,"end":3.3},{"text":"Look","start":3.3,"end":3.554},{"text":"closer.","start":3.554,"end":3.996}]},"s2":{"dur":3.3706666666666667,"words":[{"text":"Tiny","start":0,"end":0.291},{"text":"cameras","start":0.291,"end":0.799},{"text":"are","start":0.799,"end":1.017},{"text":"sold","start":1.017,"end":1.308},{"text":"hidden","start":1.308,"end":1.744},{"text":"inside","start":1.744,"end":2.18},{"text":"fake","start":2.18,"end":2.471},{"text":"screw","start":2.471,"end":2.835},{"text":"heads.","start":2.835,"end":3.271}]},"s3":{"dur":3.3706666666666667,"words":[{"text":"The","start":0,"end":0.205},{"text":"lens","start":0.205,"end":0.477},{"text":"sits","start":0.477,"end":0.75},{"text":"in","start":0.75,"end":0.886},{"text":"a","start":0.886,"end":0.954},{"text":"pinhole","start":0.954,"end":1.431},{"text":"right","start":1.431,"end":1.771},{"text":"in","start":1.771,"end":1.908},{"text":"the","start":1.908,"end":2.112},{"text":"centre","start":2.112,"end":2.521},{"text":"of","start":2.521,"end":2.658},{"text":"the","start":2.658,"end":2.862},{"text":"screw.","start":2.862,"end":3.271}]},"s4":{"dur":2.8586666666666667,"words":[{"text":"Turn","start":0,"end":0.24},{"text":"the","start":0.24,"end":0.42},{"text":"lights","start":0.42,"end":0.78},{"text":"off,","start":0.78,"end":0.96},{"text":"and","start":0.96,"end":1.139},{"text":"shine","start":1.139,"end":1.439},{"text":"your","start":1.439,"end":1.679},{"text":"torch","start":1.679,"end":1.979},{"text":"straight","start":1.979,"end":2.459},{"text":"at","start":2.459,"end":2.579},{"text":"it.","start":2.579,"end":2.759}]},"s5":{"dur":2.538666666666667,"words":[{"text":"A","start":0,"end":0.074},{"text":"lens","start":0.074,"end":0.37},{"text":"throws","start":0.37,"end":0.813},{"text":"back","start":0.813,"end":1.108},{"text":"a","start":1.108,"end":1.182},{"text":"small","start":1.182,"end":1.552},{"text":"bright","start":1.552,"end":1.995},{"text":"glint.","start":1.995,"end":2.439}]},"s6":{"dur":3.648,"words":[{"text":"A","start":0,"end":0.067},{"text":"glint,","start":0.067,"end":0.402},{"text":"or","start":0.402,"end":0.535},{"text":"a","start":0.535,"end":0.602},{"text":"screw","start":0.602,"end":0.937},{"text":"with","start":0.937,"end":1.205},{"text":"no","start":1.205,"end":1.338},{"text":"reason","start":1.338,"end":1.74},{"text":"to","start":1.74,"end":1.875},{"text":"be","start":1.875,"end":2.009},{"text":"there?","start":2.009,"end":2.41},{"text":"Tell","start":2.41,"end":2.678},{"text":"the","start":2.678,"end":2.879},{"text":"front","start":2.879,"end":3.213},{"text":"desk.","start":3.213,"end":3.548}]},"s7":{"dur":2.304,"words":[{"text":"Check","start":0,"end":0.334},{"text":"the","start":0.334,"end":0.534},{"text":"odd","start":0.534,"end":0.735},{"text":"screws.","start":0.735,"end":1.202},{"text":"Watch","start":1.202,"end":1.536},{"text":"for","start":1.536,"end":1.737},{"text":"a","start":1.737,"end":1.804},{"text":"glint.","start":1.804,"end":2.204}]},"s8":{"dur":2.965333333333333,"words":[{"text":"Save","start":0,"end":0.267},{"text":"this","start":0.267,"end":0.534},{"text":"for","start":0.534,"end":0.734},{"text":"your","start":0.734,"end":1.002},{"text":"next","start":1.002,"end":1.269},{"text":"stay.","start":1.269,"end":1.602},{"text":"Download","start":1.602,"end":2.134},{"text":"Hidden","start":2.134,"end":2.533},{"text":"Cam.","start":2.533,"end":2.865}]}},"LEAD":0.05,"BRAND":{"cta":["DOWNLOAD","HIDDEN CAM"],"sub":"LINK IN BIO"}};
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 27.593);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="world.js"></script>
+  </body>
+</html>
