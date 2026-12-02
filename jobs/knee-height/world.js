@@ -436,10 +436,10 @@ function frame(t) {
       beamTo(kx, ky, BEDT[0], BEDT[1] + 10, 70, B, "#ff8a95");
     };
     over = () => {
-      tag("CHARGERS", 560, 800, RED, sm(tC - 0.1, tC + 0.15, u), 42);
-      tag("POWER STRIPS", 640, 1210, RED, sm(tP - 0.1, tP + 0.15, u), 40);
-      tag("FLOOR CLOCKS", 760, 900, RED, sm(tK - 0.1, tK + 0.15, u), 40);
-      tag("AIMED AT THE BED", 330, 700, RED, B, 42);
+      tag("CHARGERS", 400, 800, RED, sm(tC - 0.1, tC + 0.15, u), 42);
+      tag("POWER STRIPS", 620, 890, RED, sm(tP - 0.1, tP + 0.15, u), 40);
+      tag("FLOOR CLOCKS", 770, 800, RED, sm(tK - 0.1, tK + 0.15, u), 40);
+      tag("AIMED AT THE BED", 500, 690, RED, B, 42);
     };
   }
   if (id === "s4") {
