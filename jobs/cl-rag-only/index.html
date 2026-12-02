@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/"
+      } }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #080622; }
+      #world { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="20.85" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="20.85" data-track-index="1" style="position:absolute;inset:0"><canvas id="world" width="1080" height="1920" data-layout-allow-overflow></canvas></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="20.85" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 10"></div>
+      <audio id="vo-s1" class="clip" src="assets/vo/s1.wav" data-start="0.050" data-duration="2.304" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s2" class="clip" src="assets/vo/s2.wav" data-start="2.524" data-duration="2.1546666666666665" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s3" class="clip" src="assets/vo/s3.wav" data-start="4.849" data-duration="2.432" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s4" class="clip" src="assets/vo/s4.wav" data-start="7.451" data-duration="1.8773333333333333" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s5" class="clip" src="assets/vo/s5.wav" data-start="9.498" data-duration="3.328" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s6" class="clip" src="assets/vo/s6.wav" data-start="12.996" data-duration="2.005333333333333" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s7" class="clip" src="assets/vo/s7.wav" data-start="15.171" data-duration="1.856" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s8" class="clip" src="assets/vo/s8.wav" data-start="17.197" data-duration="2.453333333333333" data-track-index="3" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__EV = {"S":{"s1":[0,2.474],"s2":[2.474,2.325],"s3":[4.799,2.602],"s4":[7.401,2.047],"s5":[9.448,3.498],"s6":[12.946,2.175],"s7":[15.121,2.026],"s8":[17.147,3.703]},"W":{"s1":{"dur":2.304,"words":[{"text":"Wiping","start":0,"end":0.339},{"text":"your","start":0.339,"end":0.565},{"text":"chain","start":0.565,"end":0.847},{"text":"with","start":0.847,"end":1.074},{"text":"a","start":1.074,"end":1.13},{"text":"rag?","start":1.13,"end":1.357},{"text":"Never","start":1.357,"end":1.639},{"text":"stop","start":1.639,"end":1.865},{"text":"there.","start":1.865,"end":2.204}]},"s2":{"dur":2.1546666666666665,"words":[{"text":"A","start":0,"end":0.055},{"text":"rag","start":0.055,"end":0.222},{"text":"only","start":0.222,"end":0.444},{"text":"touches","start":0.444,"end":0.833},{"text":"the","start":0.833,"end":0.999},{"text":"outside","start":0.999,"end":1.388},{"text":"of","start":1.388,"end":1.499},{"text":"the","start":1.499,"end":1.666},{"text":"plates.","start":1.666,"end":2.055}]},"s3":{"dur":2.432,"words":[{"text":"The","start":0,"end":0.155},{"text":"grime","start":0.155,"end":0.414},{"text":"between","start":0.414,"end":0.778},{"text":"the","start":0.778,"end":0.933},{"text":"rollers","start":0.933,"end":1.295},{"text":"stays","start":1.295,"end":1.554},{"text":"right","start":1.554,"end":1.814},{"text":"where","start":1.814,"end":2.073},{"text":"it","start":2.073,"end":2.177},{"text":"is.","start":2.177,"end":2.332}]},"s4":{"dur":1.8773333333333333,"words":[{"text":"Spray","start":0,"end":0.269},{"text":"the","start":0.269,"end":0.431},{"text":"degreaser","start":0.431,"end":0.915},{"text":"on","start":0.915,"end":1.023},{"text":"the","start":1.023,"end":1.185},{"text":"chain","start":1.185,"end":1.454},{"text":"first.","start":1.454,"end":1.777}]},"s5":{"dur":3.328,"words":[{"text":"A","start":0,"end":0.063},{"text":"three-sided","start":0.063,"end":0.76},{"text":"brush","start":0.76,"end":1.076},{"text":"scrubs","start":1.076,"end":1.456},{"text":"the","start":1.456,"end":1.645},{"text":"top","start":1.645,"end":1.835},{"text":"and","start":1.835,"end":2.025},{"text":"both","start":2.025,"end":2.278},{"text":"sides","start":2.278,"end":2.595},{"text":"in","start":2.595,"end":2.721},{"text":"one","start":2.721,"end":2.911},{"text":"pass.","start":2.911,"end":3.228}]},"s6":{"dur":2.005333333333333,"words":[{"text":"Rinse","start":0,"end":0.308},{"text":"it,","start":0.308,"end":0.492},{"text":"dry","start":0.492,"end":0.676},{"text":"it,","start":0.676,"end":0.86},{"text":"and","start":0.86,"end":1.045},{"text":"only","start":1.045,"end":1.291},{"text":"then","start":1.291,"end":1.537},{"text":"wax","start":1.537,"end":1.721},{"text":"it.","start":1.721,"end":1.905}]},"s7":{"dur":1.856,"words":[{"text":"Brush","start":0,"end":0.325},{"text":"all","start":0.325,"end":0.52},{"text":"three","start":0.52,"end":0.846},{"text":"sides.","start":0.846,"end":1.236},{"text":"Then","start":1.236,"end":1.496},{"text":"wax.","start":1.496,"end":1.756}]},"s8":{"dur":2.453333333333333,"words":[{"text":"The","start":0,"end":0.151},{"text":"Chain","start":0.151,"end":0.404},{"text":"Day","start":0.404,"end":0.555},{"text":"Kit","start":0.555,"end":0.706},{"text":"from","start":0.706,"end":0.908},{"text":"Clearlink.","start":0.908,"end":1.412},{"text":"Tap","start":1.412,"end":1.669},{"text":"shop","start":1.669,"end":2.011},{"text":"now.","start":2.011,"end":2.353}]}},"LEAD":0.05,"BRAND":{"cta":["CHAIN DAY KIT","CLEARLINK"],"sub":"SHOP NOW"}};
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 20.85);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="world.js"></script>
+  </body>
+</html>

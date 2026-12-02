@@ -1,0 +1,62 @@
+[
+  {
+    "text": "The",
+    "start": 0.05,
+    "end": 0.16,
+    "id": "w0"
+  },
+  {
+    "text": "chain",
+    "start": 0.16,
+    "end": 0.43,
+    "id": "w1"
+  },
+  {
+    "text": "day",
+    "start": 0.43,
+    "end": 0.57,
+    "id": "w2"
+  },
+  {
+    "text": "kit",
+    "start": 0.58,
+    "end": 0.72,
+    "id": "w3"
+  },
+  {
+    "text": "from",
+    "start": 0.8,
+    "end": 0.89,
+    "id": "w4"
+  },
+  {
+    "text": "Clear",
+    "start": 0.97,
+    "end": 1.23,
+    "id": "w5"
+  },
+  {
+    "text": "Link.",
+    "start": 1.23,
+    "end": 1.56,
+    "id": "w6"
+  },
+  {
+    "text": "Tap",
+    "start": 1.61,
+    "end": 1.8,
+    "id": "w7"
+  },
+  {
+    "text": "shop",
+    "start": 1.8,
+    "end": 2.12,
+    "id": "w8"
+  },
+  {
+    "text": "now.",
+    "start": 2.12,
+    "end": 2.6,
+    "id": "w9"
+  }
+]
