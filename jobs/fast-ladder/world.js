@@ -343,7 +343,7 @@ function frame(t) {
   if (id === "s1") {
     const N = at("s1", "never");
     inner = () => {
-      phoneTimer(CX - 40, 900, 0.95, 1, { k: 0.83 * sm(N, N + 0.6, u), color: RED, txt: "20:00", txtPx: 56, sub: "DAY ONE", subC: "#ff8a95" });
+      phoneTimer(CX - 40, 890, 0.75, 1, { k: 0.83 * sm(N, N + 0.6, u), color: RED, txt: "20:00", txtPx: 56, sub: "DAY ONE", subC: "#ff8a95" });
     };
     over = () => {
       tag("JUST STARTING", CX - 40, 640, VIOLET, sm(0.0, 0.2, u), 42);
@@ -386,7 +386,9 @@ function frame(t) {
       stairs(k1, k2, k3, 0);
       const step = k3 > 0.5 ? 3 : k2 > 0.5 ? 2 : k1 > 0.5 ? 1 : 0;
       if (step > 0) walker(STX[step - 1], 1150 - STH[step - 1], 0.6, 1);
-      if (E > 0) { x.save(); x.globalAlpha *= E; ink(16); x.beginPath(); x.moveTo(STX[2] + 40, 700); x.lineTo(STX[3] - 20, 620); x.stroke(); x.strokeStyle = GREEN; x.lineWidth = 8; x.stroke(); x.restore(); }
+      if (E > 0) { // the next step waits as a dashed outline: you only climb when this one feels easy
+        x.save(); x.globalAlpha *= E * 0.8; x.setLineDash([20, 14]); ink(8); rr(STX[3] - 95, 1150 - STH[3], 190, STH[3], 6); x.stroke(); x.restore();
+      }
     };
     over = () => {
       if (id === "s5") tag("ONLY WHEN EASY", CX, 1180, GREEN, E, 42);
