@@ -223,10 +223,10 @@ function drawInk(t) {
     // the class appears; on "injured" a question mark over each student; on "ask" the teacher turns to the class
     const Fl = sm(0, 0.3, u), Cl = sm(0.1, 0.6, u), Tk = on("s1", "ask", u, 0.05, 0.35);
     const { J, T } = klass([P.sit, P.sit, P.sit], lp(P.stand, P.talk, Tk), { fl: Fl, sa: Cl, ta: Cl });
-    tag("TEACHER", TX, 590, ORANGE, Cl * (1 - Tk), 40);
+    tag("TEACHER", TX, 590, ORANGE, Cl * (1 - on("s1", "ask", u, 0.45, -0.1)), 40);
     J.forEach((W2, i) => { const [hx, hy] = W2("head"); tag("?", hx, hy - 110, RED, sm(at("s1", "injured") - 0.1 + i * 0.12, at("s1", "injured") + 0.15 + i * 0.12, u), 52); });
     bubble(["ANY INJURIES?"], 560, 640, T("hL")[0], T("hL")[1], GREEN, on("s1", "ask", u, 0.0, 0.3), 46);
-    tag("AT THE START", 480, 1290, GREEN, on("s1", "start", u, 0.05, 0.3), 44);
+    tag("AT THE START", 480, 535, GREEN, on("s1", "start", u, 0.05, 0.3), 40);
   }
   if (id === "s2") {
     // the question gets crossed out; on "flow" everyone stands up into the flow, arms up
@@ -235,7 +235,6 @@ function drawInk(t) {
     const { T } = klass([pz, pz, pz], lp(P.stand, P.up, Fw));
     bubble(["ANY INJURIES?"], 560, 640, T("head")[0] - 40, T("head")[1], VIOLET, 1 - on("s2", "straight", u, 0.05, 0.3), 46);
     cross(560, 640, 70, Sk * (1 - on("s2", "straight", u, 0.05, 0.3)));
-    tag("STRAIGHT INTO THE FLOW", CX, 1290, RED, on("s2", "flow", u, 0.1, 0.3), 42);
   }
   if (id === "s3") {
     // one student up close in a lunge: the back and the knee get circled, then strain
@@ -249,15 +248,14 @@ function drawInk(t) {
     tag("SORE BACK", 800, by - 40, RED, Bk, 42);
     ring(kx, ky, 56 + 3 * Math.sin(u * 8), RED, Kn, 9);
     tag("SORE KNEE", 220, ky - 150, RED, Kn, 42);
-    tag("KEEPS UP", CX, 1290, RED, on("s3", "keeps", u, 0.05, 0.3) * (1 - Wr), 42);
+    tag("KEEPS UP", 800, 1070, RED, on("s3", "keeps", u, 0.05, 0.3) * (1 - Wr), 40);
     strain(kx, ky, Wr, u, 60); strain(bx, by, Wr, u, 66);
-    tag("IT CAN GET WORSE", CX, 1290, RED, Wr, 42);
+    tag("GETS WORSE", 800, 1070, RED, Wr, 40);
   }
   if (id === "s4") {
     // the class sits; the teacher asks before starting
     const Tk = on("s4", "ask", u, 0.15, 0.35);
     const { T } = klass([P.sit, P.sit, P.sit], lp(P.stand, P.talk, Tk));
-    tag("BEFORE YOU START", CX, 1290, GREEN, on("s4", "before", u, 0.05, 0.3), 44);
     bubble(["ANY INJURIES", "OR PAIN TODAY?"], 560, 650, T("hL")[0], T("hL")[1], GREEN, on("s4", "ask", u, 0.0, 0.3), 46);
     ring(T("head")[0], T("head")[1], 66, GREEN, on("s4", "today", u, 0.05, 0.3), 8);
   }
@@ -265,23 +263,20 @@ function drawInk(t) {
     // eyes closed for everyone; the middle student quietly raises a hand
     const Ey = on("s5", "eyes", u, 0.5, 0.2), Hd = sm(at("s5", "hand") - 0.1, at("s5", "raised") + 0.25, u);
     const { J } = klass([P.sit, lp(P.sit, P.hand, Hd), P.sit], P.stand, { eyes: true });
-    tag("QUIETLY", CX, 1290, GREEN, on("s5", "quietly", u, 0.05, 0.3) * (1 - on("s5", "eyes", u, 0.05, 0.3)), 44);
     const [hx, hy] = J[1]("hR");
     ring(hx, hy, 46 + 3 * Math.sin(u * 8), GREEN, on("s5", "raised", u, 0.05, 0.3), 8);
     tag("HAND UP", hx + 200, hy - 10, GREEN, on("s5", "raised", u, 0.05, 0.3), 42);
-    tag("EYES CLOSED", CX, 1290, GREEN, on("s5", "eyes", u, 0.05, 0.3), 44);
-    check(820, 640, 0.6, on("s5", "enough", u, 0.05, 0.35));
+    const [ex2, ey2] = J[0]("head");
+    tag("EYES CLOSED", ex2 + 40, ey2 - 130, GREEN, on("s5", "eyes", u, 0.05, 0.3), 40);
   }
   if (id === "s6") {
     // two students go into a lunge; the middle student takes the easier option and stays seated
     const Up = sm(at("s6", "give") - 0.1, at("s6", "easier") + 0.3, u);
-    const pz = lp(P.sit, P.war, Up);
+    const pz = lp(P.sit, P.up, Up);
     const { J, T } = klass([pz, P.sit, pz], lp(P.stand, P.talk, on("s6", "give", u, 0.05, 0.3)), { col: [VIOLET, GREEN, VIOLET], matC: [ORANGE, GREEN, ORANGE] });
     const [hx, hy] = J[1]("head");
     ring(hx, hy + 120, 120 + 3 * Math.sin(u * 8), GREEN, on("s6", "easier", u, 0.05, 0.3), 9);
-    tag("EASIER OPTION", CX, 1290, GREEN, on("s6", "option", u, 0.05, 0.3), 44);
-    bubble(["YOU STAY", "SEATED"], 560, 610, T("hL")[0], T("hL")[1], GREEN, on("s6", "easier", u, 0.1, 0.3), 42);
-    check(820, 1020, 0.5, on("s6", "load", u, 0.05, 0.35));
+    tag("STAY SEATED", hx, hy - 110, GREEN, on("s6", "option", u, 0.05, 0.3), 40);
   }
   if (id === "s7") {
     // small class diagram under the end card
