@@ -610,7 +610,7 @@ function frame2(t) {
   x.clearRect(0, 0, 1080, 1920);
   if (id === "s8") return cta(u);
 
-  const LO = id === "s4" ? sm(at("s4", "lights") + 0.05, at("s4", "off") + 0.1, u) : 0;
+  const LO = id === "s4" ? sm(at("s4", "lights") - 0.1, at("s4", "lights") + 0.25, u) : 0;
   const dark = id === "s5" || id === "s6" ? 1 : LO;
   page(PAPER);
   const slam = sm(-LEAD, 0.2 - LEAD, u), sgn = IDS.indexOf(id) % 2 ? 1 : -1;
@@ -678,7 +678,7 @@ function frame2(t) {
       phone(px, py, 0.55, cl(K), 0, on);
     };
     over = () => {
-      tag("LIGHTS OFF", 300, 640, GREEN, sm(at("s4", "off") - 0.05, at("s4", "off") + 0.15, u), 46);
+      tag("LIGHTS OFF", 300, 640, GREEN, sm(at("s4", "lights") - 0.05, at("s4", "lights") + 0.15, u), 46);
       tag("FLAT ON THE GLASS", 600, 1110, GREEN, sm(at("s4", "flat") - 0.1, at("s4", "flat") + 0.15, u), 42);
     };
   }
