@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/"
+      } }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #080622; }
+      #world { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="23.261" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="23.261" data-track-index="1" style="position:absolute;inset:0"><canvas id="world" width="1080" height="1920" data-layout-allow-overflow></canvas></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="23.261" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 10"></div>
+      <audio id="vo-s1" class="clip" src="assets/vo/s1.wav" data-start="0.050" data-duration="3.2426666666666666" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s2" class="clip" src="assets/vo/s2.wav" data-start="3.463" data-duration="3.456" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s3" class="clip" src="assets/vo/s3.wav" data-start="7.089" data-duration="2.176" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s4" class="clip" src="assets/vo/s4.wav" data-start="9.435" data-duration="2.005333333333333" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s5" class="clip" src="assets/vo/s5.wav" data-start="11.610" data-duration="2.7306666666666666" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s6" class="clip" src="assets/vo/s6.wav" data-start="14.511" data-duration="2.6453333333333333" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s7" class="clip" src="assets/vo/s7.wav" data-start="17.326" data-duration="1.856" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s8" class="clip" src="assets/vo/s8.wav" data-start="19.352" data-duration="2.7093333333333334" data-track-index="3" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__EV = {"S":{"s1":[0,3.413],"s2":[3.413,3.626],"s3":[7.039,2.346],"s4":[9.385,2.175],"s5":[11.56,2.901],"s6":[14.461,2.815],"s7":[17.276,2.026],"s8":[19.302,3.959]},"W":{"s1":{"dur":3.2426666666666666,"words":[{"text":"Look","start":0,"end":0.242},{"text":"after","start":0.242,"end":0.544},{"text":"the","start":0.544,"end":0.725},{"text":"bike","start":0.725,"end":0.967},{"text":"but","start":0.967,"end":1.149},{"text":"not","start":1.149,"end":1.33},{"text":"the","start":1.33,"end":1.511},{"text":"helmet?","start":1.511,"end":1.934},{"text":"Never","start":1.934,"end":2.236},{"text":"skip","start":2.236,"end":2.478},{"text":"half","start":2.478,"end":2.72},{"text":"the","start":2.72,"end":2.901},{"text":"job.","start":2.901,"end":3.143}]},"s2":{"dur":3.456,"words":[{"text":"A","start":0,"end":0.073},{"text":"smelly","start":0.073,"end":0.51},{"text":"liner","start":0.51,"end":0.876},{"text":"and","start":0.876,"end":1.095},{"text":"a","start":1.095,"end":1.168},{"text":"foggy","start":1.168,"end":1.532},{"text":"visor","start":1.532,"end":1.897},{"text":"ride","start":1.897,"end":2.188},{"text":"with","start":2.188,"end":2.48},{"text":"you","start":2.48,"end":2.7},{"text":"every","start":2.7,"end":3.064},{"text":"day.","start":3.064,"end":3.356}]},"s3":{"dur":2.176,"words":[{"text":"And","start":0,"end":0.178},{"text":"they're","start":0.178,"end":0.534},{"text":"the","start":0.534,"end":0.712},{"text":"parts","start":0.712,"end":1.009},{"text":"closest","start":1.009,"end":1.425},{"text":"to","start":1.425,"end":1.543},{"text":"your","start":1.543,"end":1.78},{"text":"face.","start":1.78,"end":2.076}]},"s4":{"dur":2.005333333333333,"words":[{"text":"Chain","start":0,"end":0.362},{"text":"care:","start":0.362,"end":0.651},{"text":"clean,","start":0.651,"end":1.012},{"text":"brush","start":1.012,"end":1.374},{"text":"and","start":1.374,"end":1.591},{"text":"wax.","start":1.591,"end":1.88}]},"s5":{"dur":2.7306666666666666,"words":[{"text":"Helmet","start":0,"end":0.376},{"text":"care:","start":0.376,"end":0.627},{"text":"clear","start":0.627,"end":0.94},{"text":"the","start":0.94,"end":1.127},{"text":"visor","start":1.127,"end":1.441},{"text":"and","start":1.441,"end":1.628},{"text":"refresh","start":1.628,"end":2.067},{"text":"the","start":2.067,"end":2.255},{"text":"liner.","start":2.255,"end":2.631}]},"s6":{"dur":2.6453333333333333,"words":[{"text":"Four","start":0,"end":0.261},{"text":"bottles,","start":0.261,"end":0.783},{"text":"a","start":0.783,"end":0.848},{"text":"brush","start":0.848,"end":1.175},{"text":"and","start":1.175,"end":1.37},{"text":"two","start":1.37,"end":1.567},{"text":"cloths","start":1.567,"end":1.958},{"text":"in","start":1.958,"end":2.089},{"text":"one","start":2.089,"end":2.284},{"text":"box.","start":2.284,"end":2.545}]},"s7":{"dur":1.856,"words":[{"text":"Care","start":0,"end":0.255},{"text":"for","start":0.255,"end":0.446},{"text":"the","start":0.446,"end":0.637},{"text":"bike.","start":0.637,"end":0.892},{"text":"And","start":0.892,"end":1.083},{"text":"the","start":1.083,"end":1.274},{"text":"helmet.","start":1.274,"end":1.72}]},"s8":{"dur":2.7093333333333334,"words":[{"text":"The","start":0,"end":0.2},{"text":"Full","start":0.2,"end":0.467},{"text":"Ride","start":0.467,"end":0.733},{"text":"Kit","start":0.733,"end":0.933},{"text":"from","start":0.933,"end":1.2},{"text":"Clearlink.","start":1.2,"end":1.867},{"text":"Tap","start":1.867,"end":2.067},{"text":"shop","start":2.067,"end":2.333},{"text":"now.","start":2.333,"end":2.6}]}},"LEAD":0.05,"BRAND":{"cta":["FULL RIDE KIT","CLEARLINK"],"sub":"SHOP NOW"}};
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 23.261);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="world.js"></script>
+  </body>
+</html>

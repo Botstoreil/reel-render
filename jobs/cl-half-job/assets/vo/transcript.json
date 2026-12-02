@@ -1,0 +1,56 @@
+[
+  {
+    "text": "The",
+    "start": 0.05,
+    "end": 0.12,
+    "id": "w0"
+  },
+  {
+    "text": "full",
+    "start": 0.22,
+    "end": 0.44,
+    "id": "w1"
+  },
+  {
+    "text": "ride",
+    "start": 0.44,
+    "end": 0.69,
+    "id": "w2"
+  },
+  {
+    "text": "kit",
+    "start": 0.69,
+    "end": 0.87,
+    "id": "w3"
+  },
+  {
+    "text": "from",
+    "start": 0.97,
+    "end": 1.13,
+    "id": "w4"
+  },
+  {
+    "text": "Clearlink.",
+    "start": 1.13,
+    "end": 1.88,
+    "id": "w5"
+  },
+  {
+    "text": "Tap",
+    "start": 1.88,
+    "end": 2.04,
+    "id": "w6"
+  },
+  {
+    "text": "Shop",
+    "start": 2.04,
+    "end": 2.26,
+    "id": "w7"
+  },
+  {
+    "text": "Now.",
+    "start": 2.26,
+    "end": 2.57,
+    "id": "w8"
+  }
+]
