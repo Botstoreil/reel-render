@@ -204,7 +204,7 @@ function plate(X, Y, s, a = 1, bite = 1) {
   x.restore();
 }
 // timeline 8 PM -> noon across the panel; returns x of an hour (0 = 8 PM, 16 = noon)
-const TL0 = 140, TL1 = 880, TLY = 900;
+const TL0 = 170, TL1 = 830, TLY = 900; // 830 (was 880): NOON label was cut by the panel's right edge
 const hx = (h) => lerp(TL0, TL1, h / 16);
 function timeline(fillTo, a = 1, col = GREEN) {
   if (a <= 0) return;
