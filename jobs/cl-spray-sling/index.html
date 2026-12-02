@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/"
+      } }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #080622; }
+      #world { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="23.838" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="23.838" data-track-index="1" style="position:absolute;inset:0"><canvas id="world" width="1080" height="1920" data-layout-allow-overflow></canvas></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="23.838" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 10"></div>
+      <audio id="vo-s1" class="clip" src="assets/vo/s1.wav" data-start="0.050" data-duration="3.1146666666666665" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s2" class="clip" src="assets/vo/s2.wav" data-start="3.335" data-duration="3.072" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s3" class="clip" src="assets/vo/s3.wav" data-start="6.577" data-duration="2.816" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s4" class="clip" src="assets/vo/s4.wav" data-start="9.563" data-duration="3.3706666666666667" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s5" class="clip" src="assets/vo/s5.wav" data-start="13.104" data-duration="2.624" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s6" class="clip" src="assets/vo/s6.wav" data-start="15.898" data-duration="2.24" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s7" class="clip" src="assets/vo/s7.wav" data-start="18.308" data-duration="2.005333333333333" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s8" class="clip" src="assets/vo/s8.wav" data-start="20.483" data-duration="2.1546666666666665" data-track-index="3" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__EV = {"S":{"s1":[0,3.285],"s2":[3.285,3.242],"s3":[6.527,2.986],"s4":[9.513,3.541],"s5":[13.054,2.794],"s6":[15.848,2.41],"s7":[18.258,2.175],"s8":[20.433,3.405]},"W":{"s1":{"dur":3.1146666666666665,"words":[{"text":"Using","start":0,"end":0.298},{"text":"a","start":0.298,"end":0.358},{"text":"spray","start":0.358,"end":0.658},{"text":"can","start":0.658,"end":0.837},{"text":"on","start":0.837,"end":0.956},{"text":"your","start":0.956,"end":1.196},{"text":"chain?","start":1.196,"end":1.544},{"text":"Never","start":1.544,"end":1.831},{"text":"aim","start":1.831,"end":1.992},{"text":"it","start":1.992,"end":2.099},{"text":"at","start":2.099,"end":2.207},{"text":"a","start":2.207,"end":2.261},{"text":"spinning","start":2.261,"end":2.692},{"text":"wheel.","start":2.692,"end":3.015}]},"s2":{"dur":3.072,"words":[{"text":"The","start":0,"end":0.171},{"text":"spray","start":0.171,"end":0.456},{"text":"goes","start":0.456,"end":0.684},{"text":"everywhere.","start":0.684,"end":1.311},{"text":"On","start":1.311,"end":1.425},{"text":"the","start":1.425,"end":1.597},{"text":"rim,","start":1.597,"end":1.827},{"text":"the","start":1.827,"end":1.998},{"text":"tire,","start":1.998,"end":2.284},{"text":"the","start":2.284,"end":2.456},{"text":"swingarm.","start":2.456,"end":2.972}]},"s3":{"dur":2.816,"words":[{"text":"And","start":0,"end":0.154},{"text":"some","start":0.154,"end":0.359},{"text":"of","start":0.359,"end":0.462},{"text":"it","start":0.462,"end":0.565},{"text":"lands","start":0.565,"end":0.822},{"text":"on","start":0.822,"end":0.924},{"text":"the","start":0.924,"end":1.078},{"text":"brake","start":1.078,"end":1.335},{"text":"disc,","start":1.335,"end":1.592},{"text":"right","start":1.592,"end":1.847},{"text":"where","start":1.847,"end":2.103},{"text":"you","start":2.103,"end":2.256},{"text":"need","start":2.256,"end":2.461},{"text":"grip.","start":2.461,"end":2.716}]},"s4":{"dur":3.3706666666666667,"words":[{"text":"Drip","start":0,"end":0.279},{"text":"it","start":0.279,"end":0.417},{"text":"instead.","start":0.417,"end":0.974},{"text":"A","start":0.974,"end":1.044},{"text":"fine","start":1.044,"end":1.322},{"text":"tip","start":1.322,"end":1.531},{"text":"puts","start":1.531,"end":1.81},{"text":"the","start":1.81,"end":2.018},{"text":"wax","start":2.018,"end":2.227},{"text":"only","start":2.227,"end":2.506},{"text":"on","start":2.506,"end":2.644},{"text":"the","start":2.644,"end":2.853},{"text":"chain.","start":2.853,"end":3.271}]},"s5":{"dur":2.624,"words":[{"text":"One","start":0,"end":0.184},{"text":"drop","start":0.184,"end":0.43},{"text":"on","start":0.43,"end":0.553},{"text":"each","start":0.553,"end":0.799},{"text":"roller,","start":0.799,"end":1.168},{"text":"on","start":1.168,"end":1.291},{"text":"the","start":1.291,"end":1.475},{"text":"inside","start":1.475,"end":1.844},{"text":"of","start":1.844,"end":1.967},{"text":"the","start":1.967,"end":2.151},{"text":"chain.","start":2.151,"end":2.52}]},"s6":{"dur":2.24,"words":[{"text":"Wipe","start":0,"end":0.231},{"text":"any","start":0.231,"end":0.404},{"text":"extra","start":0.404,"end":0.694},{"text":"off","start":0.694,"end":0.868},{"text":"the","start":0.868,"end":1.041},{"text":"side","start":1.041,"end":1.272},{"text":"plates","start":1.272,"end":1.62},{"text":"with","start":1.62,"end":1.851},{"text":"a","start":1.851,"end":1.909},{"text":"rag.","start":1.909,"end":2.14}]},"s7":{"dur":2.005333333333333,"words":[{"text":"Drip,","start":0,"end":0.238},{"text":"don't","start":0.238,"end":0.536},{"text":"spray.","start":0.536,"end":0.894},{"text":"Keep","start":0.894,"end":1.132},{"text":"the","start":1.132,"end":1.31},{"text":"brakes","start":1.31,"end":1.667},{"text":"dry.","start":1.667,"end":1.905}]},"s8":{"dur":2.1546666666666665,"words":[{"text":"Link","start":0,"end":0.22},{"text":"Wax","start":0.22,"end":0.385},{"text":"from","start":0.385,"end":0.604},{"text":"Clearlink.","start":0.604,"end":1.153},{"text":"Tap","start":1.153,"end":1.4},{"text":"shop","start":1.4,"end":1.727},{"text":"now.","start":1.727,"end":2.055}]}},"LEAD":0.05,"BRAND":{"cta":["LINK WAX","CLEARLINK"],"sub":"SHOP NOW"}};
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 23.838);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="world.js"></script>
+  </body>
+</html>
