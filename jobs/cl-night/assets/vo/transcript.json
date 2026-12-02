@@ -1,0 +1,44 @@
+[
+  {
+    "text": "Clear",
+    "start": 0.07,
+    "end": 0.29,
+    "id": "w0"
+  },
+  {
+    "text": "shot",
+    "start": 0.34,
+    "end": 0.63,
+    "id": "w1"
+  },
+  {
+    "text": "from",
+    "start": 0.63,
+    "end": 0.91,
+    "id": "w2"
+  },
+  {
+    "text": "CleaLink.",
+    "start": 0.91,
+    "end": 1.64,
+    "id": "w3"
+  },
+  {
+    "text": "Tap",
+    "start": 1.72,
+    "end": 1.88,
+    "id": "w4"
+  },
+  {
+    "text": "shop",
+    "start": 1.88,
+    "end": 2.15,
+    "id": "w5"
+  },
+  {
+    "text": "now.",
+    "start": 2.15,
+    "end": 2.38,
+    "id": "w6"
+  }
+]
