@@ -1,0 +1,8 @@
+s1|Just starting to fast? Never jump straight to a 20-hour fast.
+s2|Going from no fasting to 20 hours is a big jump.
+s3|It feels hard, and it's easy to give up.
+s4|Start with 12 hours. Then 14.
+s5|Then 16 hours. Move up only when it feels easy.
+s6|Pregnant, diabetic, or a history of eating disorders? Talk to a doctor first.
+s7|Start at 12. Climb slowly.
+s8|DoFast, link in bio. General info, not medical advice.
