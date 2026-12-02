@@ -147,7 +147,7 @@ function socket(X, Y, s, a = 1, o = {}) {
     shape(() => circ(0, PIN_Y, 24), INK, 4); shape(() => circ(0, PIN_Y, 11), RED, 3);
     circ(-5, PIN_Y - 5, 4); x.fillStyle = WHITE; x.fill();
   }
-  x.save(); x.translate(cut * 210, -cut * 170); x.rotate(cut * 0.7);
+  x.save(); x.translate(cut * 230, -cut * 60); x.rotate(cut * 0.6);
   const body = showBack ? "#9a9cab" : (o.plate || "#2a2a35");
   const front = () => rr(-70, -160, 140, 315, 24);
   x.save(); x.translate(8, 10); front(); x.fillStyle = INK; x.fill(); x.restore();
@@ -317,7 +317,7 @@ function frame(t) {
     const SK = sm(at("s1", "stand") - 0.1, at("s1", "desk") + 0.15, u);
     const B = sm(at("s1", "aimed") - 0.1, at("s1", "bed") + 0.1, u);
     const L = sm(at("s1", "look") - 0.1, at("s1", "closer") + 0.2, u); // push in on the stand
-    const sx = lerp(760, 640, L), sy = lerp(760, 900, L), ss = lerp(0.6, 1.35, L);
+    const sx = lerp(760, 560, L), sy = lerp(760, 880, L), ss = lerp(0.6, 1.15, L);
     const [px, py] = pinPos(sx, sy, ss);
     inner = () => {
       floor(1130);
@@ -330,7 +330,7 @@ function frame(t) {
     over = () => {
       tag("CHARGING STAND", 760, 640, RED, SK * (1 - B), 40);
       tag("AIMED AT THE BED", 480, 700, RED, B * (1 - L), 42);
-      tag("FACING THE BED", 520, 1170, RED, sm(at("s1", "look") - 0.1, at("s1", "look") + 0.15, u), 42);
+      tag("FACING THE BED", 790, 720, RED, sm(at("s1", "look") - 0.1, at("s1", "look") + 0.15, u), 40);
     };
   }
   if (id === "s2") {
@@ -338,7 +338,7 @@ function frame(t) {
     const C = sm(at("s2", "hidden") - 0.05, at("s2", "inside") + 0.25, u);
     inner = () => {
       speed(CX - 40, 760, 160, 560, 24, 0.3 * C, 3);
-      socket(CX - 40, 1000 - 200 * BX, 1.1, 1, { cut: C * 0.8 });
+      socket(CX - 40, 1090 - 110 * BX, 1.0, 1, { cut: C * 0.55 });
       box3(CX - 10, 1160, 1.1, 1);
     };
     over = () => {
@@ -418,7 +418,7 @@ function frame(t) {
         x.save(); x.globalAlpha *= NS; x.translate(400 * (1 - NS), 0);
         floor(1130);
         desk(CX - 40, 1102, 380, 1);
-        socket(CX - 40, 880, 1.2, 1, { pin: 1, back: R });
+        socket(CX - 40, 918, 1.0, 1, { pin: 1, back: R });
         if (R > 0.02 && R < 0.98) { // turning arrow around the stand
           x.save(); ink(14); x.beginPath(); x.ellipse(CX - 40, 1060, 190, 40, 0, 0.2, Math.PI - 0.2); x.stroke();
           x.strokeStyle = ORANGE; x.lineWidth = 8; x.stroke(); x.restore();
@@ -430,8 +430,8 @@ function frame(t) {
       tag("A GLINT?", 760, 700, VIOLET, sm(0.0, 0.2, u) * (1 - T), 46);
       tag("TELL THE FRONT DESK", CX, 680, GREEN, sm(at("s6", "front") - 0.1, at("s6", "front") + 0.15, u) * (1 - NS), 40);
       stamp("v", 800, 860, back(at("s6", "desk") - 0.05, at("s6", "desk") + 0.25, u) * 0.6, T > 0.5 && NS < 0.5 ? 1 : 0, GREEN);
-      tag("NOT SURE?", CX, 680, VIOLET, NS * (1 - R), 46);
-      tag("FACE THE WALL", CX, 680, GREEN, R, 44);
+      tag("NOT SURE?", CX, 640, VIOLET, NS * (1 - R), 46);
+      tag("FACE THE WALL", CX, 640, GREEN, R, 44);
       stamp("v", 800, 820, back(at("s6", "wall") - 0.05, at("s6", "wall") + 0.25, u) * 0.6, R > 0.9 ? 1 : 0, GREEN);
     };
   }
