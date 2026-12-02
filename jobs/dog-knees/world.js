@@ -155,7 +155,7 @@ function dog(st, c, o = {}) {
   const mx = (Sh[0] + Hp[0]) / 2, my = (Sh[1] + Hp[1]) / 2;
   const dx = Hp[0] - Sh[0], dy = Hp[1] - Sh[1], n = Math.hypot(dx, dy) || 1;
   const Cp = [mx + (dy / n) * st.hump, my - (dx / n) * st.hump];   // bulges up-left (the back side)
-  const Hd = [Sh[0] - 30, Sh[1] + 72];
+  const Hd = [Sh[0] - 4, Sh[1] + 92];   // hangs inside the V, just off the arm line
   const heelP = [lerp(A[0] + 16, A[0] + 22, st.heel), lerp(FLOOR - 6, A[1] + 26, st.heel)], toeP = [A[0] - 66, FLOOR - 6];
   const J = { Hn, Sh, Hp, K, A, Cp, Hd, heelP, toeP, M: [mx, my] };
   if (a <= 0) return J;
@@ -165,7 +165,8 @@ function dog(st, c, o = {}) {
   x.strokeStyle = c; x.lineWidth = 22; x.beginPath(); x.moveTo(Hn[0], Hn[1]); x.lineTo(Sh[0], Sh[1]); x.stroke();
   x.lineWidth = 16; x.beginPath(); x.moveTo(Hn[0] - 44, FLOOR - 4); x.lineTo(Hn[0] + 16, FLOOR - 4); x.stroke();
   // head hangs between the arms
-  x.lineWidth = 13; x.beginPath(); x.arc(Hd[0], Hd[1], 40, 0, Math.PI * 2); x.stroke();
+  x.lineWidth = 13; x.beginPath(); x.arc(Hd[0], Hd[1], 36, 0, Math.PI * 2); x.stroke();
+  x.lineWidth = 16; x.beginPath(); x.moveTo(Sh[0], Sh[1]); x.lineTo(Hd[0] + 2, Hd[1] - 34); x.stroke();
   // back (curve)
   x.strokeStyle = bc; x.lineWidth = 28; x.beginPath(); x.moveTo(Sh[0], Sh[1]); x.quadraticCurveTo(Cp[0], Cp[1], Hp[0], Hp[1]); x.stroke();
   // leg
@@ -274,16 +275,16 @@ function drawInk(t) {
     floor(1);
     const J = dog(GOOD, GREEN);
     ring(J.heelP[0], J.heelP[1], 34 + 3 * Math.sin(u * 8), GREEN, Hf, 8);
-    tag("HEELS FLOAT", 850, 1080, GREEN, on("s6", "float", u, 0.05, 0.3), 40);
+    tag("HEELS FLOAT", 850, 990, GREEN, on("s6", "float", u, 0.05, 0.3), 40);
     if (Gh > 0) {
       x.save(); x.globalAlpha = 0.6 * Gh; x.strokeStyle = VIOLET; x.lineWidth = 9; x.setLineDash([18, 16]); x.lineCap = "round";
       x.beginPath(); x.moveTo(J.Hp[0], J.Hp[1]); x.lineTo(J.A[0] + 70, FLOOR - 20); x.stroke(); x.restore();
     }
-    tag("WITH TIME", 850, 760, VIOLET, on("s6", "time", u, 0.05, 0.3), 44);
+    tag("WITH TIME", 850, 760, VIOLET, on("s6", "come", u, 0.05, 0.3), 44);
   }
   if (id === "s7") {
     // small diagram under the end card
-    x.save(); x.translate(CX, 1120); x.scale(0.42, 0.42); x.translate(-CX, -900);
+    x.save(); x.translate(CX, 960); x.scale(0.42, 0.42); x.translate(-CX, -900);
     floor(0.85);
     dog(GOOD, GREEN, { a: 0.85 });
     x.restore();
