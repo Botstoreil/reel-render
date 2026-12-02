@@ -279,17 +279,13 @@ function frame(t) {
     inner = () => {
       moon(260, 700, 40, 1); sun(800, 700, 40, 1, u);
       timeline(16 * F, 1, GREEN);
-      if (N4 > 0) { // the 4 hours people count: 8 AM to noon, struck out
-        x.save(); x.globalAlpha *= N4; ink(10); x.strokeStyle = RED; x.beginPath(); x.moveTo(hx(12), TLY - 75); x.lineTo(hx(16), TLY - 75); x.stroke();
-        label("4H", (hx(12) + hx(16)) / 2, TLY - 115, 44, "#ff8a95");
-        ink(12); x.strokeStyle = RED; x.beginPath(); x.moveTo(hx(12) + 10, TLY - 140); x.lineTo(hx(16) - 10, TLY - 90); x.stroke();
-        x.restore();
-      }
     };
     over = () => {
-      tag("DINNER", hx(0) + 60, 790, VIOLET, D, 40);
-      tag("BREAKFAST", hx(16) - 110, 1100, VIOLET, N, 40);
-      burst("16 HOURS", CX, 1110 - 50 * F, pop(u, at("s4", "16") - 0.05, 1.5) * 0.85, -0.08, 70, YELLOW, GREEN);
+      tag("DINNER", hx(0) + 70, 1075, VIOLET, D, 40);
+      tag("BREAKFAST", hx(16) - 110, 1075, VIOLET, N, 40);
+      burst("16 HOURS", CX, 760, pop(u, at("s4", "16") - 0.05, 1.5) * 0.8, -0.08, 66, YELLOW, GREEN);
+      // the 4 hours people count (8 AM to noon) gets a red X on the bar
+      stamp("x", hx(14), TLY, back(at("s4", "not") - 0.05, at("s4", "not") + 0.25, u) * 0.5, 1, RED);
     };
   }
   if (id === "s5") {
