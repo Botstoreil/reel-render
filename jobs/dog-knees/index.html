@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/"
+      } }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #080622; }
+      #world { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="21.555" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="21.555" data-track-index="1" style="position:absolute;inset:0"><canvas id="world" width="1080" height="1920" data-layout-allow-overflow></canvas></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="21.555" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 10"></div>
+      <audio id="vo-s1" class="clip" src="assets/vo/s1.wav" data-start="0.050" data-duration="2.8586666666666667" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s2" class="clip" src="assets/vo/s2.wav" data-start="3.079" data-duration="2.88" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s3" class="clip" src="assets/vo/s3.wav" data-start="6.129" data-duration="2.3466666666666667" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s4" class="clip" src="assets/vo/s4.wav" data-start="8.646" data-duration="1.3226666666666667" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s5" class="clip" src="assets/vo/s5.wav" data-start="10.139" data-duration="2.3893333333333335" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s6" class="clip" src="assets/vo/s6.wav" data-start="12.698" data-duration="2.368" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s7" class="clip" src="assets/vo/s7.wav" data-start="15.236" data-duration="2.048" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s8" class="clip" src="assets/vo/s8.wav" data-start="17.454" data-duration="2.9013333333333335" data-track-index="3" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__EV = {"S":{"s1":[0,3.029],"s2":[3.029,3.05],"s3":[6.079,2.517],"s4":[8.596,1.493],"s5":[10.089,2.559],"s6":[12.648,2.538],"s7":[15.186,2.218],"s8":[17.404,4.151]},"W":{"s1":{"dur":2.8586666666666667,"words":[{"text":"Down","start":0,"end":0.251},{"text":"dog?","start":0.251,"end":0.501},{"text":"Bend","start":0.501,"end":0.753},{"text":"your","start":0.753,"end":1.003},{"text":"knees.","start":1.003,"end":1.379},{"text":"Sounds","start":1.379,"end":1.755},{"text":"wrong,","start":1.755,"end":2.069},{"text":"but","start":2.069,"end":2.257},{"text":"it","start":2.257,"end":2.383},{"text":"helps.","start":2.383,"end":2.759}]},"s2":{"dur":2.88,"words":[{"text":"Most","start":0,"end":0.227},{"text":"people","start":0.227,"end":0.567},{"text":"lock","start":0.567,"end":0.794},{"text":"the","start":0.794,"end":0.964},{"text":"legs","start":0.964,"end":1.191},{"text":"straight","start":1.191,"end":1.645},{"text":"and","start":1.645,"end":1.816},{"text":"push","start":1.816,"end":2.042},{"text":"the","start":2.042,"end":2.213},{"text":"heels","start":2.213,"end":2.496},{"text":"down.","start":2.496,"end":2.78}]},"s3":{"dur":2.3466666666666667,"words":[{"text":"Tight","start":0,"end":0.274},{"text":"hamstrings","start":0.274,"end":0.822},{"text":"pull","start":0.822,"end":1.041},{"text":"the","start":1.041,"end":1.206},{"text":"back","start":1.206,"end":1.425},{"text":"into","start":1.425,"end":1.644},{"text":"a","start":1.644,"end":1.699},{"text":"round","start":1.699,"end":1.973},{"text":"hump.","start":1.973,"end":2.247}]},"s4":{"dur":1.3226666666666667,"words":[{"text":"Bend","start":0,"end":0.202},{"text":"the","start":0.202,"end":0.353},{"text":"knees","start":0.353,"end":0.605},{"text":"generously.","start":0.605,"end":1.16}]},"s5":{"dur":2.3893333333333335,"words":[{"text":"Hips","start":0,"end":0.255},{"text":"go","start":0.255,"end":0.382},{"text":"up","start":0.382,"end":0.509},{"text":"and","start":0.509,"end":0.7},{"text":"back,","start":0.7,"end":1.017},{"text":"and","start":1.017,"end":1.208},{"text":"the","start":1.208,"end":1.399},{"text":"spine","start":1.399,"end":1.717},{"text":"gets","start":1.717,"end":1.972},{"text":"long.","start":1.972,"end":2.289}]},"s6":{"dur":2.368,"words":[{"text":"Heels","start":0,"end":0.337},{"text":"can","start":0.337,"end":0.539},{"text":"float.","start":0.539,"end":0.943},{"text":"Straight","start":0.943,"end":1.367},{"text":"legs","start":1.367,"end":1.579},{"text":"come","start":1.579,"end":1.791},{"text":"with","start":1.791,"end":2.003},{"text":"time.","start":2.003,"end":2.268}]},"s7":{"dur":2.048,"words":[{"text":"Long","start":0,"end":0.243},{"text":"back","start":0.243,"end":0.487},{"text":"first.","start":0.487,"end":0.853},{"text":"Straight","start":0.853,"end":1.34},{"text":"legs","start":1.34,"end":1.583},{"text":"later.","start":1.583,"end":1.948}]},"s8":{"dur":2.9013333333333335,"words":[{"text":"Save","start":0,"end":0.227},{"text":"this","start":0.227,"end":0.452},{"text":"for","start":0.452,"end":0.623},{"text":"your","start":0.623,"end":0.849},{"text":"next","start":0.849,"end":1.075},{"text":"practice.","start":1.075,"end":1.585},{"text":"Download","start":1.585,"end":2.157},{"text":"YogaFlow.","start":2.157,"end":2.801}]}},"LEAD":0.05,"BRAND":{"cta":["DOWNLOAD","YOGAFLOW"],"sub":"LINK IN BIO"}};
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 21.555);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="world.js"></script>
+  </body>
+</html>
