@@ -290,7 +290,7 @@ function drawInk(t) {
   }
   if (id === "s7") {
     // small diagram under the end card
-    x.save(); x.translate(CX, 1120); x.scale(0.42, 0.42); x.translate(-CX, -900);
+    x.save(); x.translate(CX, 960); x.scale(0.42, 0.42); x.translate(-CX, -900);
     floor(0.85);
     plumb(GOOD.fx, GREEN, 0.85);
     warrior2(GOOD, GREEN, { a: 0.85 });
