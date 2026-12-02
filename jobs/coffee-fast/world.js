@@ -315,7 +315,7 @@ function frame(t) {
     const liquid = C > 0.5 ? "#d6b08a" : M > 0.5 ? "#a8743f" : "#3b1f0e";
     inner = () => {
       mug(CX, 1010, 1.2, 1, { fill: liquid, swirl: M > 0.5, steam: 0.6, u });
-      carton(lerp(-80, 230, M), 760, 0.9, M * (1 - 0.6 * SG));
+      carton(lerp(-80, 230, M), 780, 0.9, M);
       x.save(); x.translate(0, lerp(-300, 0, SG)); sugar(CX + 10, 760, 0.6, SG); x.restore();
       creamer(lerp(1150, 800, C), 820, 0.9, C);
     };
@@ -359,7 +359,7 @@ function frame(t) {
     };
     over = () => {
       tag("BLACK", 270, 760, GREEN, sm(at("s5", "plain") - 0.15, at("s5", "plain") + 0.1, u), 44);
-      burst("WINDOW OPEN!", 690, 1150, pop(u, at("s5", "opens") - 0.05, 2), -0.08, 50, YELLOW, GREEN);
+      burst("WINDOW OPEN!", 400, 700, pop(u, at("s5", "opens") - 0.05, 2), -0.08, 50, YELLOW, GREEN);
     };
   }
   if (id === "s6") {
