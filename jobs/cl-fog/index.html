@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/"
+      } }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #080622; }
+      #world { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="26.59" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="26.59" data-track-index="1" style="position:absolute;inset:0"><canvas id="world" width="1080" height="1920" data-layout-allow-overflow></canvas></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="26.59" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 10"></div>
+      <audio id="vo-s1" class="clip" src="assets/vo/s1.wav" data-start="0.050" data-duration="3.456" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s2" class="clip" src="assets/vo/s2.wav" data-start="3.676" data-duration="3.3706666666666667" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s3" class="clip" src="assets/vo/s3.wav" data-start="7.217" data-duration="3.2426666666666666" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s4" class="clip" src="assets/vo/s4.wav" data-start="10.630" data-duration="2.88" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s5" class="clip" src="assets/vo/s5.wav" data-start="13.680" data-duration="3.6053333333333333" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s6" class="clip" src="assets/vo/s6.wav" data-start="17.455" data-duration="3.1146666666666665" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s7" class="clip" src="assets/vo/s7.wav" data-start="20.740" data-duration="1.856" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s8" class="clip" src="assets/vo/s8.wav" data-start="22.766" data-duration="2.624" data-track-index="3" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__EV = {"S":{"s1":[0,3.626],"s2":[3.626,3.541],"s3":[7.167,3.413],"s4":[10.58,3.05],"s5":[13.63,3.775],"s6":[17.405,3.285],"s7":[20.69,2.026],"s8":[22.716,3.874]},"W":{"s1":{"dur":3.456,"words":[{"text":"Visor","start":0,"end":0.315},{"text":"fogging","start":0.315,"end":0.755},{"text":"up","start":0.755,"end":0.881},{"text":"at","start":0.881,"end":1.007},{"text":"a","start":1.007,"end":1.07},{"text":"red","start":1.07,"end":1.258},{"text":"light?","start":1.258,"end":1.636},{"text":"Never","start":1.636,"end":1.95},{"text":"ride","start":1.95,"end":2.202},{"text":"off","start":2.202,"end":2.391},{"text":"half","start":2.391,"end":2.642},{"text":"blind.","start":2.642,"end":3.02}]},"s2":{"dur":3.3706666666666667,"words":[{"text":"At","start":0,"end":0.175},{"text":"sixty","start":0.175,"end":0.35},{"text":"miles","start":0.35,"end":0.788},{"text":"an","start":0.788,"end":0.962},{"text":"hour,","start":0.962,"end":1.4},{"text":"one","start":1.4,"end":1.487},{"text":"second","start":1.487,"end":2.012},{"text":"is","start":2.012,"end":2.187},{"text":"eighty-eight","start":2.187,"end":2.362},{"text":"feet.","start":2.362,"end":2.8}]},"s3":{"dur":3.2426666666666666,"words":[{"text":"Cracking","start":0,"end":0.525},{"text":"the","start":0.525,"end":0.721},{"text":"visor","start":0.721,"end":1.049},{"text":"open","start":1.049,"end":1.312},{"text":"lets","start":1.312,"end":1.574},{"text":"in","start":1.574,"end":1.705},{"text":"rain,","start":1.705,"end":2.033},{"text":"cold","start":2.033,"end":2.295},{"text":"and","start":2.295,"end":2.492},{"text":"bugs.","start":2.492,"end":2.82}]},"s4":{"dur":2.88,"words":[{"text":"Before","start":0,"end":0.34},{"text":"the","start":0.34,"end":0.509},{"text":"ride,","start":0.509,"end":0.792},{"text":"spray","start":0.792,"end":1.075},{"text":"the","start":1.075,"end":1.245},{"text":"visor","start":1.245,"end":1.528},{"text":"with","start":1.528,"end":1.754},{"text":"Clear","start":1.754,"end":2.037},{"text":"Shot.","start":2.037,"end":2.32}]},"s5":{"dur":3.6053333333333333,"words":[{"text":"Wipe","start":0,"end":0.255},{"text":"it","start":0.255,"end":0.382},{"text":"with","start":0.382,"end":0.637},{"text":"the","start":0.637,"end":0.828},{"text":"microfiber","start":0.828,"end":1.464},{"text":"cloth","start":1.464,"end":1.783},{"text":"until","start":1.783,"end":2.101},{"text":"it's","start":2.101,"end":2.356},{"text":"dry","start":2.356,"end":2.547},{"text":"and","start":2.547,"end":2.738},{"text":"clear.","start":2.738,"end":3.12}]},"s6":{"dur":3.1146666666666665,"words":[{"text":"It","start":0.215,"end":0.346},{"text":"cleans","start":0.346,"end":0.737},{"text":"the","start":0.737,"end":0.933},{"text":"visor","start":0.933,"end":1.263},{"text":"and","start":1.263,"end":1.487},{"text":"leaves","start":1.487,"end":1.934},{"text":"an","start":1.934,"end":2.083},{"text":"anti-fog","start":2.083,"end":2.623},{"text":"layer.","start":2.623,"end":3.015}]},"s7":{"dur":1.856,"words":[{"text":"Clear","start":0,"end":0.343},{"text":"visor.","start":0.343,"end":0.754},{"text":"Clear","start":0.754,"end":1.097},{"text":"road.","start":1.097,"end":1.44}]},"s8":{"dur":2.624,"words":[{"text":"Clear","start":0,"end":0.261},{"text":"Shot","start":0.261,"end":0.47},{"text":"from","start":0.47,"end":0.678},{"text":"Clearlink.","start":0.678,"end":1.2},{"text":"Tap","start":1.2,"end":1.522},{"text":"shop","start":1.522,"end":1.951},{"text":"now.","start":1.951,"end":2.38}]}},"LEAD":0.05,"BRAND":{"cta":["CLEAR SHOT","CLEARLINK"],"sub":"SHOP NOW"}};
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 26.59);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="world.js"></script>
+  </body>
+</html>
