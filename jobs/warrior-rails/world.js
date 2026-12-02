@@ -58,7 +58,7 @@ function mix(a, b, k) {
   return `rgb(${A.map((v, i) => Math.round(lerp(v, B[i], k))).join(",")})`;
 }
 
-let curU = 0;
+let curU = 0, TAGK = 1;
 function words(lines, color, cy, t0, a = 1, maxPx = 150, flashK = 0) {
   if (a <= 0) return;
   x.save(); x.textAlign = "center"; x.textBaseline = "middle";
@@ -92,7 +92,9 @@ function tag(txt, X, Y, color, a, px = 44) {
   if (a <= 0) return;
   x.save(); x.globalAlpha = cl(a); x.font = FONT(px); x.textAlign = "center"; x.textBaseline = "middle";
   const w = x.measureText(txt).width + 44, s = 0.6 + 0.4 * cl(a);
-  X = Math.min(X, 930 - w / 2); X = Math.max(X, 60 + w / 2);
+  // clamp in SCREEN space: the diagram is drawn scaled by TAGK around CX, so the local bounds shrink by 1/TAGK
+  const lo = CX + (60 - CX) / TAGK, hi = CX + (930 - CX) / TAGK, wl = w / TAGK;
+  X = Math.min(X, hi - wl / 2); X = Math.max(X, lo + wl / 2);
   x.translate(X, Y); x.rotate(((txt.length * 37) % 7 - 3) * 0.008); x.scale(s, s);
   x.fillStyle = "rgba(8,6,34,0.85)"; rr(-w / 2, -px * 0.75, w, px * 1.5, px * 0.3); x.fill();
   x.lineWidth = 6; x.strokeStyle = color; x.stroke();
@@ -242,6 +244,7 @@ function drawInk(t) {
   const cut = 1 - sm(-LEAD, 0.22 - LEAD, u);
   const z = 1 + 0.035 * cl(u / Math.max(1, d)) + 0.05 * cut * cut;
   const D = id === "s7" || id === "s8" ? 1 : 1.15;   // the mat diagram reads small on a phone: 15% bigger in s1-s6
+  TAGK = z * D;
   x.save(); x.translate(CX, 880); x.scale(z * D, z * D); x.translate(-CX, -880);
 
   if (id === "s1") {
@@ -326,6 +329,7 @@ function drawInk(t) {
     x.restore();
   }
   x.restore();
+  TAGK = 1;
 
   if (id === "s1") { words(["WARRIOR ONE?", "CHECK THE FEET"], RED, 335, 0.0, 1, 150, Math.max(flash(u, 0.05), flash(u, at("s1", "feet")))); underline(495, 760, sm(0.4, 0.9, u), RED); }
   if (id === "s2") words(["FEET ON", "A TIGHTROPE"], RED, 340, 0.0, 1, 150, flash(u, at("s2", "tightrope")) * 0.6);
