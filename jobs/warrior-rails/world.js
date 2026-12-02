@@ -241,7 +241,8 @@ function drawInk(t) {
   x.clearRect(0, 0, 1080, 1920);
   const cut = 1 - sm(-LEAD, 0.22 - LEAD, u);
   const z = 1 + 0.035 * cl(u / Math.max(1, d)) + 0.05 * cut * cut;
-  x.save(); x.translate(CX, 880); x.scale(z, z); x.translate(-CX, -880);
+  const D = id === "s7" || id === "s8" ? 1 : 1.15;   // the mat diagram reads small on a phone: 15% bigger in s1-s6
+  x.save(); x.translate(CX, 880); x.scale(z * D, z * D); x.translate(-CX, -880);
 
   if (id === "s1") {
     // the mat draws, the student steps into warrior one; the feet get circled
@@ -287,7 +288,7 @@ function drawInk(t) {
     for (const rx of [440, 580]) dashed(rx, MAT.y0 + 20, rx, MAT.y1 - 20, GREEN, Rl, 10, [44, 16]);
     // hip-width marker between the feet
     const mk = sm(at("s4", "hip") + 0.05, at("s4", "hip") + 0.45, u);
-    if (mk > 0) { arrow(510, 1190, 440, 1190, GREEN, mk, 9); arrow(510, 1190, 580, 1190, GREEN, mk, 9); }
+    if (mk > 0) { arrow(510, 1150, 440, 1150, GREEN, mk, 9); arrow(510, 1150, 580, 1150, GREEN, mk, 9); }
     tag("HIP WIDTH", 190, 860, GREEN, Hw, 44);
     tag("TWO RAILS", 830, 700, GREEN, Rl, 44);
   }
