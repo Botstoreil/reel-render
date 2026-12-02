@@ -1,0 +1,50 @@
+[
+  {
+    "text": "Link",
+    "start": 0.06,
+    "end": 0.24,
+    "id": "w0"
+  },
+  {
+    "text": "wax",
+    "start": 0.25,
+    "end": 0.44,
+    "id": "w1"
+  },
+  {
+    "text": "from",
+    "start": 0.44,
+    "end": 0.69,
+    "id": "w2"
+  },
+  {
+    "text": "Clear",
+    "start": 0.69,
+    "end": 1,
+    "id": "w3"
+  },
+  {
+    "text": "Link.",
+    "start": 1,
+    "end": 1.3,
+    "id": "w4"
+  },
+  {
+    "text": "Tap",
+    "start": 1.36,
+    "end": 1.54,
+    "id": "w5"
+  },
+  {
+    "text": "Shop",
+    "start": 1.55,
+    "end": 1.85,
+    "id": "w6"
+  },
+  {
+    "text": "Now.",
+    "start": 1.91,
+    "end": 2.39,
+    "id": "w7"
+  }
+]
