@@ -1,0 +1,8 @@
+s1|Checking your room standing up? Lie in bed and look.
+s2|Most people scan the room from the door, at standing height.
+s3|But a hidden camera is aimed at the bed, not at the door.
+s4|Lie down, head on the pillow, and look around the room.
+s5|Anything you can see from there can see you. Shine your torch on each one.
+s6|A tiny bright glint? Don't touch it. Take a photo and tell the front desk.
+s7|If you can see it, it can see you.
+s8|Save this for your next stay. Download Hidden Cam.
