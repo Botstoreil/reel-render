@@ -301,7 +301,7 @@ function bell(X, Y, s, a = 1, ring = 0) {
 
 // the room layout shared by s1, s3, s4, s5 (local coords)
 const DET = [330, CEIL, 1.0];      // detector above the bed
-const AC = [660, CEIL + 30, 1.0];   // AC unit high on the back wall
+const AC = [700, CEIL + 24, 0.95];  // AC unit high on the back wall (right, clear of the guest's head)
 const CORNER = [PX0 + 14, CEIL + 4]; // top-left ceiling corner
 function room(o = {}) {
   const dk = o.dark || 0;
@@ -336,7 +336,7 @@ function frame(t) {
   if (id === "s1") {
     // guest checks straight ahead, then on "look up" tilts the head up to the detector over the bed
     const L = sm(at("s1", "look") - 0.15, at("s1", "up") + 0.1, u);
-    const GX = 720, GY = 1130, GS = 0.9;
+    const GX = 600, GY = 1130, GS = 0.72;
     const [ex, ey] = eyeOf(GX, GY, GS, L);
     const [dx, dy] = detPin(...DET);
     inner = () => {
@@ -346,7 +346,7 @@ function frame(t) {
       ring(dx, dy - 20, 120, L, RED, u, true);
     };
     over = () => {
-      tag("CAMERA CHECK", 720, 640, RED, sm(at("s1", "cameras") - 0.15, at("s1", "cameras") + 0.1, u) * (1 - L), 42);
+      tag("CAMERA CHECK", 800, 900, RED, sm(at("s1", "cameras") - 0.15, at("s1", "cameras") + 0.1, u) * (1 - L), 42);
       tag("LOOK UP!", 560, 700, GREEN, L, 52);
       burst("?!", 160, 700, pop(u, at("s1", "never") - 0.05, 1.0), -0.12, 80);
     };
@@ -393,7 +393,7 @@ function frame(t) {
   }
   if (id === "s4") {
     const tS = at("s4", "smoke"), tC = at("s4", "ceiling"), tA = at("s4", "air");
-    const GX = 820, GY = 1130, GS = 0.78;
+    const GX = 600, GY = 1130, GS = 0.72;
     const [ex, ey] = eyeOf(GX, GY, GS, 1);
     const [dx, dy] = detPin(...DET);
     const tgt = u < tC - 0.1 ? [dx, dy] : u < tA - 0.1 ? [CORNER[0] + 40, CORNER[1] + 40] : [AC[0] + 115, AC[1] + 45];
@@ -407,9 +407,9 @@ function frame(t) {
     };
     over = () => {
       tag("SMOKE DETECTOR", 360, 760, GREEN, sm(tS - 0.1, tS + 0.15, u), 40);
-      tag("CORNERS", 220, 700, GREEN, sm(tC - 0.1, tC + 0.15, u) * (1 - sm(tA - 0.2, tA, u)), 42);
+      tag("CORNERS", 250, 870, GREEN, sm(tC - 0.1, tC + 0.15, u) * (1 - sm(tA - 0.2, tA, u)), 42);
       tag("AIR CON", 740, 760, GREEN, sm(tA - 0.1, tA + 0.15, u), 44);
-      stamp("v", 160, 720, back(at("s4", "corners") - 0.05, at("s4", "corners") + 0.25, u) * 0.45, u > at("s4", "corners") ? 1 : 0, GREEN);
+      stamp("v", 130, 700, back(at("s4", "corners") - 0.05, at("s4", "corners") + 0.25, u) * 0.45, u > at("s4", "corners") ? 1 : 0, GREEN);
     };
   }
   if (id === "s5") {
@@ -484,8 +484,8 @@ function frame(t) {
   if (id === "s5") words(["LIGHTS OFF,", "TORCH ON"], GREEN, 375, 0.0, 1, 135, flash(u, at("s5", "torch")) * 0.6);
   if (id === "s6") words(["DON'T TOUCH.", "TELL THE DESK"], VIOLET, 375, 0.0, 1, 130, Math.max(flash(u, at("s6", "touch")), flash(u, at("s6", "tell"))) * 0.6);
   if (id === "s7") {
-    words(["EYE LEVEL FIRST"], ORANGE, 700, 0.0, 1, 140, flash(u, 0.05));
-    words(["THEN LOOK UP"], ORANGE, 890, at("s7", "then") - 0.05, 1, 140, flash(u, at("s7", "up")));
+    words(["EYE LEVEL FIRST"], ORANGE, 780, 0.0, 1, 140, flash(u, 0.05));
+    words(["THEN LOOK UP"], ORANGE, 970, at("s7", "then") - 0.05, 1, 140, flash(u, at("s7", "up")));
   }
 }
 // s8 brand card: violet halftone page, comic letters, lens badge
