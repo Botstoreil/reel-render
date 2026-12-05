@@ -297,7 +297,7 @@ function drawInk(t) {
   x.restore();
   TAGK = 1;
 
-  if (id === "s1") { words(["NEVER COPY", "THE NEXT MAT"], RED, 330, 0.0, 1, 150, Math.max(flash(u, 0.05), flash(u, at("s1", "never")))); underline(470, 760, sm(0.4, 0.9, u), RED); }
+  if (id === "s1") { words(["NEVER COPY", "THE NEXT MAT"], RED, 290, 0.0, 1, 150, Math.max(flash(u, 0.05), flash(u, at("s1", "never")))); underline(425, 760, sm(0.4, 0.9, u), RED); }
   if (id === "s2") words(["PUSHING DEEPER", "TO MATCH THEM"], RED, 330, 0.0, 1, 150, flash(u, at("s2", "push")) * 0.6);
   if (id === "s3") words(["NECK, KNEES", "AND BACK PAY"], RED, 330, 0.0, 1, 150, flash(u, at("s3", "strain")) * 0.6);
   if (id === "s4") words(["EYES ON", "YOUR OWN MAT"], GREEN, 330, 0.0, 1, 150, flash(u, at("s4", "own")) * 0.6);
