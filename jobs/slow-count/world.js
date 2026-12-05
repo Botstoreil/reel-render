@@ -162,7 +162,7 @@ function chest(W2, rate, u, color, a, big = 1) {
   if (a <= 0) return;
   const [sx, sy] = W2("sh"), [hx, hy] = W2("hip");
   const r = 26 + 22 * big * (0.5 + 0.5 * Math.sin(u * rate * Math.PI * 2));
-  ring(sx, lerp(sy, hy, 0.35), r, color, a, 7);
+  ring(sx, lerp(sy, hy, 0.35), r, color, a, 11);
 }
 
 // ---------- THE CLASS FROM THE FRONT ----------
@@ -268,11 +268,10 @@ function drawInk(t) {
     const { J, T } = klass([P.sit, P.sit, P.sit], P.talk, { col: [VIOLET, VIOLET, VIOLET] });
     [...J, T].forEach((W2) => wave(W2("head")[0], WY(W2), 150, 1, 28, u * 2.2, GREEN, Br, 9));
     bubble(["INHALE..."], 560, 640, T("hL")[0], T("hL")[1], GREEN, on("s4", "count", u, 0.3, 0.3), 50);
-    tag("BREATHE WITH THEM", CX, 540, GREEN, on("s4", "with", u, 0.05, 0.3), 42);
   }
   if (id === "s5") {
     // chest rings rise slowly; the middle student is the slowest, the teacher waits for her
-    const Ch = on("s5", "chests", u, 0.05, 0.35), Sl = on("s5", "slowest", u, 0.05, 0.3);
+    const Ch = sm(0.0, at("s5", "chests") + 0.2, u), Sl = on("s5", "slowest", u, 0.05, 0.3);
     const { J, T } = klass([P.sit, P.sit, P.sit], P.stand);
     J.forEach((W2, i) => chest(W2, i === 1 ? 0.22 : 0.32, u, GREEN, Ch, 1));
     const [hx] = J[1]("head");
