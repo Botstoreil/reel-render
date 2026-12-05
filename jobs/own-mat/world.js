@@ -201,12 +201,12 @@ function person(X, Y, p, s, color, o = {}) {
   x.restore();
   return W2;
 }
-const YX = 300, NX = 720, SS = 0.95;
+const YX = 290, NX = 730, SS = 1.25;
 // both people: you (left) and the neighbour (right)
 function pair(yp, np, o = {}) {
   floor(o.fl ?? 1);
-  mat(YX + 40, o.fl ?? 1, o.ymat || ORANGE);
-  mat(NX + 40, (o.fl ?? 1) * (o.na ?? 1), ORANGE);
+  mat(YX + 75, o.fl ?? 1, o.ymat || ORANGE, 290);
+  mat(NX + 30, (o.fl ?? 1) * (o.na ?? 1), ORANGE, 200);
   const N = person(NX, FLOOR - 10, np, SS, VIOLET, { a: o.na ?? 1 });
   const Y = person(YX, FLOOR - 10, yp, SS, o.yc || VIOLET, { leg: o.leg, back: o.back, neck: o.neck });
   return { Y, N };
@@ -227,7 +227,7 @@ function drawInk(t) {
     // two people on two mats; on "copy" you start to follow; tags YOU / NEXT MAT
     const Fl = sm(0, 0.3, u), Fd = sm(at("s1", "copy") - 0.1, at("s1", "person") + 0.3, u);
     const { Y, N } = pair(P.stand, lp(P.stand, P.deep, Fd), { fl: Fl });
-    tag("YOU", Y("head")[0], 600, ORANGE, sm(0.15, 0.45, u), 44);
+    tag("YOU", Y("head")[0] - 130, Y("head")[1], ORANGE, sm(0.15, 0.45, u), 44);
     tag("NEXT MAT", NX + 40, 600, VIOLET, on("s1", "next", u, 0.05, 0.3), 44);
     look(Y("head")[0] + 30, Y("head")[1], N("hip")[0], N("hip")[1] + 30, RED, sm(at("s1", "copy"), at("s1", "copy") + 0.4, u));
   }
@@ -238,7 +238,7 @@ function drawInk(t) {
     const { Y, N } = pair(yp, P.deep);
     look(Y("head")[0] + 30, Y("head")[1], N("head")[0], N("head")[1], RED, Gl);
     tag("DEEPER!", Y("hip")[0] + 40, 760, RED, on("s2", "push", u, 0.05, 0.3), 46);
-    tag("MATCH", N("hip")[0] + 60, 860, RED, on("s2", "match", u, 0.05, 0.3), 42);
+    tag("MATCH", N("hip")[0] + 60, 740, RED, on("s2", "match", u, 0.05, 0.3), 42);
   }
   if (id === "s3") {
     // close-up on you in the forced fold: neck, knees, back circled in red, then strain
@@ -251,7 +251,7 @@ function drawInk(t) {
     ring(nx, ny, 58 + 3 * Math.sin(u * 8), RED, Nk, 9);
     tag("NECK TWISTS", nx + 120, ny - 150, RED, Nk, 42);
     ring(kx, ky, 54 + 3 * Math.sin(u * 8), RED, Kn, 9);
-    tag("KNEES LOCK", kx - 60, ky + 150, RED, Kn, 42);
+    tag("KNEES LOCK", kx - 150, ky + 120, RED, Kn, 42);
     const bx = lerp(px, sx, 0.4), by = lerp(py, sy, 0.4);
     ring(bx, by, 62 + 3 * Math.sin(u * 8), RED, Bk, 9);
     tag("BACK STRAIN", bx - 20, by - 190, RED, Bk, 42);
@@ -263,7 +263,7 @@ function drawInk(t) {
     const own = on("s4", "own", u, 0.05, 0.3);
     const { Y } = pair(lp(P.wrong, P.half, Dn), P.deep, { na: 1 - 0.7 * Dn, ymat: own > 0.5 ? GREEN : ORANGE });
     look(Y("head")[0] + 20, Y("head")[1] + 30, YX + 60, FLOOR - 14, GREEN, Ey);
-    tag("YOUR MAT", 575, 1100, GREEN, own, 42);
+    tag("YOUR MAT", 600, 1120, GREEN, own, 40);
   }
   if (id === "s5") {
     // you bend your knees into a long-back fold; stop there and breathe
@@ -271,8 +271,8 @@ function drawInk(t) {
     const { Y } = pair(lp(P.half, P.soft, Bd), P.deep, { na: 0.3, ymat: GREEN, yc: GREEN });
     const [kx, ky] = Y("kL");
     ring(kx, ky, 54, GREEN, on("s5", "knees", u, 0.05, 0.3), 8);
-    tag("SOFT KNEES", 575, 1100, GREEN, on("s5", "knees", u, 0.05, 0.3), 40);
-    tag("STOP HERE", Y("sh")[0], 760, GREEN, on("s5", "stop", u, 0.05, 0.3), 46);
+    tag("SOFT KNEES", 210, 830, GREEN, on("s5", "knees", u, 0.05, 0.3), 40);
+    tag("STOP HERE", Y("sh")[0] + 40, 700, GREEN, on("s5", "stop", u, 0.05, 0.3), 46);
     breath(Y("head")[0] + 40, Y("head")[1], on("s5", "breathe", u, 0.05, 0.3), u);
   }
   if (id === "s6") {
@@ -282,9 +282,9 @@ function drawInk(t) {
     const Ed = on("s6", "edge", u, 0.05, 0.3);
     const { Y, N } = pair(lp(P.soft, P.blk, Hd), P.deep, { na: 0.3 + 0.4 * Ed, ymat: GREEN, yc: GREEN });
     block(YX + 128 * SS, FLOOR - 10, Bl, SS);
-    tag("BLOCK", 575, 1060, GREEN, Bl, 42);
+    tag("BLOCK", 600, 1120, GREEN, Bl, 40);
     tag("YOUR EDGE", Y("sh")[0], 760, GREEN, Ed, 44);
-    tag("THEIRS", N("hip")[0] + 60, 860, VIOLET, on("s6", "theirs", u, 0.05, 0.3), 40);
+    tag("THEIRS", N("hip")[0] + 60, 740, VIOLET, on("s6", "theirs", u, 0.05, 0.3), 40);
   }
   if (id === "s7") {
     // small diagram: you on a block, green
