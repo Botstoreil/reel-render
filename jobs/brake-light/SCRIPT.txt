@@ -1,0 +1,8 @@
+s1|Brake light working? Never assume it is.
+s2|The bulb dies, and you never see it from the seat.
+s3|You slow down, nothing lights up, and the car behind keeps coming.
+s4|Instead, check it before you ride.
+s5|Squeeze the front lever, then press the rear pedal, and look behind you, or ask a friend.
+s6|Both should light it up. If not, fix it before you go.
+s7|You can't see it. So check it.
+s8|Download Apex. Three full rides a month are free.
