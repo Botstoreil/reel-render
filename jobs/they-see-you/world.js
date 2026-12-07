@@ -80,7 +80,7 @@ function stamp(kind, X, Y, s, c) {
 // ---------- the view out of the windscreen ----------
 const roadTop = (X) => 655 + (X + 100) * 0.113, roadBot = (X) => 690 + (X + 100) * 0.281;
 const ground = (X) => (roadTop(X) * 0.45 + roadBot(X) * 0.55);
-function bikePos(p, lat = 0) { const X = lerp(-60, 1000, p) + lat * 80; return { X, Y: ground(X) - lat * 10, s: lerp(0.32, 2.0, Math.pow(p, 1.5)) }; }
+function bikePos(p, lat = 0) { const X = lerp(-60, 1000, p) + lat * 80; return { X, Y: ground(X) - lat * 10, s: lerp(0.55, 2.4, Math.pow(p, 1.3)) }; }
 function outside(t) {
   const sky = x.createLinearGradient(0, 250, 0, 700); sky.addColorStop(0, "#1a1840"); sky.addColorStop(1, "#c86a5a");
   x.fillStyle = sky; x.fillRect(-200, 0, 1480, 760);
@@ -123,11 +123,11 @@ function cabin(t, indicator) {
   // roof and headliner
   x.fillRect(-200, -10, 1480, 270); x.beginPath(); x.moveTo(-200, 260); x.quadraticCurveTo(540, 330, 1280, 260); x.lineTo(1280, 200); x.lineTo(-200, 200); x.fill();
   // A-pillars
-  x.beginPath(); x.moveTo(-200, 230); x.lineTo(80, 250); x.lineTo(270, 1080); x.lineTo(-200, 1080); x.closePath(); x.fill();
+  x.fillStyle = "rgba(10,8,20,0.5)"; x.beginPath(); x.moveTo(-200, 250); x.lineTo(-10, 250); x.lineTo(160, 1080); x.lineTo(-200, 1080); x.closePath(); x.fill(); // side window
+  x.fillStyle = "#0b0a12"; x.beginPath(); x.moveTo(-10, 240); x.lineTo(80, 250); x.lineTo(270, 1080); x.lineTo(160, 1080); x.closePath(); x.fill();   // left A-pillar
+  x.beginPath(); x.moveTo(-200, 1000); x.lineTo(200, 1000); x.lineTo(200, 1080); x.lineTo(-200, 1080); x.closePath(); x.fill();
   x.beginPath(); x.moveTo(1280, 230); x.lineTo(1000, 250); x.lineTo(900, 1080); x.lineTo(1280, 1080); x.closePath(); x.fill();
   x.strokeStyle = "rgba(255,255,255,0.05)"; x.lineWidth = 3; x.beginPath(); x.moveTo(80, 250); x.lineTo(270, 1080); x.stroke();
-  // side windows (beyond the pillars) a little darker
-  x.fillStyle = "rgba(10,8,20,0.55)"; x.beginPath(); x.moveTo(-200, 300); x.lineTo(30, 300); x.lineTo(150, 1000); x.lineTo(-200, 1000); x.closePath(); x.fill();
   // mirror
   x.fillStyle = "#14121e"; rr(400, 262, 240, 74, 18); x.fill(); x.fillStyle = "rgba(120,110,160,0.35)"; rr(412, 272, 216, 54, 12); x.fill();
   // bonnet
@@ -188,13 +188,13 @@ function frame(t) {
 
   if (id === "s1") {
     const Se = at("s1", "sees");
-    p = lerp(0.0, 0.12, sm(0, d, u));
+    p = lerp(0.05, 0.09, sm(0, d, u));
     const gx = lerp(820, 600, sm(Se - 0.6, Se + 0.3, u));
     gz = { X: gx, Y: ground(gx) - 40, c: WHITE, a: sm(Se - 0.6, Se - 0.3, u), lock: 0 };
   }
   if (id === "s2") {
     const Sp = at("s2", "speed"), Su = at("s2", "sure"), Lo = at("s2", "looking");
-    p = lerp(0.12, 0.25, sm(0, d, u)); outline = sm(Sp - 0.2, Sp, u) > 0.5 ? RED : null;
+    p = lerp(0.09, 0.15, sm(0, d, u)); outline = sm(Sp - 0.2, Sp, u) > 0.5 ? RED : null;
     const gx = 600 + 60 * Math.sin(u * 1.5);
     gz = { X: gx, Y: ground(gx) - 40, c: WHITE, a: 1, lock: 0 };
     L.push(() => tag("SAME SPEED", 510, TY, RED, sm(Sp - 0.1, Sp + 0.15, u) * (1 - sm(Su - 0.2, Su, u))));
@@ -203,7 +203,7 @@ function frame(t) {
   }
   if (id === "s3") {
     const Lk = at("s3", "look"), Pa = at("s3", "past"), Pu = at("s3", "pull"), Ac = at("s3", "across");
-    p = lerp(0.25, 0.31, sm(0, Pu, u)); outline = RED;
+    p = lerp(0.15, 0.2, sm(0, Pu, u)); outline = RED;
     // gaze sweeps from right to left, straight over the pillar where the bike is, and on
     const gx = lerp(600, -40, sm(Lk - 0.1, Pa + 0.35, u));
     gz = { X: gx, Y: ground(gx) - 40, c: WHITE, a: 1 - sm(Pu - 0.2, Pu, u), lock: 0 };
@@ -216,28 +216,28 @@ function frame(t) {
   }
   if (id === "s4") {
     const Sl = at("s4", "slow"), Co = at("s4", "cover"), Ju = at("s4", "junction");
-    p = lerp(0.12, 0.2, sm(0, d, u) * (1 - 0.4 * sm(Sl, Sl + 0.6, u))); outline = GREEN; brake = u > Co;
+    p = lerp(0.26, 0.34, sm(0, d, u) * (1 - 0.4 * sm(Sl, Sl + 0.6, u))); outline = GREEN; brake = u > Co;
     L.push(() => tag("SLOW DOWN", 510, TY, GREEN, sm(Sl - 0.1, Sl + 0.15, u) * (1 - sm(Co - 0.25, Co - 0.05, u))));
     L.push(() => tag("COVER THE BRAKES", 510, TY, GREEN, sm(Co - 0.1, Co + 0.15, u) * (1 - sm(Ju - 0.3, Ju - 0.1, u))));
     L.push(() => tag("EVERY JUNCTION", 510, TY, VIOLET, sm(Ju - 0.1, Ju + 0.15, u)));
   }
   if (id === "s5") {
     const Wh = at("s5", "wheels"), No = at("s5", "not"), Fa = at("s5", "face");
-    p = 0.2; outline = GREEN; brake = true;
+    p = 0.34; outline = GREEN; brake = true;
     L.push(() => inset(sm(-0.1, 0.15, u), sm(Wh - 0.3, Wh, u), sm(Fa - 0.3, Fa, u)));
     L.push(() => tag("WATCH THE WHEELS", 510, TY, GREEN, sm(Wh - 0.25, Wh, u) * (1 - sm(No - 0.15, No, u))));
     L.push(() => tag("NOT THE FACE", 510, TY, RED, sm(No - 0.05, No + 0.2, u)));
   }
   if (id === "s6") {
     const Mo = at("s6", "move"), St = at("s6", "stand"), Re = at("s6", "ready");
-    p = lerp(0.2, 0.25, sm(0, d, u)); lat = sm(Mo, St, u); outline = GREEN; brake = u > Re;
+    p = lerp(0.34, 0.38, sm(0, d, u)); lat = sm(Mo, St, u); outline = GREEN; brake = u > Re;
     const b = bikePos(p, lat), gx = lerp(620, b.X, sm(St - 0.2, St + 0.3, u));
     gz = { X: gx, Y: lerp(ground(620) - 40, b.Y - 60 * b.s, sm(St - 0.2, St + 0.3, u)), c: sm(St, St + 0.3, u) > 0.5 ? GREEN : WHITE, a: 1, lock: sm(St, St + 0.3, u) };
     L.push(() => tag("STAND OUT", 510, TY, GREEN, sm(St - 0.1, St + 0.15, u) * (1 - sm(Re - 0.25, Re - 0.05, u))));
     L.push(() => tag("READY TO STOP", 510, TY, GREEN, sm(Re - 0.1, Re + 0.15, u)));
     L.push(() => stamp("v", 800, 640, back(Re + 0.4, Re + 0.7, u) * 0.7, GREEN));
   }
-  if (id === "s7" || id === "s8") { p = 0.25; lat = 1; outline = null; }
+  if (id === "s7" || id === "s8") { p = 0.38; lat = 1; outline = null; }
 
   x.save();
   if (zoom > 0) { const z = 1 + 0.7 * zoom; x.translate(300, 760); x.scale(z, z); x.translate(-300 - 120 * zoom, -760); }
