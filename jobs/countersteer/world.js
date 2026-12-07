@@ -136,7 +136,7 @@ function grips(P, h, steer) {
   return { L: g(-1), R: g(1), f, r };
 }
 function trail(pts, c, a, dash) {
-  if (a <= 0 || pts.length < 2) return;
+  if (a <= 0 || !pts || pts.length < 2) return;
   x.save(); x.globalAlpha = a; x.strokeStyle = c; x.lineWidth = 8; x.lineCap = "round"; x.shadowColor = c; x.shadowBlur = 14; if (dash) x.setLineDash([18, 14]);
   x.beginPath(); pts.forEach((p, i) => (i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]))); x.stroke(); x.restore();
 }
