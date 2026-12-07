@@ -57,7 +57,7 @@ function words(lines, color, cy, t0, a = 1, maxPx = 150, flashK = 0) {
   });
   x.restore();
 }
-function tag(txt, X, Y, color, a, px = 46) {
+function tag(txt, X, Y, color, a, px = 54) {
   if (a <= 0) return;
   x.save(); x.font = FONT(px);
   const w = x.measureText(txt).width + 50, h = px * 1.6, s = 0.7 + 0.3 * back(0, 1, a);
@@ -105,7 +105,7 @@ function bug(kind, t) {
 }
 
 // ---------- track ----------
-const GY = 1110, SC = 1.32, TY = 1186, SPEED = 640;
+const GY = 1160, SC = 1.42, TY = 1200, SPEED = 640;
 function track(dist) {
   const sky = x.createLinearGradient(0, 0, 0, GY); sky.addColorStop(0, "#05070f"); sky.addColorStop(1, "#141a2c");
   x.fillStyle = sky; x.fillRect(0, 0, 1080, 1920);
@@ -136,7 +136,7 @@ function elbowOf(sh, g) {
   return [m[0] - (dy / L) * h, m[1] + (dx / L) * h];
 }
 const RIDE = { hip: [-70, -205], sh: [8, -340], head: [44, -392], hand: [104, -256], knee: [32, -180], foot: [-8, -98] };
-const FALL = { hip: [150, -110], sh: [262, -92], head: [318, -110], hand: [342, -8], el: [318, -58], knee: [52, -70], foot: [-30, -40] };
+const FALL = { hip: [70, -118], sh: [178, -98], head: [232, -122], hand: [252, -8], el: [226, -56], knee: [-10, -76], foot: [-80, -44] };
 function wheel(cx, cy, rot) {
   x.fillStyle = "#0e1016"; x.beginPath(); x.arc(cx, cy, WR, 0, Math.PI * 2); x.fill();
   x.strokeStyle = "#4b5266"; x.lineWidth = 6; x.beginPath(); x.arc(cx, cy, WR - 22, 0, Math.PI * 2); x.stroke();
@@ -235,8 +235,8 @@ function room(u, d, hook) {
   x.fillStyle = "#4b5266"; x.fillRect(120, 640, 360, 18);
   for (const hxp of [200, 380]) { x.fillStyle = "#7f88a3"; x.fillRect(hxp - 5, 656, 10, 34); }
   const sw = 0.06 * Math.sin(u * 2.2);
-  glove(200, 830 + 0, 0.95, 1, 0, 0);
-  x.save(); x.translate(380, 690); x.rotate(sw); x.translate(-380, -690); glove(380, 836, 0.95, -1, 0, 0); x.restore();
+  x.save(); x.translate(200, 838); x.rotate(Math.PI); glove(0, 0, 0.95, -1, 0, 0); x.restore();
+  x.save(); x.translate(380, 670); x.rotate(sw); x.translate(0, 168); x.rotate(Math.PI); glove(0, 0, 0.95, 1, 0, 0); x.restore();
   // keys gone from the bowl: just a small shelf
   x.fillStyle = "#2b2f44"; x.fillRect(120, 1040, 360, 22);
   x.restore();
@@ -329,12 +329,12 @@ function frame(t) {
   // broadcast lines (soft scanlines)
   x.fillStyle = "rgba(0,0,0,0.10)"; for (let y = 0; y < 1920; y += 5) x.fillRect(0, y, 1080, 2);
 
-  if (id === "s1") words(["NEVER RIDE", "WITHOUT GLOVES"], RED, 440, 0.0, 1, 150, Math.max(flash(u, 0.05), flash(u, at("s1", "never")), flash(u, at("s1", "gloves"))));
-  if (id === "s2") words(["GLOVES LEFT", "AT HOME"], RED, 440, 0.0, 1, 160, flash(u, at("s2", "home")) * 0.6);
-  if (id === "s3") words(["HANDS HIT", "THE ROAD FIRST"], RED, 440, 0.0, 1, 160, flash(u, at("s3", "hit")) * 0.6);
-  if (id === "s4") words(["REAL", "RIDING GLOVES"], GREEN, 440, 0.0, 1, 160, flash(u, at("s4", "gloves")) * 0.6);
+  if (id === "s1") words(["NEVER RIDE", "WITHOUT GLOVES"], RED, 405, 0.0, 1, 150, Math.max(flash(u, 0.05), flash(u, at("s1", "never")), flash(u, at("s1", "gloves"))));
+  if (id === "s2") words(["GLOVES LEFT", "AT HOME"], RED, 405, 0.0, 1, 160, flash(u, at("s2", "home")) * 0.6);
+  if (id === "s3") words(["HANDS HIT", "THE ROAD FIRST"], RED, 405, 0.0, 1, 160, flash(u, at("s3", "hit")) * 0.6);
+  if (id === "s4") words(["REAL", "RIDING GLOVES"], GREEN, 405, 0.0, 1, 160, flash(u, at("s4", "gloves")) * 0.6);
   if (id === "s5") words(["SLIDERS AND", "KNUCKLE ARMOUR"], GREEN, 400, 0.0, 1, 150, flash(u, at("s5", "knuckles")) * 0.6);
-  if (id === "s6") words(["EVERY RIDE.", "GLOVES ON."], GREEN, 440, 0.0, 1, 160, flash(u, at("s6", "gloves")) * 0.6);
+  if (id === "s6") words(["EVERY RIDE.", "GLOVES ON."], GREEN, 405, 0.0, 1, 160, flash(u, at("s6", "gloves")) * 0.6);
   if (id === "s7") {
     x.save(); x.fillStyle = "rgba(4,6,12,0.8)"; x.fillRect(0, 0, 1080, 1920); x.restore();
     words(["HANDS HIT FIRST."], ORANGE, 680, 0.0, 1, 150, flash(u, 0.05));
