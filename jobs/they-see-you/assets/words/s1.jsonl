@@ -1,0 +1,2 @@
+{"type":"words","model":"small.en","words":[{"text":"Car","start":0,"end":0.236},{"text":"waiting","start":0.236,"end":0.788},{"text":"to","start":0.788,"end":0.946},{"text":"turn.","start":0.946,"end":1.34}],"through":1.34}
+{"type":"words","model":"small.en","words":[{"text":"Never","start":1.34,"end":1.665},{"text":"assume","start":1.665,"end":2.055},{"text":"the","start":2.055,"end":2.25},{"text":"driver","start":2.25,"end":2.64},{"text":"sees","start":2.64,"end":2.9},{"text":"you.","start":2.9,"end":3.16}],"through":3.16}

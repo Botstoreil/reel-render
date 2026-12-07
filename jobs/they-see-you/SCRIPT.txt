@@ -1,0 +1,8 @@
+s1|Car waiting to turn? Never assume the driver sees you.
+s2|You keep your speed, sure the driver is looking at you.
+s3|They look right past you, and pull out across your lane.
+s4|Instead, slow down and cover your brakes near every junction.
+s5|Watch the car's wheels, not the driver's face.
+s6|Move in your lane so you stand out, and be ready to stop.
+s7|They may not see you. Be ready.
+s8|Download Apex. Three full rides a month are free.
