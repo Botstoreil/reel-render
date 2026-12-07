@@ -105,7 +105,7 @@ function bug(kind, t) {
 }
 
 // ---------- track ----------
-const GY = 1160, SC = 1.42, TY = 1200, SPEED = 640;
+const GY = 1180, SC = 1.4, TY = 1200, SPEED = 640;
 function track(dist) {
   const sky = x.createLinearGradient(0, 0, 0, GY); sky.addColorStop(0, "#05070f"); sky.addColorStop(1, "#141a2c");
   x.fillStyle = sky; x.fillRect(0, 0, 1080, 1920);
@@ -329,12 +329,12 @@ function frame(t) {
   // broadcast lines (soft scanlines)
   x.fillStyle = "rgba(0,0,0,0.10)"; for (let y = 0; y < 1920; y += 5) x.fillRect(0, y, 1080, 2);
 
-  if (id === "s1") words(["NEVER RIDE", "WITHOUT GLOVES"], RED, 405, 0.0, 1, 150, Math.max(flash(u, 0.05), flash(u, at("s1", "never")), flash(u, at("s1", "gloves"))));
-  if (id === "s2") words(["GLOVES LEFT", "AT HOME"], RED, 405, 0.0, 1, 160, flash(u, at("s2", "home")) * 0.6);
-  if (id === "s3") words(["HANDS HIT", "THE ROAD FIRST"], RED, 405, 0.0, 1, 160, flash(u, at("s3", "hit")) * 0.6);
-  if (id === "s4") words(["REAL", "RIDING GLOVES"], GREEN, 405, 0.0, 1, 160, flash(u, at("s4", "gloves")) * 0.6);
+  if (id === "s1") words(["NEVER RIDE", "WITHOUT GLOVES"], RED, 450, 0.0, 1, 150, Math.max(flash(u, 0.05), flash(u, at("s1", "never")), flash(u, at("s1", "gloves"))));
+  if (id === "s2") words(["GLOVES LEFT", "AT HOME"], RED, 450, 0.0, 1, 160, flash(u, at("s2", "home")) * 0.6);
+  if (id === "s3") words(["HANDS HIT", "THE ROAD FIRST"], RED, 450, 0.0, 1, 160, flash(u, at("s3", "hit")) * 0.6);
+  if (id === "s4") words(["REAL", "RIDING GLOVES"], GREEN, 450, 0.0, 1, 160, flash(u, at("s4", "gloves")) * 0.6);
   if (id === "s5") words(["SLIDERS AND", "KNUCKLE ARMOUR"], GREEN, 400, 0.0, 1, 150, flash(u, at("s5", "knuckles")) * 0.6);
-  if (id === "s6") words(["EVERY RIDE.", "GLOVES ON."], GREEN, 405, 0.0, 1, 160, flash(u, at("s6", "gloves")) * 0.6);
+  if (id === "s6") words(["EVERY RIDE.", "GLOVES ON."], GREEN, 450, 0.0, 1, 160, flash(u, at("s6", "gloves")) * 0.6);
   if (id === "s7") {
     x.save(); x.fillStyle = "rgba(4,6,12,0.8)"; x.fillRect(0, 0, 1080, 1920); x.restore();
     words(["HANDS HIT FIRST."], ORANGE, 680, 0.0, 1, 150, flash(u, 0.05));
