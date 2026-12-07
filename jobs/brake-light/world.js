@@ -243,7 +243,7 @@ function wrench(X, Y, a, c) {
 
 function integ(v, u) { let s = 0; for (let q = 0; q < u; q += 0.02) s += v(q) * 0.02; return s; }
 
-const K0 = 0.8, GY0 = 1180;
+const K0 = 0.8, GY0 = 1090, TY = 1172;   // TY: tag row above the caption pill (1240+)
 const place = (k) => GY0 + (k - K0) * 520;
 function frame(t) {
   const { id, u } = sceneOf(t);
@@ -256,7 +256,7 @@ function frame(t) {
     const Wo = at("s1", "working"), Ne = at("s1", "never");
     dist = 400 * t;
     light = 0.35 + 0.65 * (flash(u, Wo) + flash(u, Wo + 0.45)) * (1 - sm(Ne - 0.1, Ne + 0.1, u));
-    L.push((tp) => tag("BRAKE LIGHT?", tp[0], 1250, RED, sm(0.2, 0.5, u)));
+    L.push((tp) => tag("BRAKE LIGHT?", tp[0], TY,RED, sm(0.2, 0.5, u)));
   }
   if (id === "s2") {
     const Bu = at("s2", "bulb"), Di = at("s2", "dies"), Se = at("s2", "see");
@@ -265,7 +265,7 @@ function frame(t) {
     light = 0.35 * (1 - off) + (u > Di && u < Di + 0.3 ? 0.25 * Math.max(0, Math.sin(u * 70)) : 0);
     dead = sm(Se - 0.2, Se + 0.1, u);
     L.push(() => bulb(790, 760, sm(Bu - 0.15, Bu + 0.1, u), off, RED));
-    L.push((tp) => tag("YOU CAN'T SEE IT", tp[0], 1250, RED, sm(Se - 0.1, Se + 0.2, u)));
+    L.push((tp) => tag("YOU CAN'T SEE IT", tp[0], TY,RED, sm(Se - 0.1, Se + 0.2, u)));
   }
   if (id === "s3") {
     const Sl = at("s3", "slow"), No = at("s3", "nothing"), Ca = at("s3", "car"), Co = at("s3", "coming");
@@ -276,8 +276,8 @@ function frame(t) {
     light = 0; dead = 1;
     redK = sm(Ca, Co + 0.2, u) * (0.6 + 0.4 * Math.sin(u * 18));
     shake = sm(Co - 0.1, Co + 0.2, u) * 6;
-    L.push((tp) => tag("NO BRAKE LIGHT", tp[0], 1250, RED, sm(No - 0.1, No + 0.2, u) * (1 - sm(Ca - 0.2, Ca, u))));
-    L.push(() => tag("CAR KEEPS COMING", CX, 1250, RED, sm(Ca - 0.05, Ca + 0.2, u)));
+    L.push((tp) => tag("NO BRAKE LIGHT", tp[0], TY,RED, sm(No - 0.1, No + 0.2, u) * (1 - sm(Ca - 0.2, Ca, u))));
+    L.push(() => tag("CAR KEEPS COMING", CX, TY,RED, sm(Ca - 0.05, Ca + 0.2, u)));
     L.push(() => stamp("x", 810, 700, back(Co - 0.1, Co + 0.2, u) * 0.8, RED));
   }
   if (["s4", "s5", "s6", "s7", "s8"].includes(id)) { c = VIOLET; beam = 0.7; sway = 0; }
@@ -285,8 +285,8 @@ function frame(t) {
     const Ch = at("s4", "check"), Be = at("s4", "before");
     k = K0 + 0.06 * sm(0, 1.6, u);     // parked: slow push in
     light = 0.35;
-    L.push(() => tag("PARKED. ENGINE ON.", CX, 1250, VIOLET, sm(Ch - 0.1, Ch + 0.2, u)));
-    L.push((tp) => tag("CHECK BEFORE YOU RIDE", tp[0], 1340, GREEN, sm(Be - 0.05, Be + 0.2, u)));
+    L.push(() => tag("BIKE PARKED", CX, TY, VIOLET, sm(Ch - 0.1, Ch + 0.2, u) * (1 - sm(Be - 0.2, Be, u))));
+    L.push(() => tag("BEFORE EVERY RIDE", CX, TY, GREEN, sm(Be - 0.05, Be + 0.2, u)));
   }
   if (id === "s5") {
     const Sq = at("s5", "squeeze"), Pr = at("s5", "press"), Lo = at("s5", "look"), As = at("s5", "ask");
@@ -298,10 +298,10 @@ function frame(t) {
     L.push(() => pedal(810, 730, sm(Pr - 0.15, Pr + 0.1, u) * (1 - sm(Lo - 0.2, Lo, u)), ped, GREEN));
     L.push(() => eye(250, 730, sm(Lo - 0.1, Lo + 0.15, u), VIOLET));
     L.push(() => friend(810, 730, sm(As - 0.1, As + 0.15, u), VIOLET));
-    L.push(() => tag("FRONT LEVER", CX, 1250, GREEN, sm(Sq - 0.1, Sq + 0.2, u) * (1 - sm(Pr - 0.2, Pr, u))));
-    L.push(() => tag("REAR PEDAL", CX, 1250, GREEN, sm(Pr - 0.05, Pr + 0.2, u) * (1 - sm(Lo - 0.2, Lo, u))));
-    L.push(() => tag("LOOK BEHIND", CX, 1250, VIOLET, sm(Lo - 0.05, Lo + 0.2, u) * (1 - sm(As - 0.2, As, u))));
-    L.push(() => tag("OR ASK A FRIEND", CX, 1250, VIOLET, sm(As - 0.05, As + 0.2, u)));
+    L.push(() => tag("FRONT LEVER", CX, TY,GREEN, sm(Sq - 0.1, Sq + 0.2, u) * (1 - sm(Pr - 0.2, Pr, u))));
+    L.push(() => tag("REAR PEDAL", CX, TY,GREEN, sm(Pr - 0.05, Pr + 0.2, u) * (1 - sm(Lo - 0.2, Lo, u))));
+    L.push(() => tag("LOOK BEHIND", CX, TY,VIOLET, sm(Lo - 0.05, Lo + 0.2, u) * (1 - sm(As - 0.2, As, u))));
+    L.push(() => tag("OR ASK A FRIEND", CX, TY,VIOLET, sm(As - 0.05, As + 0.2, u)));
   }
   if (id === "s6") {
     const Bo = at("s6", "both"), No = at("s6", "not"), Fi = at("s6", "fix");
@@ -310,9 +310,9 @@ function frame(t) {
     light = (1 - fail) * (0.35 + 0.65 * sm(Bo, Bo + 0.15, u)) + fail * (u < Fi + 0.25 ? 0 : 0.35 + 0.65 * sm(Fi + 0.25, Fi + 0.5, u));
     L.push(() => stamp("v", 250, 730, back(Bo + 0.1, Bo + 0.4, u) * 0.8 * (1 - fail), GREEN));
     L.push(() => stamp("v", 810, 730, back(Bo + 0.3, Bo + 0.6, u) * 0.8 * (1 - fail), GREEN));
-    L.push(() => tag("FRONT + REAR = ON", CX, 1250, GREEN, sm(Bo + 0.1, Bo + 0.4, u) * (1 - fail)));
+    L.push(() => tag("FRONT + REAR = ON", CX, TY,GREEN, sm(Bo + 0.1, Bo + 0.4, u) * (1 - fail)));
     L.push(() => wrench(810, 730, sm(Fi - 0.15, Fi + 0.1, u), VIOLET));
-    L.push(() => tag("NO LIGHT? FIX IT FIRST", CX, 1250, VIOLET, sm(No - 0.05, No + 0.2, u)));
+    L.push(() => tag("NO LIGHT? FIX IT FIRST", CX, TY,VIOLET, sm(No - 0.05, No + 0.2, u)));
   }
   if (id === "s7" || id === "s8") { k = K0 + 0.1; light = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 3)); dist = 0; }
 
