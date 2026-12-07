@@ -78,7 +78,7 @@ function stamp(kind, X, Y, s, c) {
 }
 
 // ---------- hologram stage ----------
-const GY = 1060, SC = 1.3, TY = 1172, SPEED = 520;
+const GY = 1110, SC = 1.45, TY = 1196, SPEED = 520;
 function stage(dist, t, bumps) {
   x.fillStyle = "#01070c"; x.fillRect(0, 0, 1080, 1920);
   const vg = x.createRadialGradient(540, 900, 100, 540, 900, 900); vg.addColorStop(0, "rgba(40,200,230,0.16)"); vg.addColorStop(1, "rgba(0,0,0,0)");
@@ -110,7 +110,7 @@ function scan(t) {
 
 // ---------- rider + bike (local units, ground y=0, forward = right) ----------
 const RW = [-170, -72], FW = [178, -72], WR = 72, G0 = [100, -258], H0 = [-70, -205];
-const SH_STRAIGHT = [-5, -350], SH_BENT = [28, -330], UA = 70, FA = 70;
+const SH_STRAIGHT = [-5, -350], SH_BENT = [10, -340], UA = 70, FA = 70;
 function elbowOf(sh, g) {
   const dx = g[0] - sh[0], dy = g[1] - sh[1], d = Math.min(UA + FA - 0.01, Math.hypot(dx, dy));
   const m = [sh[0] + dx / 2, sh[1] + dy / 2], h = Math.sqrt(Math.max(0, UA * UA - (d / 2) * (d / 2)));
