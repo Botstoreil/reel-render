@@ -57,9 +57,9 @@ function words(lines, color, cy, t0, a = 1, maxPx = 150, flashK = 0) {
   x.restore();
 }
 const TY = 395;
-function tag(txt, X, Y, color, a, px = 50) {
+function tag(txt, X, Y, color, a, px = 54) {
   if (a <= 0) return;
-  x.save(); x.font = FONT(px);
+  x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.font = FONT(px);
   const w = x.measureText(txt).width + 56, h = px * 1.6, s = 0.7 + 0.3 * back(0, 1, a);
   X = cl(X, 80 + w / 2, 925 - w / 2); Y = cl(Y, 330, 1200);
   x.translate(X, Y); x.scale(s, s); x.globalAlpha = Math.min(1, a * 1.5);
@@ -70,7 +70,7 @@ function tag(txt, X, Y, color, a, px = 50) {
 }
 function stamp(kind, X, Y, s, c) {
   if (s <= 0) return;
-  x.save(); x.translate(X, Y); x.scale(s, s);
+  x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.translate(X, Y); x.scale(s, s);
   x.fillStyle = "rgba(6,10,10,0.9)"; x.beginPath(); x.arc(0, 0, 80, 0, Math.PI * 2); x.fill();
   glow(c, 24, () => { x.strokeStyle = c; x.lineWidth = 12; x.beginPath(); x.arc(0, 0, 66, 0, Math.PI * 2); x.stroke();
     x.lineWidth = 20; x.lineCap = "round"; x.beginPath();
@@ -91,7 +91,8 @@ function track(X, Y, w, h, c, a, label) {
 }
 
 // ---------- street from above ----------
-const STOP = 600, LANE0 = 200, LANE1 = 720, KERB = 200, CAR_W = 190, CAR_L = 320;
+const STOP = 600, LANE0 = 260, LANE1 = 720, KERB = 260, CAR_W = 190, CAR_L = 260;
+const Z = 1.3, worldT = () => { x.translate(450 - 460 * Z, 480 - 600 * Z); x.scale(Z, Z); };
 const AX = 460, A_FRONT = STOP + 8;                  // car ahead, waiting at the line
 const BIKE_W = 54, BIKE_L = 150;
 function street(t, lightK) {
@@ -106,10 +107,6 @@ function street(t, lightK) {
   // stop line + crossing
   x.fillStyle = "#d9ded5"; x.fillRect(LANE0, STOP - 10, LANE1 - LANE0, 16);
   for (let X = KERB; X < 1080; X += 70) x.fillRect(X, STOP - 170, 40, 130);
-  // traffic light on the pavement (top view: a box with three lamps)
-  x.fillStyle = "#111514"; rr(40, STOP - 260, 110, 300, 18); x.fill();
-  const lamp = (cy, c, on) => { x.fillStyle = on ? c : "#232826"; if (on) glow(c, 40, () => { x.beginPath(); x.arc(95, cy, 32, 0, Math.PI * 2); x.fill(); }); else { x.beginPath(); x.arc(95, cy, 32, 0, Math.PI * 2); x.fill(); } };
-  lamp(STOP - 200, RED, lightK < 0.5); lamp(STOP - 110, ORANGE, false); lamp(STOP - 20, GREEN, lightK >= 0.5);
   // tyre marks / oil patches for texture
   x.fillStyle = "rgba(0,0,0,0.18)"; for (let i = 0; i < 9; i++) { x.beginPath(); x.ellipse(AX + (hash(i) - 0.5) * 120, 700 + i * 140, 40, 70, 0, 0, Math.PI * 2); x.fill(); }
 }
@@ -169,7 +166,7 @@ function frame(t) {
   x.setTransform(1, 0, 0, 1, 0, 0);
   const L = [];
   // defaults: car ahead waiting, bike at the wrong spot, nobody behind
-  const WRONG_Y = A_FRONT + CAR_L + 14, RIGHT_Y = A_FRONT + CAR_L + 190, RIGHT_X = 610;
+  const WRONG_Y = A_FRONT + CAR_L + 14, RIGHT_Y = A_FRONT + CAR_L + 130, RIGHT_X = 610;
   let bx = AX, by = WRONG_Y, bOut = null, bAng = 0;
   let cbY = 2100, cbBrake = false, cbX = AX, light = 0, shake = 0;
   const preBack = []; // drawn under the cars (zones)
@@ -187,7 +184,7 @@ function frame(t) {
     L.push(() => tag("NO GAP", 510, TY, RED, sm(Cl - 0.1, Cl + 0.15, u) * (1 - sm(Ne - 0.2, Ne, u))));
     L.push(() => tag("IN NEUTRAL", 510, TY, RED, sm(Ne - 0.05, Ne + 0.2, u) * (1 - sm(Ey - 0.2, Ey, u))));
     L.push(() => tag("EYES ON THE LIGHT", 510, TY, RED, sm(Ey - 0.05, Ey + 0.2, u)));
-    L.push(() => { const a = sm(Ey - 0.1, Ey + 0.2, u); if (a > 0) { x.save(); x.globalAlpha = a; x.setLineDash([14, 12]); x.strokeStyle = RED; x.lineWidth = 6; x.beginPath(); x.moveTo(bx, by + 60); x.lineTo(110, STOP - 200); x.stroke(); x.restore(); } });
+    L.push(() => { const a = sm(Ey - 0.1, Ey + 0.2, u); if (a > 0) { x.save(); x.globalAlpha = a; x.setLineDash([14, 12]); x.strokeStyle = RED; x.lineWidth = 6; x.beginPath(); x.moveTo(bx, by + 60); x.lineTo((78 - 450) / Z + 460, (520 - 480) / Z + 600); x.stroke(); x.restore(); } });
   }
   if (id === "s3") {
     const Ca = at("s3", "car"), Fa = at("s3", "fast"), No = at("s3", "nowhere");
@@ -226,9 +223,9 @@ function frame(t) {
   if (id === "s6") {
     const No = at("s6", "not"), Ri = at("s6", "ride"), Sp = at("s6", "space"), Ou = at("s6", "out");
     const kc = sm(No - 0.3, Ou + 0.1, u);
-    cbY = lerp(2000, A_FRONT + CAR_L + 16, kc * (2 - kc)); cbBrake = u > Sp;
+    cbY = lerp(2000, A_FRONT + CAR_L + 16, kc); cbBrake = u > Sp;
     // bike rides into the gap, then up beside the car ahead
-    const k1 = sm(Ri - 0.1, Sp + 0.1, u), k2 = sm(Sp, Ou + 0.2, u);
+    const k1 = sm(Ri - 0.3, Sp, u), k2 = sm(Sp - 0.2, Ou, u);
     by = lerp(RIGHT_Y, A_FRONT + 60, lerp(k1 * 0.45, 1, k2)); bx = lerp(RIGHT_X, 645, k2); bAng = 0.08 * Math.sin(Math.PI * k1);
     L.push(() => streaks(cbX, cbY, sm(No - 0.3, No, u) * (1 - sm(Sp, Sp + 0.3, u))));
     L.push(() => track(cbX, cbY + CAR_L / 2, CAR_W + 50, CAR_L + 30, RED, sm(No - 0.2, No, u) * (1 - sm(Ou, Ou + 0.3, u)), "NOT STOPPING"));
@@ -239,24 +236,29 @@ function frame(t) {
   }
   if (id === "s7" || id === "s8") { bx = 645; by = A_FRONT + 60; cbY = A_FRONT + CAR_L + 16; }
 
-  x.save(); x.translate(shake, 0);
+  x.save(); x.translate(shake, 0); worldT();
   street(t, light);
   car(AX, A_FRONT, "#7d8580", false, false);
   car(870, 520, "#5b625e", false, false);       // traffic in the next lane (boxed in on that side)
   if (cbY < 1950) car(cbX, cbY, "#a3aba5", true, false);
   bike(bx, by, null, bAng);
+  x.restore();
   cctv(t, id);
-  // colour kept through the grade: red light, brake lights, zones, bike outline, overlays
-  glow(RED, 40, () => { x.fillStyle = RED; x.beginPath(); x.arc(95, STOP - 200, 32, 0, Math.PI * 2); x.fill(); });
+  x.save(); x.translate(shake, 0); worldT();
+  // colour kept through the grade: brake lights, zones, bike outline, overlays
   const brakes = (X, Y) => glow(RED, 26, () => { x.fillStyle = RED; x.fillRect(X - CAR_W / 2 + 12, Y + CAR_L - 12, 44, 12); x.fillRect(X + CAR_W / 2 - 56, Y + CAR_L - 12, 44, 12); });
   brakes(AX, A_FRONT); brakes(870, 520); if (cbY < 1950 && cbBrake) brakes(cbX, cbY);
   preBack.forEach((f) => f());
   if (bOut) { x.save(); x.translate(bx, by + BIKE_L / 2); x.rotate(bAng); glow(bOut, 22, () => { x.strokeStyle = bOut; x.lineWidth = 6; rr(-BIKE_W / 2 - 34, -BIKE_L / 2 - 14, BIKE_W + 68, BIKE_L + 28, 24); x.stroke(); }); x.restore(); }
   L.forEach((f) => f());
   x.restore();
+  // traffic light on the pavement (top view: a box with three lamps), red the whole time
+  x.fillStyle = "#111514"; rr(28, 470, 100, 270, 18); x.fill();
+  glow(RED, 40, () => { x.fillStyle = RED; x.beginPath(); x.arc(78, 520, 30, 0, Math.PI * 2); x.fill(); });
+  x.fillStyle = "#2a2f2d"; x.beginPath(); x.arc(78, 605, 30, 0, Math.PI * 2); x.fill(); x.beginPath(); x.arc(78, 690, 30, 0, Math.PI * 2); x.fill();
   bug(t);
 
-  if (id === "s1") words(["NEVER STOP RIGHT", "BEHIND THE CAR"], RED, 470, 0.0, 1, 140, Math.max(flash(u, 0.05), flash(u, at("s1", "never")), flash(u, at("s1", "behind"))));
+  if (id === "s1") words(["NEVER STOP RIGHT", "BEHIND THE CAR"], RED, 400, 0.0, 1, 140, Math.max(flash(u, 0.05), flash(u, at("s1", "never")), flash(u, at("s1", "behind"))));
   if (id === "s7") {
     x.save(); x.fillStyle = "rgba(4,8,8,0.8)"; x.fillRect(0, 0, 1080, 1920); x.restore();
     words(["LEAVE SPACE."], ORANGE, 680, 0.0, 1, 170, flash(u, 0.05));
