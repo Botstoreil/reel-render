@@ -1,0 +1,8 @@
+s1|Red light? Never stop right behind the car.
+s2|You roll up close and stop, in neutral, eyes on the light.
+s3|A car behind comes in too fast, and you have nowhere to go.
+s4|Instead, stop with space ahead, to one side of the lane.
+s5|Stay in first gear and keep checking your mirror.
+s6|If it is not stopping, you ride into the space and out of the way.
+s7|Leave space. Watch your mirror.
+s8|Download Apex. Three full rides a month are free.
