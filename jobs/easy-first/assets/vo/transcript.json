@@ -1,0 +1,50 @@
+[
+  {
+    "text": "Send",
+    "start": 0.05,
+    "end": 0.17,
+    "id": "w0"
+  },
+  {
+    "text": "this",
+    "start": 0.17,
+    "end": 0.27,
+    "id": "w1"
+  },
+  {
+    "text": "to",
+    "start": 0.37,
+    "end": 0.42,
+    "id": "w2"
+  },
+  {
+    "text": "a",
+    "start": 0.42,
+    "end": 0.46,
+    "id": "w3"
+  },
+  {
+    "text": "yoga",
+    "start": 0.46,
+    "end": 0.62,
+    "id": "w4"
+  },
+  {
+    "text": "teacher",
+    "start": 0.62,
+    "end": 0.93,
+    "id": "w5"
+  },
+  {
+    "text": "you",
+    "start": 0.93,
+    "end": 1.06,
+    "id": "w6"
+  },
+  {
+    "text": "know.",
+    "start": 1.06,
+    "end": 1.36,
+    "id": "w7"
+  }
+]

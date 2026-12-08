@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/"
+      } }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #080622; }
+      #world { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="20.83" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="20.83" data-track-index="1" style="position:absolute;inset:0"><canvas id="world" width="1080" height="1920" data-layout-allow-overflow></canvas></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="20.83" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 10"></div>
+      <audio id="vo-s1" class="clip" src="assets/vo/s1.wav" data-start="0.050" data-duration="2.176" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s2" class="clip" src="assets/vo/s2.wav" data-start="2.396" data-duration="3.008" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s3" class="clip" src="assets/vo/s3.wav" data-start="5.574" data-duration="2.538666666666667" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s4" class="clip" src="assets/vo/s4.wav" data-start="8.283" data-duration="3.1786666666666665" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s5" class="clip" src="assets/vo/s5.wav" data-start="11.632" data-duration="2.368" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s6" class="clip" src="assets/vo/s6.wav" data-start="14.170" data-duration="2.0906666666666665" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s7" class="clip" src="assets/vo/s7.wav" data-start="16.431" data-duration="1.472" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s8" class="clip" src="assets/vo/s8.wav" data-start="18.073" data-duration="1.5573333333333332" data-track-index="3" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__EV = {"S":{"s1":[0,2.346],"s2":[2.346,3.178],"s3":[5.524,2.709],"s4":[8.233,3.349],"s5":[11.582,2.538],"s6":[14.12,2.261],"s7":[16.381,1.642],"s8":[18.023,2.807]},"W":{"s1":{"dur":2.176,"words":[{"text":"Teaching","start":0,"end":0.41},{"text":"yoga?","start":0.41,"end":0.615},{"text":"Show","start":0.615,"end":0.821},{"text":"the","start":0.821,"end":0.974},{"text":"easiest","start":0.974,"end":1.333},{"text":"version","start":1.333,"end":1.692},{"text":"first.","start":1.692,"end":2}]},"s2":{"dur":3.008,"words":[{"text":"Demo","start":0,"end":0.212},{"text":"the","start":0.212,"end":0.372},{"text":"deepest","start":0.372,"end":0.743},{"text":"version","start":0.743,"end":1.115},{"text":"first,","start":1.115,"end":1.433},{"text":"and","start":1.433,"end":1.592},{"text":"everyone","start":1.592,"end":2.017},{"text":"tries","start":2.017,"end":2.282},{"text":"to","start":2.282,"end":2.388},{"text":"copy","start":2.388,"end":2.601},{"text":"it.","start":2.601,"end":2.76}]},"s3":{"dur":2.538666666666667,"words":[{"text":"Beginners","start":0,"end":0.418},{"text":"strain","start":0.418,"end":0.65},{"text":"to","start":0.65,"end":0.742},{"text":"match","start":0.742,"end":0.974},{"text":"you","start":0.974,"end":1.114},{"text":"and","start":1.114,"end":1.253},{"text":"skip","start":1.253,"end":1.438},{"text":"the","start":1.438,"end":1.578},{"text":"version","start":1.578,"end":1.902},{"text":"they","start":1.902,"end":2.088},{"text":"need.","start":2.088,"end":2.32}]},"s4":{"dur":3.1786666666666665,"words":[{"text":"Instead,","start":0,"end":0.421},{"text":"show","start":0.421,"end":0.632},{"text":"the","start":0.632,"end":0.789},{"text":"simplest","start":0.789,"end":1.211},{"text":"version","start":1.211,"end":1.579},{"text":"first,","start":1.579,"end":1.842},{"text":"with","start":1.842,"end":2.053},{"text":"a","start":2.053,"end":2.105},{"text":"block","start":2.105,"end":2.368},{"text":"or","start":2.368,"end":2.474},{"text":"bent","start":2.474,"end":2.684},{"text":"knees.","start":2.684,"end":3}]},"s5":{"dur":2.368,"words":[{"text":"Then","start":0,"end":0.168},{"text":"add","start":0.168,"end":0.336},{"text":"one","start":0.336,"end":0.504},{"text":"step","start":0.504,"end":0.728},{"text":"at","start":0.728,"end":0.84},{"text":"a","start":0.84,"end":0.896},{"text":"time,","start":0.896,"end":1.12},{"text":"for","start":1.12,"end":1.288},{"text":"those","start":1.288,"end":1.568},{"text":"who","start":1.568,"end":1.736},{"text":"want","start":1.736,"end":1.96},{"text":"more.","start":1.96,"end":2.24}]},"s6":{"dur":2.0906666666666665,"words":[{"text":"Tell","start":0,"end":0.161},{"text":"the","start":0.161,"end":0.322},{"text":"class","start":0.322,"end":0.592},{"text":"every","start":0.592,"end":0.861},{"text":"version","start":0.861,"end":1.237},{"text":"is","start":1.237,"end":1.345},{"text":"the","start":1.345,"end":1.507},{"text":"full","start":1.507,"end":1.722},{"text":"pose.","start":1.722,"end":1.991}]},"s7":{"dur":1.472,"words":[{"text":"Easy","start":0,"end":0.211},{"text":"first.","start":0.211,"end":0.527},{"text":"Deeper","start":0.527,"end":0.845},{"text":"is","start":0.845,"end":0.95},{"text":"a","start":0.95,"end":1.003},{"text":"choice.","start":1.003,"end":1.372}]},"s8":{"dur":1.5573333333333332,"words":[{"text":"Send","start":0,"end":0.187},{"text":"this","start":0.187,"end":0.373},{"text":"to","start":0.373,"end":0.467},{"text":"a","start":0.467,"end":0.513},{"text":"yoga","start":0.513,"end":0.7},{"text":"teacher","start":0.7,"end":1.027},{"text":"you","start":1.027,"end":1.167},{"text":"know.","start":1.167,"end":1.4}]}},"LEAD":0.05,"BRAND":{"cta":["DOWNLOAD","YOGAFLOW"],"sub":"LINK IN BIO"}};
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 20.83);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="world.js"></script>
+  </body>
+</html>
