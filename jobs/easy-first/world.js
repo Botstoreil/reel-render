@@ -200,8 +200,8 @@ function person(o) {
 // ---------- class: mats long along x. Teacher on the left faces +x; students in a column on the right face -x ----------
 const MAT_L = 1.83, MAT_W = 0.62;
 function mat(cx, cz, hex) { const m = put(rb(MAT_L, 0.008, MAT_W, std({ map: matTex(hex), roughness: 0.95 }), 0.004), cx, 0.004, cz); m.castShadow = false; return m; }
-const TX = -2.5, TZ = -1.95;                         // teacher's feet
-const SX = 1.0, ROWZ = [-3.5, -2.4, -1.3, -0.2];     // students' feet
+const TX = -1.7, TZ = -1.78;                         // teacher's feet
+const SX = 1.6, ROWZ = [-3.2, -2.25, -1.3, -0.35];   // students' feet (one per mat, mats 0.95 m apart)
 mat(TX - 0.2 + MAT_L / 2, TZ, "#7f6fd6");
 const SKIN = [0xd9a37e, 0xb07c58, 0xe6bc9a, 0x8d5a3b];
 const studs = ROWZ.map((z, i) => {
@@ -216,7 +216,7 @@ teacher.position.set(TX, 0, TZ); teacher.rotation.y = 0;
 const blockMat = std({ color: 0xc89a66, roughness: 0.9 });
 function addBlocks(p, side) {
   const b = [0, 1].map(() => { const m = rb(0.15, 0.23, 0.1, blockMat, 0.015); p.add(m); return m; });
-  p.setBlocks = (k) => b.forEach((m, i) => m.position.set(lerp(0.28 + 0.2 * i, 0.38, k), 0.115, lerp(side * 0.6, i ? 0.21 : -0.21, k)));
+  p.setBlocks = (k) => b.forEach((m, i) => m.position.set(lerp(0.28 + 0.2 * i, 0.38, k), 0.115, lerp(side * 0.47, i ? 0.21 : -0.21, k)));
   p.blocks = b; p.setBlocks(0); return b;
 }
 addBlocks(teacher, 1);
@@ -229,11 +229,12 @@ const blockAt = (p, i = 0) => { p.blocks[i].getWorldPosition(wp); return wp.clon
 // ---------- camera ----------
 const TAN = Math.tan((FOV / 2) * Math.PI / 180);
 const shot = (tx, ty, tz, halfH, side = 0, elev = 0.3, push = 0.08) => { const d = halfH / TAN; return { to: V(tx, ty, tz), from: V(tx + side * d, ty + elev * d, tz + d), push }; };
-const WIDE = (push) => shot(-0.75, 0.3, -1.7, 3.6, 0.0, 0.95, push);
+// high wide (~62 deg down) so the column of mats spreads down the screen: every student stands on her own mat, no stacking
+const WIDE = (push) => ({ to: V(-0.05, 0.3, -1.75), from: V(-0.05, 9.33, 3.0), push });
 const SH = {
   s1: WIDE(0.06), s2: WIDE(0.05),
-  s3: { to: V(0.7, 0.45, -0.25), from: V(1.15, 1.75, 2.35), push: 0.1 },      // the nearest student, close
-  s4: { to: V(-1.95, 0.6, -1.95), from: V(-1.7, 2.0, 1.25), push: 0.08 },     // the teacher, medium
+  s3: { to: V(1.3, 0.45, -0.4), from: V(1.75, 1.75, 2.2), push: 0.1 },        // the nearest student alone, close
+  s4: { to: V(-1.25, 0.65, -1.78), from: V(-0.95, 2.1, 1.65), push: 0.08 },   // the teacher, medium, head inside the frame
   s5: WIDE(0.04), s6: WIDE(0.04), s7: WIDE(0.03),
 };
 SH.s8 = SH.s7;
@@ -316,6 +317,7 @@ function frame(t) {
   const U = (w, n) => at(id, w, n);
   shoot(id, cl(u / Math.max(0.5, d)));
   const strain = (i) => 0.014 * Math.sin(u * 38 + i * 1.7);
+  studs.forEach((p, i) => { p.visible = id !== "s3" || i === 3; });   // s3 close: one student only, no heads over the title
 
   if (id === "s1") {
     teacher.setPose(pose(STAND, TALK, sm(U("show") - 0.2, U("show") + 0.2, u))); teacher.setBlocks(0);
