@@ -230,10 +230,11 @@ const blockAt = (p, i = 0) => { p.blocks[i].getWorldPosition(wp); return wp.clon
 const TAN = Math.tan((FOV / 2) * Math.PI / 180);
 const shot = (tx, ty, tz, halfH, side = 0, elev = 0.3, push = 0.08) => { const d = halfH / TAN; return { to: V(tx, ty, tz), from: V(tx + side * d, ty + elev * d, tz + d), push }; };
 // high wide (~62 deg down) so the column of mats spreads down the screen: every student stands on her own mat, no stacking
-const WIDE = (push) => ({ to: V(-0.05, 0.3, -1.75), from: V(-0.05, 9.33, 3.0), push });
+// round 3: pulled back 1.25x and aimed 0.25 m right, so the student column sits inside x<940 px instead of on the frame edge
+const WIDE = (push) => ({ to: V(0.2, 0.3, -1.75), from: V(0.2, 11.59, 4.19), push });
 const SH = {
   s1: WIDE(0.06), s2: WIDE(0.05),
-  s3: { to: V(1.3, 0.45, -0.4), from: V(1.75, 1.75, 2.2), push: 0.1 },        // the nearest student alone, close
+  s3: { to: V(1.5, 0.5, -0.45), from: V(1.85, 1.65, 2.6), push: 0.1 },        // the nearest student alone, close
   s4: { to: V(-1.25, 0.65, -1.78), from: V(-0.95, 2.1, 1.65), push: 0.08 },   // the teacher, medium, head inside the frame
   s5: WIDE(0.04), s6: WIDE(0.04), s7: WIDE(0.03),
 };
