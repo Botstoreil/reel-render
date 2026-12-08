@@ -109,7 +109,7 @@ function plant(x, z, s = 1, seed = 1) {
   for (let i = 0; i < 11; i++) { const l = new THREE.Mesh(new THREE.SphereGeometry(0.2 + r() * 0.12, 16, 12), M.leaf); l.scale.set(1, 1.6, 0.45); l.rotation.set(r() - 0.5, r() * 6, r() - 0.5); put(l, (r() - 0.5) * 0.45, 0.7 + r() * 0.65, (r() - 0.5) * 0.45, g).castShadow = true; }
   g.scale.setScalar(s); put(g, x, 0, z); return g;
 }
-plant(-3.6, -4.0, 1.1, 3); plant(3.7, -4.0, 1.0, 8); plant(-3.7, 0.5, 0.9, 13);
+const backPlant = plant(-3.6, -4.0, 1.1, 3); plant(3.7, -4.0, 1.0, 8); plant(-3.7, 0.5, 0.9, 13);
 // shelf with rolled mats, cork blocks and a bolster on the right wall
 const shelf = new THREE.Group();
 put(rb(0.45, 1.2, 2.0, M.oak, 0.02), 0, 0.6, 0, shelf);
@@ -373,6 +373,7 @@ function frame(t) {
   const U = (w, n) => at(id, w, n);
   shoot(id, cl(u / Math.max(0.5, d)));
   teacher.visible = true;
+  backPlant.visible = id !== "s6";   // it sat right behind the s6 title
   prints.forEach((p) => (p.f.visible = false));
   lanes.forEach((m) => (m.visible = false));
   const spreadK = id === "s5" ? sm(U("wide") - 0.1, U("room"), u) : (id === "s6" || id === "s7" || id === "s8") ? 1 : 0;
