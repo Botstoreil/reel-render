@@ -266,9 +266,9 @@ const prints = [];
   }
 }
 // green floor strips for the right way (edges + gaps), drawn as flat bands
-const laneMat = std({ color: 0x2fd47a, roughness: 0.6, emissive: 0x1e9a55, emissiveIntensity: 0.7, transparent: true, opacity: 0.85 });
+const laneMat = std({ color: 0x2fd47a, roughness: 0.6, emissive: 0x1e9a55, emissiveIntensity: 0.9 });
 const lanes = [];
-function lane(x0, z0, x1, z1) { const L = Math.hypot(x1 - x0, z1 - z0); const m = new THREE.Mesh(new THREE.PlaneGeometry(0.12, L), laneMat); m.rotation.set(-Math.PI / 2, 0, Math.atan2(x1 - x0, z1 - z0)); m.position.set((x0 + x1) / 2, 0.006, (z0 + z1) / 2); m.visible = false; scene.add(m); lanes.push(m); return m; }
+function lane(x0, z0, x1, z1) { const L = Math.hypot(x1 - x0, z1 - z0); const m = new THREE.Mesh(new THREE.PlaneGeometry(0.16, L), laneMat); m.rotation.set(-Math.PI / 2, 0, Math.atan2(x1 - x0, z1 - z0)); m.position.set((x0 + x1) / 2, 0.006, (z0 + z1) / 2); m.visible = false; scene.add(m); lanes.push(m); return m; }
 RIGHT.slice(1).forEach((p, i) => lane(RIGHT[i][0], RIGHT[i][1], p[0], p[1]));
 const sideLanes = [lane(-2.6, -1.8, -2.6, 0.9), lane(1.95, -4.0, 1.95, -1.8)];
 const gapLanes = [0, 1, 2].map(() => lane(0, -4.0, 0, 0.9));
@@ -280,9 +280,10 @@ const shot = (tx, ty, tz, halfH, side = 0, elev = 0.3, push = 0.08) => { const d
 const WIDE = (push) => shot(-0.3, 0.3, -1.75, 3.5, 0.0, 1.05, push);
 const SH = {
   s1: WIDE(0.06), s2: WIDE(0.05),
-  s3: shot(0.1, 0.25, -0.75, 1.05, 0.15, 0.75, 0.1),
+  // from the FRONT of the hero mat, looking back at her face and hands on the footprints
+  s3: { to: V(0.1, 0.15, -0.95), from: V(0.75, 1.75, -2.95), push: 0.1 },
   s4: WIDE(0.05), s5: WIDE(0.04),
-  s6: shot(-2.35, 0.45, -0.45, 1.25, 0.25, 0.5, 0.1),
+  s6: shot(-2.2, 0.35, -0.45, 1.75, 0.2, 0.85, 0.08),
   s7: WIDE(0.03),
 };
 SH.s8 = SH.s7;
@@ -446,9 +447,9 @@ function frame(t) {
     const [hx, hy] = scr(HERO.p.world("head"));
     const [px, py] = scr(HERO.p.world("hd", 0.22));
     ring(hx, hy, 70, sm(U("face") - 0.1, U("face") + 0.1, u), RED);
-    tag("FACE", hx + 170, hy - 40, RED, sm(U("face") - 0.1, U("face") + 0.15, u), 42);
+    tag("FACE", hx + 200, hy - 90, RED, sm(U("face") - 0.1, U("face") + 0.15, u), 42);
     ring(px, py, 64, sm(U("hands") - 0.1, U("hands") + 0.1, u), RED);
-    tag("HANDS", px - 170, py - 40, RED, sm(U("hands") - 0.1, U("hands") + 0.15, u), 42);
+    tag("HANDS", px - 200, py + 90, RED, sm(U("hands") - 0.1, U("hands") + 0.15, u), 42);
     tag("YOUR FEET WERE HERE", CX, 1180, RED, sm(U("feet") - 0.1, U("feet") + 0.15, u), 40);
   }
   if (id === "s4") {
