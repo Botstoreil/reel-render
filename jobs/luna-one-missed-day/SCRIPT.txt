@@ -1,0 +1,8 @@
+s1|Forgot to log yesterday? Never quit tracking because of one missed day.
+s2|You miss a day, then a week, and you give up.
+s3|Your history fills with gaps, and the predictions stop helping.
+s4|Just log today. One tap for your mood or flow is enough.
+s5|Make it a game: daily quests, XP and a streak you want to keep.
+s6|Every cycle you log makes the next one easier to read.
+s7|One tap a day. Keep the streak.
+s8|Get Luna, free for 7 days. The link is in our bio.
