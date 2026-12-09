@@ -181,7 +181,7 @@ function draw(t) {
   const shk = (k) => k * 6 * Math.sin(u * 47) + k * 3 * Math.sin(u * 71);
 
   if (id === "s1") {
-    const Dr = on("s1", "four", u, 0.2, 0.8), Ph = on("s1", "phases", u, 0.05, 0.3);
+    const Dr = sm(0.05, 0.9, u), Ph = on("s1", "phases", u, 0.05, 0.3);
     const Sa = on("s1", "same", u, 0.05, 0.3), Gr = on("s1", "every", u, 0.05, 0.5);
     wheel(CX, 900, 230, [Ph, Ph, Ph, Ph].map((v) => v * (1 - Gr)), 1, Dr, Gr);
     tag("4 PHASES", 250, 600, VIOLET, Ph * (1 - Gr), 42);
@@ -190,18 +190,17 @@ function draw(t) {
   }
   if (id === "s2") {
     const Pk = on("s2", "packed", u, 0.05, 0.9), D2 = on("s2", "day", u, 0.05, 0.25), D20 = on("s2", "day", u, 0.05, 0.25, 2);
-    page(330, 870, "DAY 2", Pk * 5 * D2 + D2 * 0.0, RED, D2);
-    page(700, 870, "DAY 20", lerp(0, 5, on("s2", "20", u, 0.05, 0.4)), RED, D20, shk(on("s2", "20", u, 0.0, 0.3) * 0.6));
+    page(330, 870, "DAY 2", Pk * 5, RED, sm(0, 0.25, u));
+    page(700, 870, "DAY 20", lerp(0, 5, on("s2", "20", u, 0.05, 0.4)), RED, sm(0.1, 0.35, u), shk(on("s2", "20", u, 0.0, 0.3) * 0.6));
     tag("SAME LIST", CX, 1160, RED, on("s2", "same", u, 0.05, 0.25), 44);
   }
   if (id === "s3") {
     const Fi = on("s3", "fits", u, 0.05, 0.3), Cr = on("s3", "crash", u, 0.05, 0.6), Bl = on("s3", "blame", u, 0.05, 0.3);
-    battery(320, 880, 0.85, GREEN, Fi, 0.95);
+    battery(320, 880, 0.85, GREEN, sm(0, 0.25, u), 0.95);
     check(320, 1140, 0.5, Fi);
-    battery(700, 880 + shk(Cr * 0.5), lerp(0.85, 0.08, Cr), Cr > 0.3 ? RED : GREEN, on("s3", "other", u, 0.05, 0.3), 0.95);
+    battery(700, 880 + shk(Cr * 0.5), lerp(0.85, 0.08, Cr), Cr > 0.3 ? RED : GREEN, sm(0.05, 0.3, u), 0.95);
     tag("CRASH", 700, 1140, RED, Cr, 46);
     face(CX, 610, 70, -1, RED, Bl);
-    tag("NOT YOUR FAULT", CX, 1240, VIOLET, on("s3", "yourself", u, 0.05, 0.3), 36);
   }
   if (id === "s4") {
     const ws = ["period", "follicular", "ovulation", "luteal"];
@@ -227,7 +226,7 @@ function draw(t) {
     }
     tag("ENERGY", CX, 660, GREEN, En, 40);
     const Cy = on("s5", "cycles", u, 0.0, 0.6);
-    for (let i = 0; i < 3; i++) { const k = cl(Cy * 3 - i); ring(380 + i * 130, 1250, 34, GREEN, k, 8); }
+    for (let i = 0; i < 3; i++) { const k = cl(Cy * 3 - i); ring(260 + i * 90, 560, 28, GREEN, k, 8); }
     tag("+XP", 820, 560, GOLD, on("s5", "log", u, 0.0, 0.25), 48);
   }
   if (id === "s6") {
@@ -244,7 +243,7 @@ function draw(t) {
     const by = lerp(640, 860, Bg);
     x.save(); x.globalAlpha = sm(0, 0.2, Bg); x.fillStyle = GREEN; glow(GREEN, 18); rr(400, by, 300, 80, 20); x.fill();
     x.fillStyle = "#120a2a"; x.font = FONT(40); x.textAlign = "center"; x.textBaseline = "middle"; x.shadowBlur = 0; x.fillText("BIG TASK", 550, by + 42); x.restore();
-    tag("STRONG DAYS", 550, 1250, GOLD, on("s6", "strong", u, 0.05, 0.25), 38);
+    { const St = on("s6", "strong", u, 0.05, 0.3); if (St > 0) { x.save(); x.globalAlpha = St; x.strokeStyle = GOLD; x.lineWidth = 8; glow(GOLD, 18); rr(380, 960, 340, 240, 24); x.stroke(); x.restore(); } }
     // rest pillows on the slow days at both ends
     for (const bx of [225, 849]) { x.save(); x.globalAlpha = Rs; x.fillStyle = VIOLET; glow(VIOLET, 16); rr(bx - 62, 1000, 124, 70, 30); x.fill(); x.restore(); }
     tag("REST", 225, 930, VIOLET, Rs, 40);
@@ -252,7 +251,7 @@ function draw(t) {
     check(CX, 650, 0.5, on("s6", "ones", u, 0.05, 0.3));
   }
   if (id === "s7") {
-    wheel(CX, 1150, 190, [0.6, 0.6, 0.6, 0.6], 0.7, 1);
+    wheel(CX, 1010, 165, [0.6, 0.6, 0.6, 0.6], 0.7, 1);
   }
   x.restore();
 
