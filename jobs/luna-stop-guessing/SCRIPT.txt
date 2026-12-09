@@ -1,0 +1,8 @@
+s1|Period caught you by surprise again? Never just guess the date.
+s2|You count from memory, and you're off by a week.
+s3|It starts at work, with nothing in your bag.
+s4|Log the first day of every period.
+s5|After a few cycles, your own average shows when the next one is likely.
+s6|Keep a small kit in your bag for the days around it.
+s7|Track it. Stop guessing.
+s8|Get Luna, free for 7 days. The link is in our bio.
