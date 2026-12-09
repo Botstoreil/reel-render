@@ -186,7 +186,7 @@ function frame(t) {
     pWide = sm(Ty - 0.2, Ty + 0.1, u);
     L.push(() => { const ax = (ln, c, a) => { x.save(); x.globalAlpha = a; x.strokeStyle = c; x.lineWidth = 7; x.shadowColor = c; x.shadowBlur = 14;
         x.beginPath(); x.moveTo(CPX, GY); x.lineTo(CPX + 720 * Math.sin(ln), GY - 720 * Math.cos(ln)); x.stroke(); x.restore(); };
-      const a = sm(Up - 0.3, Up, u); ax(ghost.lean, RED, a * 0.9); ax(lean, GREEN, a);
+      const a = sm(Up - 0.3, Up, u); ax(ghost.lean, RED, ghost.a * 0.9); ax(lean, GREEN, a);
       if (a > 0) glow(GREEN, 16, () => { x.globalAlpha = a; x.strokeStyle = GREEN; x.lineWidth = 12; x.beginPath(); x.arc(CPX, GY, 640, -Math.PI / 2 + lean, -Math.PI / 2 + ghost.lean); x.stroke(); x.globalAlpha = 1; }); });
     L.push(() => tag("MORE UPRIGHT", 510, TY, GREEN, sm(Up - 0.1, Up + 0.15, u) * (1 - sm(Sa - 0.25, Sa - 0.05, u))));
     L.push(() => tag("SAME SPEED", 510, TY, VIOLET, sm(Sa - 0.1, Sa + 0.15, u) * (1 - sm(Ty - 0.35, Ty - 0.15, u))));
@@ -200,7 +200,7 @@ function frame(t) {
   }
   if (id === "s7" || id === "s8") { h = 1; lean = leanFor(PHI, 1); line = GREEN; dotA = 1; }
 
-  if (ghost && ghost.a > 0) { x.save(); x.globalAlpha = ghost.a; figure(ghost.lean, 0, { line: RED, ghost: true }); x.restore(); }
+  // round 3: the red no-hang-off reference is only its lean line + narrow patch (a full ghost rider tangled with the green one)
   const kneeP = figure(lean, h, { line, slider });
   if (ghost && ghost.a > 0) patch(ghost.lean, false, RED, ghost.a * 0.8);
   if (pWide !== null) patch(lean, true, GREEN, pWide);
