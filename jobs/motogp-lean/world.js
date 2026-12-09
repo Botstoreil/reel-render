@@ -218,19 +218,17 @@ function tyrePanel(kind, lean, a) {
   const gy = 1030;
   x.fillStyle = kind === "race" ? "#262b36" : "#2a2a2a"; x.fillRect(170, gy, 680, 60);
   if (kind !== "race") for (let i = 0; i < 26; i++) { x.fillStyle = "rgba(170,150,110,0.8)"; x.beginPath(); x.arc(185 + i * 26 + (i % 3) * 5, gy + 6 + (i % 4) * 4, 5 + (i % 3), 0, Math.PI * 2); x.fill(); }
-  // tyre section: rotated around its contact point on the ground
-  x.save(); x.translate(cx, gy); x.rotate(lean);
-  const w = 130, h = 220;
-  x.beginPath();
-  if (kind === "race") { x.moveTo(-w / 2, -h); x.lineTo(-w / 2, -95); x.arc(0, -95, w / 2 + 30, Math.PI, 0, true); x.lineTo(w / 2, -h); }
-  else { x.moveTo(-w / 2, -h); x.lineTo(-w / 2, -48); x.quadraticCurveTo(-w / 2, 0, -w / 4, 0); x.lineTo(w / 4, 0); x.quadraticCurveTo(w / 2, 0, w / 2, -48); x.lineTo(w / 2, -h); }
-  x.closePath(); x.fillStyle = "#0b0d12"; x.fill(); x.strokeStyle = "#566078"; x.lineWidth = 6; x.stroke();
-  x.fillStyle = "#8995ad"; x.fillRect(-w / 2 - 10, -h - 20, w + 20, 24);   // rim
+  // tyre cross-section: a round racing profile turned around its own centre, so it always still touches the ground
+  const r = 150, H = 330;
+  x.save(); x.translate(cx, gy - r); x.rotate(lean);
+  x.beginPath(); x.moveTo(-r, r - H); x.lineTo(-r, 0); x.arc(0, 0, r, Math.PI, 0, false); x.lineTo(r, r - H); x.closePath();
+  x.fillStyle = "#0b0d12"; x.fill(); x.strokeStyle = "#566078"; x.lineWidth = 8; x.stroke();
+  glow(GREEN, 16, () => { x.strokeStyle = rgba(GREEN, 0.55); x.lineWidth = 12; x.beginPath(); x.arc(0, 0, r - 4, Math.PI * 0.05, Math.PI * 0.95); x.stroke(); }); // tread
+  x.fillStyle = "#8995ad"; x.fillRect(-r - 14, r - H - 26, 2 * r + 28, 30);   // rim
   x.restore();
-  // contact patch where the rotated profile meets the ground
-  const patchW = kind === "race" ? 120 : 34;
-  const px0 = cx + (kind === "race" ? 70 * Math.sin(lean) + 10 : 92 * Math.sin(lean));
-  glow(kind === "race" ? GREEN : RED, 24, () => { x.fillStyle = kind === "race" ? GREEN : RED; rr(px0 - patchW / 2, gy - 6, patchW, 14, 6); x.fill(); });
+  // contact patch: straight under the centre, still on the tread at this lean
+  glow(GREEN, 24, () => { x.fillStyle = GREEN; rr(cx - 50, gy - 8, 100, 16, 8); x.fill(); });
+  void kind;
   x.restore();
 }
 
