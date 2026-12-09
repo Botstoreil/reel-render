@@ -134,7 +134,7 @@ function person(X, Y, s, pose, c, a = 1, ph = 0) {
     L([-50, 10, -10, -40, 20, -50]); // arms hugging knees
   } else if (pose === "stretch") {
     const b = 0.35 * Math.sin(ph); // side bend
-    x.beginPath(); x.arc(Math.sin(b) * -170, -170 * Math.cos(b) - 40, 34, 0, 6.28); x.fill();
+    x.beginPath(); x.arc(Math.sin(b) * -190, -190 * Math.cos(b), 34, 0, 6.28); x.fill();
     L([0, 0, Math.sin(b) * -150, -150 * Math.cos(b)]);
     const sx = Math.sin(b) * -120, sy = -120 * Math.cos(b);
     L([sx, sy, sx - Math.sin(b) * 120 - 20, sy - 120]); L([sx, sy, sx - Math.sin(b) * 120 + 20, sy - 120]); // arms up
@@ -198,8 +198,8 @@ function draw(t) {
     tag("CRAMPS", CX, 760, RED, Cr, 46);
     moonClock(830, 680, 70, 2.5, BLUE, on("s1", "up", u, 0.05, 0.3));
     const To = on("s1", "tough", u, 0.05, 0.3);
-    tag("TOUGH IT OUT", 300, 1300, ORANGE, To, 40);
-    cross(300, 1300, 80, on("s1", "every", u, 0.05, 0.4));
+    tag("TOUGH IT OUT", 800, 920, ORANGE, To, 40);
+    cross(800, 920, 80, on("s1", "every", u, 0.05, 0.4));
   }
   if (id === "s2") {
     // a bed at night, a curled figure, the clock hands keep moving
@@ -210,7 +210,7 @@ function draw(t) {
     x.beginPath(); x.moveTo(170, 940); x.lineTo(170, 1220); x.moveTo(870, 1010); x.lineTo(870, 1220); x.stroke(); // legs/head
     x.fillStyle = "#3a2a66"; rr(200, 950, 150, 56, 22); x.fill(); // pillow
     x.restore();
-    person(560, 975, 1.0 + 0.02 * Math.sin(u * 5), "curl", RED, on("s2", "curled", u, 0.15, 0.3) * 0.6 + A0 * 0.4);
+    person(560, 960, 1.4 + 0.02 * Math.sin(u * 5), "curl", RED, on("s2", "curled", u, 0.15, 0.3) * 0.6 + A0 * 0.4);
     zig(600, 985, 70, -0.6, RED, on("s2", "curled", u, 0.05, 0.3) * (0.5 + 0.5 * Math.abs(Math.sin(u * 7))));
     face(320, 760, 60, -1, ORANGE, on("s2", "awake", u, 0.05, 0.3));
     tag("AWAKE", 320, 640, ORANGE, on("s2", "awake", u, 0.05, 0.3), 40);
@@ -226,14 +226,14 @@ function draw(t) {
     x.restore();
     tag("SLEEP", 230, 580, BLUE, sm(0, 0.25, u), 38);
     const Nx = on("s3", "next", u, 0.05, 0.4), Hd = on("s3", "harder", u, 0.05, 0.3);
-    x.save(); x.globalAlpha = Nx; x.translate(CX + shk(Hd * 0.5), 1060);
+    x.save(); x.globalAlpha = Nx; x.translate(400 + shk(Hd * 0.5), 1040);
     x.fillStyle = "rgba(18,10,42,0.95)"; rr(-210, -200, 420, 400, 26); x.fill(); x.strokeStyle = RED; x.lineWidth = 7; x.stroke();
     x.fillStyle = RED; rr(-210, -200, 420, 70, 26); x.fill();
     x.fillStyle = "#120a2a"; x.font = FONT(42); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("TOMORROW", 0, -163);
     for (let i = 0; i < 4; i++) { x.fillStyle = ORANGE; x.globalAlpha = Nx * (0.5 + 0.5 * Hd); rr(-170, -100 + i * 66, 340, 40, 14); x.fill(); }
     x.restore();
-    face(CX, 1060, 70, -1, RED, Hd);
-    tag("EVEN HARDER", 700, 1310, RED, Hd, 40);
+    face(400, 1040, 70, -1, RED, Hd);
+    tag("EVEN HARDER", 800, 1060, RED, Hd, 40);
   }
   if (id === "s4") {
     // warmth: heating pad on the lower belly, then a warm bath with steam
@@ -245,7 +245,7 @@ function draw(t) {
     for (let i = -1; i <= 1; i++) { x.beginPath(); x.moveTo(-90, i * 26); x.lineTo(90, i * 26); x.stroke(); }
     x.restore();
     steam(330, 1030, 120, ORANGE, Pa * 0.8, u);
-    tag("HEATING PAD", 330, 1340, ORANGE, Pa, 36);
+    tag("HEATING PAD", 330, 820, ORANGE, Pa, 36);
     const Ba = on("s4", "bath", u, 0.1, 0.3);
     x.save(); x.globalAlpha = Ba; x.translate(760, 1080);
     x.strokeStyle = BLUE; x.lineWidth = 10; glow(BLUE, 14);
@@ -253,17 +253,17 @@ function draw(t) {
     x.beginPath(); x.moveTo(-90, 100); x.lineTo(-100, 130); x.moveTo(90, 100); x.lineTo(100, 130); x.stroke();
     x.restore();
     steam(760, 1030, 150, WHITE, Ba, u);
-    tag("WARM BATH", 760, 1340, BLUE, Ba, 36);
+    tag("WARM BATH", 760, 820, BLUE, Ba, 36);
     ring(330, 1110, 150, GREEN, on("s4", "belly", u, 0.05, 0.3), 7);
   }
   if (id === "s5") {
     // gentle stretching (left), a short walk (right) with footsteps
     const St = on("s5", "stretching", u, 0.1, 0.3), Wa = on("s5", "walk", u, 0.1, 0.3);
-    person(330, 1120, 1.15, "stretch", GREEN, St, u * 2.2);
-    tag("STRETCH", 330, 1340, GREEN, St, 38);
+    person(330, 1100, 1.15, "stretch", GREEN, St, u * 2.2);
+    tag("STRETCH", 250, 700, GREEN, St, 38);
     const wx = 690 + 90 * sm(at("s5", "walk"), d, u);
-    person(wx, 1160, 1.0, "walk", GREEN, Wa, u * 7);
-    for (let i = 0; i < 4; i++) { const k = cl((u - at("s5", "walk")) * 3 - i); if (k <= 0) continue; x.save(); x.globalAlpha = k * 0.7; x.fillStyle = GREEN; x.beginPath(); x.ellipse(620 + i * 50, 1320 + (i % 2) * 18, 16, 9, 0, 0, 6.28); x.fill(); x.restore(); }
+    person(wx, 1120, 1.0, "walk", GREEN, Wa, u * 7);
+    for (let i = 0; i < 4; i++) { const k = cl((u - at("s5", "walk")) * 3 - i); if (k <= 0) continue; x.save(); x.globalAlpha = k * 0.7; x.fillStyle = GREEN; x.beginPath(); x.ellipse(620 + i * 50, 1280 - 20 + (i % 2) * 18 - 0, 16, 9, 0, 0, 6.28); x.fill(); x.restore(); }
     tag("SHORT WALK", 760, 700, GREEN, Wa, 38);
     check(CX, 760, 0.55, on("s5", "helps", u, 0.05, 0.3));
   }
@@ -278,19 +278,19 @@ function draw(t) {
     x.restore();
     zig(330, 1020, 140, -2.5, RED, Pa); zig(330, 1020, 140, 0.6, RED, Pa);
     cross(330, 1020, 120, Sp);
-    tag("PAIN STOPS IT", 330, 1300, RED, Sp, 38);
+    tag("PAIN STOPS IT", 330, 790, RED, Sp, 38);
     const Dr = on("s6", "doctor", u, 0.15, 0.3);
     arrow(540, 1020, 640, 1020, GREEN, on("s6", "talk", u, 0.05, 0.4), 12);
     x.save(); x.globalAlpha = Dr; x.translate(790, 1020); const s = back(at("s6", "doctor") - 0.15, at("s6", "doctor") + 0.25, u); x.scale(s, s);
     x.fillStyle = "rgba(18,10,42,0.95)"; x.beginPath(); x.arc(0, 0, 130, 0, 6.28); x.fill(); x.strokeStyle = GREEN; x.lineWidth = 10; glow(GREEN, 20); x.stroke();
     x.fillStyle = GREEN; rr(-26, -80, 52, 160, 10); x.fill(); rr(-80, -26, 160, 52, 10); x.fill();
     x.restore();
-    tag("DOCTOR", 790, 1220, GREEN, Dr, 40);
+    tag("DOCTOR", 790, 840, GREEN, Dr, 40);
   }
   if (id === "s7") {
-    torso(CX, 1180, VIOLET, 0.6);
-    x.save(); x.globalAlpha = 0.85; x.fillStyle = ORANGE; glow(ORANGE, 24); rr(CX - 90, 1250, 180, 80, 26); x.fill(); x.restore();
-    check(CX, 1010, 0.6, on("s7", "plan", u, 0.05, 0.3));
+    torso(CX, 1010, VIOLET, 0.6);
+    x.save(); x.globalAlpha = 0.85; x.fillStyle = ORANGE; glow(ORANGE, 24); rr(CX - 90, 1080, 180, 80, 26); x.fill(); x.restore();
+    check(CX, 900, 0.6, on("s7", "plan", u, 0.05, 0.3));
   }
   x.restore();
 
