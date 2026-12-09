@@ -1,0 +1,8 @@
+s1|Why do MotoGP riders hang half their body off the bike?
+s2|Before the corner, the rider slides one cheek off the seat and drops the knee.
+s3|Look at the dot. That's the center of mass, rider plus bike.
+s4|Moving the body inside moves that dot inside.
+s5|So the bike can stay more upright at the same speed, with more tyre on the road.
+s6|The knee slider just tells them how close to the ground they are.
+s7|Move your body, and the bike leans less. Same trick works on the street, just smaller.
+s8|Download Apex. Three full rides a month are free.

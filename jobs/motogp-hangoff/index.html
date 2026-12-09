@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/"
+      } }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #080622; }
+      #world { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="31.732" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="31.732" data-track-index="1" style="position:absolute;inset:0"><canvas id="world" width="1080" height="1920" data-layout-allow-overflow></canvas></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="31.732" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 10"></div>
+      <audio id="vo-s1" class="clip" src="assets/vo/s1.wav" data-start="0.050" data-duration="3.648" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s2" class="clip" src="assets/vo/s2.wav" data-start="3.868" data-duration="4.074666666666666" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s3" class="clip" src="assets/vo/s3.wav" data-start="8.113" data-duration="3.2" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s4" class="clip" src="assets/vo/s4.wav" data-start="11.483" data-duration="2.8586666666666667" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s5" class="clip" src="assets/vo/s5.wav" data-start="14.512" data-duration="4.416" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s6" class="clip" src="assets/vo/s6.wav" data-start="19.098" data-duration="3.328" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s7" class="clip" src="assets/vo/s7.wav" data-start="22.596" data-duration="4.778666666666667" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s8" class="clip" src="assets/vo/s8.wav" data-start="27.545" data-duration="2.986666666666667" data-track-index="3" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__EV = {"S":{"s1":[0,3.818],"s2":[3.818,4.245],"s3":[8.063,3.37],"s4":[11.433,3.029],"s5":[14.462,4.586],"s6":[19.048,3.498],"s7":[22.546,4.949],"s8":[27.495,4.237]},"W":{"s1":{"dur":3.648,"words":[{"text":"Why","start":0,"end":0.237},{"text":"do","start":0.237,"end":0.394},{"text":"MotoGP","start":0.394,"end":0.867},{"text":"riders","start":0.867,"end":1.34},{"text":"hang","start":1.34,"end":1.656},{"text":"half","start":1.656,"end":1.971},{"text":"their","start":1.971,"end":2.366},{"text":"body","start":2.366,"end":2.681},{"text":"off","start":2.681,"end":2.918},{"text":"the","start":2.918,"end":3.154},{"text":"bike?","start":3.154,"end":3.548}]},"s2":{"dur":4.074666666666666,"words":[{"text":"Before","start":0,"end":0.371},{"text":"the","start":0.371,"end":0.557},{"text":"corner,","start":0.557,"end":0.99},{"text":"the","start":0.99,"end":1.176},{"text":"rider","start":1.176,"end":1.485},{"text":"slides","start":1.485,"end":1.856},{"text":"one","start":1.856,"end":2.042},{"text":"cheek","start":2.042,"end":2.351},{"text":"off","start":2.351,"end":2.537},{"text":"the","start":2.537,"end":2.722},{"text":"seat","start":2.722,"end":2.97},{"text":"and","start":2.97,"end":3.156},{"text":"drops","start":3.156,"end":3.465},{"text":"the","start":3.465,"end":3.651},{"text":"knee.","start":3.651,"end":3.96}]},"s3":{"dur":3.2,"words":[{"text":"Look","start":0,"end":0.253},{"text":"at","start":0.253,"end":0.38},{"text":"the","start":0.38,"end":0.569},{"text":"dot.","start":0.569,"end":0.886},{"text":"That's","start":0.886,"end":1.265},{"text":"the","start":1.265,"end":1.455},{"text":"center","start":1.455,"end":1.835},{"text":"of","start":1.835,"end":1.961},{"text":"mass,","start":1.961,"end":2.214},{"text":"rider","start":2.214,"end":2.531},{"text":"plus","start":2.531,"end":2.784},{"text":"bike.","start":2.784,"end":3.1}]},"s4":{"dur":2.8586666666666667,"words":[{"text":"Moving","start":0,"end":0.436},{"text":"the","start":0.436,"end":0.654},{"text":"body","start":0.654,"end":0.944},{"text":"inside","start":0.944,"end":1.379},{"text":"moves","start":1.379,"end":1.742},{"text":"that","start":1.742,"end":2.033},{"text":"dot","start":2.033,"end":2.251},{"text":"inside.","start":2.251,"end":2.759}]},"s5":{"dur":4.416,"words":[{"text":"So","start":0,"end":0.128},{"text":"the","start":0.128,"end":0.321},{"text":"bike","start":0.321,"end":0.579},{"text":"can","start":0.579,"end":0.771},{"text":"stay","start":0.771,"end":1.029},{"text":"more","start":1.029,"end":1.285},{"text":"upright","start":1.285,"end":1.736},{"text":"at","start":1.736,"end":1.864},{"text":"the","start":1.864,"end":2.057},{"text":"same","start":2.057,"end":2.314},{"text":"speed,","start":2.314,"end":2.7},{"text":"with","start":2.7,"end":2.994},{"text":"more","start":2.994,"end":3.287},{"text":"tyre","start":3.287,"end":3.581},{"text":"on","start":3.581,"end":3.728},{"text":"the","start":3.728,"end":3.949},{"text":"road.","start":3.949,"end":4.316}]},"s6":{"dur":3.328,"words":[{"text":"The","start":0,"end":0.174},{"text":"knee","start":0.174,"end":0.407},{"text":"slider","start":0.407,"end":0.755},{"text":"just","start":0.755,"end":0.988},{"text":"tells","start":0.988,"end":1.278},{"text":"them","start":1.278,"end":1.511},{"text":"how","start":1.511,"end":1.685},{"text":"close","start":1.685,"end":1.976},{"text":"to","start":1.976,"end":2.092},{"text":"the","start":2.092,"end":2.266},{"text":"ground","start":2.266,"end":2.615},{"text":"they","start":2.615,"end":2.848},{"text":"are.","start":2.848,"end":3.08}]},"s7":{"dur":4.778666666666667,"words":[{"text":"Move","start":0,"end":0.297},{"text":"your","start":0.297,"end":0.592},{"text":"body,","start":0.592,"end":0.889},{"text":"and","start":0.889,"end":1.11},{"text":"the","start":1.11,"end":1.332},{"text":"bike","start":1.332,"end":1.628},{"text":"leans","start":1.628,"end":1.999},{"text":"less.","start":1.999,"end":2.368},{"text":"Same","start":2.368,"end":2.612},{"text":"trick","start":2.612,"end":2.915},{"text":"works","start":2.915,"end":3.219},{"text":"on","start":3.219,"end":3.341},{"text":"the","start":3.341,"end":3.523},{"text":"street,","start":3.523,"end":3.949},{"text":"just","start":3.949,"end":4.193},{"text":"smaller.","start":4.193,"end":4.679}]},"s8":{"dur":2.986666666666667,"words":[{"text":"Download","start":0,"end":0.563},{"text":"Apex.","start":0.563,"end":0.916},{"text":"Three","start":0.916,"end":1.267},{"text":"full","start":1.267,"end":1.549},{"text":"rides","start":1.549,"end":1.901},{"text":"a","start":1.901,"end":1.971},{"text":"month","start":1.971,"end":2.323},{"text":"are","start":2.323,"end":2.534},{"text":"free.","start":2.534,"end":2.887}]}},"LEAD":0.05,"BRAND":{"cta":["DOWNLOAD","APEX"],"sub":"LINK IN BIO"}};
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 31.732);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="world.js"></script>
+  </body>
+</html>
