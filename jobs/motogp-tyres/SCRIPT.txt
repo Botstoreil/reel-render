@@ -1,0 +1,8 @@
+s1|Why are MotoGP tyres wrapped in electric blankets before the race?
+s2|Cold rubber is hard. It slides instead of gripping.
+s3|The blankets heat the tyres for the start, then the riding keeps them hot.
+s4|Hot rubber gets soft and sticky, and grips the tarmac.
+s5|Your tyres work the same way, just at a lower temperature.
+s6|On a cold morning the first few minutes have the least grip.
+s7|Cold tyres? Easy on the brakes and the lean until they warm up.
+s8|Download Apex. Three full rides a month are free.
