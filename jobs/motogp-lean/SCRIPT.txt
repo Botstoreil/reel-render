@@ -1,0 +1,8 @@
+s1|How does a MotoGP bike lean over sixty degrees without falling?
+s2|Watch from behind. The bike tips past sixty degrees, the elbow almost on the tarmac.
+s3|Gravity pulls it in, but the corner pulls it out. The two cancel at that angle.
+s4|The faster the corner, the more lean it needs to stay balanced.
+s5|Racing tyres are round and soft, so there is still rubber touching at that angle.
+s6|On the street, road tyres and dirty tarmac give you far less than that.
+s7|Lean is physics, not bravery. On the road, keep plenty in reserve.
+s8|Download Apex. Three full rides a month are free.

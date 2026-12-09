@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/"
+      } }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #080622; }
+      #world { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="34.057" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="34.057" data-track-index="1" style="position:absolute;inset:0"><canvas id="world" width="1080" height="1920" data-layout-allow-overflow></canvas></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="34.057" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 10"></div>
+      <audio id="vo-s1" class="clip" src="assets/vo/s1.wav" data-start="0.050" data-duration="4.2026666666666666" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s2" class="clip" src="assets/vo/s2.wav" data-start="4.423" data-duration="5.056" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s3" class="clip" src="assets/vo/s3.wav" data-start="9.649" data-duration="4.117333333333334" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s4" class="clip" src="assets/vo/s4.wav" data-start="13.936" data-duration="3.328" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s5" class="clip" src="assets/vo/s5.wav" data-start="17.434" data-duration="4.330666666666667" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s6" class="clip" src="assets/vo/s6.wav" data-start="21.935" data-duration="3.84" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s7" class="clip" src="assets/vo/s7.wav" data-start="25.945" data-duration="3.7546666666666666" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s8" class="clip" src="assets/vo/s8.wav" data-start="29.870" data-duration="2.986666666666667" data-track-index="3" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__EV = {"S":{"s1":[0,4.373],"s2":[4.373,5.226],"s3":[9.599,4.287],"s4":[13.886,3.498],"s5":[17.384,4.501],"s6":[21.885,4.01],"s7":[25.895,3.925],"s8":[29.82,4.237]},"W":{"s1":{"dur":4.2026666666666666,"words":[{"text":"How","start":0,"end":0.228},{"text":"does","start":0.228,"end":0.531},{"text":"a","start":0.531,"end":0.607},{"text":"MotoGP","start":0.607,"end":1.061},{"text":"bike","start":1.061,"end":1.364},{"text":"lean","start":1.364,"end":1.722},{"text":"over","start":1.722,"end":2.051},{"text":"sixty","start":2.051,"end":2.43},{"text":"degrees","start":2.43,"end":2.961},{"text":"without","start":2.961,"end":3.496},{"text":"falling?","start":3.496,"end":4.103}]},"s2":{"dur":5.056,"words":[{"text":"Watch","start":0,"end":0.381},{"text":"from","start":0.381,"end":0.686},{"text":"behind.","start":0.686,"end":1.22},{"text":"The","start":1.22,"end":1.449},{"text":"bike","start":1.449,"end":1.754},{"text":"tips","start":1.754,"end":2.059},{"text":"past","start":2.059,"end":2.364},{"text":"sixty","start":2.364,"end":2.516},{"text":"degrees,","start":2.516,"end":3.126},{"text":"the","start":3.126,"end":3.338},{"text":"elbow","start":3.338,"end":3.689},{"text":"almost","start":3.689,"end":4.112},{"text":"on","start":4.112,"end":4.253},{"text":"the","start":4.253,"end":4.463},{"text":"tarmac.","start":4.463,"end":4.956}]},"s3":{"dur":4.117333333333334,"words":[{"text":"Gravity","start":0,"end":0.428},{"text":"pulls","start":0.428,"end":0.734},{"text":"it","start":0.734,"end":0.857},{"text":"in,","start":0.857,"end":0.98},{"text":"but","start":0.98,"end":1.164},{"text":"the","start":1.164,"end":1.347},{"text":"corner","start":1.347,"end":1.714},{"text":"pulls","start":1.714,"end":2.02},{"text":"it","start":2.02,"end":2.143},{"text":"out.","start":2.143,"end":2.388},{"text":"The","start":2.388,"end":2.591},{"text":"two","start":2.591,"end":2.795},{"text":"cancel","start":2.795,"end":3.202},{"text":"at","start":3.202,"end":3.338},{"text":"that","start":3.338,"end":3.61},{"text":"angle.","start":3.61,"end":4.017}]},"s4":{"dur":3.328,"words":[{"text":"The","start":0,"end":0.187},{"text":"faster","start":0.187,"end":0.559},{"text":"the","start":0.559,"end":0.745},{"text":"corner,","start":0.745,"end":1.179},{"text":"the","start":1.179,"end":1.366},{"text":"more","start":1.366,"end":1.614},{"text":"lean","start":1.614,"end":1.862},{"text":"it","start":1.862,"end":1.986},{"text":"needs","start":1.986,"end":2.297},{"text":"to","start":2.297,"end":2.421},{"text":"stay","start":2.421,"end":2.669},{"text":"balanced.","start":2.669,"end":3.228}]},"s5":{"dur":4.330666666666667,"words":[{"text":"Racing","start":0,"end":0.458},{"text":"tyres","start":0.458,"end":0.84},{"text":"are","start":0.84,"end":1.069},{"text":"round","start":1.069,"end":1.45},{"text":"and","start":1.45,"end":1.68},{"text":"soft,","start":1.68,"end":2.061},{"text":"so","start":2.061,"end":2.17},{"text":"there","start":2.17,"end":2.441},{"text":"is","start":2.441,"end":2.549},{"text":"still","start":2.549,"end":2.82},{"text":"rubber","start":2.82,"end":3.146},{"text":"touching","start":3.146,"end":3.58},{"text":"at","start":3.58,"end":3.688},{"text":"that","start":3.688,"end":3.905},{"text":"angle.","start":3.905,"end":4.231}]},"s6":{"dur":3.84,"words":[{"text":"On","start":0,"end":0.129},{"text":"the","start":0.129,"end":0.322},{"text":"street,","start":0.322,"end":0.773},{"text":"road","start":0.773,"end":1.031},{"text":"tyres","start":1.031,"end":1.354},{"text":"and","start":1.354,"end":1.548},{"text":"dirty","start":1.548,"end":1.87},{"text":"tarmac","start":1.87,"end":2.257},{"text":"give","start":2.257,"end":2.515},{"text":"you","start":2.515,"end":2.709},{"text":"far","start":2.709,"end":2.901},{"text":"less","start":2.901,"end":3.16},{"text":"than","start":3.16,"end":3.418},{"text":"that.","start":3.418,"end":3.74}]},"s7":{"dur":3.7546666666666666,"words":[{"text":"Lean","start":0,"end":0.289},{"text":"is","start":0.289,"end":0.434},{"text":"physics,","start":0.434,"end":1.013},{"text":"not","start":1.013,"end":1.23},{"text":"bravery.","start":1.23,"end":1.808},{"text":"On","start":1.808,"end":1.931},{"text":"the","start":1.931,"end":2.116},{"text":"road,","start":2.116,"end":2.424},{"text":"keep","start":2.424,"end":2.67},{"text":"plenty","start":2.67,"end":3.039},{"text":"in","start":3.039,"end":3.163},{"text":"reserve.","start":3.163,"end":3.655}]},"s8":{"dur":2.986666666666667,"words":[{"text":"Download","start":0,"end":0.563},{"text":"Apex.","start":0.563,"end":0.916},{"text":"Three","start":0.916,"end":1.267},{"text":"full","start":1.267,"end":1.549},{"text":"rides","start":1.549,"end":1.901},{"text":"a","start":1.901,"end":1.971},{"text":"month","start":1.971,"end":2.323},{"text":"are","start":2.323,"end":2.534},{"text":"free.","start":2.534,"end":2.887}]}},"LEAD":0.05,"BRAND":{"cta":["DOWNLOAD","APEX"],"sub":"LINK IN BIO"}};
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 34.057);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="world.js"></script>
+  </body>
+</html>
