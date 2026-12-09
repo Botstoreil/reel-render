@@ -267,7 +267,7 @@ function draw(t) {
   }
   if (id === "s5") {
     // a few cycles as bars, their average, then the next likely date glows
-    const Cy = on("s5", "cycles", u, 0.1, 0.6);
+    const Cy = sm(0.05, at("s5", "cycles") + 0.3, u);
     const L = [0.82, 0.9, 0.86];
     for (let i = 0; i < 3; i++) {
       const k = cl(Cy * 3 - i); if (k <= 0) continue;
@@ -277,8 +277,8 @@ function draw(t) {
     x.save(); x.globalAlpha = Av; x.strokeStyle = WHITE; x.lineWidth = 7; x.setLineDash([16, 12]); x.beginPath(); x.moveTo(ax, 580); x.lineTo(ax, 820); x.stroke(); x.restore();
     tag("YOUR AVERAGE", ax - 120, 860, WHITE, Av, 36);
     const Nx = on("s5", "next", u, 0.05, 0.3), Li = on("s5", "likely", u, 0.05, 0.3);
-    x.save(); x.translate(CX, 1090); x.scale(0.75, 0.75); x.translate(-CX, -1090);
-    grid(CX, 1090, GREEN, Nx * 0.95, (i) => (i >= 15 && i <= 17 ? [GREEN, "glow", Li] : null));
+    x.save(); x.translate(CX, 1060); x.scale(0.62, 0.62); x.translate(-CX, -1060);
+    grid(CX, 1060, GREEN, Nx * 0.95, (i) => (i >= 15 && i <= 17 ? [GREEN, "glow", Li] : null));
     x.restore();
   }
   if (id === "s6") {
@@ -294,8 +294,10 @@ function draw(t) {
     tag("DAYS AROUND IT", 740, 1200, GREEN, Ar, 34);
   }
   if (id === "s7") {
-    grid(CX, 1020, GREEN, 0.8, (i) => (i === 2 || i === 30 ? [RED, "drop", 1] : null));
-    check(CX + 260, 880, 0.5, on("s7", "stop", u, 0.05, 0.3));
+    x.save(); x.translate(CX, 1090); x.scale(0.78, 0.78); x.translate(-CX, -1090);
+    grid(CX, 1090, GREEN, 0.8, (i) => (i === 2 || i === 30 ? [RED, "drop", 1] : null));
+    x.restore();
+    check(CX + 250, 1240, 0.45, on("s7", "stop", u, 0.05, 0.3));
   }
   x.restore();
 
