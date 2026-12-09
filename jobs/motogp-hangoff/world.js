@@ -93,18 +93,18 @@ function scan(t) {
 }
 
 // ---------- bike + rider, front view, pivot = tyre contact; screen-right = inside of the corner ----------
-const CPX = 430;
+const CPX = 370, SC = 1.3;
 const RW = 0.35;                                   // rider share of the total mass
 const riderCom = (h) => [130 * h, -400 + 30 * h];
 const bikeCom = [0, -250];
 function comLocal(h) { const r = riderCom(h); return [RW * r[0] + (1 - RW) * bikeCom[0], RW * r[1] + (1 - RW) * bikeCom[1]]; }
-const toScreen = (lx, ly, lean) => [CPX + lx * Math.cos(lean) - ly * Math.sin(lean), GY + lx * Math.sin(lean) + ly * Math.cos(lean)];
+const toScreen = (lx, ly, lean) => [CPX + SC * (lx * Math.cos(lean) - ly * Math.sin(lean)), GY + SC * (lx * Math.sin(lean) + ly * Math.cos(lean))];
 // bike lean needed so the mass line sits at angle phi
 function leanFor(phi, h) { const c = comLocal(h); return phi - Math.atan2(c[0], -c[1]); }
 
 function figure(lean, h, opts = {}) {
   const { line = CYAN, fill = "rgba(111,216,255,0.12)", ghost = false, slider = 0 } = opts;
-  x.save(); x.translate(CPX, GY); x.rotate(lean);
+  x.save(); x.translate(CPX, GY); x.rotate(lean); x.scale(SC, SC);
   x.globalAlpha = ghost ? 0.55 : 1;
   x.lineJoin = "round"; x.lineCap = "round";
   const sh = (f) => { if (!ghost) { x.fillStyle = fill; f(); x.fill(); } x.strokeStyle = line; x.lineWidth = ghost ? 5 : 6; f(); x.stroke(); };
@@ -119,7 +119,7 @@ function figure(lean, h, opts = {}) {
   const knee = [hip[0] + 60 + 40 * h, -260 + 30 * h], foot = [hip[0] + 30, -250];
   sh(() => { x.beginPath(); x.moveTo(hel[0] - 70, hel[1] + 50); x.lineTo(hel[0] + 70, hel[1] + 50); x.lineTo(hip[0] + 60, hip[1]); x.lineTo(hip[0] - 60, hip[1]); x.closePath(); }); // torso
   sh(() => { x.beginPath(); x.arc(hel[0], hel[1], 46, 0, Math.PI * 2); });                        // helmet
-  x.lineWidth = ghost ? 5 : 22; x.strokeStyle = line;
+  x.lineWidth = ghost ? 5 : 15; x.strokeStyle = line;
   x.beginPath(); x.moveTo(hel[0] - 60, hel[1] + 60); x.lineTo(-130, -350); x.moveTo(hel[0] + 60, hel[1] + 60); x.lineTo(130, -350); x.stroke(); // arms
   x.beginPath(); x.moveTo(hip[0] + 40, hip[1]); x.lineTo(knee[0], knee[1]); x.lineTo(foot[0], foot[1]); x.stroke();             // inside leg
   x.beginPath(); x.moveTo(hip[0] - 40, hip[1]); x.lineTo(-90, -280); x.lineTo(-60, -230); x.stroke();                          // outside leg tucked
@@ -184,6 +184,10 @@ function frame(t) {
     h = 1; lean = lerp(10 * D2R, leanFor(PHI, 1), k); line = GREEN; dotA = 1; lineA = k;
     ghost = { lean: lerp(10 * D2R, leanFor(PHI, 0), k), h: 0, a: sm(0.2, 0.6, u) };
     pWide = sm(Ty - 0.2, Ty + 0.1, u);
+    L.push(() => { const ax = (ln, c, a) => { x.save(); x.globalAlpha = a; x.strokeStyle = c; x.lineWidth = 7; x.shadowColor = c; x.shadowBlur = 14;
+        x.beginPath(); x.moveTo(CPX, GY); x.lineTo(CPX + 720 * Math.sin(ln), GY - 720 * Math.cos(ln)); x.stroke(); x.restore(); };
+      const a = sm(Up - 0.3, Up, u); ax(ghost.lean, RED, a * 0.9); ax(lean, GREEN, a);
+      if (a > 0) glow(GREEN, 16, () => { x.globalAlpha = a; x.strokeStyle = GREEN; x.lineWidth = 12; x.beginPath(); x.arc(CPX, GY, 640, -Math.PI / 2 + lean, -Math.PI / 2 + ghost.lean); x.stroke(); x.globalAlpha = 1; }); });
     L.push(() => tag("MORE UPRIGHT", 510, TY, GREEN, sm(Up - 0.1, Up + 0.15, u) * (1 - sm(Sa - 0.25, Sa - 0.05, u))));
     L.push(() => tag("SAME SPEED", 510, TY, VIOLET, sm(Sa - 0.1, Sa + 0.15, u) * (1 - sm(Ty - 0.35, Ty - 0.15, u))));
     L.push(() => tag("MORE TYRE ON ROAD", 510, TY, GREEN, sm(Ty - 0.25, Ty, u)));
