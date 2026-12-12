@@ -89,7 +89,7 @@ function vehicle(X, Y, w, h, kind, a = 1) {   // X,Y = top-left; front faces up
 }
 function person(X, Y, phase, c = ORANGE, a = 1) {
   if (a <= 0) return;
-  x.save(); x.globalAlpha = a; x.translate(X, Y);
+  x.save(); x.globalAlpha = a; x.translate(X, Y); x.scale(1.6, 1.6);   // round 2: person read too small
   const s = Math.sin(phase) * 14;
   x.fillStyle = c; x.beginPath(); x.ellipse(s, -14, 9, 16, 0, 0, Math.PI * 2); x.fill(); x.beginPath(); x.ellipse(-s, 14, 9, 16, 0, 0, Math.PI * 2); x.fill(); // feet
   glow(c, 20, () => { x.fillStyle = c; x.beginPath(); x.ellipse(0, 0, 18, 34, 0, 0, Math.PI * 2); x.fill(); });
@@ -114,7 +114,7 @@ function sight(B, a, c = GREEN) {
 function blind(B, V, a) {
   if (a <= 0) return;
   const C1 = [V[0], V[1]], C2 = [V[0], V[1] + V[3]], far = (C) => [C[0] + (C[0] - B[0]) * 6, C[1] + (C[1] - B[1]) * 6];
-  if (B[1] < C2[1]) return;
+  if (B[1] < C1[1] + 40) return;   // round 2: was C2 (rear corner), which hid the zone exactly while the bike passed the bus
   const F1 = far(C1);
   x.save(); x.beginPath(); x.rect(RL, 0, 1080 - RL, 1920); x.clip();
   x.fillStyle = rgba(RED, 0.22 * a); x.beginPath(); x.moveTo(C1[0], C1[1]); x.lineTo(F1[0], F1[1]); x.lineTo(1080, F1[1]); x.lineTo(1080, C1[1]); x.lineTo(V[0] + V[2], C1[1]); x.closePath(); x.fill();
