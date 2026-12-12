@@ -101,9 +101,9 @@ function set(t, scroll, lightsOn) {
 // ---------- bike, local frame: origin = rear tyre contact, +x forward, -y up ----------
 // drop 0..1 lowers the back of the chassis (sheared about the front axle); fwd 0..1 = rider leans over the tank
 const WB = 440, WR = 92;
-const sh = (px, py, drop) => [px, py + 46 * drop * cl(1 - px / WB, 0, 1.2)];
+const sh = (px, py, drop) => [px, py + 80 * drop * cl(1 - px / WB, 0, 1.2)];   // round 2: 46 px read as no change
 function riderPts(drop, fwd) {
-  return { hel: sh(lerp(250, 330, fwd), lerp(-420, -365, fwd), drop), hip: sh(lerp(190, 215, fwd), -268, drop), knee: sh(290, -205, drop), peg: sh(230, -150, drop), bar: sh(390, -320, drop) };
+  return { hel: sh(lerp(250, 375, fwd), lerp(-420, -350, fwd), drop), hip: sh(lerp(190, 235, fwd), -268, drop), knee: sh(290, -205, drop), peg: sh(230, -150, drop), bar: sh(390, -320, drop) };
 }
 function comLocal(drop, fwd) {
   const b = sh(230, -185, drop), r = riderPts(drop, fwd), rc = [(r.hel[0] + r.hip[0] * 2) / 3, (r.hel[1] + r.hip[1] * 2) / 3];
@@ -179,6 +179,9 @@ function frame(t) {
     L.push(() => tag("A DEVICE LOWERS IT", 510, TY, ORANGE, sm(De - 0.1, De + 0.15, u) * (1 - sm(Be - 0.25, Be - 0.05, u))));
     L.push(() => tag("BEFORE THE START", 510, TY, VIOLET, sm(Be - 0.1, Be + 0.15, u)));
     L.push(() => { const a = sm(Lo, Lo + 0.3, u) * (1 - sm(Be + 0.3, Be + 0.6, u)); const c = toScreen([-20, -260], 0); vec(c[0] - 60, c[1] - 120, 0, 90, ORANGE, a); });
+    // round 2: the old tail height as a red dashed line, so the drop reads
+    L.push(() => { const a = sm(Lo - 0.2, Lo + 0.2, u); if (a <= 0) return; const y0 = GY - 245; x.save(); x.globalAlpha = a; x.strokeStyle = RED; x.lineWidth = 5; x.setLineDash([16, 12]);
+      x.beginPath(); x.moveTo(RX - 90, y0); x.lineTo(RX + 230, y0); x.stroke(); x.setLineDash([]); x.font = FONT(30); x.fillStyle = RED; x.textAlign = "left"; x.textBaseline = "bottom"; x.fillText("NORMAL HEIGHT", RX - 90, y0 - 10); x.restore(); });
   }
   if (id === "s4") {
     const Lb = at("s4", "lower"), Ce = at("s4", "center"), Le = at("s4", "less");
@@ -190,8 +193,9 @@ function frame(t) {
   if (id === "s5") {
     const Po = at("s5", "power"), Fo = at("s5", "forward"), Li = at("s5", "lifting");
     drop = 1; line = GREEN; lights = 0; const go = cl(u / d); scroll = 900 * go * go + 200 * go; spin = 30 * go * go; pitch = 3 * D2R * sm(0, 0.6, u); dotA = 1;
-    L.push(() => { const p = toScreen(comLocal(drop, 0), pitch); vec(p[0] + 20, p[1], 320 * sm(Fo - 0.4, Fo + 0.2, u), 0, GREEN, sm(Fo - 0.4, Fo - 0.1, u), 18);
-      vec(p[0], p[1] - 30, 0, -70 * sm(Li - 0.3, Li + 0.2, u), RED, sm(Li - 0.3, Li, u), 12); });
+    // round 2: arrows sit in front of / above the bike, not inside its body
+    L.push(() => { const ff = toScreen([500, -200], pitch); vec(ff[0] + 10, ff[1], 190 * sm(Fo - 0.4, Fo + 0.2, u), 0, GREEN, sm(Fo - 0.4, Fo - 0.1, u), 22);
+      const fw = toScreen([WB, -WR * 2 - 40], pitch); vec(fw[0], fw[1], 0, -60 * sm(Li - 0.3, Li + 0.2, u), RED, sm(Li - 0.3, Li, u), 12); });
     L.push(() => tag("MORE POWER", 510, TY, GREEN, sm(Po - 0.1, Po + 0.15, u) * (1 - sm(Fo - 0.25, Fo - 0.05, u))));
     L.push(() => tag("GOES FORWARD", 510, TY, GREEN, sm(Fo - 0.1, Fo + 0.15, u) * (1 - sm(Li - 0.25, Li - 0.05, u))));
     L.push(() => tag("NOT INTO THE AIR", 510, TY, RED, sm(Li - 0.1, Li + 0.15, u)));
