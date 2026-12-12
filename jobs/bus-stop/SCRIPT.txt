@@ -1,0 +1,8 @@
+s1|Bus at the stop? Never ride fast past it.
+s2|You pass the bus at speed, the lane looks empty.
+s3|Someone steps out from in front of the bus, right into your path.
+s4|Instead, slow down and move away from the bus.
+s5|Watch under the bus for feet, and cover your brakes.
+s6|Same for parked trucks and vans: people walk out behind them.
+s7|Big vehicle? Hidden person.
+s8|Download Apex. Three full rides a month are free.
