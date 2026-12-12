@@ -125,8 +125,9 @@ function brakeBar(b, a) {
 // side-view magnifier: dive 0..1 compresses the fork and drops the nose; load 0..1 = weight arrow on the front tyre
 function bubble(dive, load, a, label = "SIDE VIEW") {
   if (a <= 0) return;
-  const BX = 700, BY = 1170, BR = 175;
-  x.save(); x.globalAlpha = a; x.translate(BX, BY); const k = 0.6 + 0.4 * back(0, 1, a); x.scale(k, k);
+  // round 2: sits inside the hairpin (the auto captions live at y~1290 and covered it bottom-right)
+  const BX = 530, BY = 845, BR = 175;
+  x.save(); x.globalAlpha = a; x.translate(BX, BY); const k = (0.6 + 0.4 * back(0, 1, a)) * 0.74; x.scale(k, k);
   x.fillStyle = "rgba(5,11,24,0.95)"; x.beginPath(); x.arc(0, 0, BR, 0, Math.PI * 2); x.fill();
   glow(CYAN, 20, () => { x.strokeStyle = CYAN; x.lineWidth = 6; x.beginPath(); x.arc(0, 0, BR, 0, Math.PI * 2); x.stroke(); });
   x.save(); x.beginPath(); x.arc(0, 0, BR - 4, 0, Math.PI * 2); x.clip();
@@ -227,10 +228,10 @@ function frame(t) {
     const We = at("s5", "weight"), Gr = at("s5", "grips"), Tg = at("s5", "tighter");
     s = lerp(S_APEX, 0.93, cl(u / d)); barA = 1; b = brakeAt(s); trailA = 1;
     bubA = sm(We - 0.3, We, u) * (1 - sm(Gr + 0.1, Gr + 0.4, u)); load = sm(We, We + 0.4, u); dive = 0.6;
-    const wk = sm(Tg - 0.9, Tg + 0.2, u);
+    const wk = sm(Gr - 0.3, Tg + 0.1, u);
     L.push(() => { if (wk <= 0) return; const pts = widePath(wk); x.save(); x.globalAlpha = 0.95; x.strokeStyle = RED; x.lineWidth = 10; x.setLineDash([22, 14]); x.lineCap = "round";
       x.shadowColor = RED; x.shadowBlur = 16; x.beginPath(); pts.forEach((p, i) => (i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]))); x.stroke(); x.restore();
-      if (wk > 0.9) tag("BRAKE DROPPED: WIDE", 600, 470, RED, sm(0.9, 1, wk), 40); });
+      if (wk > 0.6) tag("BRAKE DROPPED = WIDE", 560, 470, RED, sm(0.6, 0.8, wk), 40); });
     L.push(() => tag("WEIGHT ON THE FRONT", 510, TY, GREEN, sm(We - 0.1, We + 0.15, u) * (1 - sm(Gr - 0.25, Gr - 0.05, u))));
     L.push(() => tag("MORE GRIP", 510, TY, GREEN, sm(Gr - 0.1, Gr + 0.15, u) * (1 - sm(Tg - 0.25, Tg - 0.05, u))));
     L.push(() => tag("TIGHTER TURN", 510, TY, GREEN, sm(Tg - 0.1, Tg + 0.15, u)));
