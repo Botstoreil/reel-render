@@ -86,8 +86,10 @@ function section(t, reveal, rain = 0) {
   for (let X = P0; X <= P1; X += 6) x.lineTo(X, GY - 12 + 3 * Math.sin(X * 0.05 + t * 4));
   x.lineTo(P1, GY); for (let X = P1; X >= P0; X -= 4) x.lineTo(X, GY + holeY(X) * reveal); x.closePath(); x.fill();
   // muddy mirror: before the reveal the surface is opaque, you see sky reflections, not the bottom
-  if (reveal < 1) { x.save(); x.globalAlpha = 1 - reveal; const g = x.createLinearGradient(0, GY - 14, 0, GY + 10); g.addColorStop(0, "#6c8fb5"); g.addColorStop(1, "#3b4a5e");
-    x.fillStyle = g; x.fillRect(P0, GY - 12, P1 - P0, 22);
+  if (reveal < 1) { x.save(); x.globalAlpha = 1 - reveal; const g = x.createLinearGradient(0, GY - 24, 0, GY + 14); g.addColorStop(0, "#8fb4dd"); g.addColorStop(1, "#3b5a80");
+    // round 2: the puddle read as a thin line, make the mirror thicker and glowing, with a PUDDLE label
+    glow(WATER, 26, () => { x.fillStyle = g; rr(P0, GY - 24, P1 - P0, 38, 16); x.fill(); });
+    x.font = FONT(40); x.fillStyle = rgba("#9cc8ff", 0.95); x.textAlign = "center"; x.textBaseline = "bottom"; x.fillText("PUDDLE", (P0 + P1) / 2, GY - 40);
     x.strokeStyle = rgba(WHITE, 0.5); x.lineWidth = 3; for (let i = 0; i < 4; i++) { const X = P0 + 40 + i * 85 + 10 * Math.sin(t * 2 + i); x.beginPath(); x.moveTo(X, GY - 4); x.lineTo(X + 40, GY - 4); x.stroke(); }
     x.restore(); }
   glow(CYAN, 14, () => { x.strokeStyle = rgba(CYAN, 0.8); x.lineWidth = 5; x.beginPath(); x.moveTo(0, GY); x.lineTo(P0, GY); x.moveTo(P1, GY); x.lineTo(1080, GY); x.stroke(); });
@@ -191,8 +193,8 @@ function frame(t) {
     if (id === "s6") {
       const Br = at("s6", "braking"), Tu = at("s6", "turning"), Wa = at("s6", "water");
       line = GREEN; reveal = 0.55; dipK = 0.6; up = 1; rx = lerp(150, 520, cl(u / d)); splash = 0.35 * sm(0, 0.3, u) * (1 - sm(d - 0.6, d, u));
-      L.push(() => noIcon(370, 680, "brake", sm(Br - 0.2, Br + 0.1, u)));
-      L.push(() => noIcon(670, 680, "turn", sm(Tu - 0.2, Tu + 0.1, u)));
+      L.push(() => noIcon(370, 575, "brake", sm(Br - 0.2, Br + 0.1, u)));
+      L.push(() => noIcon(670, 575, "turn", sm(Tu - 0.2, Tu + 0.1, u)));
       L.push(() => tag("NO BRAKING", 510, TY, RED, sm(Br - 0.1, Br + 0.15, u) * (1 - sm(Tu - 0.25, Tu - 0.05, u))));
       L.push(() => tag("NO TURNING IN THE WATER", 510, TY, RED, sm(Tu - 0.1, Tu + 0.15, u), 48));
       void Wa;
