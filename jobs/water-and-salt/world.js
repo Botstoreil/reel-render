@@ -176,9 +176,9 @@ function frame(t) {
       const full = sm(when * 1.6 - 0.1, when * 1.6 + 0.4, u);
       glass(gx, 780, 0.55, draw(-LEAD + i * 0.15, u, 0.4), 0.25 + 0.55 * full, GRN);
     });
-    note("MORNING     NOON     EVENING", CX, 940, SI + 0.2, u, GRN);
-    callout("SIP WATER", CX, 1040, 96, GRN, BLUE2, SI, u);
-    callout("ALL DAY", CX, 1170, 80, LINE, BLUE2, WH, u);
+    note("MORNING     NOON     EVENING", CX, 922, SI + 0.2, u, GRN);
+    callout("SIP WATER", CX, 1020, 96, GRN, BLUE2, SI, u);
+    callout("ALL DAY", CX, 1142, 80, LINE, BLUE2, WH, u);
     void DY;
   }
   if (id === "s5") {
@@ -190,8 +190,8 @@ function frame(t) {
     callout("A SMALL", 780, 560, 66, LINE, BLUE2, SM, u, null, 300);
     callout("PINCH", 780, 665, 66, YEL, BLUE2, PI, u, null, 300);
     note("HIGH BLOOD PRESSURE? ASK A DOCTOR FIRST.", CX, 265, SA, u, ORG, 30);
-    callout("SALT IN WATER", CX, 1050, 96, GRN, BLUE2, SA, u);
-    callout("CAN HELP", CX, 1175, 76, LINE, BLUE2, HP, u);
+    callout("SALT IN WATER", CX, 1025, 96, GRN, BLUE2, SA, u);
+    callout("CAN HELP", CX, 1148, 76, LINE, BLUE2, HP, u);
   }
   if (id === "s6") {
     const ST = at("s6", "strong"), SP = at("s6", "stop"), EA = at("s6", "eat");
