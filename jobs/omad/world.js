@@ -64,11 +64,11 @@ function check(X, Y, s, k, color = GREEN) {
   x.stroke(); x.restore();
 }
 // kitchen: wall with a window and a shelf, table front
-function room(tableA = 1) {
+function room(tableA = 1, win = 1) {
   x.fillStyle = WALL; x.fillRect(0, 0, 1080, 1920);
   x.fillStyle = WALL2; x.fillRect(0, 1250, 1080, 670);
   // window with a sun
-  x.save(); x.globalAlpha = 0.55;
+  x.save(); x.globalAlpha = 0.55 * win;
   rr(700, 520, 230, 260, 20); x.fillStyle = "#cfe9f2"; x.fill();
   circ(815, 610, 38, "#ffd166");
   x.strokeStyle = "#fff"; x.lineWidth = 12; x.beginPath(); x.moveTo(815, 520); x.lineTo(815, 780); x.moveTo(700, 650); x.lineTo(930, 650); x.stroke();
@@ -149,9 +149,9 @@ function iconAge(X, Y) { circ(X, Y, 48, INK); text("-18", X, Y + 2, 40, "#fff");
 function frame(t) {
   const { id, u } = sceneOf(t);
   x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.clearRect(0, 0, 1080, 1920);
-  if (id === "s8") { room(0); return cta(u); }
-  const noTable = id === "s3" || id === "s7";
-  room(noTable ? 0 : 1);
+  if (id === "s8") { room(0, 0); return cta(u); }
+  const noTable = id === "s3" || id === "s6" || id === "s7";
+  room(noTable ? 0 : 1, noTable ? 0 : 1);
   const enter = 1 - sm(-LEAD, 0.2 - LEAD, u);
   x.save(); x.translate(enter * 60, 0); x.globalAlpha = 1 - enter * 0.7;
   const bob = Math.sin(t * 3.2) * 5; // breathing
@@ -186,7 +186,6 @@ function frame(t) {
       plate(0, 0, 110); [rice, egg, apple][i](0, 0, 0.9); x.restore();
     });
     if (mk > 0.5) { x.save(); x.translate(CX, TY + 8); x.scale(1 + 0.2 * mk, 0.42 * (1 + 0.2 * mk)); plate(0, 0, 130); steak(0, 0, 1); x.restore(); }
-    text("3 MEALS", CX, 1220, 44, DIM, 900, "center", sm(TH, TH + 0.2, u) * (1 - mk));
     chip("HARD JUMP", CX, 560, RED, sm(HJ - 0.05, HJ + 0.25, u), 58);
   }
   if (id === "s3") {
@@ -226,7 +225,7 @@ function frame(t) {
     // the plate on the table, foods fly in and pile up over the rim
     const PR = at("s5", "protein"), NU = at("s5", "nutrients"), PL = at("s5", "plate");
     x.save(); x.translate(CX, TY + 8); x.scale(1, 0.42); plate(0, 0, 160); x.restore();
-    const foods = [[steak, PR, -60, 980], [egg, PR + 0.2, 50, 960], [broccoli, NU, -110, 900], [carrot, NU + 0.15, 110, 900], [rice, NU + 0.3, -20, 860], [apple, PL - 0.3, 40, 790]];
+    const foods = [[steak, PR, -70, 1068], [egg, PR + 0.2, 60, 1066], [broccoli, NU, -120, 1030], [carrot, NU + 0.15, 120, 1028], [rice, NU + 0.3, -10, 1012], [apple, PL - 0.3, 50, 968]];
     foods.forEach(([f, T, dx, Y], i) => {
       const k = sm(T - 0.1, T + 0.3, u);
       if (k <= 0.01) return;
@@ -240,25 +239,24 @@ function frame(t) {
   }
   if (id === "s6") {
     pop("THAT ONE MEAL", CX, 280, 104, GREEN, at("s6", "meal"), u);
-    person(CX, 0.8, "smile", "rest", bob);
-    // the big plate seen from above, filled section by section
-    const PX = CX, PY = 720, R = 210;
+    // flat lay: the big plate seen from above, filled section by section (no person, no table)
+    const PX = CX, PY = 780, R = 250;
     const PK = back(-0.1, 0.25, u);
     x.save(); x.translate(PX, PY); x.scale(PK, PK); x.translate(-PX, -PY);
     plate(PX, PY, R);
     const PR = at("s6", "protein"), VE = at("s6", "vegetables"), RE = at("s6", "real");
     const kP = back(PR - 0.1, PR + 0.2, u), kV = back(VE - 0.1, VE + 0.2, u), kR = back(RE - 0.1, RE + 0.2, u);
-    if (kP > 0.01) { steak(PX - 70, PY - 60, kP * 1.1); egg(PX - 40, PY + 50, kP * 0.9); }
-    if (kV > 0.01) { broccoli(PX + 80, PY - 50, kV); carrot(PX + 100, PY + 60, kV); }
-    if (kR > 0.01) { rice(PX + 10, PY + 120, kR * 0.9); }
+    if (kP > 0.01) { steak(PX - 85, PY - 70, kP * 1.4); egg(PX - 60, PY + 70, kP * 1.2); }
+    if (kV > 0.01) { broccoli(PX + 95, PY - 55, kV * 1.3); carrot(PX + 120, PY + 70, kV * 1.2); }
+    if (kR > 0.01) { rice(PX + 15, PY + 150, kR * 1.1); }
     x.restore();
-    chip("PROTEIN", 220, 470, FAST, sm(PR - 0.05, PR + 0.25, u), 42);
-    chip("VEGETABLES", 760, 470, GREEN, sm(VE - 0.05, VE + 0.25, u), 42);
-    chip("REAL FOOD", 230, 990, GREEN, sm(RE - 0.05, RE + 0.25, u), 42);
+    chip("PROTEIN", 250, 470, FAST, sm(PR - 0.05, PR + 0.25, u), 44);
+    chip("VEGETABLES", 740, 470, GREEN, sm(VE - 0.05, VE + 0.25, u), 44);
+    chip("REAL FOOD", 300, 1120, GREEN, sm(RE - 0.05, RE + 0.25, u), 48);
     // snacks get crossed out on "snacks"
     const SN = at("s6", "snacks");
     const sk = back(SN - 0.45, SN - 0.1, u);
-    if (sk > 0.01) { x.save(); x.translate(780, 960); x.scale(sk, sk); chipsBag(-40, 0, 0.8); cookie(50, 40, 0.9); x.restore(); xmark(770, 965, 80, sm(SN, SN + 0.35, u)); }
+    if (sk > 0.01) { x.save(); x.translate(790, 1110); x.scale(sk, sk); chipsBag(-40, 0, 0.8); cookie(50, 40, 0.9); x.restore(); xmark(780, 1115, 80, sm(SN, SN + 0.35, u)); }
   }
   if (id === "s7") {
     const TR = at("s7", "try"), ST = at("s7", "starting");
@@ -276,7 +274,7 @@ function frame(t) {
     const mk = sm(TR, TR + 0.8, u);
     const mx = lerp(220, CX, mk);
     x.fillStyle = GREEN; x.beginPath(); x.moveTo(mx, Y - 115); x.lineTo(mx - 34, Y - 170); x.lineTo(mx + 34, Y - 170); x.closePath(); x.fill();
-    chip("NOT A STARTING POINT", 780, 960, INK, sm(ST - 0.05, ST + 0.25, u), 34);
+    chip("NOT A STARTING POINT", CX, 1000, INK, sm(ST - 0.05, ST + 0.25, u), 46);
   }
   x.restore();
 }
