@@ -88,7 +88,7 @@ function dial(e0, e1, opt = {}) {
   for (let h = 0; h < 24; h++) { const a = ang(h), r0 = h % 6 ? R - 18 : R - 34; x.beginPath(); x.moveTo(CX + Math.cos(a) * r0, CY + Math.sin(a) * r0); x.lineTo(CX + Math.cos(a) * (R - 4), CY + Math.sin(a) * (R - 4)); x.stroke(); }
   [["12AM", 0], ["6AM", 6], ["12PM", 12], ["6PM", 18]].forEach(([s, h]) => { const a = ang(h); text(s, CX + Math.cos(a) * (R + 62), CY + Math.sin(a) * (R + 62), 30, DIM, 800); });
   // center label (e.g. 16:8)
-  if (label) text(label, CX, CY, 120, INK, 900, "center", labelA);
+  if (label) text(label, CX, CY + 4, 92, INK, 900, "center", labelA);
   x.restore();
 }
 // ladder of the four levels under the dial; lit = index 0..3 (fractional = moving), dot = climbing marker
@@ -157,7 +157,7 @@ function frame(t) {
     const sx = lerp(100, X0 + 3 * w + 80, jk), sy = lerp(1070, base - 420 - 40, jk) - Math.sin(jk * Math.PI) * 220 + fall * 400;
     x.fillStyle = AMBER; x.beginPath(); x.arc(sx + fall * 90, sy, 30, 0, TAU); x.fill();
     const qk = sm(QU - 0.1, QU + 0.15, u);
-    chip("= QUIT", CX, 1180, RED, qk, 62);
+    chip("= QUIT", CX, 1165, RED, qk, 60);
   }
   if (id === "s3" || id === "s4" || id === "s5" || id === "s6") {
     // window scenes: the dial morphs from the previous window to this one on the first word
@@ -181,12 +181,15 @@ function frame(t) {
       // the late-night snack slot (21:00-23:00) gets crossed out
       const SN = at("s4", "snack"), sk = sm(at("s4", "late") - 0.1, at("s4", "late") + 0.2, u);
       if (sk > 0.01) {
-        const a = ang(22), X = CX + Math.cos(a) * (R + 95), Y = CY + Math.sin(a) * (R + 95);
-        x.save(); x.globalAlpha = sk;
-        x.fillStyle = AMBER; x.beginPath(); x.arc(X, Y, 64, 0, TAU); x.fill();
-        text("SNACK", X, Y, 30, "#fff", 900);
+        // on the ring at ~22:00, inside the fasting band: the snack that 14:10 skips
+        const a = ang(21.5), X = CX + Math.cos(a) * (R - 35), Y = CY + Math.sin(a) * (R - 35);
+        x.save(); x.globalAlpha = sk; x.translate(X, Y); x.scale(back(0, 1, sk), back(0, 1, sk));
+        x.fillStyle = "#fff"; x.beginPath(); x.arc(0, 0, 58, 0, TAU); x.fill();
+        x.fillStyle = AMBER; x.beginPath(); x.arc(0, 0, 50, 0, TAU); x.fill();
+        text("SNACK", 0, 2, 24, "#fff", 900);
         x.restore();
-        const ck = sm(SN, SN + 0.2, u); cross(X - 70, Y - 70, X + 70, Y + 70, ck); cross(X + 70, Y - 70, X - 70, Y + 70, sm(SN + 0.08, SN + 0.28, u));
+        const ck = sm(SN, SN + 0.2, u); cross(X - 50, Y - 50, X + 50, Y + 50, ck); cross(X + 50, Y - 50, X - 50, Y + 50, sm(SN + 0.08, SN + 0.28, u));
+        chip("SKIP IT", CX, 1190, RED, sm(SN, SN + 0.25, u), 44);
       }
     }
     if (id === "s5") {
@@ -221,7 +224,9 @@ function frame(t) {
     pop("IT STAYS EASY.", CX, 760, 92, INK, SE, u);
     // the ball climbs one step at a time
     const dk = lerp(0, 3, sm(MO, MO + 1.6, u));
-    ladder(Math.floor(dk + 0.001), 1, dk);
+    x.save(); x.translate(CX, 1100); x.scale(1.15, 1.15); x.translate(-CX, -1100);
+    ladder(Math.floor(dk + 0.001), 1, dk, 1120);
+    x.restore();
   }
   x.restore();
 }
