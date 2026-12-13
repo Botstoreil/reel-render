@@ -141,11 +141,11 @@ function frame(t) {
     head(330, 470, 0.85, draw(-LEAD, u, 0.5));
     spiral(330, 380, 70, t, draw(D, u, 0.5), RED);
     callout("DIZZY?", 700, 360, 80, RED, LINE, D, u, [420, 380], 420);
-    callout("NEVER FORGET", CX, 760, 110, RED, LINE, Math.min(N, 0.15), u);
-    x.save(); const f1 = flashScale(u, WA); x.translate(CX, 920); x.scale(f1, f1); x.translate(-CX, -920);
-    callout("WATER", CX, 920, 130, WATER, BLUE2, WA, u); x.restore();
-    x.save(); const f2 = flashScale(u, SA); x.translate(CX, 1090); x.scale(f2, f2); x.translate(-CX, -1090);
-    callout("+ SALT", CX, 1090, 130, LINE, BLUE2, SA, u); x.restore();
+    callout("NEVER FORGET", CX, 745, 110, RED, LINE, Math.min(N, 0.15), u);
+    x.save(); const f1 = flashScale(u, WA); x.translate(CX, 935); x.scale(f1, f1); x.translate(-CX, -935);
+    callout("WATER", CX, 935, 112, WATER, BLUE2, WA, u); x.restore();
+    x.save(); const f2 = flashScale(u, SA); x.translate(CX, 1110); x.scale(f2, f2); x.translate(-CX, -1110);
+    callout("+ SALT", CX, 1110, 112, LINE, BLUE2, SA, u); x.restore();
   }
   if (id === "s2") {
     const NO = at("s2", "no"), M = at("s2", "morning"), WI = at("s2", "waiting"), WN = at("s2", "window");
@@ -187,7 +187,8 @@ function frame(t) {
     shaker(CX - 60, 380, 0.85, draw(-LEAD, u, 0.4), tilt);
     const g0 = PI + 0.25; for (let i = 0; i < 9; i++) { const d = u - g0 - i * 0.07; if (d > 0 && d < 0.7) { x.fillStyle = LINE; x.fillRect(CX + 40 + (i % 3) * 14 - 14, 430 + d * 520, 9, 9); } }
     glass(CX + 40, 800, 0.7, draw(-LEAD + 0.1, u, 0.4), 0.7, GRN);
-    callout("A SMALL PINCH", 760, 580, 56, LINE, BLUE2, SM, u, null, 340);
+    callout("A SMALL", 780, 560, 66, LINE, BLUE2, SM, u, null, 300);
+    callout("PINCH", 780, 665, 66, YEL, BLUE2, PI, u, null, 300);
     note("HIGH BLOOD PRESSURE? ASK A DOCTOR FIRST.", CX, 265, SA, u, ORG, 30);
     callout("SALT IN WATER", CX, 1050, 96, GRN, BLUE2, SA, u);
     callout("CAN HELP", CX, 1175, 76, LINE, BLUE2, HP, u);
