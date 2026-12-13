@@ -54,7 +54,7 @@ function line(X1, Y1, X2, Y2, k, color, lw = 10) { if (k <= 0.01) return; x.save
 function xmark(X, Y, s, k, color = PINK) { line(X - s, Y - s, X + s, Y + s, sm(0, 0.5, k), color, 14); line(X + s, Y - s, X - s, Y + s, sm(0.5, 1, k), color, 14); }
 function check(X, Y, s, k, color = GRN) { if (k <= 0.01) return; x.save(); stroke(color, 14); x.beginPath(); x.moveTo(X - s, Y); const k1 = sm(0, 0.4, k), k2 = sm(0.4, 1, k); x.lineTo(X - s + s * 0.7 * k1, Y + s * 0.7 * k1); if (k2 > 0) x.lineTo(X - s * 0.3 + s * 1.3 * k2, Y + s * 0.7 - s * 1.4 * k2); x.stroke(); x.restore(); }
 function appear(T, u) { return back(T - 0.05, T + 0.25, u); }
-function withPop(X, Y, k, fn) { if (k <= 0.01) return; x.save(); x.translate(X, Y); x.scale(k, k); x.globalAlpha *= cl(k * 3); fn(); x.restore(); }
+function withPop(X, Y, k, fn) { if (k <= 0.01) return; x.save(); x.translate(X, Y); x.scale(k * 1.5, k * 1.5); x.globalAlpha *= cl(k * 3); fn(); x.restore(); }
 
 // food sketches (centered at 0,0)
 const pizza = () => { stroke(ORG); x.beginPath(); x.moveTo(-70, -60); x.lineTo(70, -60); x.lineTo(0, 80); x.closePath(); x.stroke(); stroke(PINK, 7); [[-25, -25], [20, -30], [0, 20]].forEach(([a, b]) => { x.beginPath(); x.arc(a, b, 12, 0, TAU); x.stroke(); }); };
@@ -78,7 +78,7 @@ function frame(t) {
   x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.clearRect(0, 0, 1080, 1920);
   board(t);
   if (id === "s8") return cta(u);
-  x.save(); const z = 1 + 0.02 * Math.max(0, u); x.translate(CX, 760); x.scale(z, z); x.translate(-CX, -760);
+  x.save(); const z = 1 + 0.045 * Math.max(0, u); x.translate(CX + Math.sin(t * 0.8) * 14, 760 + Math.cos(t * 0.6) * 10); x.scale(z, z); x.translate(-CX, -760);
 
   if (id === "s1") {
     const SX = at("s1", "sixteen"), N = at("s1", "not"), F = at("s1", "free");
@@ -96,9 +96,9 @@ function frame(t) {
     chalk("TIMER ENDS", 620, 400, 60, CH, TI - 0.2, u);
     check(840, 400, 30, sm(E - 0.1, E + 0.3, u), YEL);
     plate(CX, 800, 260, sm(-LEAD, 0.4, u));
-    withPop(400, 760, appear(P, u), pizza);
-    withPop(590, 760, appear(C, u), chips);
-    withPop(CX, 900, appear(SO, u), soda);
+    withPop(390, 710, appear(P, u), pizza);
+    withPop(615, 720, appear(C, u), chips);
+    withPop(CX, 935, appear(SO, u) * 0.8, soda);
     chalk("PIZZA + CHIPS + SODA", CX, 1140, 60, PINK, P, u, 0.9);
   }
   if (id === "s3") {
@@ -126,9 +126,9 @@ function frame(t) {
     chalk("+ REAL CARBS", 650, 460, 70, YEL, at("s5", "real"), u);
     plate(CX, 780, 260, 1);
     withPop(390, 720, 0.8, steak); withPop(600, 720, 0.8, broccoli);
-    withPop(380, 880, appear(BE, u), beans);
-    withPop(CX, 900, appear(R, u), rice);
-    withPop(630, 870, appear(FR, u), apple);
+    withPop(355, 900, appear(BE, u), beans);
+    withPop(CX, 925, appear(R, u), rice);
+    withPop(655, 890, appear(FR, u), apple);
     chalk("BEANS  RICE  FRUIT", CX, 1120, 58, CH, BE, u, FR - BE + 0.3);
   }
   if (id === "s6") {
