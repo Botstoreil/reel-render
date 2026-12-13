@@ -25,8 +25,8 @@ const FONT = (px, w = 900, it = false) => `${it ? "italic " : ""}${w} ${px}px In
 
 function rr(X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
 function circ(X, Y, r) { x.beginPath(); x.arc(X, Y, r, 0, TAU); }
-function fill(path, color) { path(); x.fillStyle = color; x.fill(); }
-function ink(path, lw = 10) { path(); x.strokeStyle = INKC; x.lineWidth = lw; x.lineJoin = "round"; x.stroke(); }
+function fill(path, color) { x.beginPath(); path(); x.fillStyle = color; x.fill(); }
+function ink(path, lw = 10) { x.beginPath(); path(); x.strokeStyle = INKC; x.lineWidth = lw; x.lineJoin = "round"; x.stroke(); }
 function text(txt, X, Y, px, color = INKC, w = 900, align = "center", it = false) {
   x.save(); x.font = FONT(px, w, it); x.textAlign = align; x.textBaseline = "middle"; x.fillStyle = color; x.fillText(txt, X, Y); x.restore();
 }
@@ -127,7 +127,7 @@ function phone(X, Y, w, h, u, notifA, tilt = 0) {
     fill(() => rr(-(w - 70) / 2, -70, w - 70, 160, 28), "rgba(255,255,255,0.93)");
     fill(() => circ(-(w - 70) / 2 + 52, -18, 28), PINK); text("E", -(w - 70) / 2 + 52, -16, 32, "#fff");
     text("Ex", -(w - 70) / 2 + 96, -20, 34, INKC, 900, "left"); text("now", (w - 70) / 2 - 24, -20, 28, "#777", 700, "right");
-    text("random but i miss you", -(w - 70) / 2 + 30, 42, 36, INKC, 700, "left");
+    text("random but i miss you", -(w - 70) / 2 + 26, 42, 29, INKC, 700, "left");
     x.restore();
   }
   ink(() => rr(0, 0, w, h, 50), 8);
@@ -169,7 +169,7 @@ function frame(t) {
       fill(() => x.rect(0, 0, w, h), "#2a1f52");
       x.fillStyle = "rgba(255,255,255,0.7)"; [[90, 90], [700, 160], [160, 620], [720, 560], [60, 380], [760, 380]].forEach(([a, b]) => { circ(a, b, 4); x.fill(); });
       moon(680, 110, 60);
-      phone(230, 120 + (1 - sm(-LEAD, 0.4, u)) * 80, 360, 620, u, sm(RA - 0.15, RA + 0.15, u), -4 + Math.sin(u * 50) * 2.5 * sm(TX - 0.1, TX, u) * (1 - sm(TX + 0.4, TX + 0.6, u)));
+      phone(190, 120 + (1 - sm(-LEAD, 0.4, u)) * 80, 420, 620, u, sm(RA - 0.15, RA + 0.15, u), -4 + Math.sin(u * 50) * 2.5 * sm(TX - 0.1, TX, u) * (1 - sm(TX + 0.4, TX + 0.6, u)));
     }, { tilt: 1 });
     burst("BZZT!", 230, 500, 95, sm(TX - 0.05, TX + 0.15, u), YELLOW, INKC, 60, -12);
     nbox("12:00 AM.", 720, 1110, sm(MI - 0.05, MI + 0.2, u), YELLOW);
