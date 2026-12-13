@@ -42,7 +42,7 @@ const hemi = new THREE.HemisphereLight(0xfff8ee, 0x8a7258, 0.6); scene.add(hemi)
 const sun = new THREE.DirectionalLight(0xfff0dc, 2.1);
 sun.position.set(-5, 8, 6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 40 });
-sun.shadow.bias = -0.0004; sun.shadow.radius = 5; scene.add(sun);
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; sun.shadow.radius = 5; scene.add(sun);
 sun.target.position.set(0, 0, -1.5); scene.add(sun.target);
 
 // ---------- materials + textures ----------
@@ -315,16 +315,19 @@ function breath(X, Y, u, a, color, period = 1.4) {
 
 // extra poses (side profile, face +x, feet at origin)
 const CHAIR = { head: [0.14, 1.3], sh: [0.1, 1.12], hip: [-0.22, 0.6], kn: [0.18, 0.5], ft: [0, 0.07], toe: [0.19, 0.04], el: [0.2, 1.45], hd: [0.3, 1.75] };
-const SLUMP = { ...STAND, head: [0.1, 1.52], sh: [0.04, 1.4], el: [0.05, 1.12], hd: [0.06, 0.86] };
+// gives up: stands, head a little down, arms loose and a hand-width off the body (no arm/torso overlap)
+const SLUMP = { ...STAND, head: [0.07, 1.56], sh: [0.02, 1.42], el: [0.1, 1.15], hd: [0.16, 0.9] };
 const TABLE = { head: [0.78, 0.66], sh: [0.55, 0.6], hip: [0.0, 0.56], kn: [0.0, 0.07], ft: [-0.38, 0.06], toe: [-0.52, 0.03], el: [0.55, 0.33], hd: [0.56, 0.06] };
 const PLANK = { head: [0.78, 0.66], sh: [0.55, 0.6], hip: [-0.12, 0.45], kn: [-0.5, 0.27], ft: [-0.88, 0.12], toe: [-0.82, 0.02], el: [0.55, 0.33], hd: [0.56, 0.06] };
 
 // cameras: the whole class (as ask-first s4) for the class lines; close on the student for s3/s4
 const CLASS = shot(0.15, 0.55, -2.0, 2.5, 0.05, 0.32, 0.07);
 SH.s1 = CLASS;
-SH.s2 = shot(0.05, 0.55, -2.1, 2.3, -0.06, 0.3, 0.1);
-SH.s3 = one(0.05, 0.8, 1.5, 0.12, 0.12, 0.1);
-SH.s4 = one(0.2, 0.45, 1.3, 0.14, 0.22, 0.1);
+// s2: wider and higher than CLASS so the near student's raised arms don't cover the class
+SH.s2 = shot(0.15, 0.5, -2.0, 2.8, 0.05, 0.45, 0.05);
+// s3/s4: pure side-on (student RY=0, camera from +z), wide enough to hold the whole body
+SH.s3 = one(0.0, 0.85, 1.9, 0.02, 0.1, 0.06);
+SH.s4 = one(0.15, 0.6, 1.7, 0.03, 0.14, 0.06);
 SH.s5 = shot(0.1, 0.5, -2.1, 2.4, 0.07, 0.34, 0.08);
 SH.s6 = shot(0.15, 0.55, -2.0, 2.45, -0.05, 0.32, 0.08);
 SH.s7 = CLASS; SH.s8 = CLASS;
@@ -340,7 +343,7 @@ function frame(t) {
   teacher.position.set(TE.x, 0, TE.z); teacher.rotation.y = Math.PI;
   const talk = (amp = 1) => teacher.setPose(pose(STAND, TALK, 0.55 + 0.45 * amp * Math.sin(u * 3.2)));
   const shake = (seed) => 0.016 * Math.sin(u * 38 + seed);
-  const RY = -0.55;
+  const RY = 0;
 
   if (id === "s1") {
     // the class standing, the teacher at the front talking
