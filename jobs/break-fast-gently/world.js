@@ -103,7 +103,7 @@ function frame(t) {
   x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.clearRect(0, 0, 1080, 1920);
   kraft();
   if (id === "s8") return cta(u, t);
-  x.save(); const z = 1 + 0.04 * Math.max(0, u); x.translate(CX + Math.sin(t * 0.8) * 12, 760 + Math.cos(t * 0.6) * 10); x.scale(z, z); x.translate(-CX, -760);
+  x.save(); const z = 1 + 0.025 * Math.max(0, u); x.translate(CX + Math.sin(t * 0.8) * 12, 760 + Math.cos(t * 0.6) * 10); x.scale(z, z); x.translate(-CX, -760);
 
   if (id === "s1") {
     const E = at("s1", "ended"), B = at("s1", "break"), H = at("s1", "huge");
@@ -125,38 +125,38 @@ function frame(t) {
     cut(CX + 10, 640, pop(P + 0.15, u), 6, t, burger, gs * 0.85, 0.12);
     const fu = u > E ? Math.abs(Math.sin((u - E) * 16)) : 0;
     cut(800, 900 - 140 * fu, pop(E, u), 7, t, fork, 1, 0.35);
-    label("EATEN FAST", CX, 1140, 90, RED, PAPER, E, u, t, 0.02);
+    label("EATEN FAST", CX, 1110, 90, RED, PAPER, E, u, t, 0.02);
     cut(820, 380, pop(TI, u), 8, t, clock(0), 0.42);
   }
   if (id === "s3") {
     const HE = at("s3", "heavy"), BL = at("s3", "bloated"), SL = at("s3", "sleepy");
     const inf = 1 + 0.22 * sm(BL - 0.1, BL + 0.5, u) + 0.03 * Math.sin(step(t) * 12);
-    cut(CX - 20, 620, pop(-LEAD, u), 1, t, stomach, inf);
+    cut(CX - 20, 580, pop(-LEAD, u), 1, t, stomach, inf);
     cut(760, 400, sm(SL - 0.1, SL + 0.1, u), 2, t, zz(u - SL));
-    label("HEAVY", 330, 950, 90, RED, PAPER, HE, u, t, -0.04, 500);
-    label("BLOATED", 600, 1050, 90, RED, PAPER, BL, u, t, 0.03, 600);
-    label("SLEEPY", 380, 1150, 90, RED, PAPER, SL, u, t, -0.02, 500);
+    label("HEAVY", 330, 890, 90, RED, PAPER, HE, u, t, -0.04, 500);
+    label("BLOATED", 600, 990, 90, RED, PAPER, BL, u, t, 0.03, 600);
+    label("SLEEPY", 380, 1090, 90, RED, PAPER, SL, u, t, -0.02, 500);
   }
   if (id === "s4") {
     const M = at("s4", "moderate"), PR = at("s4", "protein"), V = at("s4", "vegetables"), F = at("s4", "first");
     label("MODERATE MEAL", CX, 360, 90, GRN, PAPER, M, u, t, -0.02);
-    cut(CX, 720, pop(-LEAD, u), 1, t, plate(230));
-    cut(CX - 70, 700, pop(PR, u), 2, t, chicken, 1, 0.1);
-    cut(CX + 90, 660, pop(V, u), 3, t, leaves);
-    cut(CX + 60, 800, pop(V + 0.15, u), 4, t, tomato);
-    cut(CX - 80, 815, pop(PR + 0.2, u), 5, t, egg);
-    label("PROTEIN + VEG", CX, 1050, 96, GRN, PAPER, PR, u, t, 0.02);
-    label("FIRST", CX, 1160, 70, VIO, PAPER, F, u, t, -0.03);
+    cut(CX, 690, pop(-LEAD, u), 1, t, plate(230));
+    cut(CX - 70, 670, pop(PR, u), 2, t, chicken, 1, 0.1);
+    cut(CX + 90, 630, pop(V, u), 3, t, leaves);
+    cut(CX + 60, 770, pop(V + 0.15, u), 4, t, tomato);
+    cut(CX - 80, 785, pop(PR + 0.2, u), 5, t, egg);
+    label("PROTEIN + VEG", CX, 990, 96, GRN, PAPER, PR, u, t, 0.02);
+    label("FIRST", CX, 1095, 70, VIO, PAPER, F, u, t, -0.03);
   }
   if (id === "s5") {
     const SL = at("s5", "slowly"), TI = at("s5", "time"), C = at("s5", "catch");
     label("EAT SLOWLY", CX, 360, 110, VIO, PAPER, SL, u, t, -0.02);
-    cut(CX, 640, pop(-LEAD, u), 1, t, clock(0.6 + 0.9 * sm(-LEAD, 2.6, u)), 0.95);
-    cut(CX - 20, 960, 1, 2, t, plate(120));
-    cut(CX - 40, 950, 1, 3, t, leaves, 0.6);
+    cut(CX, 620, pop(-LEAD, u), 1, t, clock(0.6 + 0.9 * sm(-LEAD, 2.6, u)), 0.95);
+    cut(CX - 20, 920, 1, 2, t, plate(120));
+    cut(CX - 40, 910, 1, 3, t, leaves, 0.6);
     const lift = Math.sin(cl(u / 2.4) * Math.PI);
-    cut(CX + 150, 980 - 70 * lift, pop(-LEAD, u), 4, t, fork, 0.8, 0.5);
-    label("GIVE IT TIME", CX, 1150, 84, GRN, PAPER, TI, u, t, 0.02);
+    cut(CX + 150, 940 - 70 * lift, pop(-LEAD, u), 4, t, fork, 0.8, 0.5);
+    label("GIVE IT TIME", CX, 1100, 84, GRN, PAPER, TI, u, t, 0.02);
     void C;
   }
   if (id === "s6") {
@@ -164,8 +164,8 @@ function frame(t) {
     label("MULTI-DAY FAST?", CX, 360, 92, VIO, PAPER, -LEAD, u, t, -0.02);
     cut(300, 660, pop(0, u), 1, t, calendar(sm(MD - 0.3, MD + 0.7, u)), 0.85, -0.05);
     cut(700, 700, pop(A, u), 2, t, clipboard(sm(D - 0.1, D + 0.4, u)), 0.8, 0.06);
-    label("ASK A DOCTOR", CX, 1020, 100, GRN, PAPER, D - 0.1, u, t, 0.02);
-    small("ESPECIALLY AFTER LONG FASTS", CX, 1140, D + 0.3, u, t);
+    label("ASK A DOCTOR", CX, 975, 100, GRN, PAPER, D - 0.1, u, t, 0.02);
+    label("ESPECIALLY AFTER LONG FASTS", CX, 1080, 44, PAPER, INK, D + 0.3, u, t);
   }
   if (id === "s7") {
     const E = at("s7", "eat");
