@@ -137,7 +137,8 @@ function frame(t) {
   }
   if (id === "s2") {
     const KE = at("s2", "keep"), RI = at("s2", "rising"), DA = at("s2", "day"), PE = at("s2", "peaks"), PA = at("s2", "passes");
-    row([["NOT", KE, INK], ["RISING", RI, RED], ["ALL", at("s2", "all"), INK], ["DAY", DA, INK]], 400, u, 120);
+    row([["IT", 0, DIM], ["DOESN'T", at("s2", "doesn't"), DIM], ["KEEP", KE, DIM]], 360, u, 90, 640);
+    row([["RISING", RI, RED], ["ALL", at("s2", "all"), INK], ["DAY", DA, INK]], 490, u, 120);
     // the wrong idea: a straight ramp, crossed out
     const rk = sm(RI - 0.1, DA + 0.1, u), ra = 1 - sm(PE - 0.3, PE, u);
     if (ra > 0.01) {
@@ -182,16 +183,16 @@ function frame(t) {
     items.forEach(([w, T, c], i) => {
       const Y = 760 + i * 150, k = sm(T - 0.1, T + 0.15, u);
       if (k > 0.01) { x.save(); x.globalAlpha = k; x.fillStyle = GREEN; x.beginPath(); x.arc(180 - (1 - k) * 60, Y, 20, 0, TAU); x.fill(); x.restore(); }
-      slam(w, 240, Y, 96, c, T, u, "left");
+      slam(w, 230, Y, 80, c, T, u, "left");
     });
   }
   if (id === "s5") {
     const WA = at("s5", "walk"), BU = at("s5", "busy");
     row([["TAKE", at("s5", "take"), DIM], ["A", at("s5", "a"), DIM]], 380, u, 90, 400);
     // SHORT WALK strides across: the row steps forward in beats
-    const step = Math.floor(cl(u - WA, 0, 0.9) / 0.15) * 14;
-    x.save(); x.translate(-60 + step, 0);
-    row([["SHORT", at("s5", "short"), INK], ["WALK", WA, GREEN]], 560, u, 170);
+    const step = Math.floor(cl(u - WA, 0, 0.9) / 0.15) * 13;
+    x.save(); x.translate(-40 + step, 0);
+    row([["SHORT", at("s5", "short"), INK], ["WALK", WA, GREEN]], 560, u, 170, 760);
     x.restore();
     // footprints walking under it
     for (let i = 0; i < 6; i++) {
@@ -214,7 +215,8 @@ function frame(t) {
   }
   if (id === "s7") {
     const WV = at("s7", "wave"), WL = at("s7", "wall"), PS = at("s7", "pass");
-    row([["A", WV - 0.08, ORANGE], ["WAVE,", WV, ORANGE]], 470, u, 200, 760);
+    row([["HUNGER", 0, INK], ["IS", at("s7", "is"), INK]], 320, u, 100, 600);
+    row([["A", WV - 0.08, ORANGE], ["WAVE,", WV, ORANGE]], 490, u, 200, 760);
     row([["NOT", at("s7", "not"), ORANGE], ["A", WL - 0.08, ORANGE], ["WALL.", WL, ORANGE]], 700, u, 180);
     const wa = sm(WV - 0.1, WV + 0.3, u);
     if (wa > 0.01) { x.save(); x.globalAlpha = wa; waveGraph(160, 990, 680, 140, sm(WV, PS + 0.3, u), ORANGE, u); x.restore(); }
