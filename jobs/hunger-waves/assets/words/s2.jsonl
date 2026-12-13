@@ -1,0 +1,2 @@
+{"type":"words","model":"small.en","words":[{"text":"It","start":0,"end":0.123},{"text":"doesn't","start":0.123,"end":0.554},{"text":"keep","start":0.554,"end":0.8},{"text":"rising","start":0.8,"end":1.169},{"text":"all","start":1.169,"end":1.354},{"text":"day.","start":1.354,"end":1.6}],"through":1.6}
+{"type":"words","model":"small.en","words":[{"text":"It","start":1.6,"end":1.733},{"text":"peaks,","start":1.733,"end":2.133},{"text":"then","start":2.133,"end":2.4},{"text":"it","start":2.4,"end":2.533},{"text":"passes.","start":2.533,"end":3}],"through":3}
