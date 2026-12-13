@@ -1,0 +1,4 @@
+{"type":"words","model":"small.en","words":[{"text":"Try","start":0,"end":0.375},{"text":"this.","start":0.375,"end":1}],"through":1}
+{"type":"words","model":"small.en","words":[{"text":"Busy","start":1,"end":1.211},{"text":"looks","start":1.211,"end":1.474},{"text":"good","start":1.474,"end":1.684},{"text":"on","start":1.684,"end":1.789},{"text":"you.","start":1.789,"end":2}],"through":2}
+{"type":"words","model":"small.en","words":[{"text":"Took","start":2,"end":2.144},{"text":"you","start":2.144,"end":2.251},{"text":"a","start":2.251,"end":2.287},{"text":"week","start":2.287,"end":2.431},{"text":"to","start":2.431,"end":2.503},{"text":"notice","start":2.503,"end":2.718},{"text":"I","start":2.718,"end":2.754},{"text":"was","start":2.754,"end":2.862},{"text":"missing,","start":2.862,"end":3.149},{"text":"though.","start":3.149,"end":3.4}],"through":3.4}
+{"type":"words","model":"small.en","words":[],"through":3.437125}
