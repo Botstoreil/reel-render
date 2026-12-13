@@ -229,36 +229,36 @@ function frame(t) {
   }
   if (id === "s3") {
     const F = at("s3", "few"), TI = at("s3", "tiny");
-    gum(CX - 200, 830, 1.0, sm(-0.2, 0.2, u), -0.12 + Math.sin(u * 2) * 0.03);
-    text("SUGAR-FREE GUM", CX + 130, 760, 44, NAVY, 900, "left");
-    meter(CX + 10, 880, 360, 0.06 * sm(F - 0.3, F + 0.2, u), AMBER, sm(0.2, 0.5, u));
-    chip("1 PIECE = TINY", CX, 1080, GREEN, sm(TI - 0.15, TI + 0.15, u), 48);
+    gum(CX - 150, 760, 1.35, sm(-0.2, 0.2, u), -0.12 + Math.sin(u * 2) * 0.03);
+    text("SUGAR-FREE GUM", CX, 925, 60, NAVY, 900);
+    meter(CX - 300, 1040, 600, 0.06 * sm(F - 0.3, F + 0.2, u), AMBER, sm(0.2, 0.5, u));
+    chip("1 PIECE = TINY", CX, 1135, GREEN, sm(TI - 0.15, TI + 0.15, u), 48);
     void TI;
   }
   if (id === "s4") {
     const MX = at("s4", "mixed"), ST = at("s4", "settled");
-    packet(CX - 220, 800, 0.95, sm(-0.2, 0.2, u));
-    text("0-CALORIE", CX + 30, 740, 46, NAVY, 900, "left"); text("SWEETENERS", CX + 30, 800, 46, NAVY, 900, "left");
+    packet(CX - 230, 770, 1.25, sm(-0.2, 0.2, u));
+    text("0-CALORIE", CX + 10, 730, 56, NAVY, 900, "left"); text("SWEETENERS", CX + 10, 800, 56, NAVY, 900, "left");
     const tilt = 0.18 * Math.sin((u - MX) * 4.5) * sm(MX - 0.3, MX, u);
-    scales(CX + 190, 1010, 0.62, tilt, sm(at("s4", "research") - 0.3, at("s4", "research"), u));
-    chip("RESEARCH: MIXED", CX - 130, 1100, AMBER, sm(MX - 0.15, MX + 0.15, u), 40);
-    badge("~", CX - 310, 980, 42, sm(ST - 0.15, ST + 0.15, u), AMBER);
+    scales(CX + 210, 1060, 0.8, tilt, sm(at("s4", "research") - 0.3, at("s4", "research"), u));
+    chip("RESEARCH: MIXED", CX - 150, 1120, AMBER, sm(MX - 0.15, MX + 0.15, u), 40);
+    badge("~", CX - 150, 990, 50, sm(ST - 0.15, ST + 0.15, u), AMBER);
   }
   if (id === "s5") {
     const C = at("s5", "calories"), FI = at("s5", "fine");
-    glass(CX - 230, 870, 0.95, sm(-0.2, 0.2, u), 0.72, "#fff3b0", true, u);
-    text("LEMON IN WATER", CX - 40, 760, 46, NAVY, 900, "left");
-    meter(CX - 40, 880, 380, 0.07 * sm(at("s5", "few") - 0.3, C + 0.2, u), AMBER, sm(0.2, 0.5, u));
-    chip("FINE FOR MOST", CX + 150, 1080, GREEN, sm(FI - 0.15, FI + 0.15, u), 46);
-    badge("v", CX - 60, 1080, 44, sm(FI - 0.05, FI + 0.25, u), GREEN);
+    glass(CX - 250, 850, 1.2, sm(-0.2, 0.2, u), 0.72, "#fff3b0", true, u);
+    text("LEMON", CX - 50, 740, 60, NAVY, 900, "left"); text("IN WATER", CX - 50, 810, 60, NAVY, 900, "left");
+    meter(CX - 50, 940, 400, 0.07 * sm(at("s5", "few") - 0.3, C + 0.2, u), AMBER, sm(0.2, 0.5, u));
+    chip("FINE FOR MOST", CX + 150, 1110, GREEN, sm(FI - 0.15, FI + 0.15, u), 46);
+    badge("v", CX - 170, 1110, 48, sm(FI - 0.05, FI + 0.25, u), GREEN);
   }
   if (id === "s6") {
     const SP = at("s6", "splash"), LA = at("s6", "latte"), NO = at("s6", "not");
-    jug(CX - 210, 820, 0.85, sm(-0.2, 0.2, u), sm(SP - 0.1, SP + 0.4, u));
-    latte(CX + 200, 820, 0.85, sm(LA - 0.35, LA, u));
-    text("SPLASH", CX - 210, 975, 40, MUTED, 800); text("LATTE", CX + 200, 1000, 40, MUTED, 800);
-    meter(CX - 340, 1100, 260, 0.08 * sm(SP, SP + 0.5, u), AMBER, sm(0.1, 0.4, u));
-    meter(CX + 75, 1100, 260, 0.95 * sm(LA, LA + 0.6, u), RED, sm(LA - 0.3, LA, u));
+    jug(CX - 210, 790, 1.1, sm(-0.2, 0.2, u), sm(SP - 0.1, SP + 0.4, u));
+    latte(CX + 200, 790, 1.05, sm(LA - 0.35, LA, u));
+    text("SPLASH", CX - 210, 990, 46, NAVY, 900); text("LATTE", CX + 200, 1000, 46, NAVY, 900);
+    meter(CX - 340, 1120, 260, 0.08 * sm(SP, SP + 0.5, u), AMBER, sm(0.1, 0.4, u));
+    meter(CX + 75, 1120, 260, 0.95 * sm(LA, LA + 0.6, u), RED, sm(LA - 0.3, LA, u));
     badge("x", CX + 330, 640, 44, sm(NO - 0.05, NO + 0.25, u), RED);
     badge("v", CX - 90, 640, 44, sm(at("s6", "small") - 0.05, at("s6", "small") + 0.25, u), GREEN);
   }
