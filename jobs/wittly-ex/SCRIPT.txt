@@ -1,0 +1,8 @@
+s1|Your ex texts you at midnight. "Random, but I miss you."
+s2|Don't send a midnight essay.
+s3|Twenty texts later, you're back at the start.
+s4|Close the door, kindly. "I appreciate it. I am in a good place now, and want to keep it that way."
+s5|Or: "Thanks for saying that. Wishing you the best, truly."
+s6|Wittly writes three, in the vibe you pick.
+s7|Be kind. Keep the door closed.
+s8|Follow wittlychat. App coming soon.
