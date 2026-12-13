@@ -167,11 +167,11 @@ function frame(t) {
     const TR = at("s4", "try"); const ws = W.s4.words;
     const times = REPLY.map((_, i) => (ws[i + 1] ? ws[i + 1].start : 99));
     sticky(["TRY THIS:"], 300, 300, 400, 130, Math.min(TR, 0.05), u, -3, MINT, 76);
-    note(CX, 680, 820, 520, pop(-LEAD + 0.05, u), 1, BG, (w, h) => {
+    note(CX, 700, 820, 580, pop(-LEAD + 0.05, u), 1, BG, (w, h) => {
       txt("CONFIDENT · REPLY 1", 60, 70, 36, VIOLET, FONT, 700, "left");
-      typed(REPLY, times, u, 60, 125, w - 120, 70, "#fff");
+      typed(REPLY, times, u, 60, 125, w - 110, 68, "#fff");
     }, "#7c5cff");
-    stamp("ok", 820, 900, 90, times[REPLY.length - 1] + 0.15, u);
+    stamp("ok", 790, 1070, 80, times[REPLY.length - 1] + 0.15, u);
   }
   if (id === "s5") {
     const CA = at("s5", "calm"), CL = at("s5", "clear"), HE = at("s5", "still");
