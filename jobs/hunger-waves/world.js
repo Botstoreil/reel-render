@@ -62,7 +62,7 @@ function slam(txt, X, Y, px, color, T, u, align = "left") {
   x.restore();
 }
 // a row of [word, T, color] parts, centered, auto-fit to maxW; returns row height
-function row(parts, cy, u, maxPx = 150, maxW = 880, marker = null) {
+function row(parts, cy, u, maxPx = 150, maxW = 800, marker = null) {
   x.save(); x.font = FONT(100);
   const sp = x.measureText(" ").width;
   const w100 = parts.reduce((s, [p]) => s + x.measureText(p).width, 0) + sp * (parts.length - 1);
