@@ -1,0 +1,8 @@
+s1|Twelve hours, sixteen, twenty. Which fast actually fits you?
+s2|Don't jump straight to the hardest window. That's an easy way to quit.
+s3|Twelve twelve. Twelve hours fasting, and most of them you're asleep. A good start.
+s4|Fourteen ten. A small step up. Just skip the late night snack.
+s5|Sixteen eight. A popular middle ground. Two meals inside eight hours.
+s6|Eighteen six, or twenty four. Advanced. Not for your first week.
+s7|Start where it's easy. Move up when it stays easy.
+s8|DoFast, link in bio. General info, not medical advice.
