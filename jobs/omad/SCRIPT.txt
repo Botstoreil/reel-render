@@ -1,0 +1,8 @@
+s1|One meal a day. Who is it actually for?
+s2|Not for beginners. Going from three meals to one is a hard jump.
+s3|Skip it if you're pregnant, take diabetes medication, or you're under eighteen.
+s4|It can suit people who already fast and like a simple day.
+s5|The hard part is fitting enough protein and nutrients into one plate.
+s6|So that meal needs protein, vegetables and real food, not snacks.
+s7|Try sixteen eight first. One meal a day is not a starting point.
+s8|DoFast, link in bio. General info, not medical advice.
