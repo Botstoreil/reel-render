@@ -55,8 +55,8 @@ function slam(txt, Y, T, u, opts = {}) {
   const s = 1 + 0.9 * (1 - back(0, 1, k));
   const sh = Math.max(0, 1 - (u - T) / 0.25) * (u > T ? 1 : 0);
   x.translate(X + Math.sin(u * 70) * 8 * sh, Y + Math.cos(u * 60) * 6 * sh);
-  x.rotate(tilt * Math.PI / 180); x.scale(s, s); x.globalAlpha = cl(k * 2.5);
-  if (bg) { fill(() => rr(-w / 2 - 34, -size * 0.62, w + 68, size * 1.24, 26), bg); const f = flash(u, T); if (f > 0.02) { x.globalAlpha = f * 0.45; fill(() => rr(-w / 2 - 34, -size * 0.62, w + 68, size * 1.24, 26), "#fff"); x.globalAlpha = 1; } }
+  x.rotate(tilt * Math.PI / 180); x.scale(s, s); const A0 = x.globalAlpha; x.globalAlpha = A0 * cl(k * 2.5);
+  if (bg) { fill(() => rr(-w / 2 - 34, -size * 0.62, w + 68, size * 1.24, 26), bg); const f = flash(u, T); if (f > 0.02) { x.globalAlpha = A0 * f * 0.45; fill(() => rr(-w / 2 - 34, -size * 0.62, w + 68, size * 1.24, 26), "#fff"); x.globalAlpha = A0 * cl(k * 2.5); } }
   x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = fg; x.fillText(txt, 0, size * 0.04);
   x.restore();
 }
@@ -127,9 +127,9 @@ function frame(t) {
     slam("YOU:", 500, at("s1", "you"), u, { px: 70, fg: DIM });
     slam("TRIED HER", 600, at("s1", "tried"), u, { px: 120, tilt: -2 });
     slam("RAMEN PICK", 730, at("s1", "ramen"), u, { px: 120, fg: CYAN, tilt: 1 });
-    slam("SHE:", 870, at("s1", "she", 2), u, { px: 70, fg: DIM });
-    slam("“haha”", 1000, HA, u, { px: 190, bg: RED, tilt: -3 });
-    slam("THAT'S IT.", 1160, TH, u, { px: 100, fg: RED, tilt: 2 });
+    slam("SHE:", 850, at("s1", "she", 2), u, { px: 70, fg: DIM });
+    slam("“haha”", 990, HA, u, { px: 170, bg: RED, tilt: -3 });
+    slam("THAT'S IT.", 1190, TH, u, { px: 100, fg: RED, tilt: 2 });
   }
   if (id === "s2") {
     const D = at("s2", "don't"), SE = at("s2", "send"), HA = at("s2", "haha"), B = at("s2", "back");
@@ -144,16 +144,16 @@ function frame(t) {
     slam("“haha”", 420, -0.2, u, { px: 110, bg: CYAN, fg: BG, tilt: -4, X: 360 });
     slam("“haha”", 560, TW + 0.05, u, { px: 110, bg: RED, tilt: 3, X: 640 });
     pulseLine(800, u, DE, RED);
-    slam("CHAT:", 1000, C, u, { px: 110, fg: DIM });
-    slam("DEAD.", 1140, DE, u, { px: 190, bg: RED, tilt: -5 });
+    slam("CHAT:", 960, C, u, { px: 110, fg: DIM });
+    slam("DEAD.", 1130, DE, u, { px: 160, bg: RED, tilt: -5 });
   }
   if (id === "s4") {
     const P = at("s4", "play"), WH = at("s4", "whole"), HA = at("s4", "haha"), FR = at("s4", "frame");
     slam("PLAY WITH IT", 340, P, u, { px: 110, bg: VIOLET, fg: BG, tilt: -2 });
     label("FUNNY · REPLY 1", 520, sm(WH - 0.3, WH, u));
-    slam("A WHOLE", 660, WH, u, { px: 130 });
-    slam("“haha”.", 830, HA, u, { px: 190, fg: YELLOW });
-    frameAround(CX, 830, 720, 270, sm(FR - 0.05, FR + 0.25, u));
+    slam("A WHOLE", 630, WH, u, { px: 120 });
+    slam("“haha”.", 840, HA, u, { px: 170, fg: YELLOW });
+    frameAround(CX, 840, 680, 240, sm(FR - 0.05, FR + 0.25, u));
     slam("I WILL FRAME IT.", 1060, FR, u, { px: 100, tilt: 1 });
   }
   if (id === "s5") {
@@ -194,6 +194,7 @@ function frame(t) {
 function cta(u) {
   const [c1 = "FOLLOW", c2 = "@WITTLYCHAT"] = BRAND.cta || [];
   const k0 = back(0, 0.35, u);
+  const br = 1 + 0.02 * Math.sin(u * 3); x.translate(CX, 800); x.scale(br, br); x.translate(-CX, -800);
   x.save(); x.translate(CX, 520); x.scale(k0, k0); text("wittly", 0, 0, 130, LIME, 900); x.restore();
   const k1 = sm(0.1, 0.35, u), k2 = sm(0.25, 0.5, u);
   x.save(); x.globalAlpha = k1; text(c1, CX, 740 + (1 - k1) * 30, 120, INK, 900); x.restore();
