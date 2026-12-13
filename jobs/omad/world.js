@@ -198,7 +198,7 @@ function frame(t) {
       x.save(); x.translate(CX, Y); x.scale(k, k); x.translate(-CX, -Y);
       rr(110, Y - 80, 780, 160, 40); x.fillStyle = "#fff"; x.fill();
       x.strokeStyle = RED; x.lineWidth = 8; rr(110, Y - 80, 780, 160, 40); x.stroke();
-      icon(215, Y); text(label, 300, Y + 4, 64, INK, 900, "left");
+      icon(215, Y); text(label, 300, Y + 4, 54, INK, 900, "left");
       x.restore();
       xmark(830, Y, 30, sm(T + 0.1, T + 0.4, u));
     });
