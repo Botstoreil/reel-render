@@ -73,7 +73,7 @@ function burst(txt, X, Y, r, a, color = YELLOW, fg = INKC, px = 60, tilt = -8) {
   x.save(); pop(X, Y, a, tilt);
   const star = (R) => { x.beginPath(); for (let i = 0; i < 28; i++) { const ang = i / 28 * TAU, rad = i % 2 ? R * 0.72 : R; x.lineTo(Math.cos(ang) * rad * 1.35, Math.sin(ang) * rad); } x.closePath(); };
   fill(() => { x.save(); x.translate(8, 8); star(r); x.restore(); }, "#000"); fill(() => star(r), color); ink(() => star(r), 7);
-  x.font = FONT(px, 900, true); const tw = x.measureText(txt).width; const s = Math.min(1, (r * 2.3) / tw); x.scale(s, s);
+  x.font = FONT(px, 900, true); const tw = x.measureText(txt).width; const s = Math.min(1, (r * 1.75) / tw); x.scale(s, s);
   x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = fg; x.fillText(txt, 0, 4); x.restore();
 }
 // speech bubble whose words appear as they are spoken. words: [{text,start}]
@@ -165,7 +165,7 @@ function frame(t) {
   if (id === "s1") {
     const TX = at("s1", "texts"), MI = at("s1", "midnight"), RA = at("s1", "random"), MS = at("s1", "miss");
     pill("YOUR EX: “I MISS YOU”", 300, RED, sm(-LEAD, 0.2, u));
-    panel(90, 390, 820, 780, sm(-LEAD, 0.15, u), (w, h) => {
+    panel(90, 390, 820, 780, sm(-LEAD, -LEAD + 0.12, u), (w, h) => {
       fill(() => x.rect(0, 0, w, h), "#2a1f52");
       x.fillStyle = "rgba(255,255,255,0.7)"; [[90, 90], [700, 160], [160, 620], [720, 560], [60, 380], [760, 380]].forEach(([a, b]) => { circ(a, b, 4); x.fill(); });
       moon(680, 110, 60);
@@ -178,7 +178,7 @@ function frame(t) {
   if (id === "s2") {
     const D = at("s2", "don't"), M = at("s2", "midnight"), E = at("s2", "essay");
     nbox("DON'T SEND:", CX, 320, sm(D - 0.1, D + 0.1, u), RED, "#fff", 60);
-    panel(90, 400, 820, 760, sm(-LEAD, 0.15, u), (w, h) => {
+    panel(90, 400, 820, 760, sm(-LEAD, -LEAD + 0.12, u), (w, h) => {
       const grow = sm(M - 0.1, E + 0.5, u), bh = 140 + 900 * grow;
       x.save(); x.translate(60, h - 40 - bh);
       fill(() => rr(9, 9, w - 120, bh, 40), "#000"); fill(() => rr(0, 0, w - 120, bh, 40), CYAN); ink(() => rr(0, 0, w - 120, bh, 40), 8);
@@ -192,7 +192,7 @@ function frame(t) {
   if (id === "s3") {
     const TW = at("s3", "twenty"), BA = at("s3", "back"), ST = at("s3", "start");
     nbox("20 TEXTS LATER...", CX, 320, sm(TW - 0.15, TW + 0.1, u), YELLOW);
-    panel(90, 400, 820, 760, sm(-LEAD, 0.15, u), (w, h) => {
+    panel(90, 400, 820, 760, sm(-LEAD, -LEAD + 0.12, u), (w, h) => {
       const n = Math.floor(cl((u + 0.2) / 0.9) * 20), scroll = Math.max(0, n - 7) * 92;
       for (let i = 0; i < n; i++) {
         const left = i % 2 === 0, bw = 300 + 180 * Math.abs(Math.sin(i * 1.7)), yy = 40 + i * 92 - scroll;
@@ -216,21 +216,21 @@ function frame(t) {
   }
   if (id === "s4") {
     const C = at("s4", "close"), DO = at("s4", "door"), KI = at("s4", "kindly"), AP = at("s4", "appreciate");
-    nbox("CLOSE THE DOOR, KINDLY.", CX, 300, sm(C - 0.1, C + 0.1, u), MINT);
     const shut = sm(DO - 0.1, KI + 0.35, u), up = sm(AP - 0.35, AP - 0.05, u);
     x.save(); x.translate(0, -60 * up);
-    panel(250, 390, 500, 420 - 60 * up, sm(-LEAD, 0.15, u), (w, h) => {
+    panel(250, 390, 500, 420 - 60 * up, sm(-LEAD, -LEAD + 0.12, u), (w, h) => {
       fill(() => x.rect(0, h - 70, w, 70), "#d9c7a6"); ink(() => { x.beginPath(); x.moveTo(0, h - 70); x.lineTo(w, h - 70); }, 6);
       door(170, h - 70 - 280, 160, 280, 1 - shut, YELLOW);
     });
     x.restore();
+    nbox("CLOSE THE DOOR, KINDLY.", CX, 300, sm(C - 0.1, C + 0.1, u), MINT);
     burst("CLICK.", 770, 520, 80, sm(KI + 0.2, KI + 0.4, u) * (1 - sm(AP - 0.1, AP + 0.1, u)), MINT, INKC, 50, 10);
     bubble(quote("s4", 4), 110, 760, 780, u, { a: sm(AP - 0.3, AP - 0.05, u), color: MINT, label: "POLITE · REPLY 2", px: 54 });
   }
   if (id === "s5") {
     const O = at("s5", "or"), TH = at("s5", "thanks"), TR = at("s5", "truly");
     nbox("OR:", 250, 330, sm(O - 0.15, O + 0.05, u), YELLOW, INKC, 64);
-    panel(330, 380, 420, 330, sm(-LEAD, 0.15, u), (w, h) => {
+    panel(330, 380, 420, 330, sm(-LEAD, -LEAD + 0.12, u), (w, h) => {
       fill(() => x.rect(0, h - 60, w, 60), "#d9c7a6");
       door(140, h - 60 - 230, 140, 230, 0);
       x.save(); x.globalAlpha *= 0.9; fill(() => circ(290, 80, 22), MINT); x.restore();
