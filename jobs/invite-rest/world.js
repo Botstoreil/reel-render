@@ -390,7 +390,7 @@ function frame(t) {
   if (id === "s2") {
     words(["\"JUST REST\""], RED, 380, 0.0, 1, 160, flash(u, U("rest")) * 0.7);
     const [hx, hy] = scr(teacher.world("head"));
-    tag("CAN'T KEEP UP?", hx - 80, hy - 110, VIOLET, sm(U("can't") - 0.1, U("keep") + 0.1, u), 40);
+    tag("CAN'T KEEP UP?", CX, 500, VIOLET, sm(U("can't") - 0.1, U("keep") + 0.1, u), 40);
     const [sx2, sy2] = scr(student.world("hip"));
     ring(sx2, sy2, 70, sm(U("rest") - 0.1, U("rest") + 0.15, u), RED);
     tag("LEFT BEHIND", CX, 1180, RED, sm(U("rest") - 0.05, U("rest") + 0.2, u), 46);
@@ -412,7 +412,7 @@ function frame(t) {
   if (id === "s5") {
     words(["CUE IT IN", "A HARD FLOW"], GREEN, 400, 0.0, 1, 150, flash(u, U("hard")) * 0.7);
     const [hx, hy] = scr(teacher.world("head"));
-    tag("CHILD'S POSE ANY TIME", hx - 140, hy - 110, VIOLET, sm(U("cue") - 0.1, U("flow"), u), 34);
+    tag("CHILD'S POSE ANY TIME", CX, 600, VIOLET, sm(U("cue") - 0.1, U("flow"), u), 34);
     const [sx2, sy2] = scr(student.world("hip"));
     stamp("v", sx2, sy2 - 60, back(U("normal") - 0.1, U("normal") + 0.2, u) * 0.4, u > U("normal") - 0.1 ? 1 : 0, GREEN);
     tag("LOOKS NORMAL", CX, 1180, GREEN, sm(U("looks") - 0.1, U("normal") + 0.1, u), 46);
