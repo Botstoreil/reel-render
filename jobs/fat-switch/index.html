@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/"
+      } }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #080622; }
+      #world { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="29.661" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="29.661" data-track-index="1" style="position:absolute;inset:0"><canvas id="world" width="1080" height="1920" data-layout-allow-overflow></canvas></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="29.661" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 10"></div>
+      <audio id="vo-s1" class="clip" src="assets/vo/s1.wav" data-start="0.050" data-duration="3.0933333333333333" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s2" class="clip" src="assets/vo/s2.wav" data-start="3.313" data-duration="4.010666666666666" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s3" class="clip" src="assets/vo/s3.wav" data-start="7.494" data-duration="3.584" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s4" class="clip" src="assets/vo/s4.wav" data-start="11.248" data-duration="3.008" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s5" class="clip" src="assets/vo/s5.wav" data-start="14.426" data-duration="4.864" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s6" class="clip" src="assets/vo/s6.wav" data-start="19.460" data-duration="3.4133333333333336" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s7" class="clip" src="assets/vo/s7.wav" data-start="23.043" data-duration="1.7066666666666668" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s8" class="clip" src="assets/vo/s8.wav" data-start="24.920" data-duration="3.541333333333333" data-track-index="3" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__EV = {"S":{"s1":[0,3.263],"s2":[3.263,4.181],"s3":[7.444,3.754],"s4":[11.198,3.178],"s5":[14.376,5.034],"s6":[19.41,3.583],"s7":[22.993,1.877],"s8":[24.87,4.791]},"W":{"s1":{"dur":3.0933333333333333,"words":[{"text":"There's","start":0,"end":0.367},{"text":"a","start":0.367,"end":0.419},{"text":"point","start":0.419,"end":0.681},{"text":"in","start":0.681,"end":0.786},{"text":"a","start":0.786,"end":0.839},{"text":"fast","start":0.839,"end":1.049},{"text":"when","start":1.049,"end":1.258},{"text":"your","start":1.258,"end":1.468},{"text":"body","start":1.468,"end":1.677},{"text":"leans","start":1.677,"end":1.94},{"text":"on","start":1.94,"end":2.044},{"text":"fat.","start":2.044,"end":2.254},{"text":"But","start":2.254,"end":2.531},{"text":"when?","start":2.531,"end":2.993}]},"s2":{"dur":4.010666666666666,"words":[{"text":"You've","start":0,"end":0.383},{"text":"seen","start":0.383,"end":0.64},{"text":"it","start":0.64,"end":0.767},{"text":"online:","start":0.767,"end":1.215},{"text":"at","start":1.215,"end":1.356},{"text":"exactly","start":1.356,"end":1.854},{"text":"sixteen","start":1.854,"end":1.995},{"text":"hours,","start":1.995,"end":2.421},{"text":"fat","start":2.421,"end":2.634},{"text":"burning","start":2.634,"end":3.13},{"text":"switches","start":3.13,"end":3.698},{"text":"on.","start":3.698,"end":3.911}]},"s3":{"dur":3.584,"words":[{"text":"But","start":0,"end":0.187},{"text":"your","start":0.187,"end":0.437},{"text":"body","start":0.437,"end":0.686},{"text":"isn't","start":0.686,"end":0.999},{"text":"a","start":0.999,"end":1.061},{"text":"stopwatch.","start":1.061,"end":1.686},{"text":"There's","start":1.686,"end":2.092},{"text":"no","start":2.092,"end":2.207},{"text":"single","start":2.207,"end":2.556},{"text":"hour","start":2.556,"end":2.788},{"text":"for","start":2.788,"end":2.962},{"text":"everyone.","start":2.962,"end":3.484}]},"s4":{"dur":3.008,"words":[{"text":"First,","start":0,"end":0.363},{"text":"your","start":0.363,"end":0.606},{"text":"body","start":0.606,"end":0.848},{"text":"uses","start":0.848,"end":1.09},{"text":"its","start":1.09,"end":1.272},{"text":"stored","start":1.272,"end":1.636},{"text":"sugar,","start":1.636,"end":1.999},{"text":"called","start":1.999,"end":2.363},{"text":"glycogen.","start":2.363,"end":2.908}]},"s5":{"dur":4.864,"words":[{"text":"As","start":0,"end":0.146},{"text":"that","start":0.146,"end":0.439},{"text":"runs","start":0.439,"end":0.732},{"text":"low,","start":0.732,"end":1.025},{"text":"often","start":1.025,"end":1.391},{"text":"somewhere","start":1.391,"end":2.05},{"text":"between","start":2.05,"end":2.563},{"text":"twelve","start":2.563,"end":2.71},{"text":"and","start":2.71,"end":2.929},{"text":"sixteen","start":2.929,"end":3.076},{"text":"hours,","start":3.076,"end":3.515},{"text":"it","start":3.515,"end":3.662},{"text":"leans","start":3.662,"end":4.028},{"text":"more","start":4.028,"end":4.321},{"text":"on","start":4.321,"end":4.467},{"text":"fat.","start":4.467,"end":4.76}]},"s6":{"dur":3.4133333333333336,"words":[{"text":"A","start":0,"end":0.062},{"text":"big","start":0.062,"end":0.249},{"text":"carb","start":0.249,"end":0.499},{"text":"dinner","start":0.499,"end":0.873},{"text":"can","start":0.873,"end":1.06},{"text":"push","start":1.06,"end":1.308},{"text":"it","start":1.308,"end":1.434},{"text":"later.","start":1.434,"end":1.807},{"text":"Being","start":1.807,"end":2.076},{"text":"active","start":2.076,"end":2.399},{"text":"can","start":2.399,"end":2.56},{"text":"bring","start":2.56,"end":2.83},{"text":"it","start":2.83,"end":2.937},{"text":"sooner.","start":2.937,"end":3.313}]},"s7":{"dur":1.7066666666666668,"words":[{"text":"It's","start":0,"end":0.257},{"text":"a","start":0.257,"end":0.321},{"text":"range.","start":0.321,"end":0.707},{"text":"Not","start":0.707,"end":0.899},{"text":"a","start":0.899,"end":0.964},{"text":"stopwatch.","start":0.964,"end":1.607}]},"s8":{"dur":3.541333333333333,"words":[{"text":"DoFast,","start":0,"end":0.524},{"text":"link","start":0.524,"end":0.823},{"text":"in","start":0.823,"end":0.973},{"text":"bio.","start":0.973,"end":1.272},{"text":"General","start":1.272,"end":1.796},{"text":"info,","start":1.796,"end":2.169},{"text":"not","start":2.169,"end":2.394},{"text":"medical","start":2.394,"end":2.917},{"text":"advice.","start":2.917,"end":3.441}]}},"LEAD":0.05,"BRAND":{"cta":["DOWNLOAD","DOFAST"],"sub":"LINK IN BIO"}};
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 29.661);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="world.js"></script>
+  </body>
+</html>
