@@ -57,7 +57,7 @@ function note(X, Y, w, h, k, tilt, color, body, pinColor = RED) {
   const g = x.createLinearGradient(w / 2 - 70, h / 2 - 70, w / 2, h / 2); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,0.12)");
   x.fillStyle = g; x.fillRect(-w / 2, -h / 2, w, h);
   x.save(); x.translate(-w / 2, -h / 2); body && body(w, h); x.restore();
-  pin(0, -h / 2 + 26, pinColor);
+  pin(0, -h / 2 + 8, pinColor);
   x.restore();
 }
 function txt(s, X, Y, px, color = INK, font = FONT, maxW = 2000, align = "center") {
@@ -138,13 +138,14 @@ function frame(t) {
 
   if (id === "s1") {
     const NI = at("s1", "nine"), BO = at("s1", "boss"), MI = at("s1", "minute");
+    string([760, 250], [330, 318], sm(NI, NI + 0.4, u));
     sticky(["FRI", "9:40 PM"], 760, 360, 300, 240, Math.min(NI, 0.1), u, 6, YELLOW, 66, INK, HAND);
-    note(330, 520, 460, 420, pop(-LEAD, u), -4, PAPER, (w, h) => phoneCard(w, h, sm(MI - 0.4, MI - 0.15, u)), "#2f6fe0");
-    sticky(["YOUR BOSS:"], CX, 860, 620, 140, BO, u, -2, PINK, 84);
+    note(330, 520, 460, 420, pop(-LEAD, u), -4, PAPER, (w, h) => phoneCard(w, h, sm(-LEAD + 0.1, 0.2, u)), "#2f6fe0");
+    sticky(["YOUR BOSS:"], CX, 860, 620, 140, -LEAD + 0.05, u, -2, PINK, 84);
     const f = 1 + 0.12 * Math.exp(-Math.pow((u - MI - 0.12) / 0.12, 2));
     x.save(); x.translate(CX, 1030); x.scale(f, f); x.translate(-CX, -1030);
-    sticky(["“GOT A MINUTE?”"], CX, 1030, 820, 170, MI - 0.15, u, 2, LIME, 96); x.restore();
-    string([760, 260], [330, 330], sm(BO, BO + 0.4, u));
+    sticky(["“GOT A MINUTE?”"], CX, 1030, 760, 170, -LEAD + 0.15, u, 2, LIME, 96); x.restore();
+    void BO;
   }
   if (id === "s2") {
     const PA = at("s2", "panic"), CA = at("s2", "call"), SW = at("s2", "sweat");
@@ -166,18 +167,18 @@ function frame(t) {
     const TR = at("s4", "try"); const ws = W.s4.words;
     const times = REPLY.map((_, i) => (ws[i + 1] ? ws[i + 1].start : 99));
     sticky(["TRY THIS:"], 300, 300, 400, 130, Math.min(TR, 0.05), u, -3, MINT, 76);
-    note(CX, 700, 820, 560, pop(-LEAD + 0.05, u), 1, BG, (w, h) => {
-      txt("CONFIDENT · REPLY 1", 60, 70, 34, VIOLET, FONT, 700, "left");
-      typed(REPLY, times, u, 60, 120, w - 120, 64, "#fff");
+    note(CX, 680, 820, 520, pop(-LEAD + 0.05, u), 1, BG, (w, h) => {
+      txt("CONFIDENT · REPLY 1", 60, 70, 36, VIOLET, FONT, 700, "left");
+      typed(REPLY, times, u, 60, 125, w - 120, 70, "#fff");
     }, "#7c5cff");
-    stamp("ok", 820, 1000, 90, times[REPLY.length - 1] + 0.15, u);
+    stamp("ok", 820, 900, 90, times[REPLY.length - 1] + 0.15, u);
   }
   if (id === "s5") {
     const CA = at("s5", "calm"), CL = at("s5", "clear"), HE = at("s5", "still");
+    string([290, 338], [690, 528], sm(CL, CL + 0.3, u)); string([690, 528], [400, 768], sm(HE, HE + 0.3, u));
     sticky(["CALM"], 290, 430, 380, 200, CA, u, -5, MINT, 90);
     sticky(["CLEAR"], 690, 620, 380, 200, CL, u, 4, YELLOW, 90);
     sticky(["STILL", "HELPFUL"], 400, 900, 480, 280, HE, u, -2, VIOLET, 90, INK);
-    string([290, 330], [690, 520], sm(CL, CL + 0.3, u)); string([690, 520], [400, 760], sm(HE, HE + 0.3, u));
   }
   if (id === "s6") {
     const TH = at("s6", "three"), VI = at("s6", "vibe");
