@@ -124,10 +124,12 @@ function typing(X, Y, u, a) {
 function replyCard(label, txt, Y, a, accent, copyK = 0, dx = 0) {
   if (a <= 0.01) return;
   const lines = wrap(txt, 680, 50, 800), h = 130 + lines.length * 64 + 120;
-  x.save(); x.globalAlpha *= cl(a * 1.5); x.translate((1 - a) * 160 + dx, 0);
+  const tt = window.__hfT || 0;
+  x.save(); x.globalAlpha *= cl(a * 1.5); x.translate((1 - a) * 160 + dx, Math.sin(tt * 1.6) * 10);
+  const zs = 1 + 0.025 * Math.sin(tt * 0.9); x.translate(500, Y + 200); x.scale(zs, zs); x.translate(-500, -(Y + 200));
   glow(() => rr(90, Y, 820, h, 44), accent, 50, 0.25);
   fill(() => rr(90, Y, 820, h, 44), CARD);
-  x.save(); rr(90, Y, 820, h, 44); x.clip(); fill(() => x.rect(90, Y, 14, h), accent); x.restore();
+  x.save(); rr(90, Y, 820, h, 44); x.clip(); fill(() => { x.beginPath(); x.rect(90, Y, 14, h); }, accent); x.restore();
   text(label, 140, Y + 64, 30, accent, 900, "left");
   lines.forEach((l, i) => text(l, 140, Y + 130 + i * 64, 50, INK, 800, "left"));
   const by = Y + 130 + lines.length * 64 + 20, press = 1 - 0.06 * Math.sin(Math.PI * cl(copyK * 2));
@@ -143,6 +145,7 @@ const shotReady = new Promise((res) => { if (SHOT.complete && SHOT.naturalWidth)
 // ===================== scenes =====================
 function frame(t) {
   const { id, u } = sceneOf(t);
+  window.__hfT = t;
   x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.clearRect(0, 0, 1080, 1920);
   page(t);
   if (id === "s8") return cta(u);
@@ -215,7 +218,7 @@ function frame(t) {
   }
   if (id === "s7") {
     const C = at("s7", "chase"), ST = at("s7", "stay");
-    x.save(); x.globalAlpha = 0.35; thread(u, 1); bubble("heyyy", "in", 800, 1, CYAN); x.restore();
+    x.save(); x.globalAlpha = 0.5; bubble("heyyy", "in", 1060 + Math.sin(u * 2) * 8, 1, CYAN); x.restore();
     const big = (L, Y, T, col) => { const k = back(T - 0.1, T + 0.2, u); if (k <= 0.01) return; x.save(); x.translate(CX, Y); x.scale(k, k); x.font = FONT(120, 900); const w = x.measureText(L).width + 70; fill(() => rr(-w / 2, -80, w, 160, 34), col); text(L, 0, 4, 120, "#fff", 900); x.restore(); };
     big("DON'T CHASE", 700, C - 0.25, ORANGE);
     big("STAY COOL", 900, ST - 0.1, ORANGE);
