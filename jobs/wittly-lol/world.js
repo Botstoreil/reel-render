@@ -217,11 +217,12 @@ function frame(t) {
     x.fillStyle = LIME; stepRect(X0 - 20, Y0 - 20, pw + 40, ph + 40, 12); x.fill();
     x.fillStyle = "#000"; x.fillRect(X0, Y0, pw, ph); if (SHOT.naturalWidth) x.drawImage(SHOT, 0, SY0, SW, SY1 - SY0, X0, Y0, pw, ph);
     x.restore();
-    pixPop("3 REPLIES", 170, 960, 64, MINT, TH, u, 300);
+    pixPop("x3", 95, 800, 100, MINT, TH, u, 170);
     // point at the vibe chips (source rows ~320-640)
     const vk = sm(VI - 0.1, VI + 0.1, u), sc = ph / (SY1 - SY0);
     if (vk > 0) { x.globalAlpha = vk; x.strokeStyle = PINK; x.lineWidth = 9; x.strokeRect(X0 + 4, Y0 + (320 - SY0) * sc, pw - 8, (640 - 320) * sc); x.globalAlpha = 1; }
-    pixPop("YOUR VIBE", 800, 380, 64, PINK, VI - 0.1, u, 270);
+    pixPop("YOUR", 860, 480, 56, PINK, VI - 0.1, u, 150);
+    pixPop("VIBE", 860, 545, 56, PINK, VI - 0.05, u, 150);
   }
   if (id === "s7") {
     const AS = at("s7", "ask");
