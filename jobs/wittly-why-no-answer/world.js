@@ -85,8 +85,9 @@ function chalkPath(path, color, lw, p, len = 1200) {
   if (p <= 0) return;
   x.save(); x.lineCap = "round"; x.lineJoin = "round"; x.strokeStyle = color; x.lineWidth = lw;
   x.setLineDash([len * p, len * 2]);
-  x.shadowColor = color; x.shadowBlur = 6; x.globalAlpha = 0.85; path(); x.stroke();
-  x.shadowBlur = 0; x.globalAlpha = 0.35; x.translate(2, -1.5); path(); x.stroke();
+  x.shadowColor = color; x.shadowBlur = 6; x.globalAlpha = 0.85; x.beginPath(); path(); x.stroke();
+  x.shadowBlur = 0; x.globalAlpha = 0.35; x.translate(2, -1.5); x.beginPath(); path(); x.stroke();
+  x.beginPath();
   x.restore();
 }
 // chalk speech bubble; side "R" = you (cyan), "L" = them (pink)
@@ -112,7 +113,7 @@ function frame(t) {
   if (id === "s1") {
     const NE = at("s1", "never"), WH = at("s1", "why"), AN = at("s1", "answer");
     chalk("NEVER ASK", CX, 290, 130, RED, Math.min(NE, 0.15), u, 820, NE, 0.25);
-    chalk("\"WHY DIDN'T YOU ANSWER?\"", CX, 420, 76, RED, Math.min(WH, 0.45), u, 860, AN, 0.3);
+    chalk("\"WHY DIDN'T YOU ANSWER?\"", CX, 420, 76, RED, Math.min(WH, 0.45), u, 780, AN, 0.3);
     bubble("tacos saturday?", "R", 600, CYAN, -LEAD, u, 50);
     chalk("delivered · yesterday", 660, 760, 34, VIOLET, 0.2, u, 400, null, 0.3, true);
     // the bad text gets written as it is said
@@ -163,7 +164,7 @@ function frame(t) {
     chalkPath(() => { x.moveTo(DX - 70, DY + 60); x.lineTo(DX - 110, DY + 230); x.lineTo(DX + 110, DY + 230); x.lineTo(DX + 70, DY + 60); x.closePath(); x.moveTo(DX - 60, DY - 40); x.quadraticCurveTo(DX, DY - 110, DX + 60, DY - 40); }, YELLOW, 10, sm(RA - 0.05, RA + 0.35, u), 900);
     chalkPath(() => { for (const lx of [DX - 70, DX - 30, DX + 30, DX + 70]) { x.moveTo(lx, DY + 232); x.lineTo(lx, DY + 280); } }, CHALK, 8, sm(RA + 0.1, RA + 0.3, u), 300);
     chalkPath(() => { const r = rng(3); for (let i = 0; i < 12; i++) { const X = 230 + r() * 500, Y = 600 + r() * 360; if (Math.abs(X - DX) < 150 && Y > DY - 100) continue; x.moveTo(X, Y); x.lineTo(X - 10, Y + 36); } }, CYAN, 5, sm(RA + 0.2, RA + 0.5, u), 700);
-    bubble("WAIT. SHOW ME", "L", 1090, PINK, YO + 0.05, u, 50);
+    bubble("WAIT. SHOW ME", "L", 1090, PINK, Math.min(YO, TH + 0.3), u, 50);
   }
   if (id === "s6") {
     const TH = at("s6", "three"), VI = at("s6", "vibe");
