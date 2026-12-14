@@ -1,0 +1,8 @@
+s1|Thinking about fasting? Never start if this is you.
+s2|Pregnant or breastfeeding? Skip fasting for now.
+s3|Diabetes on insulin or other meds? Your sugar can drop too low.
+s4|A past eating disorder, or under eighteen? Not for you.
+s5|Any other condition or daily meds? Ask your doctor first.
+s6|Skipping fasting is fine. Regular meals work too.
+s7|Not for everyone. Check first, then fast.
+s8|DoFast, link in bio. General info, not medical advice.
