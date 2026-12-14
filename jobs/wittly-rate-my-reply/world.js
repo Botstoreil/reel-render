@@ -105,6 +105,10 @@ function chatBubble(tokens, times, u, T0, Y, px, fill, ink, label) {
   x.shadowColor = fill; x.shadowBlur = 30; x.fillStyle = fill; rr(x, X, Y, w, h, 40); x.fill(); x.shadowBlur = 0;
   x.beginPath(); x.moveTo(X + w - 70, Y + h - 4); x.lineTo(X + w + 6, Y + h + 34); x.lineTo(X + w - 22, Y + h - 30); x.fill();
   x.font = FONT(px, 800); x.textBaseline = "middle"; x.textAlign = "left";
+  if (times.length && u < times[0] - 0.02) { // typing dots until the first word
+    for (let d = 0; d < 3; d++) { const b = 0.5 + 0.5 * Math.sin(u * 9 - d * 0.9); x.fillStyle = ink; x.globalAlpha = 0.35 + 0.5 * b; x.beginPath(); x.arc(X + padX + 20 + d * 40, Y + padY + lh / 2 - 6 * b, 11, 0, TAU); x.fill(); }
+    x.globalAlpha = 1;
+  }
   const boxes = []; let i = 0;
   L.lines.forEach((line, li) => line.forEach((wd) => {
     const tt = times[i] ?? T0; const a = cl((u - tt + 0.02) / 0.1);
@@ -161,7 +165,7 @@ function frame(t) {
 
   if (id === "s1") {
     const RA = at("s1", "rate"), ON = at("s1", "one"), CO = at("s1", "comment");
-    sign("RATE THIS TEXT", CX, 320, 128, RED, Math.min(RA, 0.1), u, RA);
+    sign("RATE THIS TEXT", CX, 320, 128, RED, Math.min(RA, 0.1), u, RA, 760);
     sign("1 TO 10", CX, 540, 210, YELLOW, ON - 0.05, u, at("s1", "ten"));
     sign("COMMENT YOUR #", CX, 760, 80, VIOLET, CO - 0.05, u, at("s1", "number"));
     paddles(u, back(-LEAD, 0.35, u), [[Q, Q], [Q, Q], [Q, Q]], [null, null, null]);
@@ -177,7 +181,7 @@ function frame(t) {
     circle(B.slice(6, 7), RED, sm(TH - 0.05, TH + 0.15, u));
     circle(B.slice(7, 8), RED, sm(WA - 0.05, WA + 0.15, u));
     circle(B.slice(8, 12), RED, sm(OU - 0.05, OU + 0.2, u));
-    sign("3 WAYS OUT", CX, 780, 120, RED, TH - 0.05, u, OU);
+    sign("3 WAYS OUT", CX, 862, 116, RED, TH - 0.05, u, OU, 780);
     paddles(u, 1, [[Q, NO], [Q, NO], [Q, NO]], [AS, AS + 0.12, AS + 0.24]);
     if (u > NOw - 0.05) { const f = Math.exp(-Math.pow((u - NOw - 0.05) / 0.08, 2)); x.fillStyle = `rgba(255,77,90,${0.18 * f})`; x.fillRect(0, 0, 1080, 1920); }
   }
@@ -198,16 +202,17 @@ function frame(t) {
   }
   if (id === "s5") {
     const RW = at("s5", "rewrite"), PI = at("s5", "pick");
-    sign("WITTLY REWRITE", CX, 300, 96, LIME, Math.min(RW - 0.1, 0.1), u, RW);
-    chatBubble(REWRITE, times("s5", 2, 13), u, at("s5", "hey") - 0.15, 420, 58, LIME, BG2);
-    paddles(u, sm(0.2, 0.7, u), [[Q, YES], [Q, YES], [Q, YES]], [PI, PI + 0.12, PI + 0.24]);
+    sign("WITTLY REWRITE", CX, 290, 96, LIME, -LEAD, u, RW, 800);
+    chatBubble(REWRITE, times("s5", 2, 13), u, 0.1, 380, 58, LIME, BG2);
+    paddles(u, sm(-0.05, 0.35, u), [[Q, YES], [Q, YES], [Q, YES]], [PI, PI + 0.12, PI + 0.24]);
   }
   if (id === "s6") {
     const ON = at("s6", "one"), PL = at("s6", "plan"), EA = at("s6", "easy"), YE = at("s6", "yes");
-    const B = chatBubble(REWRITE, REWRITE.map(() => -1), u, -1, 420, 58, LIME, BG2);
+    sign("WITTLY REWRITE", CX, 290, 96, LIME, -1, u, null, 800);
+    const B = chatBubble(REWRITE, REWRITE.map(() => -1), u, -1, 380, 58, LIME, BG2);
     circle(B.slice(2, 5), "#2f8a3a", sm(PL - 0.05, PL + 0.25, u));
-    sign("ONE PLAN.", CX, 740, 120, MINT, ON - 0.05, u, PL);
-    sign("EASY YES.", CX, 868, 120, VIOLET, EA - 0.05, u, YE);
+    sign("ONE PLAN.", CX, 778, 104, MINT, ON - 0.05, u, PL);
+    sign("EASY YES.", CX, 888, 104, VIOLET, EA - 0.05, u, YE);
     paddles(u, 1, [[YES, YES], [YES, YES], [YES, YES]], [null, null, null]);
   }
   if (id === "s7") {
