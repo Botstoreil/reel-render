@@ -47,7 +47,7 @@ function pix(s, X, Y, size, color, maxW = 880, shadow = true, F = 5) {
 // pixel text that pops in at T (scale) and can pulse
 function pixPop(s, X, Y, size, color, T, u, maxW = 880, pulseAt = null) {
   const k = pop(T, u); if (k <= 0.01) return;
-  let f = k; if (pulseAt !== null) f *= 1 + 0.16 * Math.exp(-Math.pow((u - pulseAt - 0.1) / 0.12, 2));
+  let f = k; if (pulseAt !== null) f *= 1 + 0.1 * Math.exp(-Math.pow((u - pulseAt - 0.1) / 0.12, 2));
   x.save(); x.translate(X, Y); x.scale(f, f); x.globalAlpha = cl(k * 3); pix(s, 0, 0, size, color, maxW); x.restore();
 }
 
@@ -132,8 +132,8 @@ function frame(t) {
 
   if (id === "s1") {
     const WH = at("s1", "whole"), NE = at("s1", "never"), LO = at("s1", "lol");
-    pixPop("NEVER REPLY", CX, 320, 130, RED, -LEAD, u, 860, NE);
-    pixPop("JUST \"LOL\"", CX, 460, 150, RED, -LEAD + 0.05, u, 860, LO);
+    pixPop("NEVER REPLY", CX, 320, 130, RED, -LEAD, u, 780, NE);
+    pixPop("JUST \"LOL\"", CX, 460, 150, RED, -LEAD + 0.05, u, 760, LO);
     win(570, 1180);
     pix("FRIEND", 190, 680, 34, PINK, 200, false);
     bubble(STORY.slice(0, 2), "L", 720, pop(-LEAD + 0.1, u), PINK);
@@ -164,14 +164,14 @@ function frame(t) {
     const fall = sm(DI - 0.05, DI + 0.7, u);
     if (fall < 0.02) { bubble(STORY.slice(0, 2), "L", 570, 1, PINK); bubble(STORY.slice(2), "L", 725, 1, PINK); }
     else {
-      seed = 99;
+      seed = 99; x.save(); x.beginPath(); x.rect(80, 500, 800, 670); x.clip();
       for (let gx = 0; gx < 24; gx++) for (let gy = 0; gy < 12; gy++) {
         const bx = 110 + gx * 26, by = 570 + gy * 26; const sp = 0.6 + rnd() * 1.4, dl = rnd() * 0.3;
         const f2 = cl((fall - dl) / (1 - dl)); const dy = f2 * f2 * 700 * sp;
         if (gy > 8 && gx > 18) continue;
         x.globalAlpha = 1 - f2; x.fillStyle = (gx + gy) % 5 === 0 ? "#ff9cc4" : PINK; x.fillRect(bx, by + dy, 24, 24);
       }
-      x.globalAlpha = 1;
+      x.globalAlpha = 1; x.restore();
     }
     bubble(["lol"], "R", 900, 1, sm(CH - 0.1, CH, u) > 0.5 ? GREY : CYAN, BG2, 56);
     const go = sm(CH - 0.05, CH + 0.05, u);
@@ -191,8 +191,8 @@ function frame(t) {
     const hk = sm(DE - 0.1, DE + 0.1, u);
     if (b3 && hk > 0) { x.font = FONT(44, 700); const mw = x.measureText("mid FaceTime.").width; const blink = u < DE + 0.8 ? (Math.floor(u * 8) % 2 ? 1 : 0.4) : 1;
       x.globalAlpha = hk * blink; x.strokeStyle = LIME; x.lineWidth = 9; x.strokeRect(b3.X + 20, b3.Y + 10, mw + 34, 72); x.globalAlpha = 1; }
-    const lines = wrap(REPLY.join(" "), 56, 600);
-    bubble(lines, "R", 850, pop(times[0] - 0.1, u), CYAN, BG2, 56, (i) => sm(times[i] - 0.05, times[i] + 0.06, u));
+    const lines = wrap(REPLY.join(" "), 56, 650);
+    bubble(lines, "R", 850, pop(times[0] - 0.02, u), CYAN, BG2, 56, (i) => sm(times[i] - 0.05, times[i] + 0.06, u));
   }
   if (id === "s5") {
     const D = at("s5", "detail"), Q = at("s5", "question"), CH = at("s5", "chat"), GO = at("s5", "going");
@@ -208,18 +208,20 @@ function frame(t) {
   }
   if (id === "s6") {
     const TH = at("s6", "three"), VI = at("s6", "vibe");
-    pixPop("WITTLY WRITES 3", CX, 300, 90, LIME, -LEAD, u, 860);
-    const ph = 840, pw = ph * (SHOT.naturalWidth ? SHOT.naturalWidth / SHOT.naturalHeight : 1290 / 2796);
-    const k = pop(-LEAD + 0.05, u); const X0 = CX - pw / 2, Y0 = 380;
+    pixPop("WITTLY WRITES 3", CX, 280, 90, LIME, -LEAD, u, 860);
+    // crop of the real screen: header, the six vibe chips, reply 1 and 2, the start of reply 3 (source rows 180-2000)
+    const SY0 = 180, SY1 = 2000, SW = 1290;
+    const ph = 780, pw = ph * SW / (SY1 - SY0);
+    const k = pop(-LEAD + 0.05, u); const X0 = CX - pw / 2, Y0 = 395;
     x.save(); x.translate(CX, Y0 + ph / 2); x.scale(k, k); x.translate(-CX, -(Y0 + ph / 2));
-    x.fillStyle = LIME; stepRect(X0 - 22, Y0 - 22, pw + 44, ph + 44, 12); x.fill();
-    x.fillStyle = "#000"; x.fillRect(X0, Y0, pw, ph); if (SHOT.naturalWidth) x.drawImage(SHOT, X0, Y0, pw, ph);
+    x.fillStyle = LIME; stepRect(X0 - 20, Y0 - 20, pw + 40, ph + 40, 12); x.fill();
+    x.fillStyle = "#000"; x.fillRect(X0, Y0, pw, ph); if (SHOT.naturalWidth) x.drawImage(SHOT, 0, SY0, SW, SY1 - SY0, X0, Y0, pw, ph);
     x.restore();
-    pixPop("3 REPLIES", 165, 900, 64, MINT, TH, u, 300);
-    // point at the vibe chips (they sit ~14-21% down the real screen)
-    const vk = sm(VI - 0.1, VI + 0.1, u);
-    if (vk > 0) { x.globalAlpha = vk; x.strokeStyle = PINK; x.lineWidth = 9; x.strokeRect(X0 + 6, Y0 + ph * 0.105, pw - 12, ph * 0.125); x.globalAlpha = 1; }
-    pixPop("YOUR VIBE", 790, 520, 64, PINK, VI - 0.1, u, 290);
+    pixPop("3 REPLIES", 170, 960, 64, MINT, TH, u, 300);
+    // point at the vibe chips (source rows ~320-640)
+    const vk = sm(VI - 0.1, VI + 0.1, u), sc = ph / (SY1 - SY0);
+    if (vk > 0) { x.globalAlpha = vk; x.strokeStyle = PINK; x.lineWidth = 9; x.strokeRect(X0 + 4, Y0 + (320 - SY0) * sc, pw - 8, (640 - 320) * sc); x.globalAlpha = 1; }
+    pixPop("YOUR VIBE", 800, 380, 64, PINK, VI - 0.1, u, 270);
   }
   if (id === "s7") {
     const AS = at("s7", "ask");
