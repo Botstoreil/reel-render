@@ -1,0 +1,8 @@
+s1|Rate this text from one to ten. Comment your number.
+s2|"Hey, what's up, wanna hang out sometime, maybe, if you're not busy?"
+s3|Three ways out. It's asking for a no.
+s4|Wittly's Reply Score gave it 38 out of 100.
+s5|The rewrite: "Hey you. Drinks this week? I will even let you pick the place."
+s6|One plan. Easy to say yes to.
+s7|Skip the maybes. Make a plan.
+s8|Follow wittlychat. App coming soon.

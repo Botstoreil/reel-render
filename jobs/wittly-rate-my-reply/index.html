@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/"
+      } }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #080622; }
+      #world { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="20.85" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="20.85" data-track-index="1" style="position:absolute;inset:0"><canvas id="world" width="1080" height="1920" data-layout-allow-overflow></canvas></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="20.85" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 10"></div>
+      <audio id="vo-s1" class="clip" src="assets/vo/s1.wav" data-start="0.050" data-duration="2.432" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s2" class="clip" src="assets/vo/s2.wav" data-start="2.652" data-duration="3.008" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s3" class="clip" src="assets/vo/s3.wav" data-start="5.830" data-duration="1.7706666666666666" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s4" class="clip" src="assets/vo/s4.wav" data-start="7.771" data-duration="2.688" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s5" class="clip" src="assets/vo/s5.wav" data-start="10.629" data-duration="3.3493333333333335" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s6" class="clip" src="assets/vo/s6.wav" data-start="14.148" data-duration="1.7493333333333334" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s7" class="clip" src="assets/vo/s7.wav" data-start="16.067" data-duration="1.5573333333333332" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s8" class="clip" src="assets/vo/s8.wav" data-start="17.794" data-duration="1.856" data-track-index="3" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__EV = {"S":{"s1":[0,2.602],"s2":[2.602,3.178],"s3":[5.78,1.941],"s4":[7.721,2.858],"s5":[10.579,3.519],"s6":[14.098,1.919],"s7":[16.017,1.727],"s8":[17.744,3.106]},"W":{"s1":{"dur":2.432,"words":[{"text":"Rate","start":0,"end":0.259},{"text":"this","start":0.259,"end":0.519},{"text":"text","start":0.519,"end":0.779},{"text":"from","start":0.779,"end":1.038},{"text":"one","start":1.038,"end":1.102},{"text":"to","start":1.102,"end":1.232},{"text":"ten.","start":1.232,"end":1.427},{"text":"Comment","start":1.427,"end":1.779},{"text":"your","start":1.779,"end":1.98},{"text":"number.","start":1.98,"end":2.332}]},"s2":{"dur":3.008,"words":[{"text":"\"Hey,","start":0,"end":0.218},{"text":"what's","start":0.218,"end":0.546},{"text":"up,","start":0.546,"end":0.71},{"text":"wanna","start":0.71,"end":0.965},{"text":"hang","start":0.965,"end":1.17},{"text":"out","start":1.17,"end":1.324},{"text":"sometime,","start":1.324,"end":1.784},{"text":"maybe,","start":1.784,"end":2.091},{"text":"if","start":2.091,"end":2.192},{"text":"you're","start":2.192,"end":2.499},{"text":"not","start":2.499,"end":2.653},{"text":"busy?\"","start":2.653,"end":2.908}]},"s3":{"dur":1.7706666666666666,"words":[{"text":"Three","start":0,"end":0.278},{"text":"ways","start":0.278,"end":0.499},{"text":"out.","start":0.499,"end":0.715},{"text":"It's","start":0.715,"end":0.936},{"text":"asking","start":0.936,"end":1.28},{"text":"for","start":1.28,"end":1.447},{"text":"a","start":1.447,"end":1.505},{"text":"no.","start":1.505,"end":1.671}]},"s4":{"dur":2.688,"words":[{"text":"Wittly's","start":0,"end":0.647},{"text":"Reply","start":0.647,"end":1.006},{"text":"Score","start":1.006,"end":1.366},{"text":"gave","start":1.366,"end":1.653},{"text":"it","start":1.653,"end":1.797},{"text":"38","start":1.797,"end":1.941},{"text":"out","start":1.941,"end":2.157},{"text":"of","start":2.157,"end":2.3},{"text":"100.","start":2.3,"end":2.588}]},"s5":{"dur":3.3493333333333335,"words":[{"text":"The","start":0,"end":0.269},{"text":"rewrite:","start":0.269,"end":0.985},{"text":"\"Hey","start":0.985,"end":1.119},{"text":"you.","start":1.119,"end":1.298},{"text":"Drinks","start":1.298,"end":1.567},{"text":"this","start":1.567,"end":1.746},{"text":"week?","start":1.746,"end":1.969},{"text":"I","start":1.969,"end":2.015},{"text":"will","start":2.015,"end":2.198},{"text":"even","start":2.198,"end":2.381},{"text":"let","start":2.381,"end":2.518},{"text":"you","start":2.518,"end":2.655},{"text":"pick","start":2.655,"end":2.838},{"text":"the","start":2.838,"end":2.975},{"text":"place.\"","start":2.975,"end":3.249}]},"s6":{"dur":1.7493333333333334,"words":[{"text":"One","start":0,"end":0.215},{"text":"plan.","start":0.215,"end":0.574},{"text":"Easy","start":0.574,"end":0.86},{"text":"to","start":0.86,"end":1.004},{"text":"say","start":1.004,"end":1.219},{"text":"yes","start":1.219,"end":1.434},{"text":"to.","start":1.434,"end":1.649}]},"s7":{"dur":1.5573333333333332,"words":[{"text":"Skip","start":0,"end":0.243},{"text":"the","start":0.243,"end":0.425},{"text":"maybes.","start":0.425,"end":0.85},{"text":"Make","start":0.85,"end":1.093},{"text":"a","start":1.093,"end":1.153},{"text":"plan.","start":1.153,"end":1.457}]},"s8":{"dur":1.856,"words":[{"text":"Follow","start":0,"end":0.329},{"text":"wittlychat.","start":0.329,"end":0.988},{"text":"App","start":0.988,"end":1.152},{"text":"coming","start":1.152,"end":1.482},{"text":"soon.","start":1.482,"end":1.756}]}},"LEAD":0.05,"BRAND":{"cta":["FOLLOW","@WITTLYCHAT"],"sub":"APP COMING SOON"}};
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 20.85);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="world.js"></script>
+  </body>
+</html>
