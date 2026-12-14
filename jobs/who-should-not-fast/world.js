@@ -110,11 +110,11 @@ function icon(kind, X, Y, s) {
 
 // ---- checklist rows ----
 const ROWS = [
-  { s: "s2", w: "pregnant", m: "skip", icon: "bottle", txt: "PREGNANT OR BREASTFEEDING", mk: "x" },
+  { s: "s2", w: "pregnant", m: "skip", icon: "bottle", txt: "PREGNANT OR NURSING", mk: "x" },
   { s: "s3", w: "diabetes", m: "meds", icon: "meter", txt: "DIABETES ON MEDS", mk: "x" },
   { s: "s4", w: "past", m: "disorder", icon: "heart", txt: "PAST EATING DISORDER", mk: "x" },
   { s: "s4", w: "under", m: "not", icon: "18", txt: "UNDER 18", mk: "x" },
-  { s: "s5", w: "any", m: "ask", icon: "pill", txt: "OTHER CONDITION OR MEDS", mk: "q" },
+  { s: "s5", w: "any", m: "ask", icon: "pill", txt: "CONDITION OR MEDS", mk: "q" },
 ];
 const rowY = (i) => BY + 195 + i * 90;
 function row(r, i, cur, u) {
@@ -204,7 +204,7 @@ function frame(t) {
   x.save(); const z = 1 + 0.018 * Math.max(0, u); x.translate(CX, 780); x.scale(z, z); x.translate(-CX, -780);
 
   const ci = IDS.indexOf(id);
-  const enter = id === "s1" ? sm(-LEAD, 0.45, u) : 1;
+  const enter = id === "s1" ? sm(-LEAD - 0.1, 0.3, u) : 1;
   const dim = id === "s6" || id === "s7" ? 0.12 : 1;
   x.save(); x.globalAlpha = enter; clipboard((1 - enter) * 500);
   if (ci >= 1) { x.save(); x.globalAlpha = dim; ROWS.forEach((r, i) => row(r, i, id, u)); x.restore(); }
