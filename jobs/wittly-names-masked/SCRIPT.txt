@@ -1,0 +1,8 @@
+s1|Scared to share a screenshot of your chat? Watch this.
+s2|It has names, numbers, maybe an email.
+s3|You don't want that going anywhere.
+s4|Wittly reads the screenshot on your phone.
+s5|Names and numbers get masked before anything is sent.
+s6|Right there: two masked.
+s7|Your chat stays yours. Chats aren't stored.
+s8|Follow wittlychat. App coming soon.
