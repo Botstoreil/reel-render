@@ -136,8 +136,8 @@ function paddles(u, rise, faces, F) {
   if (rise <= 0) return;
   const xs = [230, 480, 730];
   xs.forEach((X, i) => {
-    const Y = 1060 + (1 - rise) * 500 + 8 * Math.sin(u * 3 + i * 1.3);
-    x.save(); x.translate(X, Y); x.rotate(0.06 * Math.sin(u * 2.2 + i));
+    const Y = 1060 + (1 - rise) * 90 + 8 * Math.sin(u * 3 + i * 1.3);
+    x.save(); x.globalAlpha = cl(rise * 1.3); x.translate(X, Y); x.rotate(0.06 * Math.sin(u * 2.2 + i));
     x.fillStyle = "#6b4a2a"; x.fillRect(-11, 80, 22, 95); // stick (ends above the caption band)
     const f = F[i]; let sx = 1, face = faces[i][0];
     if (f !== null && f !== undefined) { const d = u - f; if (d < -0.09) face = faces[i][0]; else face = faces[i][1]; sx = Math.abs(Math.cos(cl((d + 0.09) / 0.18) * Math.PI)); sx = Math.max(sx, 0.04); }
@@ -189,7 +189,7 @@ function frame(t) {
     const RE = at("s4", "reply"), N = at("s4", "38");
     sign("REPLY SCORE", CX, 290, 96, LIME, Math.min(RE - 0.1, 0.2), u, RE);
     // the real screen (322x700): shown at 1.17x, slow push in
-    const sh = 820, sw = sh * 322 / 700, pk = back(-LEAD, 0.3, u) * (1 + 0.04 * sm(0, 2.6, u));
+    const sh = 820, sw = sh * 322 / 700, pk = (0.6 + 0.4 * back(-LEAD, 0.3, u)) * (1 + 0.04 * sm(0, 2.6, u));
     const X0 = CX - sw / 2, Y0 = 370;
     x.save(); x.translate(CX, Y0 + 190); x.scale(pk, pk); x.translate(-CX, -(Y0 + 190));
     x.shadowColor = LIME; x.shadowBlur = 40; x.fillStyle = "#000"; rr(x, X0 - 14, Y0 - 14, sw + 28, sh + 28, 34); x.fill(); x.shadowBlur = 0;
