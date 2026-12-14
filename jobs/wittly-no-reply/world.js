@@ -76,7 +76,7 @@ function wrap(s, maxW) {
   if (line) lines.push(line); return lines;
 }
 function phone(bubbles, flip = 0, lay = 0, shake = 0, dim = 0) {
-  const PW = 400, PH = 700, top = 450;
+  const PW = 440, PH = 700, top = 450;
   const fy = Math.cos(Math.PI * flip); // 1 -> -1
   const cyP = top + PH / 2 + 300 * lay;
   const sy = Math.abs(fy) * (1 - 0.82 * lay) + 0.18 * lay;
@@ -94,17 +94,18 @@ function phone(bubbles, flip = 0, lay = 0, shake = 0, dim = 0) {
   x.save(); rr(x, X0, top, PW, PH, 44); x.clip();
   x.fillStyle = "#1f1838"; x.fillRect(X0, top, PW, 90); txt("them", CX, top + 52, 34, "#e8e2ff", 300, 800);
   // bubbles stacked from the bottom up
-  x.font = FONT(32, 800); let Y = top + PH - 40;
+  x.font = FONT(42, 800); let Y = top + PH - 40;
   for (let i = bubbles.length - 1; i >= 0; i--) {
     const b = bubbles[i]; if (b.a <= 0) continue;
-    const lines = wrap(b.text, 270); const bw = Math.max(...lines.map((l) => x.measureText(l).width)) + 44, bh = lines.length * 40 + 30;
+    x.font = FONT(42, 800);
+    const lines = wrap(b.text, 330); const bw = Math.max(...lines.map((l) => x.measureText(l).width)) + 44, bh = lines.length * 50 + 30;
     const bx = b.me ? X0 + PW - 22 - bw : X0 + 22; Y -= bh * b.a + 14;
     x.save(); x.globalAlpha = b.a; const k = 0.7 + 0.3 * b.a; x.translate(bx + (b.me ? bw : 0), Y + bh); x.scale(k, k); x.translate(-(bx + (b.me ? bw : 0)), -(Y + bh));
     if (b.hot) { x.shadowColor = RED; x.shadowBlur = 26; }
     x.fillStyle = b.me ? (b.hot ? "#c2304a" : "#7a5cff") : (b.hot ? "#4a1c2a" : "#2e2850"); rr(x, bx, Y, bw, bh, 26); x.fill(); x.shadowBlur = 0;
     if (b.hot) { x.strokeStyle = RED; x.lineWidth = 4; x.stroke(); }
-    x.fillStyle = "#ffffff"; x.textAlign = "left"; x.textBaseline = "middle"; x.font = FONT(32, 800);
-    lines.forEach((l, j) => x.fillText(l, bx + 22, Y + 35 + j * 40));
+    x.fillStyle = "#ffffff"; x.textAlign = "left"; x.textBaseline = "middle"; x.font = FONT(42, 800);
+    lines.forEach((l, j) => x.fillText(l, bx + 22, Y + 40 + j * 50));
     x.restore();
     if (Y < top + 100) break;
   }
