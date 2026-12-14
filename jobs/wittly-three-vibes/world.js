@@ -133,7 +133,7 @@ function radio(t, nx, noise = 0, lit = -1, alpha = 1, Y0 = 930) {
     x.restore();
   }
   // needle
-  x.save(); x.shadowColor = RED; x.shadowBlur = 18; x.fillStyle = RED; x.fillRect(nx - 5, gy - 8, 10, gh + 16); x.restore();
+  x.save(); x.shadowColor = RED; x.shadowBlur = 18; x.fillStyle = RED; x.fillRect(nx - 5, gy - 8, 10, 66); x.beginPath(); x.moveTo(nx - 14, gy + 56); x.lineTo(nx + 14, gy + 56); x.lineTo(nx, gy + 68); x.fill(); x.restore();
   // knobs
   for (const kx of [150, 810]) {
     x.save(); x.translate(kx, Y0 + 214); x.rotate(nx * 0.02 + (kx > 500 ? 1 : 0));
@@ -175,12 +175,12 @@ function frame(t) {
   }
   if (id === "s3") {
     const KI = at("s3", "kills"), PL = at("s3", "plan"), PI = at("s3", "pick");
-    const fade = 1 - sm(PI - 0.1, PI + 0.15, u);
+    const fade = 1 - sm(PI - 0.2, PI, u);
     chatBubble(["Around", "Friday?"], [-1, -1], u, -1, 370, 62, CYAN, BG2, "L", "THEM", fade);
     chatBubble(["maybe."], [-1], u, -1, 600, 66, RED, WHITE, "R", "YOU", fade);
     sign("KILLS THE PLAN", CX, 820, 104, RED, KI - 0.05, u, PL, 800, fade);
     if (u > KI - 0.05 && u < PI) { const f = Math.exp(-Math.pow((u - KI - 0.05) / 0.08, 2)); x.fillStyle = `rgba(255,77,90,${0.18 * f})`; x.fillRect(0, 0, 1080, 1920); }
-    sign("PICK A VIBE", CX, 560, 140, VIOLET, PI - 0.05, u, at("s3", "vibe"), 800);
+    sign("PICK A VIBE", CX, 560, 140, VIOLET, PI, u, at("s3", "vibe"), 800);
     const nx = lerp(130, 260, sm(PI, PI + 0.5, u));
     radio(t, nx, 1 - sm(PI - 0.1, PI + 0.1, u), -1);
   }
@@ -215,8 +215,8 @@ function frame(t) {
     const m = sm(SWt - 0.05, SWt + 0.12, u);
     if (m > 0 && FUNNY_IMG.naturalWidth) { x.globalAlpha = m; x.drawImage(FUNNY_IMG, X0, Y0, swd, sh); x.globalAlpha = 1; }
     x.restore();
-    // tap ripple on the Funny chip (crop coords ~147,107)
-    const tx = X0 + 147 * sc, ty = Y0 + 107 * sc;
+    // tap ripple on the Funny chip (crop coords ~143,102)
+    const tx = X0 + 143 * sc, ty = Y0 + 102 * sc;
     if (u > TA - 0.05) { const p = cl((u - TA + 0.05) / 0.45); x.save(); x.strokeStyle = LIME; x.lineWidth = 8 * (1 - p) + 2; x.globalAlpha = 1 - p; x.beginPath(); x.arc(tx, ty, 20 + 70 * p, 0, TAU); x.stroke(); x.fillStyle = LIME; x.globalAlpha = 0.6 * (1 - p); x.beginPath(); x.arc(tx, ty, 22, 0, TAU); x.fill(); x.restore(); }
     x.restore();
     sign("SAMPLE", 830, 1180, 30, VIOLET, 0.2, u, null, 200);
