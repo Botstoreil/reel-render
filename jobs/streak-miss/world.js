@@ -202,7 +202,7 @@ function frame(t) {
   x.save(); const z = 1 + 0.016 * Math.max(0, u); x.translate(CX, 820); x.scale(z, z); x.translate(-CX, -820);
 
   const enter = id === "s1" ? sm(-LEAD - 0.1, 0.25, u) : 1;
-  let dim = id === "s7" ? 0.14 : 1;
+  let dim = id === "s7" ? 0.25 * (1 - sm(-LEAD, 0.35, u)) : 1;
   if (id === "s3") dim = 1 - 0.65 * sm(at("s3", "gone") - 0.2, at("s3", "gone") + 0.2, u);
   x.save(); x.globalAlpha = enter * dim; x.translate(0, (1 - enter) * 300);
   frameBoard(1); header(id === "s3" ? 1 - sm(at("s3", "quit"), at("s3", "quit") + 0.4, u) : 1, wrong ? RED : VIO);
