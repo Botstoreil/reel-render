@@ -198,7 +198,7 @@ function frame(t) {
 
   if (id === "s1") {
     const NV = at("s1", "never"), PK = at("s1", "peak"), FA = at("s1", "fast", 2);
-    note("NEW TO FASTING?", CX, 285, -LEAD, u, YEL, 44);
+    note("NEW TO FASTING?", 700, 330, -LEAD, u, YEL, 44);
     Object.assign(O, { x: 300, y: 650, s: 0.9 }); floor(150, rise(-LEAD, u));
     person({ x: 300, y: 650, s: 0.9 }, { col: RED, bar: RED, plate: 1.2, lift: 0.5 + 0.5 * Math.sin(u * 7), k: rise(-LEAD, u, 0.4) });
     peakCurve(700, 560, rise(0.2, u, 0.8), sm(PK - 0.05, PK + 0.25, u));
@@ -215,15 +215,15 @@ function frame(t) {
     gauge(745, 560, 110, 1 - sm(DP, EM + 0.2, u), rise(-LEAD + 0.1, u));
     callout("HEAVY WORKOUT", CX, 920, 92, RED, LINE, Math.min(HV, 0.1), u);
     note("DEEP INTO A LONG FAST", CX, 1035, DP, u, LINE, 40);
-    callout("EMPTY TANK", 745, 380, 64, RED, LINE, EM, u, 320);
+    callout("EMPTY TANK", 730, 380, 70, RED, LINE, EM, u, 380);
   }
   if (id === "s3") {
     const DZ = at("s3", "dizzy"), SH = at("s3", "shaky"), WK = at("s3", "weak"), YO = at("s3", "your"), NT = at("s3", "not");
     Object.assign(O, { x: CX - 120, y: 720, s: 1 }); floor(170, 1);
-    barbellOnFloor(40, 90, RED, 1.45, rise(-LEAD, u, 0.3));
     const tilt = -0.32 * sm(WK - 0.2, WK + 0.4, u);
     const jit = u > SH ? Math.sin(t * 70) * 5 : 0;
     const hd = person({ x: CX - 120, y: 720, s: 1 }, { col: RED, tilt, jit });
+    Object.assign(O, { x: CX - 120, y: 720, s: 1 }); barbellOnFloor(60, 150, RED, 1.45, rise(-LEAD, u, 0.3));
     if (hd) spiral(hd[0] - 40 * sm(WK - 0.2, WK + 0.4, u), hd[1] - 70, 60, t, sm(DZ, DZ + 0.3, u), YEL);
     callout("DIZZY", 770, 330, 66, RED, LINE, DZ, u, 300);
     callout("SHAKY", 770, 450, 66, RED, LINE, SH, u, 300);
@@ -233,13 +233,13 @@ function frame(t) {
   }
   if (id === "s4") {
     const ST = at("s4", "start"), LI = at("s4", "light"), WA = at("s4", "walk");
-    Object.assign(O, { x: CX, y: 640, s: 1 }); floor(230, rise(-LEAD, u), GRN);
-    for (let i = -5; i <= 4; i++) { const kk = rise(-LEAD + 0.04 * (i + 5), u, 0.3); Object.assign(O, { x: CX, y: 640, s: 1 }); if (kk > 0.01) { x.save(); x.globalAlpha = kk; isoBox(i * 44, -30, 0, 40, 60, 8, GRN); x.restore(); } }
+    Object.assign(O, { x: CX, y: 700, s: 1 }); floor(230, rise(-LEAD, u), GRN);
+    for (let i = -5; i <= 4; i++) { const kk = rise(-LEAD + 0.04 * (i + 5), u, 0.3); Object.assign(O, { x: CX, y: 700, s: 1 }); if (kk > 0.01) { x.save(); x.globalAlpha = kk; isoBox(i * 44, -30, 0, 40, 60, 8, GRN); x.restore(); } }
     const px = -170 + 330 * sm(-LEAD, 2.5, u);
-    person({ x: CX + px * 0.866, y: 640 + px * 0.5 - 60, s: 1 }, { col: GRN, walk: u, k: rise(-LEAD, u, 0.3) });
-    note("IN A FAST:", CX, 300, -LEAD, u, LINE, 42);
-    callout("START LIGHT", CX, 920, 104, GRN, INK, Math.min(ST, LI), u);
-    callout("LIKE A WALK", CX, 1065, 92, VIO, LINE, WA - 0.15, u);
+    person({ x: CX + px * 0.866, y: 700 + px * 0.5, s: 1 }, { col: GRN, walk: u, k: rise(-LEAD, u, 0.3) });
+    note("IN A FAST:", CX, 265, -LEAD, u, LINE, 42);
+    callout("START LIGHT", CX, 960, 104, GRN, INK, Math.min(ST, LI), u);
+    callout("LIKE A WALK", CX, 1100, 92, VIO, LINE, WA - 0.15, u);
   }
   if (id === "s5") {
     const HD = at("s5", "hard"), CL = at("s5", "close"), WI = at("s5", "window");
@@ -252,7 +252,7 @@ function frame(t) {
     x.restore();
     const fp = P(-95, 0, 60), ep = P(185, 0, 70);
     note("FASTING", fp[0], fp[1] - 40, -LEAD + 0.1, u, LINE, 34);
-    note("EATING WINDOW", Math.min(ep[0], 760), ep[1] - 120, CL, u, GRN, 34);
+    note("EATING WINDOW", Math.min(ep[0] + 40, 760), ep[1] + 150, CL, u, GRN, 34);
     Object.assign(O, { x: CX, y: 600, s: 1 });
     person({ x: P(150, 0, 0)[0], y: P(150, 0, 0)[1] - 34, s: 0.75 }, { col: VIO, bar: VIO, plate: 1.1, lift: 0.5 + 0.5 * Math.sin(u * 7), k: rise(HD, u, 0.35) });
     callout("HARD SESSIONS", CX, 900, 96, VIO, LINE, Math.min(HD, 0.15), u);
@@ -264,8 +264,8 @@ function frame(t) {
     callout("FEEL DIZZY?", CX, 620, 92, VIO, LINE, Math.min(DZ, 0.1), u);
     callout("STOP.", CX - 170, 770, 96, GRN, INK, SP, u, 360);
     callout("REST.", CX + 170, 770, 96, GRN, INK, RS, u, 360);
-    isoPlate({ x: CX, y: 930, s: 0.9 }, rise(EA - 0.1, u, 0.3));
-    callout("AND EAT", CX, 1085, 92, GRN, INK, EA - 0.1, u);
+    isoPlate({ x: CX, y: 960, s: 0.9 }, rise(EA - 0.1, u, 0.3));
+    callout("AND EAT", CX, 1115, 92, GRN, INK, EA - 0.1, u);
   }
   if (id === "s7") {
     const IN = at("s7", "in"), TR = at("s7", "train"), NR = at("s7", "near");
