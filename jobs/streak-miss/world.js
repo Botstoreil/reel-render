@@ -97,14 +97,14 @@ function header(a, col = VIO) {
 // st: {col, lit 0..1, mark 'check'|'x'|null, mk 0..1, pop}
 function tile(i, st) {
   const X = tileX(i), Y = TY;
-  x.save();
+  x.save(); const ga = x.globalAlpha;
   const p = st.pop || 1; x.translate(X + TW / 2, Y + TH / 2); x.scale(p, p); x.translate(-X - TW / 2, -Y - TH / 2);
   x.fillStyle = "#0e0d12"; rr(X, Y, TW, TH, 16); x.fill();
   if (st.lit > 0.01) {
-    x.globalAlpha = st.lit; x.shadowColor = st.col; x.shadowBlur = 40;
+    x.globalAlpha = ga * st.lit; x.shadowColor = st.col; x.shadowBlur = 40;
     x.fillStyle = st.col; rr(X + 6, Y + 6, TW - 12, TH - 12, 12); x.fill(); x.shadowBlur = 0;
     const g = x.createLinearGradient(0, Y, 0, Y + TH); g.addColorStop(0, "rgba(255,255,255,0.35)"); g.addColorStop(0.5, "rgba(255,255,255,0)");
-    x.fillStyle = g; rr(X + 6, Y + 6, TW - 12, TH - 12, 12); x.fill(); x.globalAlpha = 1;
+    x.fillStyle = g; rr(X + 6, Y + 6, TW - 12, TH - 12, 12); x.fill(); x.globalAlpha = ga;
   }
   x.strokeStyle = st.lit > 0.5 ? st.col : "#3a3644"; x.lineWidth = 4; rr(X, Y, TW, TH, 16); x.stroke();
   x.fillStyle = st.lit > 0.5 ? INK : "#8a8f9c"; x.font = FONT(46); x.textAlign = "center"; x.textBaseline = "middle";
@@ -120,7 +120,7 @@ function tile(i, st) {
       x.beginPath(); x.moveTo(cx0 - 18, cy0 - 18); x.lineTo(cx0 - 18 + 36 * a, cy0 - 18 + 36 * a); x.stroke();
       if (b > 0) { x.beginPath(); x.moveTo(cx0 + 18, cy0 - 18); x.lineTo(cx0 + 18 - 36 * b, cy0 - 18 + 36 * b); x.stroke(); }
     } else if (st.mark === "dot") {
-      x.globalAlpha = st.mk; x.fillStyle = "#8a8f9c"; x.beginPath(); x.arc(cx0, cy0, 10, 0, TAU); x.fill(); x.globalAlpha = 1;
+      x.globalAlpha = ga * st.mk; x.fillStyle = "#8a8f9c"; x.beginPath(); x.arc(cx0, cy0, 10, 0, TAU); x.fill(); x.globalAlpha = ga;
     }
   }
   x.restore();
