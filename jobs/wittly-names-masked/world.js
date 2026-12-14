@@ -76,9 +76,17 @@ function caseFile(u, st, Y0 = 470) {
     const px = ri === 0 ? 44 : 38, Y = ri === 0 ? Y0 + 46 : Y0 + 150 + (ri - 1) * 118;
     let X = ri === 0 ? 140 : 130;
     x.font = FONT(px, 800); x.textBaseline = "middle"; x.textAlign = "left";
+    // row width in its current state (chips are wider than the words): scale the row down so it stays inside the paper
+    const chipOn = (st.chip ?? 0) > 0.5;
+    const segW = ([s, kind]) => {
+      if (kind && chipOn) { const label = kind === "name" ? CHIP.name[s === "Maya" ? 0 : 1] : CHIP[kind][0]; x.font = FONT(px - 4, 900); const v = x.measureText(label).width + 26; x.font = FONT(px, 800); return v; }
+      return x.measureText(s).width;
+    };
+    const wsum = row.reduce((a, sg) => a + segW(sg), 0);
+    const rs = ri > 0 ? Math.min(1, 690 / wsum) : 1;
+    x.save(); x.translate(X, Y); x.scale(rs, rs); x.translate(-X, -Y);
     if (ri > 0) { // bubble behind the row
-      const wsum = row.reduce((a, [s]) => a + x.measureText(s).width, 0);
-      x.fillStyle = row[0][0].startsWith("Me") ? "rgba(255,143,191,0.18)" : "rgba(143,228,255,0.14)"; rr(x, 116, Y - 40, Math.min(730, wsum + 40), 80, 26); x.fill();
+      x.fillStyle = row[0][0].startsWith("Me") ? "rgba(255,143,191,0.18)" : "rgba(143,228,255,0.14)"; rr(x, X - 14, Y - 40, wsum + 40, 80, 26); x.fill();
     }
     for (const [s, kind0] of row) {
       const kind = kind0;
@@ -100,6 +108,7 @@ function caseFile(u, st, Y0 = 470) {
       }
       X += w;
     }
+    x.restore();
   });
   // scan line
   if (st.scan > -1 && st.scan < 1) {
@@ -124,7 +133,7 @@ function frame(t) {
 
   if (id === "s1") {
     const SC = at("s1", "scared"), SH = at("s1", "screenshot"), WA = at("s1", "watch");
-    sign("SCARED TO SHARE", CX, 250, 104, RED, Math.min(SC, 0.05), u, SC, 820);
+    sign("SCARED TO SHARE", CX, 250, 104, RED, Math.min(SC, 0.05), u, SC, 740);
     sign("YOUR CHAT?", CX, 360, 104, RED, SH - 0.1, u, at("s1", "chat"), 820);
     if (u > -LEAD) { x.save(); const k = back(-LEAD, 0.35, u); x.translate(CX, 800); x.scale(k, k); x.translate(-CX, -800); caseFile(u, { scan: -1, fly: 0 }, 520); x.restore(); }
   }
@@ -168,8 +177,9 @@ function frame(t) {
     sign("SAMPLE", 830, 1180, 30, VIOLET, 0.2, u, null, 200);
   }
   if (id === "s7") {
-    caseFile(u, { chip: 1, scan: -1, fly: 0 }, 560);
-    x.fillStyle = "rgba(11,8,20,0.7)"; x.fillRect(0, 0, 1080, 1920);
+    const fo = 1 - sm(-LEAD, 0.25, u); // the file fades out so the title stands on a clean background
+    if (fo > 0) { x.save(); x.globalAlpha = fo; caseFile(u, { chip: 1, scan: -1, fly: 0 }, 560); x.restore(); }
+    x.fillStyle = "rgba(11,8,20,0.5)"; x.fillRect(0, 0, 1080, 1920);
     sign("YOUR CHAT", CX, 640, 140, ORANGE, -LEAD, u, at("s7", "chat"));
     sign("STAYS YOURS", CX, 840, 140, ORANGE, at("s7", "stays") - 0.1, u, at("s7", "yours"));
   }
