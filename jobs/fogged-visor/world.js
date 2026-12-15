@@ -114,7 +114,10 @@ function fogged(f, clearBand, wipeX) {
 }
 function helmet(visorLift) {
   // the dark helmet shell around the port, inner padding, visor edge line
-  x.save(); x.fillStyle = "#05080f"; x.beginPath(); x.rect(0, 0, 1080, 1920); rr(x, VX, VY, VW, VH, 120); x.fill("evenodd"); x.restore();
+  // round 2: rr() begins a new path, which made this fill the port itself; build one path with both shapes
+  x.save(); x.fillStyle = "#05080f"; x.beginPath(); x.rect(0, 0, 1080, 1920);
+  { const X = VX, Y = VY, w = VW, h = VH, r = 120; x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
+  x.fill("evenodd"); x.restore();
   glow(x, CYAN, 18, () => { x.strokeStyle = rgba(CYAN, 0.55); x.lineWidth = 6; rr(x, VX, VY, VW, VH, 120); x.stroke(); });
   x.strokeStyle = "#1c2840"; x.lineWidth = 34; rr(x, VX - 22, VY - 22, VW + 44, VH + 44, 140); x.stroke();
   if (visorLift > 0) { const Y = VY + VH - visorLift; glow(x, CYAN, 20, () => { x.strokeStyle = CYAN; x.lineWidth = 7; x.beginPath(); x.moveTo(VX + 60, Y); x.lineTo(VX + VW - 60, Y); x.stroke(); }); }
@@ -143,7 +146,7 @@ function insert(a) {   // anti-fog inner lens outline sliding in
 function frame(t) {
   const { id, u, d } = sceneOf(t);
   curU = u;
-  x.setTransform(1, 0, 0, 1, 0, 0);
+  x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, 1080, 1920);
   let f = 0, band = 0, lift = 0, pan = 0, carZ = 0.35, brake = 0, speed = 1, wipe = null;
   const L = [];
 
