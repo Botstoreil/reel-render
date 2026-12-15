@@ -95,7 +95,7 @@ function pathLine(a, col) {
   x.restore();
 }
 function bike(X, Y, head, c, steer = 0, tilt = 0, look = 0) {   // top view, nose along `head`
-  x.save(); x.translate(X, Y); x.rotate(head); x.scale(1.5, 1.5);
+  x.save(); x.translate(X, Y); x.rotate(head); x.scale(1.9, 1.9);
   const w = 1 + tilt * 1.6;                                    // a fallen bike shows its full side: wider
   x.fillStyle = rgba(INK, 0.2); rr(-52, -16 * w + 6, 104, 32 * w, 14); x.fill();
   x.save(); x.translate(40, 0); x.rotate(steer); x.fillStyle = INK; rr(-16, -6, 32, 12, 6); x.fill(); x.restore(); // front wheel
@@ -110,7 +110,7 @@ function bike(X, Y, head, c, steer = 0, tilt = 0, look = 0) {   // top view, nos
 // controls panel: bar with clutch (left) and front brake (right) levers, rear pedal below
 function controls(a, on) {
   if (a <= 0) return;
-  const X = 510, Y = 1090, s = 0.7 + 0.3 * back(0, 1, a);
+  const X = 510, Y = 1100, s = 0.8 * (0.7 + 0.3 * back(0, 1, a));   // round 2: panel covered the bike on the left arm
   x.save(); x.translate(X, Y); x.scale(s, s); x.globalAlpha = cl(a * 1.4);
   x.fillStyle = WHITE; rr(-150, -120, 300, 250, 18); x.fill(); x.strokeStyle = INK; x.lineWidth = 6; rr(-150, -120, 300, 250, 18); x.stroke();
   x.strokeStyle = INK; x.lineWidth = 12; x.lineCap = "round"; x.beginPath(); x.moveTo(-120, -60); x.lineTo(120, -60); x.stroke();
@@ -161,9 +161,9 @@ function frame(t) {
   if (id === "s4" || id === "s5" || id === "s6") {
     col = GREEN; pathA = 0.75; pathC = GREEN;
     const d4 = S.s4[1], d5 = S.s5[1];
-    if (id === "s4") p = lerp(0, 0.28, cl(u / d4));
-    if (id === "s5") p = lerp(0.28, 0.55, cl(u / d5));
-    if (id === "s6") p = lerp(0.55, 1, cl(u / d));
+    if (id === "s4") p = lerp(0, 0.18, cl(u / d4));
+    if (id === "s5") p = lerp(0.18, 0.38, cl(u / d5));   // round 2: head turn must happen mid-turn
+    if (id === "s6") p = lerp(0.38, 1, cl(u / d));
     steer = p > L1 / LT && p < (L1 + LA) / LT ? 0.35 : 0;
   }
   if (id === "s4") {
