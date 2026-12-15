@@ -1,0 +1,8 @@
+s1|Changing lanes? Never trust your mirrors alone.
+s2|You check the mirror, it looks clear, and you move over.
+s3|A car was sitting right beside you, where no mirror can see.
+s4|Instead, mirror first, then a quick look over your shoulder.
+s5|Just a glance at the gap next to you, then eyes forward.
+s6|Signal, check, look, and only then move.
+s7|Mirror. Shoulder. Then go.
+s8|Download Apex. Three full rides a month are free.
