@@ -101,7 +101,6 @@ function sweep(t) {
   // bezel ticks
   x.strokeStyle = rgba(PH, 0.6); x.lineWidth = 3;
   for (let i = 0; i < 36; i++) { const a = i * Math.PI / 18, r2 = i % 3 ? R + 14 : R + 26; x.beginPath(); x.moveTo(CX + Math.cos(a) * (R + 6), CY + Math.sin(a) * (R + 6)); x.lineTo(CX + Math.cos(a) * r2, CY + Math.sin(a) * r2); x.stroke(); }
-  x.font = FONT(26); x.fillStyle = rgba(PH, 0.6); x.textAlign = "center"; x.fillText("REAR VIEW  /  RADAR", CX, CY + R + 64);
 }
 // a cone from the bike, angles in canvas radians (PI/2 = straight back)
 function cone(B, a1, a2, r, c, a) {
@@ -201,7 +200,7 @@ function frame(t) {
   cone(B, BL1, BL2, 300, RED, blindA);
   cone(B, Math.PI / 2 + 0.3, Math.PI + 0.35, 330, VIOLET, lookA);
   sweep(t);
-  car(cx, cy, carC, carA);
+  x.save(); x.beginPath(); x.arc(CX, CY, R - 4, 0, Math.PI * 2); x.clip(); car(cx, cy, carC, carA); x.restore();   // round 2: car left the disc into the tag
   bike(bx, by, col, lean);
   head(bx, by - 4, turn, WHITE);
   if (blink) glow(ORANGE, 24, () => { x.fillStyle = ORANGE; x.beginPath(); x.arc(bx - 30, by - 58, 13, 0, Math.PI * 2); x.fill(); });
