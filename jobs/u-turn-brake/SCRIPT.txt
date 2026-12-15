@@ -1,0 +1,8 @@
+s1|Tight U-turn? Never touch the front brake.
+s2|You turn the bars all the way and squeeze the front lever.
+s3|The front tucks, and the bike drops on its side.
+s4|Instead, use the clutch and a little rear brake.
+s5|Slip the clutch, drag the rear brake, keep the engine alive.
+s6|Turn your head and look where you want to finish.
+s7|Clutch, rear brake, head turned.
+s8|Download Apex. Three full rides a month are free.
