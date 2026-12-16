@@ -1,0 +1,8 @@
+s1|Jumping on the bike? Never ride off without a quick walk around.
+s2|You start it up and go, without looking at the bike.
+s3|The brake light is dead, and the car behind doesn't see you stop.
+s4|Instead, take one minute and walk around it.
+s5|Tyres, chain, lights and brake light, and both brake levers.
+s6|Anything wrong, fix it before you ride.
+s7|One minute. Every ride.
+s8|Download Apex. Three full rides a month are free.
