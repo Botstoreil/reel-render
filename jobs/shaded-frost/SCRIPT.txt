@@ -1,0 +1,8 @@
+s1|Cold morning? Never trust the shady part of a bend.
+s2|The road is dry in the sun, so you lean in at your usual speed.
+s3|In the shade it is still damp and icy, and the front slides out.
+s4|Instead, look ahead for shadows from trees, walls and bridges.
+s5|Slow down before the shade, and keep the bike upright.
+s6|No hard braking and no sharp steering on it.
+s7|Sun dries the road. Shade doesn't.
+s8|Download Apex. Three full rides a month are free.
