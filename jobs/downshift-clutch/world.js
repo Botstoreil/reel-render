@@ -89,7 +89,7 @@ function gauge(rev, gear, col, speed, shake) {
   // gear digit on top
   x.fillStyle = "#000"; rr(-58, -78, 116, 128, 16); x.fill(); x.strokeStyle = col; x.lineWidth = 5; rr(-58, -78, 116, 128, 16); x.stroke();
   x.font = FONT(110); x.fillStyle = col; x.fillText(String(gear), 0, -10);
-  x.font = FONT(28); x.fillStyle = rgba(WHITE, 0.85); x.fillText(`${Math.round(speed)} km/h`, 0, 80);
+  x.font = FONT(30); x.fillStyle = rgba(WHITE, 0.9); x.fillText(`${Math.round(speed)} km/h`, 0, GR + 48);   // round 3: under the dial, clear of 0/10
   x.restore();
 }
 function lever(out, col, label) {   // out 0 = pulled in, 1 = fully out
