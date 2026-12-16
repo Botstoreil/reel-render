@@ -116,8 +116,8 @@ function car(X, a) {      // a car outline, side view, facing right, behind the 
 const ITEMS = [["TYRES", "tyres"], ["CHAIN", "chain"], ["LIGHTS", "lights"], ["BRAKE LIGHT", "brake"], ["BRAKE LEVERS", "levers"]];
 function checklist(a, ticks, col) {
   if (a <= 0) return;
-  x.save(); x.globalAlpha = a; const X = 120, Y = 1090;
-  x.strokeStyle = rgba(WHITE, 0.7); x.lineWidth = 4; rr(X, Y, 780, 300, 10); x.stroke();
+  x.save(); x.globalAlpha = a; const X = 120, Y = 950;
+  x.strokeStyle = rgba(WHITE, 0.7); x.lineWidth = 4; rr(X, Y, 780, 285, 10); x.stroke();
   x.font = FONT(40); x.textAlign = "left"; x.textBaseline = "middle";
   ITEMS.forEach(([lab], i) => {
     const cx = X + 40 + (i % 2) * 390, cy = Y + 60 + Math.floor(i / 2) * 90, tk = ticks[i] || 0;
@@ -138,7 +138,7 @@ function walkLoop(a, p) {
 }
 function timer(a, k) {
   if (a <= 0) return;
-  x.save(); x.globalAlpha = a; x.translate(850, 560);
+  x.save(); x.globalAlpha = a; x.translate(870, 445);
   x.strokeStyle = rgba(WHITE, 0.3); x.lineWidth = 12; x.beginPath(); x.arc(0, 0, 56, 0, Math.PI * 2); x.stroke();
   x.strokeStyle = GREEN; x.beginPath(); x.arc(0, 0, 56, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * k); x.stroke();
   x.font = FONT(30); x.fillStyle = WHITE; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("1:00", 0, 2);
@@ -171,7 +171,7 @@ function frame(t) {
     carA = sm(Ca - 0.3, Ca, u); carX = lerp(-420, -70, sm(Ca - 0.3, Sto + 0.2, u));
     L.push(() => tag("BRAKE LIGHT DEAD", 510, TY, RED, sm(Br - 0.1, Br + 0.15, u) * (1 - sm(Ca - 0.25, Ca - 0.05, u)), 58));
     L.push(() => tag("THEY CAN'T SEE YOU STOP", 510, TY, RED, sm(Ca - 0.1, Ca + 0.15, u), 46));
-    L.push(() => stampX(330, 870, sm(Sto, Sto + 0.3, u)));
+    L.push(() => stampX(360, 750, sm(Sto, Sto + 0.3, u)));
   }
   if (id === "s4") {
     const On = at("s4", "one", 1, 0.3), Wa = at("s4", "walk", 1, 0.7);
@@ -198,9 +198,12 @@ function frame(t) {
   if (id === "s7" || id === "s8") { listA = 1; ticks = [1, 1, 1, 1, 1]; tail = "fixed"; }
 
   paper();
+  // round 2: the caption pill (y ~1240-1340) covered the checklist; bike group up 130 px and 1.1x, list moved up
+  x.save(); x.translate(545, 710); x.scale(1.1, 1.1); x.translate(-545, -840);
   car(carX + 420, carA);
   walkLoop(loopA, loopP);
   bikeDraw(dx, hl, draw, tail);
+  x.restore();
   checklist(listA, ticks, col);
   timer(timA, timK);
   L.forEach((f) => f());
