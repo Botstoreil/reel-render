@@ -86,8 +86,13 @@ function bike(s, f, col, stand, fall, lock) {
   x.save(); x.translate(OX, OY); x.rotate(A); x.translate(s, 0);
   // fall: pivot on the ground, bike squashes flat (lying on its side) and tips
   x.rotate(-0.15 * fall * f); x.scale(1, 1 - 0.62 * fall);
-  x.scale(f, 1);
+  x.scale(f * 1.3, 1.3);   // round 2: bike read as a stick chair at 1.0; bigger + filled body
   const R = 70;
+  x.fillStyle = rgba(col.length === 7 ? col : WHITE, 0.28);
+  x.beginPath(); x.moveTo(-30, -230); x.lineTo(30, -280); x.lineTo(95, -255); x.lineTo(80, -225); x.lineTo(-30, -225); x.closePath(); x.fill();    // tank
+  x.beginPath(); x.moveTo(-40, -230); x.lineTo(-180, -235); x.lineTo(-210, -215); x.lineTo(-40, -215); x.closePath(); x.fill();                    // seat
+  x.fillRect(-40, -200, 110, 80);                                                                                                                  // engine
+  chalkLine([[-40, -200], [70, -200], [70, -120], [-40, -120], [-40, -200]], col, 5);
   for (const wx of [-150, 150]) { x.strokeStyle = col; x.lineWidth = 8; x.beginPath(); x.arc(wx, -R, R, 0, Math.PI * 2); x.stroke(); x.lineWidth = 4; x.beginPath(); x.arc(wx, -R, 14, 0, Math.PI * 2); x.stroke(); }
   chalkLine([[-150, -R], [-20, -150], [100, -220]], col);                     // swingarm + frame
   chalkLine([[-20, -150], [-40, -230], [100, -220]], col);
@@ -106,14 +111,14 @@ function bike(s, f, col, stand, fall, lock) {
 }
 function gearDial(g, col, a) {
   if (a <= 0) return;
-  x.save(); x.globalAlpha = a; x.translate(820, 640);
+  x.save(); x.globalAlpha = a; x.translate(850, 560);
   x.strokeStyle = col; x.lineWidth = 8; x.beginPath(); x.arc(0, 0, 80, 0, Math.PI * 2); x.stroke();
   x.font = FONT(26); x.fillStyle = WHITE; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("GEAR", 0, -110);
   x.font = FONT(100); x.fillStyle = col; x.fillText(g, 0, 6); x.restore();
 }
 function gravity(a, dir, col) {   // dir -1: pull to downhill along the slope
   if (a <= 0) return;
-  x.save(); x.globalAlpha = a; x.translate(OX, OY); x.rotate(A); x.translate(0, -400);
+  x.save(); x.globalAlpha = a; x.translate(OX, OY); x.rotate(A); x.translate(0, -480);
   chalkLine([[0, 0], [dir * 200, 0]], col, 10);
   x.fillStyle = col; x.beginPath(); x.moveTo(dir * 240, 0); x.lineTo(dir * 195, -26); x.lineTo(dir * 195, 26); x.closePath(); x.fill();
   x.restore();
@@ -144,7 +149,7 @@ function frame(t) {
   let s = 0, f = -1, col = RED, stand = 0, fall = 0, lock = 0, gear = "N", gA = 0, grA = 0, grC = RED, dustA = 0;
   const L = [];
 
-  if (id === "s1") { gA = sm(1, 1.4, u); }
+  if (id === "s1") { gA = 0; }
   if (id === "s2") {
     const No = at("s2", "nose", 1, 0.15), Ne = at("s2", "neutral", 1, 0.5), Si = at("s2", "side", 1, 0.8);
     gA = 1;
