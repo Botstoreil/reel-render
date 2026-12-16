@@ -61,7 +61,7 @@ function tag(txt, X, Y, color, a, px = 56) {
 }
 
 // ---------- dash ----------
-const GX = 470, GY = 800, GR = 235;
+const GX = 360, GY = 700, GR = 190;   // round 2: wheel sat under the caption pill; dash moved up, wheel band at y 950-1210
 const ang = (r) => Math.PI * 0.75 + cl(r, 0, 1.05) * Math.PI * 1.5;
 function gauge(rev, gear, col, speed, shake) {
   x.save(); x.translate(GX, GY);
@@ -80,20 +80,20 @@ function gauge(rev, gear, col, speed, shake) {
     if (i % 2 === 0) { x.fillStyle = i >= 8 ? RED : rgba(WHITE, 0.85); x.fillText(String(i), Math.cos(a) * (GR - 86), Math.sin(a) * (GR - 86)); }
   }
   x.font = FONT(22); x.fillStyle = rgba(WHITE, 0.5); x.fillText("x1000 RPM", 0, 120);
-  // gear digit
-  x.fillStyle = "#000"; rr(-62, -88, 124, 140, 16); x.fill(); x.strokeStyle = col; x.lineWidth = 5; rr(-62, -88, 124, 140, 16); x.stroke();
-  x.font = FONT(120); x.fillStyle = col; x.fillText(String(gear), 0, -14);
-  x.font = FONT(30); x.fillStyle = rgba(WHITE, 0.75); x.fillText(`${Math.round(speed)} km/h`, 0, 82);
-  // needle
+  // needle (starts outside the gear display so it never crosses the digit)
   const a = ang(rev) + shake * 0.06 * Math.sin(curU * 70);
   x.shadowColor = rev > 0.82 ? RED : ORANGE; x.shadowBlur = 25;
   x.strokeStyle = rev > 0.82 ? RED : ORANGE; x.lineWidth = 12; x.lineCap = "round";
-  x.beginPath(); x.moveTo(-Math.cos(a) * 30, -Math.sin(a) * 30); x.lineTo(Math.cos(a) * (GR - 40), Math.sin(a) * (GR - 40)); x.stroke();
-  x.shadowBlur = 0; x.fillStyle = "#5a5f6b"; x.beginPath(); x.arc(0, 0, 22, 0, Math.PI * 2); x.fill();
+  x.beginPath(); x.moveTo(Math.cos(a) * 92, Math.sin(a) * 92); x.lineTo(Math.cos(a) * (GR - 30), Math.sin(a) * (GR - 30)); x.stroke();
+  x.shadowBlur = 0;
+  // gear digit on top
+  x.fillStyle = "#000"; rr(-58, -78, 116, 128, 16); x.fill(); x.strokeStyle = col; x.lineWidth = 5; rr(-58, -78, 116, 128, 16); x.stroke();
+  x.font = FONT(110); x.fillStyle = col; x.fillText(String(gear), 0, -10);
+  x.font = FONT(28); x.fillStyle = rgba(WHITE, 0.85); x.fillText(`${Math.round(speed)} km/h`, 0, 80);
   x.restore();
 }
 function lever(out, col, label) {   // out 0 = pulled in, 1 = fully out
-  const X = 840, Y = 640;
+  const X = 800, Y = 530;
   x.save(); x.translate(X, Y);
   x.fillStyle = STEEL; rr(-80, -40, 160, 400, 20); x.fill();
   x.font = FONT(24); x.fillStyle = rgba(WHITE, 0.7); x.textAlign = "center"; x.fillText("CLUTCH", 0, -12);
@@ -103,7 +103,7 @@ function lever(out, col, label) {   // out 0 = pulled in, 1 = fully out
   x.font = FONT(22); x.fillStyle = col; x.fillText(label, 0, 345);
   x.restore();
 }
-const RY = 1380, WX = 420, WR = 95;
+const RY = 1215, WX = 380, WR = 80;
 function road(t, scroll) {
   x.fillStyle = "#16171c"; x.fillRect(0, RY, 1080, 140);
   x.strokeStyle = rgba(WHITE, 0.55); x.lineWidth = 8; x.setLineDash([60, 50]); x.lineDashOffset = scroll;
@@ -167,7 +167,7 @@ function frame(t) {
     hop = Math.abs(Math.sin(u * 22)) * 34 * k * (1 - sm(d - 0.3, d, u)); slide = 30 * Math.sin(u * 9) * sm(Sl - 0.2, Sl, u); skid = sm(Ya, d, u);
     L.push(() => tag("ENGINE YANKS THE WHEEL", 510, TY, RED, sm(Ya - 0.1, Ya + 0.15, u) * (1 - sm(Ho - 0.25, Ho - 0.05, u)), 48));
     L.push(() => tag("HOPS + SLIDES", 510, TY, RED, sm(Ho - 0.1, Ho + 0.15, u), 62));
-    L.push(() => stampX(WX + 40, 1150, sm(Sl, Sl + 0.3, u)));
+    L.push(() => stampX(WX + 40, 1010, sm(Sl, Sl + 0.3, u)));
   }
   if (id === "s4" || id === "s5" || id === "s6") col = GREEN;
   if (id === "s4") {
@@ -189,7 +189,7 @@ function frame(t) {
     rev = 0.6 + 0.05 * Math.sin(k * Math.PI * 2);
     L.push(() => tag("ONE GEAR AT A TIME", 510, TY, GREEN, sm(On - 0.1, On + 0.15, u) * (1 - sm(Sp - 0.25, Sp - 0.05, u)), 54));
     L.push(() => tag("MATCH THE SPEED", 510, TY, GREEN, sm(Sp - 0.1, Sp + 0.15, u), 58));
-    L.push(() => check(WX + 40, 1150, sm(d - 0.7, d - 0.3, u)));
+    L.push(() => check(WX + 40, 1010, sm(d - 0.7, d - 0.3, u)));
   }
   if (id === "s7" || id === "s8") { col = GREEN; gear = 2; speed = 40; rev = 0.6; }
 
@@ -202,7 +202,7 @@ function frame(t) {
   wheel(t * speed * 0.25, hop, slide, col, skid);
   L.forEach((f) => f());
 
-  if (id === "s1") words(["NEVER DUMP THE", "CLUTCH"], RED, 360, -0.6, 1, 160, Math.max(flash(u, at("s1", "never", 1, 0.4)), flash(u, at("s1", "dump", 1, 0.75))));
+  if (id === "s1") words(["NEVER DUMP THE", "CLUTCH"], RED, 335, -0.6, 1, 160, Math.max(flash(u, at("s1", "never", 1, 0.4)), flash(u, at("s1", "dump", 1, 0.75))));
   if (id === "s7") {
     x.save(); x.fillStyle = rgba(BG, 0.9); x.fillRect(0, 0, 1080, 1920); x.restore();
     words(["DOWN A GEAR?"], ORANGE, 660, 0.0, 1, 150, flash(u, at("s7", "gear", 1, 0.3)));
