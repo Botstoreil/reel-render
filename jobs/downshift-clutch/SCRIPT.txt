@@ -1,0 +1,8 @@
+s1|Slowing down? Never drop a gear and dump the clutch.
+s2|You click down a gear at speed and let the lever snap out.
+s3|The engine yanks the rear wheel, and it hops and slides.
+s4|Instead, let the clutch out smoothly as you go down.
+s5|Or give a small blip of throttle to match the revs.
+s6|One gear at a time, at a speed that suits that gear.
+s7|Down a gear? Ease it out.
+s8|Download Apex. Three full rides a month are free.
