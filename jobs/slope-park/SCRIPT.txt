@@ -1,0 +1,8 @@
+s1|Parking on a hill? Never leave the bike facing downhill.
+s2|You park nose down, in neutral, on the side stand.
+s3|The bike rolls forward, the stand folds, and it falls over.
+s4|Instead, park with the front wheel facing uphill.
+s5|Leave it in first gear, so it can't roll back.
+s6|In gear, the bike can't roll, and the stand stays down.
+s7|Nose up. First gear.
+s8|Download Apex. Three full rides a month are free.
