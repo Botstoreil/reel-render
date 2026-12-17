@@ -1,0 +1,8 @@
+s1|Fuel light on? Never keep riding on reserve.
+s2|You think there is plenty left, and you skip the station.
+s3|The engine dies in the fast lane, with traffic right behind you.
+s4|Instead, fill up as soon as the light comes on.
+s5|On long rides, plan your next stop before half a tank.
+s6|Know how far your bike goes on a full tank.
+s7|Light on? Fill up now.
+s8|Download Apex. Three full rides a month are free.
