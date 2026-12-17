@@ -75,6 +75,8 @@ function burst(txt, X, Y, color, a, px = 90, rot = -0.12) {   // jagged onomatop
 
 // ---------- page ----------
 const GY = 1240;
+const K = 1.35;          // round 2: bike 35% bigger so the lock reads; the road scrolls instead of the bike leaving frame
+let roadOff = 0;
 function page() {
   const g = x.createRadialGradient(520, 880, 60, 520, 880, 1150); g.addColorStop(0, PAGE); g.addColorStop(1, PAGE2);
   x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
@@ -86,7 +88,7 @@ function page() {
   // road strip + kerb
   x.fillStyle = "#3a3a3a"; x.fillRect(0, GY, 1080, 260);
   x.fillStyle = INK; x.fillRect(0, GY - 6, 1080, 12);
-  x.fillStyle = WHITE; for (let i = 0; i < 9; i++) x.fillRect(i * 140 - 20, GY + 120, 80, 14);
+  x.fillStyle = WHITE; for (let i = 0; i < 10; i++) x.fillRect(i * 140 - 20 - (((roadOff % 140) + 140) % 140), GY + 120, 80, 14);
   // panel frame
   x.strokeStyle = INK; x.lineWidth = 16; x.strokeRect(34, 236, 1012, 1340);
 }
@@ -138,7 +140,7 @@ function cable(L, k, a) {   // orange coiled cable from the lock L to the handle
 }
 // bx = front contact x; ang = wheel turn; pitch = stoppie; fall 0..1 = lying down; lockA = lock alpha; lift = lock taken off
 function bike(bx, ang, pitch, fall, col, lockA, lockCol, cab, lift) {
-  x.save(); x.translate(bx, GY); x.rotate(pitch); x.scale(1, 1 - 0.6 * fall); x.rotate(-0.08 * fall);
+  x.save(); x.translate(bx, GY); x.rotate(pitch); x.scale(1, 1 - 0.6 * fall); x.rotate(-0.08 * fall); x.scale(K, K);
   // body
   ink([[-240, -140], [-440, -150]], "#9a9a9a", 12);                                                          // exhaust
   ink([[-340, -R], [-230, -165]], INK, 10);                                                                // swingarm
@@ -159,13 +161,13 @@ function bike(bx, ang, pitch, fall, col, lockA, lockCol, cab, lift) {
 function speedLines(X, a) {
   if (a <= 0) return;
   x.save(); x.globalAlpha = a; x.strokeStyle = INK; x.lineCap = "round";
-  for (let i = 0; i < 6; i++) { x.lineWidth = 8 - i * 0.6; const y = GY - 60 - i * 55; x.beginPath(); x.moveTo(X - 520 - (i % 2) * 60, y); x.lineTo(X - 470 - 160 + (i % 3) * 40, y); x.stroke(); }
+  for (let i = 0; i < 6; i++) { x.lineWidth = 8 - i * 0.6; const y = GY - 470 - i * 45; x.beginPath(); x.moveTo(X - 560 + (i % 2) * 60, y); x.lineTo(X - 380 + (i % 3) * 40, y); x.stroke(); }
   x.restore();
 }
 function puffs(X, a, u) {
   if (a <= 0) return;
   x.save(); x.globalAlpha = a; x.fillStyle = WHITE; x.strokeStyle = INK; x.lineWidth = 6;
-  for (let i = 0; i < 4; i++) { const k = (u * 1.6 + i * 0.25) % 1; x.beginPath(); x.arc(X - 450 - k * 140, GY - 150 - k * 40, 14 + k * 26, 0, Math.PI * 2); x.fill(); x.stroke(); }
+  for (let i = 0; i < 4; i++) { const k = (u * 1.6 + i * 0.25) % 1; x.beginPath(); x.arc(X - 600 - k * 60, GY - 200 - k * 120, 14 + k * 26, 0, Math.PI * 2); x.fill(); x.stroke(); }
   x.restore();
 }
 function glove(X, Y, a) {
@@ -190,12 +192,14 @@ function check(X, Y, a) {
   x.strokeStyle = INK; x.lineWidth = 40; x.stroke(); x.strokeStyle = GREEN; x.lineWidth = 26; x.stroke(); x.restore();
 }
 
-const BX0 = 560;                      // front contact x when parked
+const BX0 = 640;
+const MV = (a) => { roadOff = R * K * a; return BX0 + 0.3 * R * K * a; };   // bike creeps, road scrolls                     // front contact x when parked
 const HIT = (240 / 180) * Math.PI - Math.PI / 2;   // wheel turn that brings the lock from the bottom to the fork
 function frame(t) {
   const { id, u, d } = sceneOf(t);
   curU = u;
   x.setTransform(1, 0, 0, 1, 0, 0);
+  roadOff = 0;
   let bx = BX0, ang = 0, pitch = 0, fall = 0, col = RED, lockA = 1, lockCol = RED, cab = 0, lift = 0, sl = 0, pu = 0;
   const L = [];
 
@@ -203,21 +207,21 @@ function frame(t) {
   if (id === "s2") {
     const St = at("s2", "start", 1, 0.3), Pu = at("s2", "pull", 1, 0.75);
     pu = sm(St, St + 0.2, u);
-    const k = sm(Pu - 0.05, d + 0.4, u); ang = HIT * 0.45 * k; bx = BX0 + R * ang; sl = k;
+    const k = sm(Pu - 0.05, d + 0.4, u); ang = HIT * 0.45 * k; bx = MV(ang); sl = k;
     L.push(() => burst("VROOM", 300, 870, RED, sm(St - 0.05, St + 0.2, u) * (1 - sm(Pu - 0.1, Pu + 0.1, u)), 78));
     L.push(() => tag("ENGINE ON", 510, TY, RED, sm(St - 0.1, St + 0.15, u) * (1 - sm(Pu - 0.25, Pu - 0.05, u)), 66));
     L.push(() => tag("PULLS AWAY", 510, TY, RED, sm(Pu - 0.1, Pu + 0.15, u), 66));
   }
   if (id === "s3") {
     const Hi = at("s3", "hits", 1, 0.15), Sp = at("s3", "stops", 1, 0.45), Dn = at("s3", "down", 1, 0.85);
-    const k = 0.45 + 0.55 * sm(-0.3, Hi, u); ang = HIT * k; bx = BX0 + R * ang; sl = 1 - sm(Hi, Hi + 0.2, u); pu = 1;
+    const k = 0.45 + 0.55 * sm(-0.3, Hi, u); ang = HIT * k; bx = MV(ang); sl = 1 - sm(Hi, Hi + 0.2, u); pu = 1;
     pitch = 0.32 * sm(Hi, Sp, u) * (1 - sm(Dn - 0.3, Dn, u)); fall = sm(Dn - 0.3, Dn + 0.15, u);
     L.push(() => tag("LOCK HITS FORK", 510, TY, RED, sm(Hi - 0.1, Hi + 0.15, u) * (1 - sm(Sp - 0.25, Sp - 0.05, u)), 62));
     L.push(() => tag("WHEEL STOPS DEAD", 510, TY, RED, sm(Sp - 0.1, Sp + 0.15, u) * (1 - sm(Dn - 0.25, Dn - 0.05, u)), 56));
     L.push(() => tag("BIKE GOES DOWN", 510, TY, RED, sm(Dn - 0.1, Dn + 0.15, u), 60));
     L.push(() => burst("CLANG!", 780, 760, RED, sm(Hi - 0.05, Hi + 0.15, u) * (1 - sm(Dn - 0.3, Dn - 0.1, u)), 70, 0.12));
     L.push(() => burst("CRASH!", 520, 800, RED, sm(Dn, Dn + 0.2, u), 96));
-    L.push(() => stampX(820, 1080, sm(Dn + 0.25, Dn + 0.55, u)));
+    L.push(() => stampX(780, 640, sm(Dn + 0.25, Dn + 0.55, u)));
   }
   if (["s4", "s5", "s6", "s7", "s8"].includes(id)) { col = GREEN; }
   if (id === "s4") {
@@ -230,18 +234,18 @@ function frame(t) {
     const Gr = at("s5", "grab", 1, 0.25), Se = at("s5", "seeing", 1, 0.75);
     cab = 1;
     const gk = sm(-0.1, Gr + 0.3, u);
-    L.push(() => glove(BX0 + BAR[0] + lerp(260, 40, gk), GY + BAR[1] + lerp(-260, -40, gk), sm(-0.2, 0.2, u)));
+    L.push(() => glove(BX0 + K * BAR[0] + lerp(260, 40, gk), GY + K * BAR[1] + lerp(-260, -40, gk), sm(-0.2, 0.2, u)));
     L.push(() => tag("HAND ON THE BARS", 510, TY, GREEN, sm(Gr - 0.1, Gr + 0.15, u) * (1 - sm(Se - 0.25, Se - 0.05, u)), 56));
     L.push(() => tag("YOU SEE IT", 510, TY, ORANGE, sm(Se - 0.1, Se + 0.15, u), 72));
-    L.push(() => burst("!", BX0 + BAR[0] - 120, GY + BAR[1] - 150, ORANGE, sm(Se - 0.05, Se + 0.2, u), 110, 0));
+    L.push(() => burst("!", BX0 + K * BAR[0] - 150, GY + K * BAR[1] - 130, ORANGE, sm(Se - 0.05, Se + 0.2, u), 110, 0));
   }
   if (id === "s6") {
     const Of = at("s6", "off", 1, 0.3), St = at("s6", "start", 1, 0.7);
     cab = 1; lift = sm(Of - 0.3, Of + 0.4, u);
-    const k = sm(St, d + 0.6, u); ang = 2.2 * k; bx = BX0 + R * ang; sl = k; pu = sm(St, St + 0.2, u);
+    const k = sm(St, d + 0.6, u); ang = 2.2 * k; bx = MV(ang); sl = k; pu = sm(St, St + 0.2, u);
     L.push(() => tag("LOCK OFF FIRST", 510, TY, GREEN, sm(Of - 0.4, Of - 0.15, u) * (1 - sm(St - 0.25, St - 0.05, u)), 62));
     L.push(() => tag("THEN START", 510, TY, GREEN, sm(St - 0.1, St + 0.15, u), 70));
-    L.push(() => check(300, 820, sm(St + 0.3, St + 0.6, u)));
+    L.push(() => check(300, 640, sm(St + 0.3, St + 0.6, u)));
   }
   if (id === "s7" || id === "s8") { lockA = 0; }
 
