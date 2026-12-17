@@ -1,0 +1,8 @@
+s1|Locked your bike with a disc lock? Never ride off and forget it.
+s2|You come back, start the engine and pull away.
+s3|The lock hits the fork, the wheel stops dead, and the bike goes down.
+s4|Instead, clip a bright reminder cable from the lock to the handlebar.
+s5|You can't grab the bars without seeing it.
+s6|Take the lock off first, then start the engine.
+s7|Lock off. Then ride.
+s8|Download Apex. Three full rides a month are free.
