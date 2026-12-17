@@ -70,7 +70,7 @@ function tag(txt, X, Y, color, a, pxs = 56) {   // arcade dialog box: square cor
 }
 
 // ---------- road ----------
-const RL = 140, RR = 800, LANES = [250, 470, 690], BY = 1000;   // fast lane = left
+const RL = 140, RR = 800, LANES = [250, 470, 690], BY = 900;   // round 2: bigger sprites   // fast lane = left
 function road(p) {
   x.fillStyle = NIGHT; x.fillRect(0, 0, 1080, 1920);
   // grass with scrolling pixel tufts
@@ -81,7 +81,7 @@ function road(p) {
   for (const lx of [360, 580]) for (let k = -1; k < 18; k++) px(lx - 5, k * 120 + (p % 120), 10, 60, "#d8d8e8");
 }
 function bikeSprite(cx, cy, col, dead = 0) {
-  x.save(); x.translate(sn(cx), sn(cy));
+  x.save(); x.translate(sn(cx), sn(cy)); x.scale(1.8, 1.8);
   px(-15, -90, 30, 40, "#111"); px(-15, 50, 30, 40, "#111");         // tyres
   px(-25, -50, 50, 100, col);                                        // body
   px(-50, -60, 100, 15, "#9a9aa8");                                  // bars
@@ -92,7 +92,7 @@ function bikeSprite(cx, cy, col, dead = 0) {
   x.restore();
 }
 function carSprite(cx, cy, col) {
-  x.save(); x.translate(sn(cx), sn(cy));
+  x.save(); x.translate(sn(cx), sn(cy)); x.scale(1.5, 1.5);
   px(-55, -95, 110, 190, col); px(-45, -70, 90, 40, "#1a2a44"); px(-45, 40, 90, 30, "#1a2a44");
   px(-55, -95, 20, 10, YEL); px(35, -95, 20, 10, YEL);
   px(-65, -70, 10, 30, "#111"); px(55, -70, 10, 30, "#111"); px(-65, 40, 10, 30, "#111"); px(55, 40, 10, 30, "#111");
@@ -115,7 +115,7 @@ function pumpIcon(cx, cy, col, s = 1) {
 function hud(seg, blink, a = 1) {   // FUEL gauge, 10 segments, pump light
   if (a <= 0) return;
   x.save(); x.globalAlpha = a;
-  const X0 = 520, Y0 = 1110;
+  const X0 = 0, Y0 = 0; x.translate(390, 1095); x.scale(1.3, 1.3);
   px(X0, Y0, 410, 100, INK); px(X0, Y0, 410, 8, "#6a6a8a"); px(X0, Y0 + 92, 410, 8, "#6a6a8a");
   x.font = MONO(28); x.fillStyle = WHITE; x.textAlign = "left"; x.textBaseline = "middle";
   x.fillText("E", X0 + 14, Y0 + 50); x.fillText("F", X0 + 300, Y0 + 50);
@@ -173,27 +173,28 @@ function frame(t) {
     p = integ((tt) => V * (1 - sm(Di - 0.2, Di + 0.9, tt)), u);
     bx = lerp(LANES[1], LANES[0], sm(0, Math.max(0.4, Di - 0.1), u));
     seg = u < Di ? 1 : 0; dead = u > Di ? 1 : 0;
-    cars.push([LANES[0], lerp(2150, 1290, sm(Tr - 0.7, Tr + 0.4, u)), "#4d7cff"]);
+    cars.push([LANES[0], lerp(2150, 1250, sm(Tr - 0.7, Tr + 0.4, u)), "#4d7cff"]);
     cars.push([LANES[1], lerp(2200, -300, sm(Fa, Fa + 1.4, u)), "#ffd24d"]);
     L.push(() => tag("ENGINE DIES", 510, TY, RED, sm(Di - 0.1, Di + 0.1, u) * (1 - sm(Fa - 0.25, Fa - 0.05, u)), 66));
     L.push(() => tag("IN THE FAST LANE", 510, TY, RED, sm(Fa - 0.1, Fa + 0.1, u) * (1 - sm(Tr - 0.25, Tr - 0.05, u)), 58));
     L.push(() => tag("TRAFFIC BEHIND YOU", 510, TY, RED, sm(Tr - 0.1, Tr + 0.1, u), 54));
     L.push(() => { if (u > Tr + 0.4 && blink) words(["!!"], YEL, 1110, -9, 1, 90); });
-    L.push(() => { if (u > Tr + 0.6) words(["GAME OVER"], RED, 640, Tr + 0.6, 1, 150); });
+    L.push(() => { if (u > Tr + 0.6) words(["GAME OVER"], RED, 560, Tr + 0.6, 1, 150); });
     L.push(() => stampX(LANES[0] + 140, BY - 160, sm(Tr + 0.9, Tr + 1.1, u)));
   }
   if (["s4", "s5", "s6", "s7", "s8"].includes(id)) col = GREEN;
   if (id === "s4") {
     const Li = at("s4", "light", 1, 0.5), Fi = at("s4", "fill", 1, 0.3);
     bx = LANES[2];
-    const stop = Math.max(Li, Fi) + 0.35;
-    p = integ((tt) => V * (1 - sm(stop - 0.6, stop, tt)), u);
-    const k = sm(Fi - 0.3, stop, u);
-    bx = lerp(LANES[2], 880, k);
-    st = [910, lerp(-200, BY - 170, sm(Fi - 0.9, stop, u)), 1, 1];
+    // round 2: "light" is spoken AFTER "fill" - pull in on "fill", the light tag lands on "light"
+    const stop = Fi + 1.0;
+    p = integ((tt) => V * (1 - sm(stop - 0.8, stop, tt)), u);
+    const k = sm(Fi - 0.1, stop, u);
+    bx = lerp(LANES[2], 870, k);
+    st = [910, lerp(-200, BY - 260, sm(-0.2, stop, u)), 1, 1];
     seg = u < stop + 0.1 ? 1 : 1 + 9 * sm(stop + 0.1, d + 0.1, u);
-    L.push(() => tag("LIGHT ON", 510, TY, ORANGE, sm(Li - 0.1, Li + 0.1, u) * (1 - sm(Fi - 0.15, Fi + 0.05, u)), 72));
-    L.push(() => tag("FILL UP NOW", 510, TY, GREEN, sm(Fi - 0.05, Fi + 0.15, u), 68));
+    L.push(() => tag("FILL UP RIGHT AWAY", 510, TY, GREEN, sm(Fi - 0.1, Fi + 0.1, u) * (1 - sm(Li - 0.25, Li - 0.05, u)), 56));
+    L.push(() => tag("AS SOON AS THE LIGHT IS ON", 510, TY, ORANGE, sm(Li - 0.1, Li + 0.1, u), 42));
   }
   if (id === "s5") {
     mode = "map";
@@ -225,7 +226,7 @@ function frame(t) {
       x.font = MONO(40); x.textBaseline = "middle"; x.textAlign = "left"; x.fillStyle = GREEN; x.fillText("FULL", 90, 850);
       x.textAlign = "right"; x.fillStyle = RED; x.fillText("EMPTY", 930, 850);
       px(100, 760, 820 * k, 20, ORANGE);
-      x.save(); x.translate(100 + 820 * k, 690); x.rotate(Math.PI / 2); x.scale(0.6, 0.6); bikeSprite(0, 0, GREEN); x.restore();
+      x.save(); x.translate(100 + 820 * k, 690); x.rotate(Math.PI / 2); x.scale(0.5, 0.5); bikeSprite(0, 0, GREEN); x.restore();
       px(250, 930, 520, 110, INK); px(250, 930, 520, 8, "#6a6a8a");
       x.font = MONO(62); x.textAlign = "center"; x.fillStyle = YEL; x.fillText("= YOUR RANGE", 510, 990);   // no invented km number
     });
@@ -244,7 +245,7 @@ function frame(t) {
   L.forEach((fn) => fn());
   hud(seg, seg <= 1.5 ? blink : true, hudA);
 
-  if (id === "s1") words(["NEVER RIDE", "ON RESERVE"], RED, 560, -0.6, 1, 170, Math.max(flash(u, at("s1", "never", 1, 0.4)), flash(u, at("s1", "reserve", 1, 0.85))));
+  if (id === "s1") words(["NEVER RIDE", "ON RESERVE"], RED, 520, -0.6, 1, 170, Math.max(flash(u, at("s1", "never", 1, 0.4)), flash(u, at("s1", "reserve", 1, 0.85))));
   if (id === "s7") {
     x.save(); x.fillStyle = "rgba(12,10,28,0.94)"; x.fillRect(0, 0, 1080, 1920); x.restore();
     words(["LIGHT ON?"], ORANGE, 660, 0.0, 1, 170, flash(u, at("s7", "on", 1, 0.3)));
