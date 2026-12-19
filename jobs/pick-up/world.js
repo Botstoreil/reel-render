@@ -197,7 +197,7 @@ function skeleton(P, legCol, spineCol, strain, t) {
 
 function meter(v, col, a) {   // BACK LOAD
   if (a <= 0) return;
-  x.save(); x.globalAlpha = a; const X = 90, Y = 1350, w = 560, h = 34;
+  x.save(); x.globalAlpha = a; const X = 90, Y = 520, w = 560, h = 34;
   x.font = FONT(30); x.fillStyle = WHITE; x.textAlign = "left"; x.textBaseline = "middle"; x.fillText("BACK LOAD", X, Y - 36);
   x.strokeStyle = rgba(WHITE, 0.6); x.lineWidth = 4; rr(X, Y, w, h, 10); x.stroke();
   x.fillStyle = col; x.shadowColor = col; x.shadowBlur = 18; rr(X + 5, Y + 5, Math.max(10, (w - 10) * v), h - 10, 6); x.fill();
@@ -234,7 +234,7 @@ function wrongPose(bend, th) {   // stands left of the bars, faces the bike (rig
 function rightPose(squat, k, walkPh, grab) {   // back to the seat, faces left, walks backwards as the bike comes up
   const th = TH0 * (1 - k), seat = bw(th, 0, -330);
   const hipY = lerp(GY - 300, Math.max(GY - 296, seat[1] + 20), squat);
-  const hipX = seat[0] - 46;
+  const hipX = seat[0] - 72;
   const step = Math.sin(walkPh) * 22;
   const hands = [bw(th, 180, -420), bw(th, -40, -280)];
   const rest = [[hipX + 30, hipY + 40], [hipX + 10, hipY + 30]];
