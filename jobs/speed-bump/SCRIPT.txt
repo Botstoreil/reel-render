@@ -1,0 +1,8 @@
+s1|Speed bump ahead? Never hit it with the brakes on.
+s2|You see it late and grab the front brake right on top of it.
+s3|The fork is already squeezed down, and the bump kicks hard into the bars.
+s4|Instead, slow down before the bump.
+s5|Let go of the brakes just before you reach it.
+s6|Roll over it upright, with soft arms and your weight on the pegs.
+s7|Brake before. Roll over.
+s8|Download Apex. Three full rides a month are free.
