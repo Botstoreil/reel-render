@@ -157,7 +157,7 @@ function bike(t, col, dv, shake, stand, soft) {
 function traces(t, col) {
   const T0 = t - 3.2, N = 160, p1 = [], p2 = [];
   for (let i = 0; i <= N; i++) {
-    const tau = T0 + (i / N) * 3.2; if (tau < 0) continue;
+    const tau = T0 + (i / N) * 3.2; if (tau < 0 || (t >= model().r0 && tau < model().r0)) continue;   // right-way trace starts clean
     const X = 80 + (i / N) * 920;
     p1.push([X, 1050 + dive(tau) * 60]);
     p2.push([X, 1195 - hit(tau) * 62]);
