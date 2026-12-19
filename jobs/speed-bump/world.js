@@ -96,7 +96,7 @@ function bumpX(t) {   // screen x of the bump centre: starts right, reaches the 
 }
 
 // ---------- drawing ----------
-const RY = 1000, RW = [380, 940], FW0 = 560, WR = 64;   // road line, rear wheel, front wheel x, wheel radius
+const RY = 950, RW = [380, 940], FW0 = 560, WR = 64;   // road line, rear wheel, front wheel x, wheel radius
 const BH = 34, BW = 70;
 const bumpH = (dx) => (Math.abs(dx) < BW ? BH * Math.pow(Math.cos((dx / BW) * Math.PI / 2), 2) : 0);
 function scope(t) {
@@ -108,7 +108,7 @@ function scope(t) {
   for (let Y = 600; Y <= 1400; Y += 80) { x.beginPath(); x.moveTo(60, Y); x.lineTo(1020, Y); x.stroke(); }
   x.strokeStyle = rgba(AMBER, 0.5); x.lineWidth = 4; rr(50, 590, 980, 820, 24); x.stroke();
   x.font = FONT(24); x.fillStyle = rgba(AMBER, 0.6); x.textAlign = "left"; x.textBaseline = "top";
-  x.fillText("CH1  FORK TRAVEL", 80, 1065); x.fillText("CH2  HIT TO BARS", 80, 1230);
+  x.font = FONT(28); x.fillText("CH1  FORK TRAVEL", 80, 1000); x.fillText("CH2  HIT TO BARS", 80, 1125);
   x.textAlign = "right"; x.fillText(`T+${t.toFixed(1)}s`, 1000, 610);
 }
 function road(t, sp) {
@@ -126,21 +126,30 @@ function bike(t, col, dv, shake, stand, soft) {
   const fy = RY - bumpH(FW0 - bx) - WR, ry = RY - bumpH(RW[0] - bx) - WR;
   const sy = Math.sin(t * 60) * 10 * shake, sx = Math.cos(t * 47) * 6 * shake;
   const pitch = Math.atan2(fy - ry, FW0 - RW[0]) + 0.10 * dv;   // fork dive tips the nose down
-  ring(RW[0], ry, WR, col); ring(FW0, fy, WR, col);
-  ring(RW[0], ry, 10, col, 4); ring(FW0, fy, 10, col, 4);
+  for (const [X, Y] of [[RW[0], ry], [FW0, fy]]) { ring(X, Y, WR, col, 14); ring(X, Y, WR - 20, col, 4); ring(X, Y, 10, col, 4); }   // fat tyres + discs
   x.save(); x.translate(RW[0], ry); x.rotate(pitch);
   const L = FW0 - RW[0];
-  glow([[0, 0], [70, -50], [L - 70, -60]], col, 6);                                  // swingarm + frame
-  glow([[50, -70], [110, -110], [L - 60, -115], [L - 40, -80], [60, -70]], col, 6, 1, true);   // tank / body
-  glow([[-30, -95], [80, -100]], col, 8);                                              // seat
-  glow([[L, 0], [L - 52, -150 + 40 * dv]], col, 7);                                    // fork, shorter when diving
-  glow([[L - 52, -150 + 40 * dv], [L - 70, -175 + 40 * dv]], col, 7);                  // bars
+  x.save(); x.fillStyle = rgba(col.length === 7 ? col : AMBER, 0.14);
+  rr(45, -78, 105, 70, 12); x.fill(); x.restore();
+  glow([[45, -78], [150, -78], [150, -8], [45, -8]], col, 6, 1, true);                   // engine block
+  glow([[0, 0], [60, -40]], col, 8);                                                     // swingarm
+  glow([[80, -8], [20, 20], [-60, 0]], col, 7);                                          // exhaust under the tail
+  x.save(); x.fillStyle = rgba(col.length === 7 ? col : AMBER, 0.18);
+  x.beginPath(); x.moveTo(40, -85); x.lineTo(70, -130); x.lineTo(150, -138); x.lineTo(172, -96); x.lineTo(150, -80); x.closePath(); x.fill(); x.restore();
+  glow([[40, -85], [70, -130], [150, -138], [172, -96], [150, -80]], col, 6, 1, true);   // tank
+  glow([[-60, -92], [40, -96]], col, 12);                                                // seat
+  glow([[-60, -92], [-80, -110], [-10, -100]], col, 6);                                  // tail
+  glow([[L, 0], [L - 52, -150 + 40 * dv]], col, 9);                                      // fork, shorter when diving
+  glow([[L - 52, -150 + 40 * dv], [L - 70, -175 + 40 * dv]], col, 7);                    // bars
+  ring(L - 30, -120 + 30 * dv, 16, col, 6);                                              // headlight
   // rider: hips, back, head, arms; stand = weight on the pegs, soft = bent arms
   const hip = [70, -110 - 50 * stand], peg = [80, -30], bars = [L - 70 + sx, -175 + 40 * dv + sy];
   const sho = [hip[0] + 95 + 30 * dv, hip[1] - 120 + 25 * dv + 10 * stand];
   glow([peg, [hip[0] + 40, hip[1] + 45 + 20 * stand], hip], col, 7);
   glow([hip, sho], col, 8);
-  ring(sho[0] + 20, sho[1] - 50, 28, col, 6);
+  x.save(); x.fillStyle = rgba(col.length === 7 ? col : AMBER, 0.25); x.beginPath(); x.arc(sho[0] + 20, sho[1] - 50, 34, 0, Math.PI * 2); x.fill(); x.restore();
+  ring(sho[0] + 20, sho[1] - 50, 34, col, 7);                                           // helmet
+  glow([[sho[0] + 30, sho[1] - 62], [sho[0] + 54, sho[1] - 48]], col, 6);              // visor
   const mid = [(sho[0] + bars[0]) / 2, (sho[1] + bars[1]) / 2 + 34 * soft];
   glow([sho, mid, bars], col, 6);
   x.restore();
@@ -150,11 +159,11 @@ function traces(t, col) {
   for (let i = 0; i <= N; i++) {
     const tau = T0 + (i / N) * 3.2; if (tau < 0) continue;
     const X = 80 + (i / N) * 920;
-    p1.push([X, 1140 + dive(tau) * 70]);
-    p2.push([X, 1320 - hit(tau) * 80]);
+    p1.push([X, 1050 + dive(tau) * 60]);
+    p2.push([X, 1195 - hit(tau) * 62]);
   }
   x.save(); x.strokeStyle = rgba(AMBER, 0.2); x.lineWidth = 2; x.setLineDash([8, 8]);
-  x.beginPath(); x.moveTo(80, 1140); x.lineTo(1000, 1140); x.moveTo(80, 1320); x.lineTo(1000, 1320); x.stroke(); x.restore();
+  x.beginPath(); x.moveTo(80, 1050); x.lineTo(1000, 1050); x.moveTo(80, 1195); x.lineTo(1000, 1195); x.stroke(); x.restore();
   glow(p1, col, 5); glow(p2, col, 5);
   const last1 = p1[p1.length - 1], last2 = p2[p2.length - 1];
   if (last1) { x.save(); x.fillStyle = WHITE; x.shadowColor = col; x.shadowBlur = 20; x.beginPath(); x.arc(...last1, 9, 0, Math.PI * 2); x.fill(); x.beginPath(); x.arc(...last2, 9, 0, Math.PI * 2); x.fill(); x.restore(); }
