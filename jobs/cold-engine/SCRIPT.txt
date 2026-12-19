@@ -1,0 +1,8 @@
+s1|Cold morning start? Never rev the engine hard.
+s2|You start the bike and blip the throttle up to the red line.
+s3|The oil is still thick and hasn't reached every part, so the engine wears faster.
+s4|Instead, start it and let it settle for a moment.
+s5|Then ride off gently, with low revs for the first few kilometres.
+s6|Use high revs only once the engine is warm.
+s7|Cold engine. Low revs.
+s8|Download Apex. Three full rides a month are free.
