@@ -272,8 +272,8 @@ function frame(t) {
   if (id === "s1") words(["NEVER LEAVE", "A STRAP LOOSE"], RED, 440, -0.6, 1, 150, Math.max(flash(u, at("s1", "never", 1, 0.5)), flash(u, at("s1", "loose", 1, 0.9))));
   if (id === "s7") {
     x.save(); x.fillStyle = rgba(KRAFT, 0.94); x.fillRect(0, 0, 1080, 1920); x.restore();
-    words(["STRAPS", "TIGHT."], ORANGE, 640, 0.0, 1, 190, flash(u, at("s7", "tight", 1, 0.3)));
-    words(["ENDS", "TUCKED."], ORANGE, 1020, at("s7", "ends", 1, 0.55) - 0.05, 1, 190, flash(u, at("s7", "tucked", 1, 0.85)));
+    words(["STRAPS TIGHT."], ORANGE, 640, 0.0, 1, 170, flash(u, at("s7", "tight", 1, 0.3)));
+    words(["ENDS TUCKED."], ORANGE, 900, at("s7", "ends", 1, 0.55) - 0.05, 1, 170, flash(u, at("s7", "tucked", 1, 0.85)));
   }
   if (id === "s8") {
     x.save(); x.fillStyle = rgba(KRAFT, 0.97); x.fillRect(0, 0, 1080, 1920); x.restore();
