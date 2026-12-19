@@ -1,0 +1,8 @@
+s1|Dropped your bike? Never lift it with your back.
+s2|You bend over, grab the bars and pull it up with your arms.
+s3|Your back takes the whole weight of the bike, and something gives.
+s4|Instead, put it in gear, turn your back to the seat and squat low.
+s5|Grab the bar and the frame, and walk it up with your legs.
+s6|Small steps backwards, until it stands on its wheels.
+s7|Back to the seat. Lift with your legs.
+s8|Download Apex. Three full rides a month are free.
