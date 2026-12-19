@@ -1,0 +1,8 @@
+s1|Carrying a bag on the back? Never leave a strap hanging loose.
+s2|The bag looks fine, and a loose end flaps beside the wheel.
+s3|It gets pulled into the chain, and the rear wheel locks.
+s4|Instead, pull every strap tight before you ride.
+s5|Tie or tuck the loose ends, far from the wheel and the chain.
+s6|After a few minutes, stop and check them again.
+s7|Straps tight. Ends tucked.
+s8|Download Apex. Three full rides a month are free.
