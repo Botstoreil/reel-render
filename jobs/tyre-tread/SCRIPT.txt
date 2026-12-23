@@ -1,0 +1,8 @@
+s1|Checking your tyres? Never ride when the tread is worn flat.
+s2|The middle of the tyre is smooth, down to the wear bars.
+s3|On a wet road, the water can't get out, and the tyre slides.
+s4|Instead, find the small wear bars inside the grooves.
+s5|If the tread is down to those bars, replace the tyre.
+s6|Check the tread every few weeks, along with the pressure.
+s7|Worn to the bars. Replace the tyre.
+s8|Download Apex. Three full rides a month are free.
