@@ -89,7 +89,7 @@ function model() {
 function offset(t) { const m = model(); const f = cl(t / m.dt, 0, m.off.length - 1.001); const i = Math.floor(f); return lerp(m.off[i], m.off[i + 1], f - i); }
 
 // ---------- layout ----------
-const RT = 690, RB = 1230;                 // road band on screen
+const RT = 690, RB = 1400;                // road band on screen
 const L1 = 330, L2 = 610, EDGE_L = 60, EDGE_R = 890;
 const BX = 470, BY = 820;                   // bike centre, facing up
 const ML = [BX - 82, BY - 62], MR = [BX + 82, BY - 62];
@@ -287,6 +287,11 @@ function frame(t) {
   if (headCone > 0.01) cone(BX, BY + 18, head + 0.15, 380, 0.42, P.VIOLET, 0.8 * headCone);
   x.restore();
   bike(t, { aimL, aimR, mirrorCol, head, seat });
+  if (aimK < 0.5) {   // wrong aim: show the short red cones on top of the rider so the viewer sees them hit the elbows
+    const ca = (1 - aimK * 2) * (id === "s1" ? sm(2.0, 2.6, u) : 1);
+    cone(ML[0], ML[1], aimL, len, half, coneCol, 0.85 * ca);
+    cone(MR[0], MR[1], aimR, len, half, coneCol, 0.85 * ca);
+  }
   panel(t, roadK, carK, P.GREEN, armS, frameCol, panelA);
   x.setTransform(1, 0, 0, 1, 0, 0);
   L.forEach((fn) => fn());
