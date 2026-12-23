@@ -1,0 +1,8 @@
+s1|Chain looks loose? Never keep riding on a sagging chain.
+s2|It hangs low and slaps the swingarm on every bump.
+s3|It can jump off the sprocket and lock the rear wheel.
+s4|Instead, check the slack with the bike on its stand.
+s5|Push the chain up and down in the middle of the lower run.
+s6|Adjust it to the slack in your manual, and keep the wheel straight.
+s7|Check the slack. Set it by the manual.
+s8|Download Apex. Three full rides a month are free.
