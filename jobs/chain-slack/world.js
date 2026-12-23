@@ -45,7 +45,7 @@ function words(lines, color, cy, t0, a = 1, maxPx = 150, flashK = 0) {
       const s0 = t0 + wi * 0.07, kk = back(s0, s0 + 0.3, curU), o = sm(s0, s0 + 0.1, curU);
       x.save(); x.translate(X + ws[i] / 2, Y + (1 - kk) * 30); x.scale(0.5 + 0.5 * kk, 0.5 + 0.5 * kk); x.globalAlpha = a * o;
       x.fillStyle = C(P.INK, 0.25); x.fillText(p, 7, 9);   // paper drop shadow
-      x.lineWidth = Math.max(10, px * 0.13); x.strokeStyle = C(P.INK); x.strokeText(p, 0, 0);
+      x.lineWidth = Math.max(5, px * 0.055); x.strokeStyle = C(P.INK); x.strokeText(p, 0, 0);
       x.fillStyle = flashK > 0.05 ? C(P.WHITE) : C(color); x.fillText(p, 0, 0);
       x.restore();
       X += ws[i] + sp; wi++;
