@@ -87,39 +87,40 @@ function board(t) {
   void t;
 }
 // ---------- tyre cross-section (top) ----------
-const G = [300, 420, 600, 720], GW = 17, TOP0 = 470, BAR = 524, FLOOR = 540;
+const G = [300, 420, 600, 720], GW = 20, TOP0 = 440, BAR = 530, FLOOR = 552;
 function topY(X, wear) {
   const c = 1 - Math.min(1, Math.abs(X - 510) / 340);   // 1 in the middle, 0 at the shoulders
   const w = cl(wear * (0.5 + 0.6 * c));
-  const crown = TOP0 + 10 * Math.pow(Math.abs(X - 510) / 340, 2) * 3;   // slight round crown
-  return Math.min(BAR, crown + (BAR - TOP0) * w);
+  const crown = TOP0 + 70 * Math.pow(Math.abs(X - 510) / 340, 2);   // round crown, like a real bike tyre
+  return Math.min(BAR + 70 * Math.pow(Math.abs(X - 510) / 340, 2), crown + (BAR - TOP0) * w);
 }
+function barY(gx) { return BAR + 70 * Math.pow(Math.abs(gx - 510) / 340, 2); }
 function section(dx, wear, col, o = {}) {
   const { ringBars = 0, hotMid = 0, barFlash = 0 } = o;
   x.save(); x.translate(dx, 0);
   const pts = [[150, 740]];
   for (let X = 170; X <= 850; X += 5) {
     const g = G.find((gx) => Math.abs(X - gx) <= GW);
-    pts.push([X, g ? Math.max(topY(X, wear), BAR) : topY(X, wear)]);
+    pts.push([X, g ? Math.max(topY(X, wear), barY(g)) : topY(X, wear)]);
   }
-  pts.push([870, 740], [850, 790], [170, 790]);
+  pts.push([880, 700], [860, 790], [160, 790], [140, 700]);
   x.save(); x.fillStyle = C(P.RUB); x.beginPath(); pts.forEach(([X, Y], i) => (i ? x.lineTo(X, Y) : x.moveTo(X, Y))); x.closePath(); x.fill(); x.restore();
   // groove floors below the bars
-  for (const gx of G) { x.fillStyle = C(P.BG); x.fillRect(gx - GW, BAR, 2 * GW, FLOOR - BAR); }
+  for (const gx of G) { x.fillStyle = C(P.BG); x.fillRect(gx - GW, barY(gx), 2 * GW, FLOOR - BAR); }
   chalk(pts, col, 6, 1, true, 11);
   // belts
   chalk([[220, 640], [800, 640]], P.CHALK, 3, 0.35, false, 2); chalk([[210, 668], [810, 668]], P.CHALK, 3, 0.35, false, 5);
   // wear bars: small yellow blocks on the groove floor
   for (const gx of G) {
-    x.save(); x.fillStyle = C(P.YEL, 0.85 + 0.15 * barFlash); x.shadowColor = C(P.YEL); x.shadowBlur = 10 + 20 * barFlash; x.fillRect(gx - GW, BAR, 2 * GW, FLOOR - BAR); x.restore();
-    if (ringBars > 0.01) ring(gx, BAR - 2, 40, P.GREEN, 5, ringBars);
+    x.save(); x.fillStyle = C(P.YEL, 0.85 + 0.15 * barFlash); x.shadowColor = C(P.YEL); x.shadowBlur = 10 + 20 * barFlash; x.fillRect(gx - GW, barY(gx), 2 * GW, FLOOR - BAR); x.restore();
+    if (ringBars > 0.01) ring(gx, barY(gx) - 2, 44, P.GREEN, 5, ringBars);
   }
   // flat middle highlight
   if (hotMid > 0.01) { const y = topY(510, wear); x.save(); x.globalAlpha = hotMid; x.fillStyle = C(P.RED, 0.25); x.fillRect(440, y - 6, 140, 30); x.restore(); chalk([[440, y - 4], [580, y - 4]], P.RED, 8, hotMid); }
   x.restore();
 }
 // ---------- the wheel from the side (bottom) ----------
-const WX = 500, WY = 1150, WR = 165, ROAD = 1318;
+const WX = 500, WY = 1010, WR = 165, ROAD = 1178;
 function wheel(t, o) {
   const { phi, lift, shakeX, col, worn, a, water, wedge, spray, rain, skid } = o;
   if (a <= 0) return;
@@ -128,7 +129,7 @@ function wheel(t, o) {
   chalk([[70, ROAD], [1010, ROAD]], P.CHALK, 5, 0.9, false, 4);
   for (let i = 0; i < 8; i++) { const X = 1010 - ((t * 520 + i * 130) % 940); chalk([[X, ROAD + 26], [X + 50, ROAD + 26]], P.CHALK, 4, 0.5, false, i); }
   if (water > 0.01) { x.save(); x.globalAlpha = a * water; x.fillStyle = C(P.WATER, 0.45); x.fillRect(70, ROAD - 12, 940, 12); x.restore(); chalk([[70, ROAD - 12], [1010, ROAD - 12]], P.WATER, 3, water * 0.9, false, 9); }
-  if (rain > 0.01) for (let i = 0; i < 34; i++) { const X = 90 + H(i) * 900, Y = 800 + ((H(i + 30) * 520 + t * 900) % 520); chalk([[X, Y], [X - 8, Y + 34]], P.WATER, 3, 0.6 * rain, false, i); }
+  if (rain > 0.01) for (let i = 0; i < 34; i++) { const X = 90 + H(i) * 900, Y = 700 + ((H(i + 30) * 460 + t * 900) % 460); chalk([[X, Y], [X - 8, Y + 34]], P.WATER, 3, 0.6 * rain, false, i); }
   if (skid > 0.01) for (let k = 0; k < 3; k++) chalk([[WX - 40 - 260 * skid, ROAD - 3 - k * 4], [WX - 30, ROAD - 3 - k * 4]], P.RED, 4, skid, false, k);
   // water wedge in front of the contact patch
   if (wedge > 0.01) { x.save(); x.fillStyle = C(P.WATER, 0.55); x.beginPath(); x.moveTo(WX + 20, ROAD); x.lineTo(WX + 30 + 170 * wedge, ROAD - 12); x.lineTo(WX + 30, ROAD - 12 - 26 * wedge); x.closePath(); x.fill(); x.restore(); }
@@ -172,7 +173,7 @@ function check(X, Y, a) {
   x.strokeStyle = C(P.GREEN); x.shadowColor = C(P.GREEN); x.shadowBlur = 20; x.lineWidth = 26; x.lineCap = "round"; x.lineJoin = "round";
   x.beginPath(); x.moveTo(-70, 0); x.lineTo(-20, 50); x.lineTo(80, -60); x.stroke(); x.restore();
 }
-const ZOOM = { s1: [540, 900, 1.0], s2: [510, 560, 1.1], s3: [500, 1150, 1.07], s4: [420, 560, 1.22], s5: [510, 600, 1.06], s6: [520, 1000, 1.0], s7: [540, 900, 1.0], s8: [540, 900, 1.0] };
+const ZOOM = { s1: [540, 900, 1.0], s2: [510, 560, 1.1], s3: [500, 1010, 1.08], s4: [420, 560, 1.22], s5: [510, 600, 1.06], s6: [520, 1000, 1.0], s7: [540, 900, 1.0], s8: [540, 900, 1.0] };
 
 function frame(t) {
   const { id, u } = sceneOf(t);

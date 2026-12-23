@@ -2,55 +2,55 @@
   {
     "text": "Download",
     "start": 0.05,
-    "end": 0.52,
+    "end": 0.56,
     "id": "w0"
   },
   {
     "text": "Apex,",
-    "start": 0.59,
-    "end": 0.94,
+    "start": 0.64,
+    "end": 0.91,
     "id": "w1"
   },
   {
-    "text": "3",
-    "start": 0.94,
-    "end": 1.14,
+    "text": "three",
+    "start": 1.22,
+    "end": 1.37,
     "id": "w2"
   },
   {
     "text": "full",
-    "start": 1.14,
-    "end": 1.41,
+    "start": 1.37,
+    "end": 1.66,
     "id": "w3"
   },
   {
     "text": "rides",
-    "start": 1.41,
-    "end": 1.74,
+    "start": 1.66,
+    "end": 2,
     "id": "w4"
   },
   {
     "text": "a",
-    "start": 1.74,
-    "end": 1.78,
+    "start": 2.03,
+    "end": 2.09,
     "id": "w5"
   },
   {
     "text": "month",
-    "start": 1.81,
-    "end": 2.07,
+    "start": 2.09,
+    "end": 2.45,
     "id": "w6"
   },
   {
     "text": "are",
-    "start": 2.12,
-    "end": 2.21,
+    "start": 2.45,
+    "end": 2.66,
     "id": "w7"
   },
   {
     "text": "free.",
-    "start": 2.34,
-    "end": 2.64,
+    "start": 2.66,
+    "end": 2.98,
     "id": "w8"
   }
 ]
