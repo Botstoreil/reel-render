@@ -480,7 +480,7 @@ function frame(t) {
   }
   if (id === "s2") {
     words(["\"YOU SHOULD", "FEEL IT HERE\""], RED, 400, 0.0, 1, 140, flash(u, U("should")) * 0.6);
-    tag("FEEL IT IN YOUR HAMSTRINGS", thx + 120, thy - 140, VIOLET, sm(U("should") - 0.1, U("feel") + 0.1, u), 34);
+    tag("FEEL IT IN YOUR HAMSTRINGS", CX, 660, VIOLET, sm(U("should") - 0.1, U("feel") + 0.1, u), 40);
     const [hx, hy] = ham();
     ring(hx, hy, 60, sm(U("hamstrings") - 0.1, U("hamstrings") + 0.15, u), RED);
   }
@@ -496,12 +496,12 @@ function frame(t) {
   }
   if (id === "s4") {
     words(["SAY", "\"YOU MAY\""], GREEN, 400, 0.0, 1, 160, flash(u, U("may")) * 0.7);
-    tag("YOU MAY FEEL IT HERE...", thx + 130, thy - 150, VIOLET, sm(U("may") - 0.15, U("here") + 0.1, u), 36);
+    tag("YOU MAY FEEL IT HERE...", CX, 660, VIOLET, sm(U("may") - 0.15, U("here") + 0.1, u), 42);
     tag("...OR SOMEWHERE ELSE", CX, 1180, GREEN, sm(U("somewhere") - 0.1, U("else") + 0.1, u), 42);
   }
   if (id === "s5") {
     words(["ASK THEM", "TO NOTICE"], GREEN, 400, 0.0, 1, 160, flash(u, U("notice")) * 0.6);
-    tag("WHERE DO YOU FEEL IT?", thx + 130, thy - 150, VIOLET, sm(U("ask") - 0.1, U("notice") + 0.1, u), 36);
+    tag("WHERE DO YOU FEEL IT?", CX, 660, VIOLET, sm(U("ask") - 0.1, U("notice") + 0.1, u), 42);
     const [bx, by] = scr(student.world("sh").add(V(-0.1, 0.05, 0)));
     breath(bx, by, u, sm(U("notice"), U("notice") + 0.3, u), WHITE, 1.4);
   }
