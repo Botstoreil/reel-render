@@ -500,7 +500,7 @@ function frame(t) {
       sprinkler(sx, sy, ss, 1, { pin: B });
       ring(sx, sy + 70, 120, SP * (1 - B), u);
     };
-    over = () => tag("RIGHT ABOVE THE BED", 520, 1180, RED, sm(at("s1", "above") - 0.1, at("s1", "above") + 0.15, u), 42);
+    over = () => tag("RIGHT ABOVE THE BED", 300, 760, RED, sm(at("s1", "above") - 0.1, at("s1", "above") + 0.15, u), 42);
   }
   if (id === "s2") {
     const BX = sm(at("s2", "sold") - 0.2, at("s2", "sold") + 0.15, u);
@@ -561,7 +561,7 @@ function frame(t) {
   if (id === "s5") {
     const G = sm(at("s5", "back") - 0.15, at("s5", "back") + 0.05, u);
     const NV = sm(at("s5", "never") - 0.1, at("s5", "never") + 0.1, u);
-    const sx = CX - 20, sy = 600, ss = 2.4;
+    const sx = CX - 20, sy = 610, ss = 2.0;
     const [px, py] = spPin(sx, sy, ss);
     inner = () => {
       ceiling(sy, mix("#f4efe2", NIGHT, 0.7));
@@ -623,8 +623,8 @@ function frame(t) {
   }
   if (id === "s6") words(["NOT SURE?", "TELL THE DESK"], VIOLET, 375, 0.0, 1, 130, flash(u, at("s6", "tell")) * 0.6);
   if (id === "s7") {
-    words(["LOOK UP AT", "THE SPRINKLER"], ORANGE, 660, 0.0, 1, 140, flash(u, 0.05));
-    words(["WATCH FOR A GLINT"], ORANGE, 950, at("s7", "watch") - 0.05, 1, 130, flash(u, at("s7", "glint")));
+    words(["LOOK UP AT", "THE SPRINKLER"], ORANGE, 790, 0.0, 1, 140, flash(u, 0.05));
+    words(["WATCH FOR A GLINT"], ORANGE, 1040, at("s7", "watch") - 0.05, 1, 130, flash(u, at("s7", "glint")));
   }
 }
 
