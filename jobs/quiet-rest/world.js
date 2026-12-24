@@ -445,7 +445,7 @@ const LYERS = [[student, ST], [clA, CA], [clB, CB]];
 const SH2 = {
   s1: shot(0.15, 0.5, -2.0, 2.4, 0.05, 0.34, 0.07),
   s2: shot(0.5, 0.75, -2.6, 1.9, -0.1, 0.3, 0.1),
-  s3: shot(ST.x + 0.35, 0.3, ST.z, 0.95, 0.12, 0.4, 0.1),
+  s3: shot(ST.x - 0.05, 0.35, ST.z, 1.25, 0.1, 0.4, 0.1),
   s4: shot(0.3, 0.6, -2.3, 2.2, 0.06, 0.32, 0.08),
   s5: shot(0.1, 0.4, -1.8, 2.1, -0.05, 0.4, 0.06),
   s6: shot(0.2, 0.45, -2.0, 2.2, 0.08, 0.36, 0.08),
@@ -463,7 +463,8 @@ function frame(t) {
   shoot2(id, cl(u / Math.max(0.5, d)));
   student.visible = clA.visible = clB.visible = teacher.visible = true;
   LYERS.forEach(([p, P]) => { p.position.set(P.x + 0.6, 0, P.z); p.rotation.y = 0; p.setPose(LIE); });
-  teacher.position.set(TE.x, 0, TE.z); teacher.rotation.y = Math.PI;
+  // round 2: teacher stands at the feet end, nearer the camera, so she is fully in frame below the title
+  teacher.position.set(1.95, 0, -1.25); teacher.rotation.y = Math.PI + 0.5;
   teacher.setPose(STAND);
   const talk = (a) => teacher.setPose(pose(STAND, TALK, a * (0.6 + 0.4 * Math.sin(u * 3))));
 
@@ -517,7 +518,7 @@ function frame(t) {
   }
   if (id === "s5") {
     words(["LET THE ROOM", "GO QUIET"], GREEN, 400, 0.0, 1, 150, flash(u, U("quiet")) * 0.6);
-    LYERS.forEach(([p], i) => { const [bx, by] = scr(p.world("sh").add(V(0.25, 0.05, 0))); breath(bx, by, u + i * 0.4, 0.7 * sm(0.1, 0.5, u), WHITE, 1.6); });
+    LYERS.forEach(([p], i) => { const [bx, by] = scr(p.world("sh").add(V(0.25, 0.05, 0))); breath(bx, by, u + i * 0.4, 0.8 * sm(0.1, 0.5, u), VIOLET, 1.6); });
     tag("MUSIC SOFT, OR OFF", CX, 1180, GREEN, sm(U("music") - 0.1, U("music") + 0.15, u), 46);
   }
   if (id === "s6") {
