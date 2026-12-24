@@ -619,13 +619,13 @@ function frame(t) {
   if (id === "s2") {
     words(["FACING HER MAT,", "SOFT VOICE"], RED, 400, 0.0, 1, 140, flash(u, U("soft")) * 0.7);
     waves(thx - 20, thy, u, 0.9, WHITE, 90, 0.8);
-    tag("ARMS UP...", thx - 120, thy - 140, VIOLET, sm(U("cue") - 0.1, U("cue") + 0.1, u), 38);
+    tag("ARMS UP...", CX, 660, VIOLET, sm(U("cue") - 0.1, U("cue") + 0.1, u), 38);
     tag("SOFT VOICE", CX, 1180, RED, sm(U("soft") - 0.1, U("voice") + 0.1, u), 44);
   }
   if (id === "s3") {
     words(["THE BACK ROW", "MISSES IT"], RED, 400, 0.0, 1, 150, flash(u, U("misses")) * 0.6);
     ring(shx, shy, 70, sm(U("misses") - 0.1, U("misses") + 0.15, u), RED);
-    tag("WHAT DID SHE SAY?", shx + 120, shy - 150, RED, sm(U("misses") - 0.05, U("misses") + 0.15, u) * (1 - sm(U("copies") + 0.2, U("copies") + 0.5, u)), 38);
+    tag("WHAT DID SHE SAY?", CX, 660, RED, sm(U("misses") - 0.05, U("misses") + 0.15, u) * (1 - sm(U("copies") + 0.2, U("copies") + 0.5, u)), 38);
     tag("COPIES THE NEIGHBOUR", CX, 1180, RED, sm(U("copies") - 0.1, U("copies") + 0.15, u), 40);
   }
   if (id === "s4") {
@@ -640,8 +640,8 @@ function frame(t) {
   }
   if (id === "s6") {
     words(["ASK THE", "BACK ROW"], GREEN, 400, 0.0, 1, 160, flash(u, U("ask")) * 0.6);
-    tag("CAN YOU HEAR ME?", thx - 140, thy - 150, VIOLET, sm(U("ask") - 0.1, U("ask") + 0.15, u), 38);
-    tag("YES!", shx + 70, shy - 200, GREEN, sm(U("hear") + 0.1, U("hear") + 0.35, u), 46);
+    tag("CAN YOU HEAR ME?", CX - 90, 660, VIOLET, sm(U("ask") - 0.1, U("ask") + 0.15, u), 38);
+    tag("YES!", CX + 190, 740, GREEN, sm(U("hear") + 0.1, U("hear") + 0.35, u), 46);
     tag("AT THE START", CX, 1180, GREEN, sm(U("start") - 0.1, U("start") + 0.1, u), 44);
   }
   if (id === "s7") {
