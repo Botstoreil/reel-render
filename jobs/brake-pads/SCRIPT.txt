@@ -1,0 +1,8 @@
+s1|Brakes feel different? Never ride on worn out brake pads.
+s2|The pad wears thin, until the metal backing plate touches the disc.
+s3|Now metal grinds on metal, and the bike needs longer to stop.
+s4|Instead, look into the caliper at the pads, with a torch.
+s5|Most pads have a groove. If it's gone, or the pad is very thin, replace them.
+s6|And if you hear grinding or squealing, check them the same day.
+s7|Check the pads. Replace them in time.
+s8|Download Apex. Three full rides a month are free.
