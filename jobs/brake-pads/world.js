@@ -145,8 +145,8 @@ function caliper(lOut, rOut, col) {
   x.lineTo(R1, 950); x.lineTo(R1, 560); x.quadraticCurveTo(R1, 440, R1 - 110, 440); x.lineTo(L0 + 110, 440); x.quadraticCurveTo(L0, 440, L0, 560); x.closePath();
   x.fill(); x.stroke(); x.restore();
   // pistons from each jaw to the backing plate
-  x.save(); x.fillStyle = "#d9e0e6"; x.strokeStyle = col; x.lineWidth = 3;
-  for (const [a, b] of [[L0 + 70, lOut], [rOut, R1 - 70]]) { if (b > a) { x.fillRect(a, 640, b - a, 220); x.strokeRect(a, 640, b - a, 220); } }
+  x.save(); x.fillStyle = "#4a535b"; x.strokeStyle = col; x.lineWidth = 3;
+  for (const [a, b] of [[L0 + 70, lOut], [rOut, R1 - 70]]) { if (b > a) { x.fillRect(a, 680, b - a, 140); x.strokeRect(a, 680, b - a, 140); } }
   x.restore();
 }
 // digital caliper measuring the left pad's friction thickness, LCD below
