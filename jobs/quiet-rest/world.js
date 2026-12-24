@@ -499,20 +499,21 @@ function frame(t) {
     const T0 = [U("keep"), U("talking") + 0.15, U("through"), U("savasana") + 0.2];
     T0.forEach((s0, i) => {
       const a = sm(s0 - 0.05, s0 + 0.1, u) * (i < 3 ? 1 - sm(T0[i + 1] + 0.15, T0[i + 1] + 0.35, u) : 1);
-      tag(CUES[i], thx + (i % 2 ? -150 : 120), thy - 150 - 70 * (i % 2), VIOLET, a, 40);
+      // round 3: the teacher's head projects into the title, so cues sit at a fixed band on the wall below it
+      tag(CUES[i], CX + (i % 2 ? -110 : 110), 640 + 80 * (i % 2), VIOLET, a, 40);
     });
   }
   if (id === "s3") {
     words(["EVERY CUE", "WAKES THEM UP"], RED, 400, 0.0, 1, 150, flash(u, U("pulls")) * 0.6);
-    tag(CUES[1], thx - 120, thy - 160, VIOLET, sm(U("cue") - 0.2, U("cue"), u) * (1 - sm(U("cue") + 0.5, U("cue") + 0.7, u)), 40);
-    tag(CUES[3], thx - 120, thy - 160, VIOLET, sm(U("back") - 0.2, U("back"), u), 40);
+    tag(CUES[1], CX, 660, VIOLET, sm(U("cue") - 0.2, U("cue"), u) * (1 - sm(U("cue") + 0.5, U("cue") + 0.7, u)), 40);
+    tag(CUES[3], CX, 660, VIOLET, sm(U("back") - 0.2, U("back"), u), 40);
     const [hx, hy] = scr(student.world("head"));
     ring(hx, hy, 70, lift, RED);
     tag("OUT OF REST", hx + 140, hy - 150, RED, sm(U("out") - 0.1, U("out") + 0.15, u), 44);
   }
   if (id === "s4") {
     words(["ONE CUE,", "THEN STOP"], GREEN, 400, 0.0, 1, 160, flash(u, U("stop")) * 0.7);
-    tag("LET YOUR BODY GET HEAVY", thx - 140, thy - 150, VIOLET, sm(U("one") - 0.1, U("short") + 0.1, u) * (1 - sm(U("stop"), U("stop") + 0.3, u)), 38);
+    tag("LET YOUR BODY GET HEAVY", CX, 660, VIOLET, sm(U("one") - 0.1, U("short") + 0.1, u) * (1 - sm(U("stop"), U("stop") + 0.3, u)), 38);
     tag("AS THEY LIE DOWN", CX, 1180, GREEN, sm(U("lie") - 0.1, U("down") + 0.1, u), 44);
     stamp("v", 800, 1000, back(U("stop") - 0.05, U("stop") + 0.25, u) * 0.5, u > U("stop") - 0.05 ? 1 : 0, GREEN);
   }
