@@ -524,7 +524,7 @@ function frame(t) {
   }
   if (id === "s6") {
     words(["BRING THEM", "BACK SLOWLY"], GREEN, 400, 0.0, 1, 150, flash(u, U("slowly")) * 0.6);
-    tag("VOICE LOW", thx - 120, thy - 150, VIOLET, sm(U("voice") - 0.1, U("low") + 0.1, u), 44);
+    tag("VOICE LOW", CX, 660, VIOLET,sm(U("voice") - 0.1, U("low") + 0.1, u), 44);
     tag("NO RUSH", CX, 1180, GREEN, sm(U("slowly") - 0.1, U("slowly") + 0.15, u), 46);
   }
   if (id === "s7") {
