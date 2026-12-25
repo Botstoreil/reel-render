@@ -1,0 +1,6 @@
+s1|Not ready for sixteen hours? You don't have to be.
+s2|Sixteen eight is the classic plan. It's not the only one.
+s3|In DoFast, pick My own window, and choose any length from twelve hours.
+s4|Tap plus or minus, one hour at a time. Thirteen, fourteen, fifteen.
+s5|Start where it feels easy, and move up when you're ready.
+s6|DoFast, link in bio. General info, not medical advice.
