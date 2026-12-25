@@ -132,7 +132,8 @@ function bike(col, jit, standK, level, capOpen, engCol) {
   x.fillStyle = "#0c0818"; x.fillRect(NX - 24, NY0, 48, TY0 - NY0 + 4); x.strokeRect(NX - 24, NY0, 48, TY0 - NY0 + 4);
   x.save(); x.translate(NX + 26, CAPY + 8); x.rotate(-capOpen * 1.9); x.fillStyle = "#3a2463"; rr(-56, -12, 60, 20, 6); x.fill(); x.stroke(); x.restore();
   // side stand: pivot under the frame, swings down to the ground
-  x.save(); x.translate(450, 1180); x.rotate(lerp(-1.25, 0.18, standK)); x.lineWidth = 9; x.beginPath(); x.moveTo(0, 0); x.lineTo(0, GY - 1180 - 4); x.stroke(); x.restore();
+  x.save(); x.translate(545, 1198); x.rotate(lerp(-1.3, 0.22, standK)); x.lineWidth = 12; x.strokeStyle = standK > 0.02 ? ORANGE : col; x.shadowColor = x.strokeStyle;
+  x.beginPath(); x.moveTo(0, 0); x.lineTo(0, (GY - 1198) / Math.cos(0.22) - 4); x.stroke(); x.fillStyle = x.strokeStyle; x.beginPath(); x.arc(0, 0, 10, 0, Math.PI * 2); x.fill(); x.restore();
   x.restore();
 }
 function heat(t, k) {
@@ -278,7 +279,7 @@ function frame(t) {
   L.forEach((fn) => fn());
   void d;
 
-  if (id === "s1") words(["NEVER REFUEL WITH", "THE ENGINE ON"], RED, 370, at("s1", "never", 1, 0.3) - 0.3, 1, 120, Math.max(flash(u, at("s1", "never", 1, 0.3)), flash(u, at("s1", "running", 1, 0.9))));
+  if (id === "s1") words(["NEVER REFUEL WITH", "THE ENGINE ON"], RED, 370, -0.6, 1, 120, Math.max(flash(u, at("s1", "never", 1, 0.3)), flash(u, at("s1", "running", 1, 0.9))));
   if (id === "s7") {
     x.save(); x.fillStyle = rgba(BG, 0.92); x.fillRect(0, 0, 1080, 1920); x.restore();
     words(["ENGINE OFF."], ORANGE, 660, 0.0, 1, 150, flash(u, at("s7", "off", 1, 0.3)));
