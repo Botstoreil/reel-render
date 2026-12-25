@@ -157,8 +157,8 @@ function frame(t) {
     const swap = sm(PK - 0.2, PK + 0.1, u);
     const A = phone("02-onboarding-protocol", CX, 760, 900, { fx: 645, fy: 1500, z: 1.25 }, 1 - swap);
     if (A) A.done();
-    const z = 1 + 0.9 * sm(PK, OW + 0.4, u);
-    const P = phone("02b-onboarding-custom", CX, 760, 900, { fx: 645, fy: 2500, z }, swap);
+    const z = 1 + 0.15 * sm(PK, OW + 0.4, u);
+    const P = phone("02b-onboarding-custom", CX, 740, 960, { fx: 645, fy: 2500, z }, swap);
     if (P) { ring(P, R_OWN, GRN, sm(OW, OW + 0.2, u) * (1 - sm(TW - 0.2, TW, u)), u); ring(P, R_SLIDER, YEL, sm(TW - 0.1, TW + 0.15, u), u); P.done(); }
     neon("FROM 12 HOURS", CX, 1430, 66, YEL, TW - 0.1, u, 900, true);
   }
@@ -166,7 +166,7 @@ function frame(t) {
     const PL = at("s4", "plus"), MI = at("s4", "minus"), ON = at("s4", "one");
     const T13 = at("s4", "thirteen"), T14 = at("s4", "fourteen"), T15 = at("s4", "fifteen");
     neon("+ / \u2212  ONE HOUR AT A TIME", CX, 190, 62, GRN, Math.min(ON - 0.1, 0.3), u, 880);
-    const P = phone("02b-onboarding-custom", CX, 760, 900, { fx: 645, fy: 2500, z: 1.9 }, 1);
+    const P = phone("02b-onboarding-custom", CX, 740, 960, { fx: 645, fy: 2500, z: 1.15 }, 1);
     if (P) {
       ring(P, R_PLUS, GRN, sm(PL - 0.05, PL + 0.15, u), u); tap(P, 1008, 2527, PL, u);
       ring(P, R_MINUS, ORG, sm(MI - 0.05, MI + 0.15, u), u); tap(P, 281, 2527, MI, u);
@@ -178,7 +178,7 @@ function frame(t) {
   if (id === "s5") {
     const EA = at("s5", "easy"), MO = at("s5", "move");
     neon("START WHERE IT FEELS EASY", CX, 190, 62, GRN, Math.min(EA - 0.2, 0.3), u, 880, true);
-    const P = phone("02b-onboarding-custom", CX, 760, 900, { fx: 645, fy: 2500, z: 1.9 - 0.5 * sm(0, 2.2, u) }, 1);
+    const P = phone("02b-onboarding-custom", CX, 740, 960, { fx: 645, fy: 2500, z: 1.15 + 0.05 * sm(0, 2.2, u) }, 1);
     if (P) { ring(P, R_PLUS, GRN, sm(MO - 0.05, MO + 0.15, u), u); P.done(); }
     neon("MOVE UP WHEN READY", CX, 1430, 64, YEL, MO - 0.1, u, 900);
   }
