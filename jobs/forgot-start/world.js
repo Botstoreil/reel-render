@@ -99,8 +99,8 @@ function tap(P, px, py, T, u) {
   if (!P) return; const k = (u - T) / 0.6; if (k < 0 || k > 1.4) return;
   const [cx, cy] = P.map(px, py);
   x.save();
-  x.globalAlpha *= cl(1 - k * 0.7); x.fillStyle = "rgba(255,255,255,0.55)"; x.beginPath(); x.arc(cx, cy, 34, 0, TAU); x.fill();
-  x.globalAlpha = cl(1 - k); x.strokeStyle = "#ffffff"; x.lineWidth = 5; x.beginPath(); x.arc(cx, cy, 34 + 70 * cl(k), 0, TAU); x.stroke();
+  x.globalAlpha *= cl(1 - k * 0.7); x.fillStyle = "rgba(255,255,255,0.35)"; x.beginPath(); x.arc(cx, cy, 22, 0, TAU); x.fill();
+  x.globalAlpha = cl(1 - k); x.strokeStyle = "#ffffff"; x.lineWidth = 4; x.beginPath(); x.arc(cx, cy, 22 + 50 * cl(k), 0, TAU); x.stroke();
   x.restore();
 }
 
@@ -120,41 +120,41 @@ function frame(t) {
 
   if (id === "s1") {
     const ST = at("s1", "start"), DI = at("s1", "dinner");
-    neon("FORGOT TO", CX, 230, 96, LINE, -LEAD, u, 900);
-    neon("PRESS START?", CX, 360, 110, RED, Math.min(ST - 0.05, 0.35), u, 960, true);
-    const P = phone("03-timer-empty", CX, 830, 700, { fx: 645, fy: 1100, z: 1 }, sm(-LEAD, 0.25, u), -4);
+    neon("FORGOT TO", CX, 190, 88, LINE, -LEAD, u, 860);
+    neon("PRESS START?", CX, 310, 100, RED, Math.min(ST - 0.05, 0.35), u, 880, true);
+    const P = phone("03-timer-empty", CX, 820, 780, { fx: 645, fy: 1100, z: 1 }, sm(-LEAD, 0.25, u), -4);
     if (P) { ring(P, R_STARTBTN, RED, sm(ST, ST + 0.2, u), u); P.done(); }
     neon("DINNER DONE: 8:49 PM", CX, 1440, 54, YEL, DI - 0.1, u, 900);
   }
   if (id === "s2") {
     const FA = at("s2", "fast");
-    neon("MOST PEOPLE DO", CX, 230, 88, YEL, -LEAD, u, 900);
-    const P = phone("03-timer-empty", CX, 760, 640, { fx: 645, fy: 1100, z: 1 }, 1, -4 + 4 * sm(0, 1.5, u));
+    neon("MOST PEOPLE DO", CX, 190, 88, YEL, -LEAD, u, 860);
+    const P = phone("03-timer-empty", CX, 740, 820, { fx: 645, fy: 1500, z: 1 + 0.5 * sm(0.2, 1.8, u) }, 1, -4 + 4 * sm(0, 1.5, u));
     if (P) P.done();
-    neon("THE FAST STILL COUNTS", CX, 1160, 66, GRN, FA - 0.08, u, 960, true);
+    neon("THE FAST STILL COUNTS", CX, 1170, 64, GRN, FA - 0.08, u, 880, true);
   }
   if (id === "s3") {
     const TP = at("s3", "tap"), EA = at("s3", "earlier"), SE = at("s3", "set"), ST = at("s3", "stopped");
-    neon("TAP \u201cI STARTED EARLIER\u201d", CX, 200, 64, GRN, -LEAD, u, 980);
-    const z = 1 + 0.9 * sm(TP - 0.2, EA + 0.1, u);
+    neon("TAP \u201cI STARTED EARLIER\u201d", CX, 190, 60, GRN, -LEAD, u, 880);
+    const z = 1 + 1.5 * sm(TP - 0.2, EA + 0.1, u);
     const swap = sm(SE + 0.1, SE + 0.35, u);
-    const P = phone("03-timer-empty", CX, 760, 900, { fx: 645, fy: 1550, z }, 1 - swap);
-    if (P) { ring(P, R_EARLIER, GRN, sm(TP, TP + 0.2, u), u); tap(P, 645, 1552, EA - 0.05, u); P.done(); }
-    const Q = phone("04-timer-active", CX, 760, 900, { fx: 445, fy: 1155, z: 1.9 }, swap);
+    const P = phone("03-timer-empty", CX, 760, 900, { fx: 645, fy: 1500, z }, 1 - swap);
+    if (P) { ring(P, R_EARLIER, GRN, sm(TP, TP + 0.2, u), u); tap(P, 790, 1552, EA - 0.05, u); P.done(); }
+    const Q = phone("04-timer-active", CX, 760, 900, { fx: 560, fy: 1000, z: 1.6 }, swap);
     if (Q) { ring(Q, R_PILL, YEL, sm(SE + 0.3, SE + 0.5, u), u); Q.done(); }
     neon("LAST BITE: 8:49 PM", CX, 1440, 58, YEL, ST - 0.1, u, 900);
   }
   if (id === "s4") {
     const CO = at("s4", "counts"), SG = at("s4", "stage");
-    neon("COUNTS FROM 8:49 PM", CX, 200, 70, YEL, -LEAD, u, 980);
-    const z = 1.35 - 0.35 * sm(0, CO + 0.3, u);
-    const P = phone("04-timer-active", CX, 760, 900, { fx: 645, fy: 900, z }, 1);
+    neon("COUNTS FROM 8:49 PM", CX, 190, 66, YEL, -LEAD, u, 880);
+    const z = 1.6 - 0.3 * sm(0, CO + 0.3, u);
+    const P = phone("04-timer-active", CX, 760, 900, { fx: 600, fy: 900, z }, 1);
     if (P) { ring(P, R_PILL, YEL, 1 - sm(SG - 0.3, SG, u), u); ring(P, R_RINGSTAGE, ORG, sm(SG - 0.05, SG + 0.15, u), u); ring(P, R_BARSTAGE, ORG, sm(SG + 0.1, SG + 0.3, u), u); P.done(); }
     neon("STAGE: THE SWITCH", CX, 1440, 58, ORG, SG - 0.08, u, 900, true);
   }
   if (id === "s5") {
     const HO = at("s5", "honest"), NI = at("s5", "nights");
-    neon("HISTORY STAYS HONEST", CX, 200, 70, GRN, Math.min(HO - 0.1, 0.4), u, 980, true);
+    neon("HISTORY STAYS HONEST", CX, 190, 66, GRN, Math.min(HO - 0.1, 0.4), u, 880, true);
     const P = phone("06-history", CX, 760, 900, { fx: 645, fy: 1500, z: 1 + 0.25 * sm(0, 2.5, u) }, sm(-LEAD, 0.2, u));
     if (P) { ring(P, R_ROWS, GRN, sm(HO - 0.1, HO + 0.2, u), u); P.done(); }
     neon("EVEN WHEN YOU FORGET", CX, 1440, 54, YEL, NI - 0.1, u, 900);
@@ -166,7 +166,7 @@ function cta(u) {
   const [c1 = "DOWNLOAD", c2 = "DOFAST"] = BRAND.cta || [];
   const T0 = -LEAD;
   const br = 1 + 0.015 * Math.sin(u * 3); x.save(); x.translate(CX, 800); x.scale(br, br); x.translate(-CX, -800);
-  neon("HAPPENS TO YOU? COMMENT \u201cME\u201d", CX, 420, 58, YEL, T0, u, 960);
+  neon("HAPPENS TO YOU? COMMENT \u201cME\u201d", CX, 420, 58, YEL, T0, u, 860);
   neon(c1, CX, 640, 104, LINE, T0, u);
   neon(c2, CX, 830, 160, GRN, T0 + 0.12, u, 820, true);
   if (BRAND.sub) neon(BRAND.sub, CX, 1010, 62, YEL, T0 + 0.25, u);
