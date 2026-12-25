@@ -76,7 +76,7 @@ function badge(txt) {
 // the red rubber stamp: drops in big and slams to size on the word "myth"
 function stamp(txt, X, Y, T, u, col = RED) {
   const k = sm(T - 0.05, T + 0.18, u); if (k <= 0.01) return;
-  const s = 1 + 0.8 * (1 - k);
+  const s = 0.72 * (1 + 0.8 * (1 - k));
   x.save(); x.globalAlpha *= k; x.translate(X, Y); x.rotate(-0.16); x.scale(s, s);
   x.shadowColor = col; x.shadowBlur = 36; x.strokeStyle = col; x.lineWidth = 14; rr(-250, -95, 500, 190, 26); x.stroke();
   x.shadowBlur = 0; x.fillStyle = col; x.font = FONT(150); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(txt, 0, 8);
@@ -122,7 +122,7 @@ function plate(X, Y, good, a) {
 // s4 visual: hunger over a day - the myth line keeps rising (red), the truth comes in waves (green)
 function waves(rise, wave, a) {
   if (a <= 0.01) return;
-  const X0 = 170, X1 = 910, Y0 = 1120, H = 300;
+  const X0 = 170, X1 = 790, Y0 = 1080, H = 250;
   x.save(); x.globalAlpha *= a;
   x.fillStyle = "rgba(10,8,14,0.85)"; rr(X0 - 40, Y0 - H - 40, X1 - X0 + 80, H + 90, 22); x.fill();
   x.strokeStyle = "#5a5f72"; x.lineWidth = 5; x.beginPath(); x.moveTo(X0, Y0 - H); x.lineTo(X0, Y0); x.lineTo(X1, Y0); x.stroke();
@@ -153,7 +153,7 @@ function claim(id, u, num, l1, l2, truth, vis) {
   neon(l1, CX, 360, 84, LINE, -LEAD, u, 880);
   if (l2) neon(l2, CX, 480, 84, LINE, -LEAD + 0.12, u, 880);
   x.restore();
-  stamp("MYTH", CX, 430, M, u);
+  stamp("MYTH", CX, 650, M, u);
   vis.draw(u);
   neon(truth, CX, 1190, 62, GRN, T - 0.08, u, 900, true);
 }
@@ -166,14 +166,14 @@ function frame(t) {
   const z = 1 + 0.014 * Math.max(0, u); x.save(); x.translate(CX, 800); x.scale(z, z); x.translate(-CX, -800);
 
   if (id === "s1") {
-    neon("MYTH", 300, 360, 130, RED, -LEAD, u, 500, true);
-    neon("OR", 520, 360, 70, LINE, -LEAD + 0.08, u, 200);
-    neon("FACT?", 740, 360, 130, GRN, Math.min(at("s1", "fact") - 0.05, 0.3), u, 500, true);
-    neon("3 THINGS PEOPLE BELIEVE", CX, 560, 62, YEL, at("s1", "three") - 0.05, u, 900);
+    neon("MYTH", CX, 300, 130, RED, -LEAD, u, 700, true);
+    neon("OR", CX, 430, 64, LINE, -LEAD + 0.08, u, 300);
+    neon("FACT?", CX, 560, 130, GRN, Math.min(at("s1", "fact") - 0.05, 0.3), u, 700, true);
+    neon("3 THINGS PEOPLE BELIEVE", CX, 720, 62, YEL, at("s1", "three") - 0.05, u, 900);
     for (let i = 0; i < 3; i++) {
       const T = at("s1", "believe") - 0.1 + i * 0.18, k = sm(T, T + 0.25, u);
       if (k <= 0.01) continue;
-      const X = 230 + i * 250, Y = 900;
+      const X = 230 + i * 250, Y = 960;
       x.save(); x.globalAlpha *= k; x.translate(X, Y + 30 * (1 - k));
       x.fillStyle = "#14131c"; x.shadowColor = VIO; x.shadowBlur = 26; rr(-100, -130, 200, 260, 24); x.fill(); x.shadowBlur = 0;
       x.strokeStyle = VIO; x.lineWidth = 6; rr(-100, -130, 200, 260, 24); x.stroke();
@@ -185,12 +185,12 @@ function frame(t) {
   if (id === "s2") {
     const TW = at("s2", "twelve");
     claim("s2", u, 1, "\u201cONLY 16 HOURS", "COUNTS\u201d", "12 HOURS IS A REAL START", { truthAt: TW,
-      draw: (u) => dial(CX, 850, 190, sm(TW, TW + 0.9, u), sm(TW - 0.2, TW + 0.1, u)) });
+      draw: (u) => dial(CX, 920, 170, sm(TW, TW + 0.9, u), sm(TW - 0.2, TW + 0.1, u)) });
   }
   if (id === "s3") {
     const WH = at("s3", "what");
     claim("s3", u, 2, "\u201cEAT ANYTHING", "IN YOUR WINDOW\u201d", "WHAT YOU EAT STILL MATTERS", { truthAt: WH,
-      draw: (u) => plate(CX, 860, sm(WH, WH + 0.5, u), sm(-LEAD, 0.2, u)) });
+      draw: (u) => plate(CX, 920, sm(WH, WH + 0.5, u), sm(-LEAD, 0.2, u)) });
   }
   if (id === "s4") {
     const WV = at("s4", "waves");
