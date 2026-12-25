@@ -1,0 +1,8 @@
+s1|Truck turning ahead? Never ride up the inside of it.
+s2|The truck swings out wide before it turns, and leaves a gap.
+s3|The trailer cuts across that gap, and the driver may not see you there.
+s4|Instead, stay back and wait behind the truck.
+s5|Watch its indicator, and give the trailer all the room it needs.
+s6|Pass only when the truck has finished the turn.
+s7|Stay back. Let the truck turn.
+s8|Download Apex. Three full rides a month are free.
