@@ -1,0 +1,8 @@
+s1|Which fasting type are you? One, two, or three.
+s2|One. The night snacker. The fast breaks at ten p.m., in front of the fridge.
+s3|Tip: brush your teeth right after dinner. It tells your brain the kitchen is closed.
+s4|Two. The breakfast skipper. Easy mornings, starving by noon.
+s5|Tip: make the first meal real food, with protein, not a snack bar.
+s6|Three. The weekend breaker. Perfect Monday to Friday, gone by Saturday.
+s7|Tip: plan a shorter window for the weekend instead of none.
+s8|Comment your number. DoFast, link in bio. General info, not medical advice.
