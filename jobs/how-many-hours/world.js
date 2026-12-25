@@ -135,8 +135,9 @@ function glass(X, Y, lvl, k) {
 const OPTS = [["12h", GRN, "s2", "A REAL START"], ["14h", BLU, "s3", "FOUND A RHYTHM"], ["16h", VIO, "s4", "MOST COMMON"], ["18h+", ORG, "s5", "STILL FEELS GOOD?"]];
 function q19(id, u) {
   const order = ["s1", "s2", "s3", "s4", "s5", "s6"], cur = order.indexOf(id);
-  neon("HOW MANY HOURS", CX, 330, 96, YEL, -LEAD, u, 860, true);
-  neon("DO YOU FAST?", CX, 470, 96, YEL, Math.min(at("s1", "fast"), 0.4), u, 860, true);
+  const first = id === "s1";
+  neon("HOW MANY HOURS", CX, 330, 96, YEL, first ? -LEAD : -99, u, 860, true);
+  neon("DO YOU FAST?", CX, 470, 96, YEL, first ? Math.min(at("s1", "fast"), 0.4) : -99, u, 860, true);
   OPTS.forEach(([lab, col, sid, sub], i) => {
     const X = i % 2 ? 640 : 320, Y = i < 2 ? 720 : 1000, k = sm(-LEAD + 0.1 + i * 0.12, -LEAD + 0.3 + i * 0.12, id === "s1" ? u : 9);
     const on = id === sid, seen = order.indexOf(sid) < cur && id !== "s6";
@@ -154,8 +155,8 @@ function q19(id, u) {
     neon("COMMENT YOUR NUMBER", CX, 1190, 64, GRN, N - 0.1, u, 860, true);
     // a comment bubble pops near the bottom of the board
     const k = sm(C - 0.1, C + 0.2, u);
-    if (k > 0.01) { x.save(); x.globalAlpha *= k; x.fillStyle = LINE; rr(660, 560, 300, 96, 48); x.fill(); x.beginPath(); x.moveTo(700, 650); x.lineTo(690, 690); x.lineTo(740, 652); x.fill();
-      x.fillStyle = INK; x.font = FONT(48); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("16 here!", 810, 608); x.restore(); }
+    if (k > 0.01) { x.save(); x.globalAlpha *= k; x.fillStyle = LINE; rr(170, 846, 300, 84, 42); x.fill(); x.beginPath(); x.moveTo(290, 926); x.lineTo(310, 960); x.lineTo(340, 926); x.fill();
+      x.fillStyle = INK; x.font = FONT(48); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("16 here!", 320, 889); x.restore(); }
   }
 }
 
