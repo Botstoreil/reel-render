@@ -1,0 +1,62 @@
+[
+  {
+    "text": "Do",
+    "start": 0.02,
+    "end": 0.11,
+    "id": "w0"
+  },
+  {
+    "text": "fast,",
+    "start": 0.2,
+    "end": 0.81,
+    "id": "w1"
+  },
+  {
+    "text": "link",
+    "start": 0.81,
+    "end": 1.22,
+    "id": "w2"
+  },
+  {
+    "text": "in",
+    "start": 1.22,
+    "end": 1.3,
+    "id": "w3"
+  },
+  {
+    "text": "bio.",
+    "start": 1.3,
+    "end": 1.78,
+    "id": "w4"
+  },
+  {
+    "text": "General",
+    "start": 1.78,
+    "end": 2.21,
+    "id": "w5"
+  },
+  {
+    "text": "info,",
+    "start": 2.26,
+    "end": 2.63,
+    "id": "w6"
+  },
+  {
+    "text": "not",
+    "start": 2.63,
+    "end": 2.83,
+    "id": "w7"
+  },
+  {
+    "text": "medical",
+    "start": 2.83,
+    "end": 3.05,
+    "id": "w8"
+  },
+  {
+    "text": "advice.",
+    "start": 3.55,
+    "end": 3.92,
+    "id": "w9"
+  }
+]
