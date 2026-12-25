@@ -80,6 +80,7 @@ function phone(img, X, Y, H, view, a, tilt = 0) {
   x.shadowBlur = 0; x.strokeStyle = "#3a3a46"; x.lineWidth = 4; rr(-sw / 2 - bez, -sh / 2 - bez, sw + bez * 2, sh + bez * 2, 58); x.stroke();
   x.save(); rr(-sw / 2, -sh / 2, sw, sh, 44); x.clip();
   x.drawImage(IMG[img], -sw / 2 + dx, -sh / 2 + dy, SW * sc, SH * sc);
+  if (view.dim) { x.fillStyle = "rgba(6,6,10,0.9)"; x.fillRect(-sw / 2, -sh / 2, sw, dy + view.dim * sc); }
   x.restore();
   return { map: (px, py) => [-sw / 2 + dx + px * sc, -sh / 2 + dy + py * sc], done: () => x.restore() };
 }
@@ -145,9 +146,8 @@ function frame(t) {
     const ST = at("s4", "stats"), WK = at("s4", "week"), WO = at("s4", "working");
     neon("STATS: YOUR WEEK", CX, 190, 66, ORG, -LEAD, u, 880, true);
     const z = 1.15 + 0.1 * sm(0, 3, u);
-    const P = phone("07-stats", CX, 760, 900, { fx: 645, fy: 2250, z }, sm(-LEAD, 0.15, u));
-    // focus dim over the top of the Stats screen (the weight card is not part of this reel: no body claims)
-    if (P) { const [a0, b0] = P.map(0, 0), [a1, b1] = P.map(SW, 1070); x.save(); rr(a0, b0, a1 - a0, b1 - b0, 0); x.fillStyle = "rgba(6,6,10,0.9)"; x.fill(); x.restore(); }
+    // dim: focus dim over the top of the Stats screen (the weight card is not part of this reel: no body claims)
+    const P = phone("07-stats", CX, 760, 900, { fx: 645, fy: 2250, z, dim: 1070 }, sm(-LEAD, 0.15, u));
     if (P) { ring(P, R_CHART, ORG, sm(WK - 0.2, WK + 0.1, u) * (1 - sm(WO - 0.2, WO, u)), u); ring(P, R_TUE_BAR, YEL, sm(WO - 0.15, WO + 0.1, u), u); ring(P, R_AVG, GRN, sm(WO, WO + 0.2, u), u); P.done(); }
     neon("SEE WHAT WORKS", CX, 1440, 58, GRN, at("s4", "see") - 0.05, u, 900);
   }
