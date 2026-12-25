@@ -1,0 +1,86 @@
+[
+  {
+    "text": "Part",
+    "start": 0.08,
+    "end": 0.18,
+    "id": "w0"
+  },
+  {
+    "text": "three,",
+    "start": 0.28,
+    "end": 0.72,
+    "id": "w1"
+  },
+  {
+    "text": "day",
+    "start": 0.77,
+    "end": 0.97,
+    "id": "w2"
+  },
+  {
+    "text": "seven,",
+    "start": 0.97,
+    "end": 1.42,
+    "id": "w3"
+  },
+  {
+    "text": "do",
+    "start": 1.51,
+    "end": 1.61,
+    "id": "w4"
+  },
+  {
+    "text": "fast,",
+    "start": 1.61,
+    "end": 2.01,
+    "id": "w5"
+  },
+  {
+    "text": "link",
+    "start": 2.03,
+    "end": 2.31,
+    "id": "w6"
+  },
+  {
+    "text": "in",
+    "start": 2.31,
+    "end": 2.45,
+    "id": "w7"
+  },
+  {
+    "text": "bio.",
+    "start": 2.45,
+    "end": 2.88,
+    "id": "w8"
+  },
+  {
+    "text": "General",
+    "start": 2.97,
+    "end": 3.32,
+    "id": "w9"
+  },
+  {
+    "text": "info,",
+    "start": 3.32,
+    "end": 3.69,
+    "id": "w10"
+  },
+  {
+    "text": "not",
+    "start": 3.69,
+    "end": 3.86,
+    "id": "w11"
+  },
+  {
+    "text": "medical",
+    "start": 3.88,
+    "end": 4.31,
+    "id": "w12"
+  },
+  {
+    "text": "advice.",
+    "start": 4.39,
+    "end": 4.92,
+    "id": "w13"
+  }
+]
