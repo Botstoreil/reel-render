@@ -1,0 +1,98 @@
+[
+  {
+    "text": "That's",
+    "start": 0.03,
+    "end": 0.33,
+    "id": "w0"
+  },
+  {
+    "text": "Maya's",
+    "start": 0.33,
+    "end": 0.65,
+    "id": "w1"
+  },
+  {
+    "text": "week,",
+    "start": 0.65,
+    "end": 1,
+    "id": "w2"
+  },
+  {
+    "text": "yours",
+    "start": 1.02,
+    "end": 1.33,
+    "id": "w3"
+  },
+  {
+    "text": "starts",
+    "start": 1.33,
+    "end": 1.72,
+    "id": "w4"
+  },
+  {
+    "text": "with",
+    "start": 1.72,
+    "end": 1.97,
+    "id": "w5"
+  },
+  {
+    "text": "do",
+    "start": 2.07,
+    "end": 2.14,
+    "id": "w6"
+  },
+  {
+    "text": "fast,",
+    "start": 2.14,
+    "end": 2.63,
+    "id": "w7"
+  },
+  {
+    "text": "link",
+    "start": 2.63,
+    "end": 3.02,
+    "id": "w8"
+  },
+  {
+    "text": "in",
+    "start": 3.02,
+    "end": 3.21,
+    "id": "w9"
+  },
+  {
+    "text": "bio.",
+    "start": 3.21,
+    "end": 3.52,
+    "id": "w10"
+  },
+  {
+    "text": "General",
+    "start": 3.55,
+    "end": 4.02,
+    "id": "w11"
+  },
+  {
+    "text": "info,",
+    "start": 4.02,
+    "end": 4.36,
+    "id": "w12"
+  },
+  {
+    "text": "not",
+    "start": 4.54,
+    "end": 4.65,
+    "id": "w13"
+  },
+  {
+    "text": "medical",
+    "start": 4.65,
+    "end": 5.12,
+    "id": "w14"
+  },
+  {
+    "text": "advice.",
+    "start": 5.17,
+    "end": 5.8,
+    "id": "w15"
+  }
+]
