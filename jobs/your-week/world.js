@@ -136,7 +136,7 @@ function frame(t) {
   if (id === "s3") {
     const EV = at("s3", "every"), DA = at("s3", "day");
     neon("HISTORY: EVERY FAST", CX, 190, 66, GRN, -LEAD, u, 880);
-    const z = 1 + 0.35 * sm(0, DA, u);
+    const z = 1 + 0.15 * sm(0, DA, u);
     const P = phone("06-history", CX, 760, 900, { fx: 645, fy: 1650, z }, 1);
     if (P) { ring(P, R_ROWS, GRN, sm(EV - 0.1, EV + 0.15, u) * (1 - sm(DA - 0.15, DA, u)), u); ring(P, R_TUE_ROW, YEL, sm(DA - 0.1, DA + 0.15, u), u); P.done(); }
     neon("TUESDAY: 19H 5M", CX, 1440, 58, YEL, DA - 0.05, u, 900);
@@ -144,7 +144,7 @@ function frame(t) {
   if (id === "s4") {
     const ST = at("s4", "stats"), WK = at("s4", "week"), WO = at("s4", "working");
     neon("STATS: YOUR WEEK", CX, 190, 66, ORG, -LEAD, u, 880, true);
-    const z = 1.35 + 0.15 * sm(0, 3, u);
+    const z = 1.15 + 0.1 * sm(0, 3, u);
     const P = phone("07-stats", CX, 760, 900, { fx: 645, fy: 2250, z }, sm(-LEAD, 0.15, u));
     if (P) { ring(P, R_CHART, ORG, sm(WK - 0.2, WK + 0.1, u) * (1 - sm(WO - 0.2, WO, u)), u); ring(P, R_TUE_BAR, YEL, sm(WO - 0.15, WO + 0.1, u), u); ring(P, R_AVG, GRN, sm(WO, WO + 0.2, u), u); P.done(); }
     neon("SEE WHAT WORKS", CX, 1440, 58, GRN, at("s4", "see") - 0.05, u, 900);
