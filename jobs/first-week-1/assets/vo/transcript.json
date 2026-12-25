@@ -1,0 +1,80 @@
+[
+  {
+    "text": "Part",
+    "start": 0.08,
+    "end": 0.3,
+    "id": "w0"
+  },
+  {
+    "text": "2",
+    "start": 0.32,
+    "end": 0.53,
+    "id": "w1"
+  },
+  {
+    "text": "tomorrow.",
+    "start": 0.53,
+    "end": 1.16,
+    "id": "w2"
+  },
+  {
+    "text": "Do",
+    "start": 1.24,
+    "end": 1.31,
+    "id": "w3"
+  },
+  {
+    "text": "fast,",
+    "start": 1.31,
+    "end": 1.76,
+    "id": "w4"
+  },
+  {
+    "text": "link",
+    "start": 1.76,
+    "end": 1.99,
+    "id": "w5"
+  },
+  {
+    "text": "in",
+    "start": 1.99,
+    "end": 2.34,
+    "id": "w6"
+  },
+  {
+    "text": "bio.",
+    "start": 2.34,
+    "end": 2.68,
+    "id": "w7"
+  },
+  {
+    "text": "General",
+    "start": 2.77,
+    "end": 3.12,
+    "id": "w8"
+  },
+  {
+    "text": "info,",
+    "start": 3.12,
+    "end": 3.49,
+    "id": "w9"
+  },
+  {
+    "text": "not",
+    "start": 3.49,
+    "end": 3.53,
+    "id": "w10"
+  },
+  {
+    "text": "medical",
+    "start": 3.86,
+    "end": 4.12,
+    "id": "w11"
+  },
+  {
+    "text": "advice.",
+    "start": 4.12,
+    "end": 4.69,
+    "id": "w12"
+  }
+]

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/"
+      } }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #080622; }
+      #world { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="21.941" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="21.941" data-track-index="1" style="position:absolute;inset:0"><canvas id="world" width="1080" height="1920" data-layout-allow-overflow></canvas></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="21.941" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 10"></div>
+      <audio id="vo-s1" class="clip" src="assets/vo/s1.wav" data-start="0.050" data-duration="2.1546666666666665" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s2" class="clip" src="assets/vo/s2.wav" data-start="2.375" data-duration="3.456" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s3" class="clip" src="assets/vo/s3.wav" data-start="6.001" data-duration="1.6426666666666667" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s4" class="clip" src="assets/vo/s4.wav" data-start="7.814" data-duration="3.1146666666666665" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s5" class="clip" src="assets/vo/s5.wav" data-start="11.099" data-duration="1.6426666666666667" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s6" class="clip" src="assets/vo/s6.wav" data-start="12.912" data-duration="3.072" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s7" class="clip" src="assets/vo/s7.wav" data-start="16.154" data-duration="4.586666666666667" data-track-index="3" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__EV = {"S":{"s1":[0,2.325],"s2":[2.325,3.626],"s3":[5.951,1.813],"s4":[7.764,3.285],"s5":[11.049,1.813],"s6":[12.862,3.242],"s7":[16.104,5.837]},"W":{"s1":{"dur":2.1546666666666665,"words":[{"text":"Maya's","start":0,"end":0.374},{"text":"first","start":0.374,"end":0.685},{"text":"week","start":0.685,"end":0.934},{"text":"of","start":0.934,"end":1.059},{"text":"fasting.","start":1.059,"end":1.556},{"text":"Part","start":1.556,"end":1.806},{"text":"one.","start":1.806,"end":2.055}]},"s2":{"dur":3.456,"words":[{"text":"Day","start":0,"end":0.231},{"text":"one.","start":0.231,"end":0.539},{"text":"She","start":0.539,"end":0.77},{"text":"picks","start":0.77,"end":1.155},{"text":"twelve","start":1.155,"end":1.309},{"text":"hours.","start":1.309,"end":1.771},{"text":"Dinner","start":1.771,"end":2.078},{"text":"at","start":2.078,"end":2.18},{"text":"eight,","start":2.18,"end":2.487},{"text":"breakfast","start":2.487,"end":2.947},{"text":"at","start":2.947,"end":3.049},{"text":"eight.","start":3.049,"end":3.356}]},"s3":{"dur":1.6426666666666667,"words":[{"text":"Most","start":0,"end":0.206},{"text":"of","start":0.206,"end":0.309},{"text":"it","start":0.309,"end":0.411},{"text":"happens","start":0.411,"end":0.771},{"text":"while","start":0.771,"end":1.028},{"text":"she","start":1.028,"end":1.183},{"text":"sleeps.","start":1.183,"end":1.543}]},"s4":{"dur":3.1146666666666665,"words":[{"text":"Ten","start":0,"end":0.143},{"text":"p.m.","start":0.143,"end":0.501},{"text":"The","start":0.501,"end":0.716},{"text":"fridge","start":0.716,"end":1.145},{"text":"is","start":1.145,"end":1.289},{"text":"calling.","start":1.289,"end":1.861},{"text":"It's","start":1.861,"end":2.104},{"text":"habit,","start":2.104,"end":2.407},{"text":"not","start":2.407,"end":2.589},{"text":"hunger.","start":2.589,"end":3.015}]},"s5":{"dur":1.6426666666666667,"words":[{"text":"She","start":0,"end":0.172},{"text":"drinks","start":0.172,"end":0.514},{"text":"water","start":0.514,"end":0.8},{"text":"and","start":0.8,"end":0.971},{"text":"goes","start":0.971,"end":1.199},{"text":"to","start":1.199,"end":1.314},{"text":"bed.","start":1.314,"end":1.543}]},"s6":{"dur":3.072,"words":[{"text":"Eight","start":0,"end":0.076},{"text":"a.m.","start":0.076,"end":0.381},{"text":"Done.","start":0.381,"end":0.762},{"text":"Twelve","start":0.762,"end":0.914},{"text":"hours.","start":0.914,"end":1.372},{"text":"Tomorrow,","start":1.372,"end":1.982},{"text":"she","start":1.982,"end":2.21},{"text":"wants","start":2.21,"end":2.591},{"text":"more.","start":2.591,"end":2.972}]},"s7":{"dur":4.586666666666667,"words":[{"text":"Part","start":0,"end":0.304},{"text":"two","start":0.304,"end":0.549},{"text":"tomorrow.","start":0.549,"end":1.228},{"text":"DoFast,","start":1.228,"end":1.805},{"text":"link","start":1.805,"end":2.133},{"text":"in","start":2.133,"end":2.327},{"text":"bio.","start":2.327,"end":2.611},{"text":"General","start":2.611,"end":3.074},{"text":"info,","start":3.074,"end":3.387},{"text":"not","start":3.387,"end":3.581},{"text":"medical","start":3.581,"end":4.035},{"text":"advice.","start":4.035,"end":4.487}]}},"LEAD":0.05,"BRAND":{"cta":["DOWNLOAD","DOFAST"],"sub":"LINK IN BIO"}};
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 21.941);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="world.js"></script>
+  </body>
+</html>
