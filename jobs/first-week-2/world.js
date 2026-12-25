@@ -147,10 +147,10 @@ function frame(t) {
     neon("PART 2", CX, 720, 110, YEL, at("s1", "part") - 0.05, u, 820, true);
   }
   if (id === "s2") {
-    const J = at("s2", "jumps"), N = at("s2", "16");
+    const J = at("s2", "jumps");
     neon("DAY 3", CX, 340, 110, YEL, -LEAD, u, 820, true);
     neon("FEELS GOOD", CX, 490, 76, GRN, at("s2", "feels") - 0.05, u);
-    const f = 12 / 16 + (4 / 16) * sm(J, N + 0.2, u);
+    const f = 12 / 16 + (4 / 16) * sm(J, J + 0.9, u);
     dial(CX, 870, 200, f, false, sm(-LEAD, 0.3, u));
     neon("12h \u2192 16h", CX, 1160, 80, RED, J - 0.05, u, 820, true);
   }
@@ -159,8 +159,8 @@ function frame(t) {
     const j = Math.sin(u * 40) * 4;
     maya(CX + j, 950, 1, 0, RED);
     neon("HOUR 14", CX, 360, 110, RED, -LEAD, u, 820, true);
-    note("HEADACHE", 250, 760, HD - 0.05, u, RED, 50);
-    note("SHORT TEMPER", 720, 840, SH - 0.05, u, RED, 50);
+    note("HEADACHE", 250, 700, HD - 0.05, u, RED, 50);
+    note("SHORT TEMPER", 740, 700, SH - 0.05, u, RED, 50);
     note("NO FOCUS", CX, 1160, FO - 0.05, u, RED, 50);
   }
   if (id === "s4") {
