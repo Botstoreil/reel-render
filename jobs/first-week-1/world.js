@@ -156,7 +156,7 @@ function frame(t) {
   if (id === "s3") {
     const SL = at("s3", "sleep");
     dial(CX, 870, 200, 0.7 * sm(-LEAD, SL + 0.6, u), false);
-    maya(270, 1150, 1, -1.35, BLU); zzz(330, 1010, u);
+    maya(820, 1150, 1, -1.35, BLU); zzz(790, 1030, u);
     neon("MOST OF IT", CX, 380, 88, BLU, -LEAD, u, 820, true);
     neon("WHILE SHE SLEEPS", CX, 520, 72, LINE, SL - 0.2, u);
   }
