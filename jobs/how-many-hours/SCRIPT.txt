@@ -1,0 +1,7 @@
+s1|How many hours do you fast? Be honest.
+s2|Twelve? That's a real start. Most of it is sleep.
+s3|Fourteen? You've found a rhythm.
+s4|Sixteen? The most common window.
+s5|More than that? Make sure it still feels good.
+s6|Write your number in the comments. Let's see who's here.
+s7|DoFast, link in bio. General info, not medical advice.
