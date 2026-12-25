@@ -344,7 +344,7 @@ function frame(t) {
     wineGlass(CX + 230, 740, sm(DR - 0.1, DR + 0.15, u));
     note("DRINKS", CX + 230, 900, DR, u, LINE, 46);
     clock(CX, 1080, 100, 12, 0, YEL, sm(MI - 0.1, MI + 0.15, u));
-    note("MIDNIGHT", CX, 1215, MI + 0.05, u, YEL, 46);
+    note("MIDNIGHT", CX + 250, 1080, MI + 0.05, u, YEL, 46);
   }
   if (id === "s3") {
     const SK = at("s3", "skip"), SA = at("s3", "save");
@@ -353,6 +353,7 @@ function frame(t) {
     bubble("SKIP DINNER?", CX + 40, 560, SK - 0.1, u, RED);
     plate(CX + 150, 1000, 1);
     cross(CX + 150, 1010, 150, sm(SK + 0.1, SK + 0.6, u));
+    if (u < SA - 0.1) neon("HER FIRST THOUGHT", CX, 340, 74, ORG, -LEAD, u, 860, true);
     neon("SAVE IT ALL FOR THE PARTY", CX, 340, 60, RED, SA - 0.1, u, 880, true);
   }
   if (id === "s4") {
