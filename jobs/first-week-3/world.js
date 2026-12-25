@@ -147,26 +147,26 @@ function frame(t) {
     neon("PART 3", CX, 720, 110, YEL, at("s1", "part") - 0.05, u, 820, true);
   }
   if (id === "s2") {
-    const SX = at("s2", "sixteen"), TH = at("s2", "thirteen"), FT = at("s2", "fourteen");
+    const SX = at("s2", "push"), TH = at("s2", "thirteen"), FT = at("s2", "fourteen");
     // the 16 h jump from Part 2, struck through
     const k16 = sm(SX - 0.05, SX + 0.2, u);
     neon("16h AGAIN?", CX, 340, 90, RED, SX - 0.05, u, 820, true);
     if (k16 > 0.01) { x.save(); x.globalAlpha = k16; x.strokeStyle = LINE; x.lineWidth = 12; x.lineCap = "round";
       x.beginPath(); x.moveTo(CX - 260, 370); x.lineTo(CX - 260 + 520 * sm(SX + 0.3, SX + 0.6, u), 310); x.stroke(); x.restore(); }
     const f = u < FT ? 13 / 16 : 13 / 16 + (1 / 16) * sm(FT, FT + 0.5, u);
-    dial(CX, 860, 210, f, u >= FT + 0.5, sm(TH - 0.3, TH, u));
-    neon("STAYED AT 13h", CX, 1160, 70, GRN, TH - 0.05, u, 820);
-    neon("THEN 14h", CX, 1300, 80, GRN, FT - 0.05, u, 820, true);
+    dial(CX, 860, 210, f, u >= FT + 0.5, sm(-LEAD, 0.2, u));
+    if (u < FT - 0.05) neon("STAYED AT 13h", CX, 1160, 70, GRN, TH - 0.05, u, 820);
+    neon("THEN 14h", CX, 1160, 80, GRN, FT - 0.05, u, 820, true);
   }
   if (id === "s3") {
     const NU = at("s3", "number"), SN = at("s3", "snacking"), AU = at("s3", "automatic");
     neon("NOT A NUMBER", CX, 330, 96, YEL, NU - 0.05, u, 820, true);
-    fridge(600, 640, 0, 0);
-    maya(330, 1080, 1, 0, ORG);
+    fridge(600, 600, 0, 0);
+    maya(330, 1000, 1, 0, ORG);
     note("LATE-NIGHT SNACKING", CX, 560, SN - 0.05, u, RED, 50);
     const ks = sm(SN + 0.3, SN + 0.6, u);
     if (ks > 0.01) { x.save(); x.strokeStyle = RED; x.lineWidth = 10; x.lineCap = "round"; x.beginPath(); x.moveTo(CX - 270, 560); x.lineTo(CX - 270 + 540 * ks, 560); x.stroke(); x.restore(); }
-    neon("NOT AUTOMATIC ANYMORE", CX, 1200, 66, GRN, AU - 0.05, u, 860, true);
+    neon("NOT AUTOMATIC ANYMORE", CX, 1185, 66, GRN, AU - 0.05, u, 860, true);
   }
   if (id === "s4") {
     const MO = at("s4", "mornings"), KN = at("s4", "knew");
