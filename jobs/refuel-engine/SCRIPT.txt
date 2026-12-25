@@ -1,0 +1,8 @@
+s1|At the pump? Never fill the tank with the engine running.
+s2|The engine is hot, and fuel vapour pours out of the open tank.
+s3|One spill on a hot engine, and the fuel can catch fire.
+s4|Instead, turn the engine off and put the bike on its stand.
+s5|Fill slowly, and stop before the fuel reaches the neck of the tank.
+s6|Wipe up any spill, close the cap, and only then start the engine.
+s7|Engine off. Then fill up.
+s8|Download Apex. Three full rides a month are free.
