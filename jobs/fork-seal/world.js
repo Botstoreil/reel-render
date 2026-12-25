@@ -214,7 +214,7 @@ function frame(t) {
   let col = LINE, ring = 0.5, dirt = 0.3, sealCol = CYAN, sealNew = 0, dripK = 0, oily = 0, gripV = 1, gripC = CYAN, gripA = 0, spinV = 1.6;
   let clothA = 0, clothK = 0, calA = 0, calF = 0, sprayA = 0;
 
-  if (id === "s1") { ring = 0.55; dirt = 0.25; gripA = sm(1.2, 1.6, u); L.push(() => leader(FX + TW / 2, SEAL - 14, 700, 730, "SEAL", CYAN, sm(2.6, 3.0, u))); }
+  if (id === "s1") { ring = 0.55; dirt = 0.25; gripA = sm(1.2, 1.6, u); L.push(() => leader(FX - TW / 2, SEAL + 10, 300, 900, "SEAL", CYAN, sm(2.6, 3.0, u))); }
   if (id === "s2") {
     const Ri = at("s2", "ring", 1, 0.15), Tu = at("s2", "tube", 1, 0.5), Di = at("s2", "dirt", 1, 0.65);
     col = LINE; sealCol = u > Ri ? RED : CYAN; ring = lerp(0.3, 1, sm(Ri - 0.2, Tu, u)); dirt = lerp(0.1, 1, sm(Di - 0.1, Di + 0.8, u)); gripA = 1;
@@ -245,7 +245,7 @@ function frame(t) {
     ring = sm(If, Ba + 0.2, u); sealCol = u > Ba ? VIOLET : ORANGE;
     L.push(() => tag("CHECK THE NEXT DAY", 510, TY, GREEN, sm(0, 0.2, u) * (1 - sm(Ba - 0.25, Ba - 0.05, u)), 56));
     L.push(() => tag("RING BACK = LEAKING SEAL", 510, TY, VIOLET, sm(Ba - 0.15, Ba + 0.1, u), 46));
-    L.push(() => leader(FX + TW / 2, SEAL - 14, 700, 730, "LEAK", VIOLET, sm(Le - 0.2, Le + 0.1, u)));
+    L.push(() => leader(FX - TW / 2, SEAL + 10, 300, 900, "LEAK", VIOLET, sm(Le - 0.2, Le + 0.1, u)));
   }
   if (id === "s6") {
     const Re = at("s6", "replaced", 1, 0.25), Cl = at("s6", "clean", 1, 0.45), Ri = at("s6", "ride", 1, 0.9);
@@ -268,7 +268,7 @@ function frame(t) {
   L.forEach((fn) => fn());
   void d;
 
-  if (id === "s1") words(["NEVER IGNORE A", "LEAKING FORK"], RED, 370, at("s1", "never", 1, 0.3) - 0.3, 1, 120, Math.max(flash(u, at("s1", "never", 1, 0.3)), flash(u, at("s1", "seal", 1, 0.9))));
+  if (id === "s1") words(["NEVER IGNORE A", "LEAKING FORK"], RED, 370, -0.6, 1, 120, Math.max(flash(u, at("s1", "never", 1, 0.3)), flash(u, at("s1", "seal", 1, 0.9))));
   if (id === "s7") {
     x.save(); x.fillStyle = rgba(BG, 0.92); x.fillRect(0, 0, 1080, 1920); x.restore();
     words(["OIL ON THE FORK?"], ORANGE, 660, 0.0, 1, 150, flash(u, at("s7", "fork", 1, 0.3)));
