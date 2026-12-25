@@ -1,0 +1,6 @@
+s1|Forgot to press start when you finished dinner?
+s2|Most people do. The fast still counts.
+s3|In DoFast, tap "I started earlier", and set the time you really stopped eating.
+s4|The timer counts from that moment, and the stage follows.
+s5|Your history stays honest, even on the nights you forget.
+s6|DoFast, link in bio.
