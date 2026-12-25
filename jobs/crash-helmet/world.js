@@ -118,7 +118,7 @@ function helmet(cx, cy, rot, o) {
   // foam liner band (visible in x-ray): inner radius grows where crushed
   if (xray > 0) {
     x.save(); x.globalAlpha = alpha * xray;
-    const rin = (th) => R0 - 70 + crush * 44 * Math.exp(-Math.pow((th - TH) / 0.28, 2));
+    const rin = (th) => R0 - 70 + crush * 36 * Math.exp(-Math.pow((th - TH) / 0.32, 2));
     x.beginPath(); const N = 80;
     for (let i = 0; i <= N; i++) { const th = Math.PI + (i / N) * Math.PI; const r = R0 - 16; const X = Math.cos(th) * r, Y = Math.sin(th) * r; i ? x.lineTo(X, Y) : x.moveTo(X, Y); }
     for (let i = N; i >= 0; i--) { const th = Math.PI + (i / N) * Math.PI; const r = rin(th); x.lineTo(Math.cos(th) * r, Math.sin(th) * r); }
@@ -129,7 +129,11 @@ function helmet(cx, cy, rot, o) {
       const near = Math.exp(-Math.pow((th - TH) / 0.28, 2)) * crush;
       x.fillStyle = near > 0.3 ? crushCol : rgba(TEAL, 0.8); x.beginPath(); x.arc(Math.cos(th) * r, Math.sin(th) * r, near > 0.3 ? 4 : 6, 0, Math.PI * 2); x.fill();
     }
-    if (crush > 0.05) { x.strokeStyle = crushCol; x.lineWidth = 6; x.shadowColor = crushCol; x.shadowBlur = 20; x.beginPath(); x.arc(0, 0, R0 - 40, TH - 0.35, TH + 0.35); x.stroke(); }
+    if (crush > 0.05) {   // the crushed patch: a solid red slab where the beads were squashed flat
+      x.globalAlpha = alpha * xray * crush; x.strokeStyle = crushCol; x.lineWidth = 26; x.shadowColor = crushCol; x.shadowBlur = 28; x.lineCap = "round";
+      x.beginPath(); x.arc(0, 0, R0 - 30, TH - 0.32, TH + 0.32); x.stroke();
+      x.lineWidth = 4; x.shadowBlur = 0; x.strokeStyle = WHITE; x.setLineDash([8, 8]); x.beginPath(); x.arc(0, 0, R0 - 70, TH - 0.32, TH + 0.32); x.stroke(); x.setLineDash([]);
+    }
     x.restore();
   }
   // outline + visor
@@ -195,7 +199,7 @@ function frame(t) {
     roadA = 1 - sm(Hi + 1.2, Hi + 1.8, u);
     const k = cl(u / Hi);
     const restY = 1150 - R0;                        // the impact point touches the road
-    hx0 = lerp(230, 470, k); hy0 = u < Hi ? lerp(520, restY, k * k) : restY - 50 * Math.sin(sm(Hi, Hi + 0.5, u) * Math.PI) * (1 - sm(Hi, Hi + 0.5, u));
+    hx0 = lerp(260, 470, k); hy0 = u < Hi ? lerp(760, restY, k * k) : restY - 50 * Math.sin(sm(Hi, Hi + 0.5, u) * Math.PI) * (1 - sm(Hi, Hi + 0.5, u));
     rot = u < Hi ? lerp(0.6, -2.36, k) : -2.36;
     // after the bounce the helmet lifts into the scanner frame
     const up = sm(Hi + 1.0, Hi + 2.0, u); hx0 = lerp(hx0, HC[0], up); hy0 = lerp(hy0, HC[1], up); rot = lerp(rot, 0, up);
