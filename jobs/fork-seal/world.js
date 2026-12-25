@@ -92,7 +92,7 @@ function paper() {
 }
 
 // geometry
-const FX = 500, TW = 92, TOP = 470, SEAL = 905, SW = 140, AXY = 1250, DR = 215;
+const FX = 500, TW = 92, TOP = 520, SEAL = 815, SW = 140, AXY = 1090, DR = 190;
 function fork(col, oilRing, dirt, sealCol, sealNew) {
   x.save(); x.lineWidth = 4; x.strokeStyle = col; x.shadowColor = col; x.shadowBlur = 6;
   // upper (chrome) tube: hatched highlight
@@ -151,10 +151,10 @@ function drips(t, k) {
   if (k <= 0) return;
   x.save(); x.fillStyle = OIL; x.shadowColor = OIL; x.shadowBlur = 12;
   // trail on the slider
-  x.globalAlpha = k; x.fillRect(FX + SW / 2 - 18, SEAL + 22, 8, 240 * k);
+  x.globalAlpha = k; x.fillRect(FX + SW / 2 - 18, SEAL + 22, 8, 180 * k);
   for (let i = 0; i < 4; i++) {
     const ph = ((t * 0.9 + i / 4) % 1);
-    const X = FX + SW / 2 - 14, Y0 = SEAL + 22 + 240 * k, Y = Y0 + ph * 150;
+    const X = FX + SW / 2 - 14, Y0 = SEAL + 22 + 180 * k, Y = Y0 + ph * 100;
     x.globalAlpha = k * (1 - ph * 0.6); x.beginPath(); x.ellipse(X, Y, 7, 11, 0, 0, Math.PI * 2); x.fill();
   }
   x.restore();
@@ -197,11 +197,11 @@ function calendar(flip, a) {
 }
 function spray(t, a) {   // brake cleaner can spraying onto the disc
   if (a <= 0) return;
-  x.save(); x.globalAlpha = a; x.translate(250, 1180); x.rotate(0.5);
+  x.save(); x.globalAlpha = a; x.translate(250, 1020); x.rotate(0.5);
   x.fillStyle = BG; x.strokeStyle = GREEN; x.lineWidth = 4; rr(-34, -10, 68, 150, 10); x.fill(); x.stroke(); x.strokeRect(-14, -34, 28, 24);
   x.restore();
   x.save(); x.globalCompositeOperation = "lighter";
-  for (let i = 0; i < 40; i++) { const ph = (t * 2 + hash(i)) % 1; const X = lerp(240, 400, ph) + (hash(i + 3) - 0.5) * 60 * ph, Y = lerp(1150, 1240, ph) + (hash(i + 5) - 0.5) * 80 * ph;
+  for (let i = 0; i < 40; i++) { const ph = (t * 2 + hash(i)) % 1; const X = lerp(240, 400, ph) + (hash(i + 3) - 0.5) * 60 * ph, Y = lerp(990, 1080, ph) + (hash(i + 5) - 0.5) * 80 * ph;
     x.globalAlpha = a * (1 - ph); x.fillStyle = "#cfffe0"; x.beginPath(); x.arc(X, Y, 3, 0, Math.PI * 2); x.fill(); }
   x.restore();
 }
@@ -214,11 +214,11 @@ function frame(t) {
   let col = LINE, ring = 0.5, dirt = 0.3, sealCol = CYAN, sealNew = 0, dripK = 0, oily = 0, gripV = 1, gripC = CYAN, gripA = 0, spinV = 1.6;
   let clothA = 0, clothK = 0, calA = 0, calF = 0, sprayA = 0;
 
-  if (id === "s1") { ring = 0.55; dirt = 0.25; gripA = sm(1.2, 1.6, u); L.push(() => leader(FX + TW / 2, SEAL - 14, 700, 820, "SEAL", CYAN, sm(2.6, 3.0, u))); }
+  if (id === "s1") { ring = 0.55; dirt = 0.25; gripA = sm(1.2, 1.6, u); L.push(() => leader(FX + TW / 2, SEAL - 14, 700, 730, "SEAL", CYAN, sm(2.6, 3.0, u))); }
   if (id === "s2") {
     const Ri = at("s2", "ring", 1, 0.15), Tu = at("s2", "tube", 1, 0.5), Di = at("s2", "dirt", 1, 0.65);
     col = LINE; sealCol = u > Ri ? RED : CYAN; ring = lerp(0.3, 1, sm(Ri - 0.2, Tu, u)); dirt = lerp(0.1, 1, sm(Di - 0.1, Di + 0.8, u)); gripA = 1;
-    L.push(() => leader(FX - TW / 2, SEAL - 18, 250, 760, "OIL RING", OIL, sm(Ri, Ri + 0.3, u)));
+    L.push(() => leader(FX - TW / 2, SEAL - 18, 250, 680, "OIL RING", OIL, sm(Ri, Ri + 0.3, u)));
     L.push(() => tag("OIL ON THE TUBE", 510, TY, RED, sm(Ri - 0.15, Ri + 0.1, u) * (1 - sm(Di - 0.25, Di - 0.05, u)), 62));
     L.push(() => tag("DIRT STICKS TO IT", 510, TY, RED, sm(Di - 0.15, Di + 0.1, u), 58));
   }
@@ -245,7 +245,7 @@ function frame(t) {
     ring = sm(If, Ba + 0.2, u); sealCol = u > Ba ? VIOLET : ORANGE;
     L.push(() => tag("CHECK THE NEXT DAY", 510, TY, GREEN, sm(0, 0.2, u) * (1 - sm(Ba - 0.25, Ba - 0.05, u)), 56));
     L.push(() => tag("RING BACK = LEAKING SEAL", 510, TY, VIOLET, sm(Ba - 0.15, Ba + 0.1, u), 46));
-    L.push(() => leader(FX + TW / 2, SEAL - 14, 700, 820, "LEAK", VIOLET, sm(Le - 0.2, Le + 0.1, u)));
+    L.push(() => leader(FX + TW / 2, SEAL - 14, 700, 730, "LEAK", VIOLET, sm(Le - 0.2, Le + 0.1, u)));
   }
   if (id === "s6") {
     const Re = at("s6", "replaced", 1, 0.25), Cl = at("s6", "clean", 1, 0.45), Ri = at("s6", "ride", 1, 0.9);
@@ -253,7 +253,7 @@ function frame(t) {
     sprayA = sm(Cl - 0.2, Cl, u) * (1 - sm(Ri, Ri + 0.3, u)); oily = 0.6 * (1 - sm(Cl, Ri, u)); gripV = lerp(0.35, 1, sm(Cl, Ri + 0.2, u));
     L.push(() => tag("NEW FORK SEALS", 510, TY, GREEN, sm(Re - 0.3, Re, u) * (1 - sm(Cl - 0.25, Cl - 0.05, u)), 66));
     L.push(() => tag("CLEAN THE BRAKE", 510, TY, GREEN, sm(Cl - 0.15, Cl + 0.1, u), 64));
-    L.push(() => check(830, 1150, sm(Ri, Ri + 0.3, u)));
+    L.push(() => check(830, 1110, sm(Ri, Ri + 0.3, u)));
   }
   if (id === "s7" || id === "s8") { ring = 0; oily = 0; sealNew = 1; }
 
