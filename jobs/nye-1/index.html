@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/"
+      } }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #080622; }
+      #world { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="27.018" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="27.018" data-track-index="1" style="position:absolute;inset:0"><canvas id="world" width="1080" height="1920" data-layout-allow-overflow></canvas></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="27.018" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 10"></div>
+      <audio id="vo-s1" class="clip" src="assets/vo/s1.wav" data-start="0.050" data-duration="3.392" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s2" class="clip" src="assets/vo/s2.wav" data-start="3.612" data-duration="2.6666666666666665" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s3" class="clip" src="assets/vo/s3.wav" data-start="6.449" data-duration="2.816" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s4" class="clip" src="assets/vo/s4.wav" data-start="9.435" data-duration="3.7546666666666666" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s5" class="clip" src="assets/vo/s5.wav" data-start="13.360" data-duration="3.9466666666666668" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s6" class="clip" src="assets/vo/s6.wav" data-start="17.477" data-duration="2.8586666666666667" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s7" class="clip" src="assets/vo/s7.wav" data-start="20.506" data-duration="5.312" data-track-index="3" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__EV = {"S":{"s1":[0,3.562],"s2":[3.562,2.837],"s3":[6.399,2.986],"s4":[9.385,3.925],"s5":[13.31,4.117],"s6":[17.427,3.029],"s7":[20.456,6.562]},"W":{"s1":{"dur":3.392,"words":[{"text":"New","start":0,"end":0.21},{"text":"Year's","start":0.21,"end":0.63},{"text":"Eve.","start":0.63,"end":0.91},{"text":"Noa","start":0.91,"end":1.19},{"text":"has","start":1.19,"end":1.401},{"text":"been","start":1.401,"end":1.681},{"text":"fasting","start":1.681,"end":2.171},{"text":"for","start":2.171,"end":2.382},{"text":"a","start":2.382,"end":2.451},{"text":"month.","start":2.451,"end":2.872},{"text":"Part","start":2.872,"end":3.152},{"text":"one.","start":3.152,"end":3.292}]},"s2":{"dur":2.6666666666666665,"words":[{"text":"Tonight","start":0,"end":0.449},{"text":"there's","start":0.449,"end":0.898},{"text":"a","start":0.898,"end":0.962},{"text":"party.","start":0.962,"end":1.348},{"text":"Food,","start":1.348,"end":1.604},{"text":"drinks,","start":1.604,"end":1.989},{"text":"midnight.","start":1.989,"end":2.567}]},"s3":{"dur":2.816,"words":[{"text":"Her","start":0,"end":0.17},{"text":"first","start":0.17,"end":0.453},{"text":"thought:","start":0.453,"end":0.905},{"text":"skip","start":0.905,"end":1.132},{"text":"dinner,","start":1.132,"end":1.528},{"text":"save","start":1.528,"end":1.755},{"text":"it","start":1.755,"end":1.868},{"text":"all","start":1.868,"end":2.037},{"text":"for","start":2.037,"end":2.206},{"text":"the","start":2.206,"end":2.377},{"text":"party.","start":2.377,"end":2.716}]},"s4":{"dur":3.7546666666666666,"words":[{"text":"Then","start":0,"end":0.261},{"text":"she","start":0.261,"end":0.457},{"text":"remembers:","start":0.457,"end":1.109},{"text":"arriving","start":1.109,"end":1.632},{"text":"starving","start":1.632,"end":2.154},{"text":"is","start":2.154,"end":2.285},{"text":"when","start":2.285,"end":2.546},{"text":"things","start":2.546,"end":2.936},{"text":"go","start":2.936,"end":3.067},{"text":"sideways.","start":3.067,"end":3.655}]},"s5":{"dur":3.9466666666666668,"words":[{"text":"So","start":0,"end":0.137},{"text":"she","start":0.137,"end":0.343},{"text":"eats","start":0.343,"end":0.618},{"text":"a","start":0.618,"end":0.687},{"text":"real","start":0.687,"end":0.962},{"text":"dinner","start":0.962,"end":1.374},{"text":"at","start":1.374,"end":1.511},{"text":"seven,","start":1.511,"end":1.855},{"text":"and","start":1.855,"end":2.061},{"text":"goes","start":2.061,"end":2.335},{"text":"out","start":2.335,"end":2.542},{"text":"without","start":2.542,"end":3.022},{"text":"a","start":3.022,"end":3.091},{"text":"plan","start":3.091,"end":3.366},{"text":"to","start":3.366,"end":3.503},{"text":"fast.","start":3.503,"end":3.847}]},"s6":{"dur":2.8586666666666667,"words":[{"text":"One","start":0,"end":0.18},{"text":"night","start":0.18,"end":0.481},{"text":"off","start":0.481,"end":0.661},{"text":"doesn't","start":0.661,"end":1.081},{"text":"erase","start":1.081,"end":1.382},{"text":"a","start":1.382,"end":1.442},{"text":"month.","start":1.442,"end":1.802},{"text":"Happy","start":1.802,"end":2.17},{"text":"New","start":2.17,"end":2.391},{"text":"Year.","start":2.391,"end":2.759}]},"s7":{"dur":5.312,"words":[{"text":"Part","start":0,"end":0.273},{"text":"two","start":0.273,"end":0.478},{"text":"tomorrow","start":0.478,"end":1.025},{"text":"morning.","start":1.025,"end":1.571},{"text":"DoFast,","start":1.571,"end":2.21},{"text":"link","start":2.21,"end":2.575},{"text":"in","start":2.575,"end":2.758},{"text":"bio.","start":2.758,"end":3.123},{"text":"General","start":3.123,"end":3.627},{"text":"info,","start":3.627,"end":3.988},{"text":"not","start":3.988,"end":4.204},{"text":"medical","start":4.204,"end":4.708},{"text":"advice.","start":4.708,"end":5.212}]}},"LEAD":0.05,"BRAND":{"cta":["DOWNLOAD","DOFAST"],"sub":"LINK IN BIO"}};
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 27.018);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="world.js"></script>
+  </body>
+</html>
