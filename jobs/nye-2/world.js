@@ -426,6 +426,11 @@ function waterGlass(X, Y, lvl, k) {
   x.restore();
 }
 
+function strike(X, Y, w, k) {
+  if (k <= 0.01) return;
+  x.save(); x.strokeStyle = RED; x.lineWidth = 12; x.lineCap = "round"; x.shadowColor = RED; x.shadowBlur = 16;
+  x.beginPath(); x.moveTo(X - w, Y); x.lineTo(X - w + 2 * w * k, Y); x.stroke(); x.restore();
+}
 function frame(t) {
   const { id, u } = sceneOf(t);
   x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.clearRect(0, 0, 1080, 1920);
@@ -454,7 +459,7 @@ function frame(t) {
     const DO = at("s3", "doesn't"), PU = at("s3", "punishment"), BI = at("s3", "binge");
     neon("SHE DOESN'T.", CX, 330, 96, GRN, DO - 0.15, u, 860, true);
     note("PUNISHMENT FAST", CX, 620, PU - 0.05, u, RED, 60);
-    cross(CX, 620, 260, sm(PU + 0.3, PU + 0.8, u));
+    strike(CX, 620, 270, sm(PU + 0.3, PU + 0.8, u));
     neon("\u2192 BIGGER BINGE", CX, 860, 78, RED, BI - 0.2, u, 860);
     person(CX, 1150, 1, GRN);
   }
@@ -471,14 +476,13 @@ function frame(t) {
     neon("TONIGHT: START AGAIN", CX, 330, 74, VIO, TO - 0.05, u, 880, true);
     neon("HER USUAL WINDOW", CX, 480, 66, GRN, US - 0.1, u, 860);
     clock(CX, 780, 150, 8, 0, VIO, 1);
-    note("LIKE ANY OTHER DAY", CX, 1040, LI - 0.05, u, YEL, 52);
-    person(CX, 1200, 1, GRN);
+    note("LIKE ANY OTHER DAY", CX, 1000, LI - 0.05, u, YEL, 52);
   }
   if (id === "s6") {
     const PE = at("s6", "perfect"), AF = at("s6", "after");
     neon("THE HABIT ISN'T", CX, 360, 80, LINE, -LEAD, u, 860);
     note("THE PERFECT DAY", CX, 520, PE - 0.1, u, RED, 64);
-    cross(CX, 520, 240, sm(PE + 0.2, PE + 0.6, u));
+    strike(CX, 520, 250, sm(PE + 0.2, PE + 0.6, u));
     neon("IT'S THE DAY AFTER", CX, 760, 88, GRN, at("s6", "it's") - 0.05, u, 880, true);
     person(CX, 1120, 1, GRN);
   }
