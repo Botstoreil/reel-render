@@ -31,12 +31,13 @@ let curU = 0;
 function words(lines, color, cy, t0, a = 1, maxPx = 150, flashK = 0) {
   if (a <= 0) return;
   x.save(); x.textAlign = "center"; x.textBaseline = "middle"; x.lineJoin = "round";
-  const sizes = lines.map((L) => { x.font = FONT(100); return Math.min(maxPx, (830 / x.measureText(L).width) * 100); });
+  // word gap: the heavy font's space glyph is narrow and the thick stroke eats it ("MANHOLECOVER"), so force ~0.32em
+  const sizes = lines.map((L) => { x.font = FONT(100); const n = L.split(" ").length - 1; const w = x.measureText(L).width + n * Math.max(0, 32 - x.measureText(" ").width); return Math.min(maxPx, (830 / w) * 100); });
   const tot = sizes.reduce((s, p) => s + p * 1.06, 0);
   let y = cy - tot / 2, wi = 0;
   lines.forEach((L, li) => {
     const px = sizes[li]; x.font = FONT(px);
-    const parts = L.split(" "), sp = x.measureText(" ").width;
+    const parts = L.split(" "), sp = Math.max(x.measureText(" ").width, px * 0.32);
     const ws = parts.map((p) => x.measureText(p).width), full = ws.reduce((s, w) => s + w, 0) + sp * (parts.length - 1);
     let X = 540 - full / 2; const Y = y + px * 0.53;
     parts.forEach((p, i) => {
