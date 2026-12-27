@@ -78,7 +78,7 @@ function check(X, Y, a) {
 
 // ---------- the perspective street: lateral X (m), depth z (m), camera 2 m up ----------
 // camera 4.2 m up and 1.6 m left of the lane, so the road ahead of the rider is never hidden behind him
-const HY = 520, F = 580, ZB = 3.64, CH = 4.2, CXO = -1.6, BS = 0.62;   // horizon, focal, bike depth, cam height, cam x, bike scale
+const HY = 520, F = 580, ZB = 3.64, CH = 4.2, CXO = -1.6, BS = 0.74;   // horizon, focal, bike depth, cam height, cam x, bike scale
 const sy = (z, h = 0) => HY + (F * (CH - h)) / z;
 const sx = (X, z) => 540 + ((X - CXO) * F) / z;
 const ROADW = 3.2;
@@ -123,7 +123,7 @@ function centreDash(scroll) {
 function gEll(X, z, r) { const cx = sx(X, z), cy = sy(z), rx = (r * F) / z, ry = (r * F * CH) / (z * z); return { cx, cy, rx, ry: Math.max(2, ry) }; }
 function cover(X, z, glow, col = CYAN) {
   if (z < 0.9 || z > 60) return;
-  const e = gEll(X, z, 0.42);
+  const e = gEll(X, z, 0.62);
   x.save();
   x.fillStyle = "#4b5563"; x.beginPath(); x.ellipse(e.cx, e.cy, e.rx, e.ry, 0, 0, Math.PI * 2); x.fill();
   // wet sheen + grid pattern
@@ -231,14 +231,14 @@ function frame(t) {
   if (id === "s4") {
     const Sp = at("s4", "spot", 1, 0.15), Ea = at("s4", "early", 1, 0.45), Stt = at("s4", "steer", 1, 0.65);
     cz = lerp(16, 2.0, sm(0, d + 0.2, u)); cX = 0.2; cGlow = sm(Sp - 0.1, Sp + 0.2, u); cCol = CYAN;
-    bX = lerp(0.2, -0.85, sm(Ea - 0.1, Stt + 0.5, u)); lean = Math.sin(Math.PI * sm(Ea - 0.1, Stt + 0.5, u)) * -0.12;
+    bX = lerp(0.2, -1.0, sm(Ea - 0.1, Stt + 0.5, u)); lean = Math.sin(Math.PI * sm(Ea - 0.1, Stt + 0.5, u)) * -0.12;
     L.push(() => tag("SPOT IT EARLY", 540, TY, CYAN, sm(Sp - 0.15, Sp + 0.1, u) * (1 - sm(Stt - 0.25, Stt - 0.05, u)), 62));
     L.push(() => tag("STEER AROUND IT", 540, TY, GREEN, sm(Stt - 0.15, Stt + 0.1, u), 60));
-    zones.push(() => greenPath(0.2, -0.85, sm(Ea - 0.2, Ea + 0.3, u)));
+    zones.push(() => greenPath(bX, -1.0, sm(Ea - 0.2, Ea + 0.3, u), cz));
   }
   if (id === "s5") {
     const Up = at("s5", "upright", 1, 0.5), Ro = at("s5", "roll", 1, 0.7);
-    cz = lerp(12, 2.6, sm(0.2, d, u)); cX = 0.2; cGlow = 1; cCol = CYAN; bX = 0.2;
+    cz = lerp(12, ZB + 0.05, sm(0.2, at("s5", "roll", 1, 0.7) + 0.4, u)); cX = 0.2; cGlow = 1; cCol = CYAN; bX = 0.2;
     L.push(() => tag("KEEP IT UPRIGHT", 540, TY, GREEN, sm(Up - 0.15, Up + 0.1, u) * (1 - sm(Ro - 0.25, Ro - 0.05, u)), 60));
     L.push(() => tag("ROLL STRAIGHT OVER", 540, TY, GREEN, sm(Ro - 0.15, Ro + 0.1, u), 56));
     L.push(() => guide(0.2, sm(Up - 0.2, Up + 0.1, u)));
@@ -281,7 +281,15 @@ function frame(t) {
     if (BRAND.sub) tag(BRAND.sub, 540, 1110, GREEN, sm(0.5, 0.75, u), 50);
   }
 }
-function greenPath(X0, X1, a) {      // the line the rider takes around the cover
+function greenPath(X0, X1, a, cz) {  // the line the rider takes: from where he is now, out to X1 before the cover, past it
+  if (a <= 0) return;
+  x.save(); x.globalAlpha = a; x.strokeStyle = GREEN; x.shadowColor = GREEN; x.shadowBlur = 18; x.lineWidth = 12; x.setLineDash([26, 18]); x.lineCap = "round";
+  x.beginPath();
+  const zEnd = Math.max(ZB + 0.5, cz + 4);
+  for (let i = 0; i <= 40; i++) { const z = lerp(ZB, zEnd, i / 40), X = lerp(X0, X1, sm(ZB, Math.max(ZB + 0.3, cz - 1.2), z)); const p = [sx(X, z), sy(z)]; if (i === 0) x.moveTo(p[0], p[1]); else x.lineTo(p[0], p[1]); }
+  x.stroke(); x.restore();
+}
+function greenPathOld(X0, X1, a) {
   if (a <= 0) return;
   x.save(); x.globalAlpha = a; x.strokeStyle = GREEN; x.shadowColor = GREEN; x.shadowBlur = 18; x.lineWidth = 12; x.setLineDash([26, 18]); x.lineCap = "round";
   x.beginPath();
