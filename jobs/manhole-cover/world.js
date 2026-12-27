@@ -77,9 +77,10 @@ function check(X, Y, a) {
 }
 
 // ---------- the perspective street: lateral X (m), depth z (m), camera 2 m up ----------
-const HY = 600, F = 580, ZB = 2.2;                           // horizon, focal, bike depth
-const sy = (z, h = 0) => HY + (F * (2 - h)) / z;
-const sx = (X, z) => 540 + (X * F) / z;
+// camera 4.2 m up and 1.6 m left of the lane, so the road ahead of the rider is never hidden behind him
+const HY = 520, F = 580, ZB = 3.64, CH = 4.2, CXO = -1.6, BS = 0.62;   // horizon, focal, bike depth, cam height, cam x, bike scale
+const sy = (z, h = 0) => HY + (F * (CH - h)) / z;
+const sx = (X, z) => 540 + ((X - CXO) * F) / z;
 const ROADW = 3.2;
 function street(scroll) {
   // sky + glow
@@ -113,13 +114,13 @@ function street(scroll) {
 function centreDash(scroll) {
   x.fillStyle = "rgba(235,235,225,0.7)";
   for (let k = 0; k < 16; k++) {
-    const z0 = ((k * 4 - scroll) % 64 + 64) % 64 + 1.0, z1 = z0 + 1.6;
-    const X = -0.1; const w0 = (0.07 * F) / z0, w1 = (0.07 * F) / z1;
+    const z0 = ((k * 4 - scroll) % 64 + 64) % 64 + 2.0, z1 = z0 + 1.6;
+    const X = -1.3; const w0 = (0.07 * F) / z0, w1 = (0.07 * F) / z1;
     x.beginPath(); x.moveTo(sx(X, z0) - w0, sy(z0)); x.lineTo(sx(X, z0) + w0, sy(z0)); x.lineTo(sx(X, z1) + w1, sy(z1)); x.lineTo(sx(X, z1) - w1, sy(z1)); x.closePath(); x.fill();
   }
 }
 // ground ellipse helper (X, z, radius in m)
-function gEll(X, z, r) { const cx = sx(X, z), cy = sy(z), rx = (r * F) / z, ry = (r * F * 2) / (z * z); return { cx, cy, rx, ry: Math.max(2, ry) }; }
+function gEll(X, z, r) { const cx = sx(X, z), cy = sy(z), rx = (r * F) / z, ry = (r * F * CH) / (z * z); return { cx, cy, rx, ry: Math.max(2, ry) }; }
 function cover(X, z, glow, col = CYAN) {
   if (z < 0.9 || z > 60) return;
   const e = gEll(X, z, 0.42);
@@ -141,6 +142,7 @@ function bike(X, lean, brake, slideRot = 0, mirror = false) {
   const bx = sx(X, ZB), by = sy(ZB);
   x.save(); x.translate(bx, by);
   if (mirror) { x.scale(1, -0.55); x.globalAlpha *= 0.28; }
+  x.scale(BS, BS);
   x.rotate(lean + slideRot);
   // tyre
   x.fillStyle = "#07080b"; rr(-24, -150, 48, 150, 22); x.fill();
@@ -183,10 +185,10 @@ function zone(z0, z1, col, label, a) {      // a band painted across the lane, -
   z0 = Math.max(z0, 1.0);
   x.save(); x.globalAlpha = a;
   x.fillStyle = rgba(col, 0.28); x.strokeStyle = col; x.lineWidth = 4; x.shadowColor = col; x.shadowBlur = 14;
-  x.beginPath(); x.moveTo(sx(-1.6, z0), sy(z0)); x.lineTo(sx(1.6, z0), sy(z0)); x.lineTo(sx(1.6, z1), sy(z1)); x.lineTo(sx(-1.6, z1), sy(z1)); x.closePath(); x.fill(); x.stroke();
+  x.beginPath(); x.moveTo(sx(-1.0, z0), sy(z0)); x.lineTo(sx(1.4, z0), sy(z0)); x.lineTo(sx(1.4, z1), sy(z1)); x.lineTo(sx(-1.0, z1), sy(z1)); x.closePath(); x.fill(); x.stroke();
   const zm = (z0 + z1) / 2, px = Math.min(64, (0.5 * F) / zm);
   x.shadowBlur = 0; x.font = FONT(px); x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = col; x.lineWidth = 8; x.strokeStyle = BG;
-  x.strokeText(label, sx(0, zm), sy(zm)); x.fillText(label, sx(0, zm), sy(zm));
+  x.strokeText(label, sx(-0.45, zm), sy(zm)); x.fillText(label, sx(-0.45, zm), sy(zm));
   x.restore();
 }
 function gripPanel(a1, a2, a) {
@@ -213,14 +215,14 @@ function frame(t) {
   if (id === "s1") { cz = lerp(26, 14, sm(0, d, u)); cX = 0.2; cGlow = sm(at("s1", "manhole", 1, 0.8) - 0.1, at("s1", "manhole", 1, 0.8) + 0.2, u); }
   if (id === "s2") {
     const St = at("s2", "steel", 1, 0.05), Gr = at("s2", "grip", 1, 0.4), Ro = at("s2", "road", 1, 0.55), We = at("s2", "wet", 1, 0.9);
-    cz = lerp(14, 6.5, sm(0, d, u)); cX = 0.2; cGlow = 1; cCol = RED;
+    cz = lerp(16, 9.5, sm(0, d, u)); cX = 0.2; cGlow = 1; cCol = RED;
     L.push(() => gripPanel(sm(Ro - 0.1, Ro + 0.4, u), sm(Gr - 0.1, Gr + 0.4, u), sm(St - 0.2, St + 0.1, u)));
     L.push(() => tag("WHEN IT'S WET", 540, 560, CYAN, sm(We - 0.2, We + 0.1, u), 46));
   }
   if (id === "s3") {
     const Br = at("s3", "brake", 1, 0.02), Le = at("s3", "lean", 1, 0.15), Sl = at("s3", "slide", 1, 0.5), Yo = at("s3", "you", 1, 0.9);
-    cz = lerp(6.5, ZB, sm(-0.1, Sl - 0.05, u)); cX = 0.2; cGlow = 1; cCol = RED; brake = u > Br;
-    lean = lerp(0, 0.18, sm(Le - 0.1, Le + 0.3, u)); slide = lerp(0, 1.05, sm(Sl - 0.05, Sl + 0.6, u)); bX = lerp(0.2, 1.3, sm(Sl, Sl + 0.9, u));
+    cz = lerp(9.5, ZB, sm(-0.1, Sl - 0.05, u)); cX = 0.2; cGlow = 1; cCol = RED; brake = u > Br;
+    lean = lerp(0, 0.18, sm(Le - 0.1, Le + 0.3, u)); slide = lerp(0, 1.05, sm(Sl - 0.05, Sl + 0.6, u)); bX = lerp(0.2, 0.75, sm(Sl, Sl + 0.9, u));
     scroll = S.s3[0] * 6 + lerp(0, 9, sm(0, Sl + 0.9, u)) ; sprayK = sm(Sl - 0.1, Sl + 0.2, u) * (1 - sm(Sl + 0.9, Sl + 1.3, u)); skidA = sm(Sl, Sl + 0.3, u);
     L.push(() => tag("BRAKE ON WET STEEL", 540, TY, RED, sm(Br - 0.15, Br + 0.1, u) * (1 - sm(Sl - 0.25, Sl - 0.05, u)), 54));
     L.push(() => tag("THE TYRE SLIDES OUT", 540, TY, RED, sm(Sl - 0.15, Sl + 0.1, u), 54));
@@ -229,14 +231,14 @@ function frame(t) {
   if (id === "s4") {
     const Sp = at("s4", "spot", 1, 0.15), Ea = at("s4", "early", 1, 0.45), Stt = at("s4", "steer", 1, 0.65);
     cz = lerp(16, 2.0, sm(0, d + 0.2, u)); cX = 0.2; cGlow = sm(Sp - 0.1, Sp + 0.2, u); cCol = CYAN;
-    bX = lerp(0.2, 1.2, sm(Ea - 0.1, Stt + 0.5, u)); lean = Math.sin(Math.PI * sm(Ea - 0.1, Stt + 0.5, u)) * 0.12;
+    bX = lerp(0.2, -0.85, sm(Ea - 0.1, Stt + 0.5, u)); lean = Math.sin(Math.PI * sm(Ea - 0.1, Stt + 0.5, u)) * -0.12;
     L.push(() => tag("SPOT IT EARLY", 540, TY, CYAN, sm(Sp - 0.15, Sp + 0.1, u) * (1 - sm(Stt - 0.25, Stt - 0.05, u)), 62));
     L.push(() => tag("STEER AROUND IT", 540, TY, GREEN, sm(Stt - 0.15, Stt + 0.1, u), 60));
-    zones.push(() => greenPath(0.2, 1.2, sm(Ea - 0.2, Ea + 0.3, u)));
+    zones.push(() => greenPath(0.2, -0.85, sm(Ea - 0.2, Ea + 0.3, u)));
   }
   if (id === "s5") {
     const Up = at("s5", "upright", 1, 0.5), Ro = at("s5", "roll", 1, 0.7);
-    cz = lerp(9, 1.2, sm(0.2, d, u)); cX = 0.2; cGlow = 1; cCol = CYAN; bX = 0.2;
+    cz = lerp(12, 2.6, sm(0.2, d, u)); cX = 0.2; cGlow = 1; cCol = CYAN; bX = 0.2;
     L.push(() => tag("KEEP IT UPRIGHT", 540, TY, GREEN, sm(Up - 0.15, Up + 0.1, u) * (1 - sm(Ro - 0.25, Ro - 0.05, u)), 60));
     L.push(() => tag("ROLL STRAIGHT OVER", 540, TY, GREEN, sm(Ro - 0.15, Ro + 0.1, u), 56));
     L.push(() => guide(0.2, sm(Up - 0.2, Up + 0.1, u)));
@@ -244,9 +246,9 @@ function frame(t) {
   }
   if (id === "s6") {
     const Be = at("s6", "before", 1, 0.45), Af = at("s6", "after", 1, 0.85);
-    cz = lerp(8.5, 7.5, sm(0, d, u)); cX = 0.2; cGlow = 1; cCol = RED; scroll = S.s6[0] * 6 + u * 1.5;
+    cz = lerp(10.5, 9.5, sm(0, d, u)); cX = 0.2; cGlow = 1; cCol = RED; scroll = S.s6[0] * 6 + u * 1.5;
     zones.push(() => zone(cz + 0.6, cz + 5.5, GREEN, "BRAKE", sm(Af - 0.15, Af + 0.15, u)));
-    zones.push(() => zone(2.6, cz - 0.6, GREEN, "BRAKE", sm(Be - 0.15, Be + 0.15, u)));
+    zones.push(() => zone(ZB + 0.7, cz - 0.6, GREEN, "BRAKE", sm(Be - 0.15, Be + 0.15, u)));
     zones.push(() => zone(cz - 0.6, cz + 0.6, RED, "NO", sm(Be - 0.15, Be + 0.15, u)));
     L.push(() => tag("BEFORE IT, OR AFTER IT", 540, TY, GREEN, sm(Be - 0.15, Be + 0.1, u), 50));
   }
@@ -255,7 +257,7 @@ function frame(t) {
   street(scroll);
   centreDash(scroll);
   zones.forEach((fn) => fn());
-  if (skidA > 0) { x.save(); x.globalAlpha = skidA; x.strokeStyle = "rgba(0,0,0,0.6)"; x.lineWidth = 26; x.lineCap = "round"; x.beginPath(); x.moveTo(sx(0.2, 4.5), sy(4.5)); x.quadraticCurveTo(sx(0.4, ZB + 0.3), sy(ZB + 0.3), sx(bX, ZB), sy(ZB)); x.stroke(); x.restore(); }
+  if (skidA > 0) { x.save(); x.globalAlpha = skidA; x.strokeStyle = "rgba(0,0,0,0.6)"; x.lineWidth = 26; x.lineCap = "round"; x.beginPath(); x.moveTo(sx(0.2, 7), sy(7)); x.quadraticCurveTo(sx(0.4, ZB + 0.3), sy(ZB + 0.3), sx(bX, ZB), sy(ZB)); x.stroke(); x.restore(); }
   cover(cX, cz, cGlow, cCol);
   // mirror image in the wet road first, then the bike
   x.save(); bike(bX, lean, brake, slide, true); x.restore();
@@ -290,8 +292,8 @@ function guide(X, a) {               // vertical "upright" line through the ride
   if (a <= 0) return;
   const bx = sx(X, ZB), by = sy(ZB);
   x.save(); x.globalAlpha = a; x.strokeStyle = GREEN; x.shadowColor = GREEN; x.shadowBlur = 18; x.lineWidth = 8; x.setLineDash([22, 14]);
-  x.beginPath(); x.moveTo(bx, by + 20); x.lineTo(bx, by - 600); x.stroke();
-  x.setLineDash([]); x.font = FONT(44); x.fillStyle = GREEN; x.textAlign = "left"; x.fillText("90°", bx + 30, by - 560);
+  x.beginPath(); x.moveTo(bx, by + 20); x.lineTo(bx, by - 400); x.stroke();
+  x.setLineDash([]); x.font = FONT(44); x.fillStyle = GREEN; x.textAlign = "right"; x.fillText("90°", bx - 24, by - 370);
   x.restore();
 }
 
