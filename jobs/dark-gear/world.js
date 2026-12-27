@@ -94,10 +94,10 @@ function street(scroll, beam) {
   // our low beams: two cones on the road, swung by `beam` (0 = straight, 1 = onto the rider's lane)
   const bx = lerp(0.6, RX + 0.1, beam);
   x.save(); x.globalCompositeOperation = "lighter";
-  [-0.55, 0.55].forEach((o) => {
-    const g = x.createLinearGradient(0, 1500, 0, sy(26)); g.addColorStop(0, "rgba(255,240,210,0.22)"); g.addColorStop(1, "rgba(255,240,210,0)");
-    x.fillStyle = g; x.beginPath(); x.moveTo(540 + o * 380, 1560); x.lineTo(sx(bx - 1.6 + o, 24), sy(24)); x.lineTo(sx(bx + 1.6 + o, 24), sy(24)); x.lineTo(540 + o * 380 + 260 * Math.sign(o), 1560); x.closePath(); x.fill();
-  });
+  {
+    const g = x.createLinearGradient(0, 1560, 0, sy(26)); g.addColorStop(0, "rgba(255,240,210,0.16)"); g.addColorStop(0.6, "rgba(255,240,210,0.07)"); g.addColorStop(1, "rgba(255,240,210,0)");
+    x.fillStyle = g; x.beginPath(); x.moveTo(90, 1560); x.lineTo(sx(bx - 2.2, 26), sy(26)); x.lineTo(sx(bx + 2.2, 26), sy(26)); x.lineTo(990, 1560); x.closePath(); x.fill();
+  }
   x.restore();
   // lane marks
   x.fillStyle = "rgba(200,200,190,0.35)";
@@ -184,10 +184,10 @@ function frame(t) {
   const L = [];
   let z = 26, lit = 0.04, beam = 0, strips = { jacket: 0, helmet: 0, bag: 0 }, vest = 0, outline = null, kmh = 38, ra = 1;
 
-  if (id === "s1") { z = lerp(30, 18, sm(0, d, u)); }
+  if (id === "s1") { z = lerp(22, 14, sm(0, d, u)); }
   if (id === "s2") {
     const Me = at("s2", "melts", 1, 0.3), Li = at("s2", "light", 1, 0.65), No = at("s2", "not", 1, 0.85);
-    z = lerp(18, 8.5, sm(0, d, u));
+    z = lerp(14, 6, sm(0, d, u));
     L.push(() => tag("BLACK MELTS INTO DARK", 540, TY, RED, sm(Me - 0.15, Me + 0.1, u) * (1 - sm(Li - 0.25, Li - 0.05, u)), 52));
     L.push(() => tag("DRIVERS SEE A LIGHT...", 540, TY, ORANGE, sm(Li - 0.15, Li + 0.1, u) * (1 - sm(No - 0.15, No, u)), 52));
     L.push(() => tag("...BUT NOT YOU", 540, TY, RED, sm(No - 0.1, No + 0.15, u), 62));
@@ -195,7 +195,7 @@ function frame(t) {
   }
   if (id === "s3") {
     const Mi = at("s3", "miss", 1, 0.35), Mj = at("s3", "misjudge", 1, 0.7), Tr = at("s3", "traffic", 1, 0.9);
-    z = lerp(8.5, 6.0, sm(0, d, u)); outline = { a: 0.0, col: RED };
+    z = lerp(6, 4.2, sm(0, d, u)); outline = { a: 0.0, col: RED };
     L.push(() => tag("EASY TO MISS", 540, TY, RED, sm(Mi - 0.2, Mi + 0.05, u) * (1 - sm(Mj - 0.25, Mj - 0.05, u)), 62));
     L.push(() => tag("HOW FAR? HOW FAST?", 540, TY, ORANGE, sm(Mj - 0.15, Mj + 0.1, u), 56));
     L.push(() => stampX(540, 500, sm(Tr + 0.2, Tr + 0.5, u)));
@@ -204,7 +204,7 @@ function frame(t) {
   if (id >= "s4" && id <= "s6") { kmh = 30; }
   if (id === "s4") {
     const Ja = at("s4", "jacket", 1, 0.55), He = at("s4", "helmet", 1, 0.75), Ba = at("s4", "bag", 1, 0.92), Re = at("s4", "reflective", 1, 0.3);
-    z = lerp(6.0, 5.0, sm(0, d, u)); lit = 0.15;
+    z = lerp(2.9, 2.6, sm(0, d, u)); lit = 0.15;
     strips = { jacket: sm(Ja - 0.1, Ja + 0.15, u), helmet: sm(He - 0.1, He + 0.15, u), bag: sm(Ba - 0.1, Ba + 0.15, u) };
     L.push(() => tag("ADD REFLECTIVE STRIPS", 540, TY, GREEN, sm(Re - 0.15, Re + 0.1, u), 52));
     L.push((R) => { lbl("JACKET", R.X0 + 0.5 * R.k, R.Y0 - 1.32 * R.k, strips.jacket); lbl("HELMET", R.X0 + 0.5 * R.k, R.Y0 - 1.86 * R.k, strips.helmet); lbl("BAG", R.X0 + 0.5 * R.k, R.Y0 - 1.05 * R.k, strips.bag); });
@@ -212,7 +212,7 @@ function frame(t) {
   if (id >= "s5" && id <= "s6") strips = { jacket: 1, helmet: 1, bag: 1 };
   if (id === "s5") {
     const He = at("s5", "headlights", 1, 0.25), Sh = at("s5", "shine", 1, 0.45), Sa = at("s5", "shape", 1, 0.75), Si = at("s5", "size", 1, 0.92);
-    z = lerp(5.0, 4.2, sm(0, d, u)); beam = sm(He - 0.3, Sh, u); lit = lerp(0.15, 1, sm(He, Sh + 0.1, u));
+    z = lerp(2.6, 2.35, sm(0, d, u)); beam = sm(He - 0.3, Sh, u); lit = lerp(0.15, 1, sm(He, Sh + 0.1, u));
     outline = { a: sm(Sa - 0.15, Sa + 0.15, u), col: GREEN };
     L.push(() => tag("THEY SHINE BRIGHT", 540, TY, WHITE, sm(Sh - 0.2, Sh + 0.05, u) * (1 - sm(Sa - 0.3, Sa - 0.1, u)), 58));
     L.push(() => tag("SHAPE + SIZE", 540, TY, GREEN, sm(Sa - 0.15, Sa + 0.1, u), 62));
@@ -220,7 +220,7 @@ function frame(t) {
   }
   if (id === "s6") {
     const Ve = at("s6", "vest", 1, 0.4), Se = at("s6", "seen", 1, 0.9);
-    z = lerp(4.2, 3.8, sm(0, d, u)); beam = 1; lit = 1; vest = sm(Ve - 0.2, Ve + 0.2, u);
+    z = lerp(2.35, 2.2, sm(0, d, u)); beam = 1; lit = 1; vest = sm(Ve - 0.2, Ve + 0.2, u);
     L.push(() => tag("BRIGHT REFLECTIVE VEST", 540, TY, FLUO, sm(Ve - 0.15, Ve + 0.1, u), 50));
     L.push(() => check(880, 500, sm(Se, Se + 0.3, u)));
   }
