@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/"
+      } }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #080622; }
+      #world { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="27.678" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="27.678" data-track-index="1" style="position:absolute;inset:0"><canvas id="world" width="1080" height="1920" data-layout-allow-overflow></canvas></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="27.678" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 10"></div>
+      <audio id="vo-s1" class="clip" src="assets/vo/s1.wav" data-start="0.050" data-duration="3.541333333333333" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s2" class="clip" src="assets/vo/s2.wav" data-start="3.761" data-duration="3.2" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s3" class="clip" src="assets/vo/s3.wav" data-start="7.131" data-duration="3.072" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s4" class="clip" src="assets/vo/s4.wav" data-start="10.373" data-duration="3.9466666666666668" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s5" class="clip" src="assets/vo/s5.wav" data-start="14.490" data-duration="3.1573333333333333" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s6" class="clip" src="assets/vo/s6.wav" data-start="17.817" data-duration="3.7546666666666666" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s7" class="clip" src="assets/vo/s7.wav" data-start="21.742" data-duration="1.5786666666666667" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s8" class="clip" src="assets/vo/s8.wav" data-start="23.491" data-duration="2.986666666666667" data-track-index="3" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__EV = {"S":{"s1":[0,3.711],"s2":[3.711,3.37],"s3":[7.081,3.242],"s4":[10.323,4.117],"s5":[14.44,3.327],"s6":[17.767,3.925],"s7":[21.692,1.749],"s8":[23.441,4.237]},"W":{"s1":{"dur":3.541333333333333,"words":[{"text":"Riding","start":0,"end":0.395},{"text":"with","start":0.395,"end":0.658},{"text":"friends?","start":0.658,"end":1.185},{"text":"Never","start":1.185,"end":1.574},{"text":"ride","start":1.574,"end":1.885},{"text":"side","start":1.885,"end":2.196},{"text":"by","start":2.196,"end":2.352},{"text":"side","start":2.352,"end":2.663},{"text":"in","start":2.663,"end":2.819},{"text":"one","start":2.819,"end":3.052},{"text":"lane.","start":3.052,"end":3.441}]},"s2":{"dur":3.2,"words":[{"text":"Two","start":0,"end":0.227},{"text":"bikes","start":0.227,"end":0.605},{"text":"side","start":0.605,"end":0.907},{"text":"by","start":0.907,"end":1.059},{"text":"side","start":1.059,"end":1.361},{"text":"have","start":1.361,"end":1.663},{"text":"no","start":1.663,"end":1.815},{"text":"room","start":1.815,"end":2.117},{"text":"left","start":2.117,"end":2.42},{"text":"to","start":2.42,"end":2.571},{"text":"swerve.","start":2.571,"end":3.1}]},"s3":{"dur":3.072,"words":[{"text":"One","start":0,"end":0.207},{"text":"moves","start":0.207,"end":0.553},{"text":"to","start":0.553,"end":0.691},{"text":"miss","start":0.691,"end":0.968},{"text":"a","start":0.968,"end":1.037},{"text":"pothole,","start":1.037,"end":1.59},{"text":"and","start":1.59,"end":1.797},{"text":"the","start":1.797,"end":2.004},{"text":"two","start":2.004,"end":2.212},{"text":"bikes","start":2.212,"end":2.557},{"text":"touch.","start":2.557,"end":2.972}]},"s4":{"dur":3.9466666666666668,"words":[{"text":"Instead,","start":0,"end":0.488},{"text":"ride","start":0.488,"end":0.794},{"text":"staggered.","start":0.794,"end":1.405},{"text":"One","start":1.405,"end":1.588},{"text":"on","start":1.588,"end":1.709},{"text":"the","start":1.709,"end":1.893},{"text":"left","start":1.893,"end":2.137},{"text":"of","start":2.137,"end":2.259},{"text":"the","start":2.259,"end":2.442},{"text":"lane,","start":2.442,"end":2.748},{"text":"the","start":2.748,"end":2.93},{"text":"next","start":2.93,"end":3.175},{"text":"on","start":3.175,"end":3.297},{"text":"the","start":3.297,"end":3.481},{"text":"right.","start":3.481,"end":3.847}]},"s5":{"dur":3.1573333333333333,"words":[{"text":"Keep","start":0,"end":0.244},{"text":"about","start":0.244,"end":0.55},{"text":"two","start":0.55,"end":0.734},{"text":"seconds","start":0.734,"end":1.161},{"text":"to","start":1.161,"end":1.284},{"text":"the","start":1.284,"end":1.467},{"text":"rider","start":1.467,"end":1.773},{"text":"straight","start":1.773,"end":2.262},{"text":"in","start":2.262,"end":2.384},{"text":"front","start":2.384,"end":2.69},{"text":"of","start":2.69,"end":2.813},{"text":"you.","start":2.813,"end":3.057}]},"s6":{"dur":3.7546666666666666,"words":[{"text":"In","start":0,"end":0.156},{"text":"tight","start":0.156,"end":0.548},{"text":"bends,","start":0.548,"end":1.019},{"text":"go","start":1.019,"end":1.176},{"text":"single","start":1.176,"end":1.646},{"text":"file,","start":1.646,"end":1.959},{"text":"and","start":1.959,"end":2.134},{"text":"give","start":2.134,"end":2.368},{"text":"everyone","start":2.368,"end":2.836},{"text":"their","start":2.836,"end":3.128},{"text":"own","start":3.128,"end":3.304},{"text":"space.","start":3.304,"end":3.655}]},"s7":{"dur":1.5786666666666667,"words":[{"text":"In","start":0,"end":0.134},{"text":"a","start":0.134,"end":0.202},{"text":"group?","start":0.202,"end":0.537},{"text":"Ride","start":0.537,"end":0.806},{"text":"staggered.","start":0.806,"end":1.479}]},"s8":{"dur":2.986666666666667,"words":[{"text":"Download","start":0,"end":0.563},{"text":"Apex.","start":0.563,"end":0.916},{"text":"Three","start":0.916,"end":1.267},{"text":"full","start":1.267,"end":1.549},{"text":"rides","start":1.549,"end":1.901},{"text":"a","start":1.901,"end":1.971},{"text":"month","start":1.971,"end":2.323},{"text":"are","start":2.323,"end":2.534},{"text":"free.","start":2.534,"end":2.887}]}},"LEAD":0.05,"BRAND":{"cta":["DOWNLOAD","APEX"],"sub":"LINK IN BIO"}};
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 27.678);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="world.js"></script>
+  </body>
+</html>

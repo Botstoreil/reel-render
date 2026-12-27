@@ -1,0 +1,8 @@
+s1|Riding with friends? Never ride side by side in one lane.
+s2|Two bikes side by side have no room left to swerve.
+s3|One moves to miss a pothole, and the two bikes touch.
+s4|Instead, ride staggered. One on the left of the lane, the next on the right.
+s5|Keep about two seconds to the rider straight in front of you.
+s6|In tight bends, go single file, and give everyone their own space.
+s7|In a group? Ride staggered.
+s8|Download Apex. Three full rides a month are free.
