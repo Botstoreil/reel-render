@@ -114,7 +114,7 @@ function trees() {
 }
 // a rider from above, heading up; ang in radians
 function rider(X, Y, col, ang = 0, wob = 0) {
-  x.save(); x.translate(X, Y); x.rotate(ang + wob);
+  x.save(); x.translate(X, Y); x.rotate(ang + wob); x.scale(1.35, 1.35);
   x.fillStyle = "rgba(0,0,0,0.3)"; rr(-10 + 18, -50 + 14, 30, 104, 14); x.fill();   // shadow
   x.fillStyle = "#15171c"; rr(-15, -54, 30, 108, 14); x.fill();
   x.fillStyle = col; rr(-22, -14, 44, 44, 14); x.fill();                                 // jacket
