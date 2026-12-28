@@ -79,10 +79,10 @@ function cross(X, Y, w, k, col = RED) {
 
 // ---------------- reel 30 props ----------------
 // a phone showing a stranger's post: avatar, "LONG FAST CHALLENGE", a long red bar and hearts
-function phone(X, Y, k, col = RED, scroll = 0) {
+function phone(X, Y, k, col = RED, scroll = 0, sc = 1) {
   if (k <= 0.01) return;
   const PW = 330, PH = 560;
-  x.save(); x.globalAlpha *= k; x.translate(X, Y);
+  x.save(); x.globalAlpha *= k; x.translate(X, Y); x.scale(sc, sc);
   x.fillStyle = "#0b0c12"; rr(-PW / 2, -PH / 2, PW, PH, 40); x.fill();
   x.strokeStyle = col; x.lineWidth = 8; x.shadowColor = col; x.shadowBlur = 22; rr(-PW / 2, -PH / 2, PW, PH, 40); x.stroke(); x.shadowBlur = 0;
   x.save(); rr(-PW / 2 + 16, -PH / 2 + 40, PW - 32, PH - 80, 20); x.clip();
@@ -146,10 +146,10 @@ function frame(t) {
   if (id === "s2") {
     const CP = at("s2", "copy"), LO = at("s2", "long"), FI = at("s2", "first");
     neon("COPY A STRANGER", CX, 440, 84, RED, CP - 0.15, u, 860, true);
-    phone(270, 760, 1, RED, 0);
-    person(700, 800, 1, RED, 0, 0.9);
-    dayBar(1020, 0.1, 0.1 + 0.85 * sm(LO - 0.1, LO + 1.0, u), RED, 1, "THEIR LONG FAST", false, false);
-    note("YOUR FIRST WEEK", CX, 1180, FI - 0.05, u, LINE, 46);
+    phone(270, 735, 1, RED, 0, 0.78);
+    person(700, 780, 1, RED, 0, 0.9);
+    dayBar(1050, 0.1, 0.1 + 0.85 * sm(LO - 0.1, LO + 1.0, u), RED, 1, "THEIR LONG FAST", false, false);
+    note("YOUR FIRST WEEK", CX, 1185, FI - 0.05, u, LINE, 44);
   }
   if (id === "s3") {
     const AF = at("s3", "afternoon"), AW = at("s3", "awful"), QU = at("s3", "quit");
