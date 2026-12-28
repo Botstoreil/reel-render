@@ -193,20 +193,20 @@ function draw(t) {
   if (id === "s4") {
     // two cycles stacked; an arrow goes back up to the same day last cycle
     const Ba = on("s4", "back", u, 0.1, 0.4, 1, 0.5), Sa = on("s4", "same", u, 0.05, 0.3, 1, 0.5), La = on("s4", "last", u, 0.1, 0.3, 1, 0.5);
-    week(1040, 1, { label: "THIS CYCLE", hiBad: 1, hiC: RED });
-    week(740, sm(0, 0.35, u), { label: "LAST CYCLE", lc: BLUE, hiBad: Sa, hiC: GOLD, badA: 0, showFaces: 0 });
-    arrowUp(DX(BAD), 975, 815, Ba, GOLD);
-    tag("SAME DAY", DX(BAD), 590, GOLD, Sa * (0.6 + 0.4 * La), 40);
+    week(980, 1, { label: "THIS CYCLE", hiBad: 1, hiC: RED });
+    week(700, sm(0, 0.35, u), { label: "LAST CYCLE", lc: BLUE, hiBad: Sa, hiC: GOLD, badA: 0, showFaces: 0 });
+    arrowUp(DX(BAD), 915, 775, Ba, GOLD);
+    tag("SAME DAY", DX(BAD), 565, GOLD, Sa * (0.6 + 0.4 * La), 40);
   }
   if (id === "s5") {
     // the same flat face was there last cycle too: green band = pattern; check = not failing
     const Fe = on("s5", "felt", u, 0.1, 0.3, 1, 0.5), Pa = on("s5", "pattern", u, 0.05, 0.35, 1, 0.5), Fa = on("s5", "failing", u, 0.05, 0.35, 1, 0.5);
-    week(1040, 1, { label: "THIS CYCLE", hiBad: 1 - Pa, hiC: RED });
-    week(740, 1, { label: "LAST CYCLE", lc: BLUE, hiBad: 1, hiC: GOLD, badA: Fe, showFaces: 0 });
-    band(DX(BAD), 670, 1110, Pa);
-    tag("PATTERN", DX(BAD), 590, GREEN, Pa, 44);
-    check(200, 1180, 0.42, Fa);
-    tag("NOT FAILING", 470, 1180, GREEN, Fa, 44);
+    week(980, 1, { label: "THIS CYCLE", hiBad: 1 - Pa, hiC: RED });
+    week(700, 1, { label: "LAST CYCLE", lc: BLUE, hiBad: 1, hiC: GOLD, badA: Fe, showFaces: 0 });
+    band(DX(BAD), 630, 1050, Pa);
+    tag("PATTERN", DX(BAD), 565, GREEN, Pa, 44);
+    check(250, 1135, 0.42, Fa);
+    tag("NOT FAILING", 500, 1135, GREEN, Fa, 46);
   }
   if (id === "s6") {
     // next cycle: that day planned soft in advance
