@@ -310,7 +310,7 @@ function frame(t) {
     dayBar(690, 0.45, 0.85, ORG, sm(NI - 0.3, NI, u), "", [0.55, 0.8], false);
     note("DAYTIME EATING", CX, 820, NI + 0.2, u, ORG, 38);
     bed(CX, 1000, sm(EA - 0.4, EA, u), BLU, 0.5, 0.75);
-    stamp("EATING IN SLEEP TIME", CX, 1130, SL - 0.05, u, RED);
+    stamp("EATING IN SLEEP TIME", CX, 1110, SL - 0.05, u, RED);
   }
   if (id === "s3") {
     const WA = at("s3", "wake"), BA = at("s3", "badly"), FA = at("s3", "falls"), AP = at("s3", "apart");
@@ -319,8 +319,8 @@ function frame(t) {
     bed(CX, 960, 1, BLU, 1 - up, 0.9);
     person(CX - 160, 860 - 80 * up, up, RED, 0, 0.7);
     zzz(CX + 140, 780, sm(BA - 0.3, BA, u), u);
-    note("SLEEP BADLY", CX + 180, 640, BA - 0.05, u, BLU, 38);
-    stamp("FAST FALLS APART", CX, 1110, AP - 0.2, u, RED);
+    note("SLEEP BADLY", CX - 220, 640, BA - 0.05, u, BLU, 38);
+    stamp("FAST FALLS APART", CX, 1080, AP - 0.2, u, RED);
     void FA;
   }
   if (id === "s4") {
@@ -339,7 +339,7 @@ function frame(t) {
     note("WAKING HOURS", CX + 120, 860, WK - 0.05, u, GRN, 38);
     badge(360, 1000, sm(SH - 0.4, SH, u));
     moon(740, 990, sm(SH - 0.4, SH, u), 50);
-    note("AROUND YOUR SHIFT", CX, 1150, SH - 0.05, u, BLU, 40);
+    note("AROUND YOUR SHIFT", CX, 1125, SH - 0.05, u, BLU, 40);
   }
   if (id === "s6") {
     const SL = at("s6", "sleep"), PR = at("s6", "protected"), FI = at("s6", "fits"), WO = at("s6", "work");
