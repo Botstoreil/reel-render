@@ -213,7 +213,7 @@ function draw(t) {
     bottle(CX - 120, 900, GREEN, sm(0, 0.3, u), lvl, 0.85);
     const times = ["9 AM", "1 PM", "5 PM"];
     times.forEach((L, i) => { const k = sm(at("s4", "sipping") + i * 0.35, at("s4", "sipping") + i * 0.35 + 0.25, u); tag(L, CX + 200, 760 + i * 120, GREEN, k * Si, 40); drop(CX + 340, 760 + i * 120, 0.9, BLUE, k * Si); });
-    tag("ON YOUR DESK", CX + 210, 1060, GOLD, De, 40);
+    tag("ON YOUR DESK", CX, 1188, GOLD, De, 38);
   }
   if (id === "s5") {
     // warm tea mug with steam; COUNTS TOO check; CRAMPY DAY tag
