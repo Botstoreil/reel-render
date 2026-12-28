@@ -26,15 +26,17 @@ function rr(X, Y, w, h, r) {
 const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
 
 // kitchen: dark wall, a window (night 0 .. evening 1), counter line
-function room(day) {
+function room(day, win = true) {
   const wall = mix([18, 20, 38], [60, 42, 44], day);
   x.fillStyle = `rgb(${wall})`; x.fillRect(0, 0, 1080, 1920);
-  const WX = 90, WY = 560, WW = 300, WH = 300;
+  const WX = 90, WY = 560, WW = win ? 300 : 0, WH = 300;
+  if (win) {
   const sky = x.createLinearGradient(0, WY, 0, WY + WH);
   sky.addColorStop(0, `rgb(${mix([8, 12, 40], [255, 150, 90], day)})`); sky.addColorStop(1, `rgb(${mix([30, 30, 80], [255, 210, 140], day)})`);
   x.globalAlpha = 0.55; x.fillStyle = sky; rr(WX, WY, WW, WH, 18); x.fill(); x.globalAlpha = 1;
   x.strokeStyle = "#0c0d16"; x.lineWidth = 12; rr(WX, WY, WW, WH, 18); x.stroke();
   x.beginPath(); x.moveTo(WX + WW / 2, WY); x.lineTo(WX + WW / 2, WY + WH); x.moveTo(WX, WY + WH / 2); x.lineTo(WX + WW, WY + WH / 2); x.stroke();
+  }
   x.fillStyle = `rgb(${mix([10, 11, 20], [40, 26, 24], day)})`; x.fillRect(0, 1250, 1080, 670);
   x.fillStyle = `rgb(${mix([40, 42, 64], [120, 80, 64], day)})`; x.fillRect(0, 1240, 1080, 22);
   const v = x.createLinearGradient(0, 0, 0, 1920);
@@ -117,8 +119,9 @@ function cross(X, Y, w, k, col = RED) {
 function meter(label, Y, lvl, col) {
   x.save();
   x.fillStyle = "#14131c"; rr(120, Y, 720, 70, 35); x.fill();
-  x.shadowColor = col; x.shadowBlur = 22; x.fillStyle = col; rr(120, Y, Math.max(250, 720 * lvl), 70, 35); x.fill(); x.shadowBlur = 0;
-  x.fillStyle = INK; x.font = FONT(36); x.textAlign = "left"; x.textBaseline = "middle"; x.fillText(label, 150, Y + 37);
+  const bw = Math.max(90, 720 * lvl), inside = bw > 330;
+  x.shadowColor = col; x.shadowBlur = 22; x.fillStyle = col; rr(120, Y, bw, 70, 35); x.fill(); x.shadowBlur = 0;
+  x.fillStyle = inside ? INK : LINE; x.font = FONT(36); x.textAlign = "left"; x.textBaseline = "middle"; x.fillText(label, inside ? 150 : 120 + bw + 24, Y + 37);
   x.restore();
 }
 function glass(X, Y, k, fill = 1) {
@@ -185,7 +188,7 @@ function frame(t) {
   const { id, u } = sceneOf(t);
   x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.clearRect(0, 0, 1080, 1920);
   const day = { s1: 0.4, s2: 0.3, s3: 0.2, s4: 0.6, s5: 0.7, s6: 0.6, s7: 0.4, s8: 0.5 }[id];
-  room(day);
+  room(day, id === "s1" || id === "s2" || id === "s4");
   if (id === "s8") return cta(u);
   if (id === "s2" || id === "s3") pill("THE WRONG WAY", RED);
   if (id === "s4" || id === "s5" || id === "s6") pill("THE RIGHT WAY", GRN);
@@ -204,21 +207,20 @@ function frame(t) {
     // the door opens on "open", shuts, and opens again on "every" and "bored"
     const o = Math.max(sm(OP - 0.1, OP + 0.2, u) * (1 - sm(OP + 0.45, OP + 0.65, u)), sm(EV - 0.1, EV + 0.15, u) * (1 - sm(EV + 0.4, EV + 0.55, u)), sm(BO - 0.1, BO + 0.2, u));
     neon("BORED? FRIDGE.", CX, 440, 90, RED, OP - 0.15, u, 860, true);
-    fridge(600, 640, o, RED);
-    person(330, 980, 1, RED, 0.3, o);
+    fridge(600, 590, o, RED);
+    person(330, 960, 1, RED, 0.3, o);
     const n = (u >= OP ? 1 : 0) + (u >= EV ? 1 : 0) + (u >= BO ? 1 : 0);
-    note("EVERY TIME", 300, 1160, EV - 0.05, u, LINE, 46);
-    tally(520, 1160, n, RED);
+    note("EVERY TIME", 260, 1170, EV - 0.05, u, LINE, 46);
+    tally(450, 1170, n, RED);
   }
   if (id === "s3") {
     const HA = at("s3", "habit"), EN = at("s3", "ends"), RE = at("s3", "real");
     neon("OUT OF HABIT", CX, 440, 90, RED, HA - 0.25, u, 860, true);
-    chips(300, 700, 1, RED);
-    person(640, 760, 1, RED, 0.2);
-    note("FAST OVER", CX, 920, EN - 0.05, u, RED, 56);
-    cross(CX, 935, 200, sm(EN + 0.05, EN + 0.45, u));
-    meter("REAL HUNGER", 1080, 0.1 + 0.05 * Math.sin(u * 3), RED);
-    note("ALMOST NONE", CX, 1220, RE - 0.05, u, LINE, 44);
+    chips(690, 720, 1, RED);
+    person(290, 760, 1, RED, 0.2, 0.6);
+    neon("FAST OVER", CX, 930, 70, RED, EN - 0.1, u, 860, true);
+    meter("REAL HUNGER", 1030, 0.08 + 0.03 * Math.sin(u * 3), RED);
+    note("ALMOST NONE", CX, 1170, RE - 0.05, u, LINE, 44);
   }
   if (id === "s4") {
     const ST = at("s4", "stop"), QU = at("s4", "question"), AS = at("s4", "ask");
@@ -230,20 +232,22 @@ function frame(t) {
   }
   if (id === "s5") {
     const HU = at("s5", "hungry"), BO = at("s5", "bored"), DR = at("s5", "drink"), SO = at("s5", "something");
-    neon("HUNGRY", 270, 440, 84, VIO, HU - 0.1, u, 440, true);
-    neon("OR BORED?", 690, 440, 84, YEL, BO - 0.15, u, 440, true);
-    glass(290, 790, sm(DR - 0.15, DR + 0.15, u), sm(DR, DR + 0.8, u));
-    note("SOME WATER", 290, 960, DR, u, BLU, 48);
-    walker(680, 800, sm(SO - 0.2, SO + 0.1, u), u * 7);
-    note("SOMETHING ELSE", 680, 960, SO - 0.05, u, GRN, 48);
+    neon("HUNGRY", 240, 440, 84, VIO, HU - 0.1, u, 420, true);
+    neon("OR BORED?", 700, 440, 84, YEL, BO - 0.15, u, 420, true);
+    person(CX, 700, 1, GRN);
+    ask(CX + 150, 560, sm(HU - 0.2, HU + 0.1, u) * (1 - sm(DR - 0.3, DR, u)), YEL);
+    glass(250, 920, sm(DR - 0.15, DR + 0.15, u), sm(DR, DR + 0.8, u));
+    note("SOME WATER", 250, 1080, DR, u, BLU, 46);
+    walker(720, 930, sm(SO - 0.2, SO + 0.1, u), u * 7);
+    note("SOMETHING ELSE", 720, 1080, SO - 0.05, u, GRN, 46);
   }
   if (id === "s6") {
     const RE = at("s6", "real"), FI = at("s6", "fine"), GU = at("s6", "guilt");
     neon("STILL HUNGRY?", CX, 440, 90, GRN, RE - 0.15, u, 860, true);
-    meter("REAL HUNGER", 590, 0.55 + 0.25 * sm(RE, RE + 1, u), GRN);
-    dinner(CX, 860, sm(FI - 0.25, FI + 0.1, u), 1.0);
-    note("IT'S FINE TO EAT", CX, 1060, FI - 0.05, u, GRN, 52);
-    neon("NO GUILT", CX, 1190, 70, GRN, GU - 0.1, u, 860, true);
+    meter("REAL HUNGER", 570, 0.55 + 0.25 * sm(RE, RE + 1, u), GRN);
+    dinner(CX, 810, sm(FI - 0.25, FI + 0.1, u), 1.0);
+    note("IT'S FINE TO EAT", CX, 990, FI - 0.05, u, GRN, 52);
+    neon("NO GUILT", CX, 1110, 70, GRN, GU - 0.1, u, 860, true);
   }
   if (id === "s7") {
     neon("HUNGRY? EAT.", CX, 560, 96, ORG, -LEAD, u, 880, true);
