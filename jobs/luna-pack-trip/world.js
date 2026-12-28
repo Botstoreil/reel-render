@@ -173,7 +173,7 @@ function draw(t) {
     // trip days 1..5; day 2 turns red with a drop; the bag has nothing for it
     const St = on("s3", "starts", u, 0.1, 0.3, 1, 0.5), No = on("s3", "nothing", u, 0.05, 0.3, 1, 0.5);
     tag("TRIP", DX(0, 5) + 20, 590, BLUE, sm(0, 0.3, u), 38);
-    for (let i = 0; i < 5; i++) { cell(i, 680, i === 1 ? RED : BLUE, sm(0, 0.3, u), i === 1 ? St : 0, 5); dayNum(i, 680, `${i + 1}`, i === 1 ? RED : BLUE, 1 - (i === 1 ? St : 0), 5); }
+    for (let i = 0; i < 5; i++) { cell(i, 680, i === 1 ? RED : BLUE, sm(0, 0.3, u), i === 1 ? St : 0, 5); dayNum(i, 680, `${i + 1}`, i === 1 ? RED : BLUE, sm(0, 0.3, u) * (1 - (i === 1 ? St : 0)), 5); }
     drop(DX(1, 5), 680, 1.3, RED, St);
     suitcase(CX, 1040, RED, sm(0.2, 0.5, u), 1, 0.6);
     const shk = No * 6 * Math.sin(u * 40) * (1 - sm(0, 0.6, u - at("s3", "nothing")));
@@ -199,7 +199,7 @@ function draw(t) {
     // stress nudges the window earlier; the green pack-early band covers a few days before it
     const Sh = on("s6", "shift", u, 0.1, 0.6, 1, 0.5), Ea = on("s6", "early", u, 0.1, 0.4, 1, 0.5), St = on("s6", "stress", u, 0.1, 0.3, 1, 0.5);
     for (let i = 0; i < 7; i++) { cell(i, 900, VIOLET, 1); dayNum(i, 900, `${i + 1}`, VIOLET, 0.7); }
-    const off = 1.4 * Sh; // window slides left
+    const off = 1.0 * Sh; // window slides left by exactly one day
     const L = DX(3) - off * STEP - CW / 2 - 16, R = DX(5) - off * STEP + CW / 2 + 16;
     x.save(); x.globalAlpha = 0.2; x.fillStyle = RED; glow(RED, 24); rr(L, 900 - CW / 2 - 16, R - L, CW + 32, 26); x.fill(); x.globalAlpha = 1; x.strokeStyle = RED; x.lineWidth = 7; x.stroke(); x.restore();
     const shk = St * 5 * Math.sin(u * 36) * (1 - Sh);
