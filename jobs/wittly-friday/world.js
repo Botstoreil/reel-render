@@ -194,7 +194,7 @@ function shotScene(u, vibeLabel, vibeCol) {
     x.save(); rr(30, 30, w, h, 30); x.clip(); if (SHOT.naturalWidth) x.drawImage(SHOT, 30, 30, w, h); x.restore();
   }, { tilt: -2 });
   nbox("SCREENSHOT THE CHAT", CX, 310, sm(-LEAD, 0.1, u), LIME, INKC, 50);
-  burst(vibeLabel, 770, 640, 110, sm(CH - 0.05, CH + 0.15, u), vibeCol, INKC, 50, 8);
+  burst(vibeLabel, 770, 640, 110, sm(CH - 0.05, CH + 0.15, u), vibeCol, INKC, 64, 8);
   burst("3 REPLIES", 230, 1000, 115, sm(TH - 0.05, TH + 0.15, u), LIME, INKC, 54, -10);
 }
 
@@ -217,9 +217,9 @@ function frame(t) {
   if (id === "s2") {
     const D = at("s2", "don't"), ID = at("s2", "idk"), WA = at("s2", "want");
     nbox("DON'T ADD:", CX, 320, sm(D - 0.1, D + 0.1, u), RED, "#fff", 60);
-    bubble(quote("s2", 3), 130, 470, 760, u, { a: sm(ID - 0.3, ID - 0.05, u), color: "#ffd0d5", label: "YOU", tail: "right", px: 78 });
+    bubble(quote("s2", 3), 130, 470, 760, u, { a: sm(D, D + 0.25, u), color: "#ffd0d5", label: "YOU", tail: "right", px: 78 });
     badge("x", 230, 1080, 64, sm(WA - 0.05, WA + 0.2, u), RED);
-    burst("NOT HELPFUL", 760, 1090, 115, sm(WA - 0.05, WA + 0.15, u), CYAN, INKC, 46, 8);
+    burst("NOPE.", 760, 1090, 105, sm(WA - 0.05, WA + 0.15, u), CYAN, INKC, 70, 8);
   }
   if (id === "s3") {
     const SI = at("s3", "six"), ID = at("s3", "idk"), FR = at("s3", "friday"), NE = at("s3", "never");
@@ -238,20 +238,21 @@ function frame(t) {
         x.restore();
       }
     });
-    burst("NEVER HAPPENS", 770, 1110, 120, sm(NE - 0.05, NE + 0.15, u), RED, "#fff", 44, 8);
+    burst("NEVER!", 770, 1110, 105, sm(NE - 0.05, NE + 0.15, u), RED, "#fff", 70, 8);
     badge("x", 230, 1110, 64, sm(NE - 0.05, NE + 0.2, u), RED);
   }
   if (id === "s4") {
-    const M = at("s4", "make"), TA = at("s4", "tacos"), IN = at("s4", "in");
+    const M = at("s4", "make"), WH = at("s4", "who");
     nbox("ONE CLEAR PLAN.", CX, 300, sm(M - 0.1, M + 0.1, u), MINT, INKC, 56);
-    bubble(quote("s4", 4), 130, 420, 780, u, { a: sm(TA - 0.3, TA - 0.05, u), color: CYAN, label: "YOU", tail: "right", px: 70 });
+    bubble(quote("s1", 3).map((w) => ({ ...w, start: -1 })), 90, 390, 640, u, { a: sm(-LEAD, 0.15, u), color: PINK, label: "AVA", px: 44 });
+    bubble(quote("s4", 4), 130, 590, 780, u, { a: sm(M + 0.1, M + 0.35, u), color: CYAN, label: "YOU", tail: "right", px: 66 });
     // friends answer: I'M IN
-    [["LEO", CYAN, 250, 1000], ["MIA", YELLOW, 560, 1060], ["NOA", ORANGE, 300, 1130]].forEach(([n, c, X, Y], i) => {
-      const a = sm(IN + 0.05 + i * 0.12, IN + 0.25 + i * 0.12, u); if (a <= 0.01) return;
+    [["LEO", CYAN, 280, 1060], ["MIA", YELLOW, 640, 1060], ["NOA", ORANGE, 460, 1160]].forEach(([n, c, X, Y], i) => {
+      const a = sm(WH + 0.1 + i * 0.12, WH + 0.3 + i * 0.12, u); if (a <= 0.01) return;
       x.save(); pop(X, Y, a, (i - 1) * 4);
-      fill(() => circ(-120, 0, 30), c); ink(() => circ(-120, 0, 30), 5); text(n[0], -120, 2, 28, INKC, 900);
-      fill(() => rr(-76, -36, 250, 72, 30), "#c9f7dd"); ink(() => rr(-76, -36, 250, 72, 30), 5);
-      text("I'M IN!", 49, 2, 40, INKC, 900);
+      fill(() => circ(-130, 0, 36), c); ink(() => circ(-130, 0, 36), 5); text(n[0], -130, 2, 34, INKC, 900);
+      fill(() => rr(-82, -42, 260, 84, 34), "#c9f7dd"); ink(() => rr(-82, -42, 260, 84, 34), 6);
+      text("I'M IN!", 48, 2, 48, INKC, 900);
       x.restore();
     });
   }
@@ -267,9 +268,9 @@ function frame(t) {
       }
     });
     nbox("ONE PLAN", CX, 700, sm(O - 0.15, O + 0.1, u), LIME, INKC, 110, -3);
-    burst("BEATS 10 MAYBES", 730, 1110, 125, sm(MA - 0.15, MA + 0.05, u), MINT, INKC, 42, 8);
+    burst("WINS.", 760, 1110, 105, sm(MA - 0.15, MA + 0.05, u), MINT, INKC, 70, 8);
   }
-  if (id === "s6") shotScene(u, "NAMES HIDDEN", MINT);
+  if (id === "s6") shotScene(u, "MASKED", MINT);
   if (id === "s7") {
     const D = at("s7", "don't"), SU = at("s7", "suggest");
     nbox("DON'T ASK.", CX, 620, sm(D - 0.1, D + 0.1, u), ORANGE, "#fff", 120, -3);
