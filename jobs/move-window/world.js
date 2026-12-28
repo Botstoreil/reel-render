@@ -241,8 +241,8 @@ function dayBar(Y, a, b, col, k = 1, tag = "EAT") {
   x.strokeStyle = "#3a3d52"; x.lineWidth = 4; rr(100, Y, 760, 90, 20); x.stroke();
   x.shadowColor = col; x.shadowBlur = 24; x.fillStyle = col; rr(HX(a), Y, HX(b) - HX(a), 90, 20); x.fill(); x.shadowBlur = 0;
   x.fillStyle = INK; x.font = FONT(40); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(tag, (HX(a) + HX(b)) / 2, Y + 47);
-  x.fillStyle = "#c9cde0"; x.font = FONT(30, 800);
-  [["6AM", 6], ["NOON", 12], ["6PM", 18], ["MIDNIGHT", 24]].forEach(([s, h]) => { x.fillText(s, Math.min(800, Math.max(150, HX(h))), Y + 130); });
+  x.fillStyle = "#e3e6f3"; x.font = FONT(40, 800);
+  [["NOON", 12], ["6PM", 18], ["MIDNIGHT", 24]].forEach(([s, h]) => { x.fillText(s, Math.min(780, Math.max(160, HX(h))), Y + 130); });
   x.restore();
 }
 function glass(X, Y, k) {
@@ -299,18 +299,18 @@ function frame(t) {
     const MO = at("s4", "move"), LA = at("s4", "later");
     neon("MOVE YOUR WINDOW", CX, 440, 84, GRN, MO - 0.1, u, 880, true);
     const sh = 3 * sm(LA - 0.3, LA + 0.6, u);
-    note("USUAL DAY", CX, 640, -LEAD, u, LINE, 42);
-    dayBar(700, 10, 18, VIO, 1);
-    note("TODAY", CX, 930, LA - 0.3, u, GRN, 42);
-    dayBar(990, 10 + sh, 18 + sh, GRN, sm(MO, MO + 0.3, u));
-    note("START LATER", CX, 1190, LA - 0.05, u, GRN, 52);
+    note("USUAL DAY", CX, 600, -LEAD, u, LINE, 42);
+    dayBar(650, 10, 18, VIO, 1);
+    note("TODAY", CX, 870, MO, u, GRN, 42);
+    dayBar(920, 10 + sh, 18 + sh, GRN, sm(MO, MO + 0.3, u));
+    note("START LATER", CX, 1170, LA - 0.05, u, GRN, 52);
   }
   if (id === "s5") {
     const BR = at("s5", "breakfast"), LU = at("s5", "lunch"), DI = at("s5", "dinner");
     neon("SKIP BREAKFAST", CX, 440, 84, GRN, BR - 0.2, u, 880, true);
     dayBar(620, 13, 21, GRN, 1);
-    note("LUNCH", HX(13.6) + 30, 830, LU - 0.05, u, GRN, 46);
-    note("DINNER", HX(20) - 20, 830, DI - 0.05, u, GRN, 46);
+    note("LUNCH", 300, 1130, LU - 0.05, u, GRN, 50);
+    note("DINNER", 660, 1130, DI - 0.05, u, GRN, 50);
     dinner(300, 1010, sm(LU - 0.1, LU + 0.15, u), 1, 1, 1, 0.6);
     dinner(660, 1010, sm(DI - 0.1, DI + 0.15, u), 1, 1, 1, 0.6);
   }
