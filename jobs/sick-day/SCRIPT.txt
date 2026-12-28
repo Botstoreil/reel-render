@@ -1,0 +1,8 @@
+s1|Woke up with a fever or the flu? Never push through your fast.
+s2|The wrong way: you feel awful, but you keep the timer running anyway.
+s3|You skip food and drinks, and you feel even weaker.
+s4|The right way: pause the fast. Drink plenty, eat simple food, and rest.
+s5|Come back to your window when you feel well again. Nothing is lost.
+s6|If you feel very unwell, or it doesn't pass, talk to a doctor.
+s7|Sick day? Pause. Rest. Restart later.
+s8|Download DoFast. Link in bio. General info, not medical advice.
