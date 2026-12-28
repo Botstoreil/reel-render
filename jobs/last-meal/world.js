@@ -69,9 +69,10 @@ function note(txt, X, Y, T, u, color = LINE, px = 36) {
   x.fillStyle = "rgba(8,8,12,0.85)"; rr(X - w / 2 - 20, Y - px * 0.8, w + 40, px * 1.6, 12); x.fill();
   x.fillStyle = color; x.fillText(txt, X, Y, 820); x.restore();
 }
+// THE WRONG WAY / THE RIGHT WAY tag, inside the safe zone (y 262-336), above the line title (now at y 440)
 function pill(txt, col) {
-  x.save(); x.fillStyle = col; rr(60, 90, 360, 74, 37); x.fill();
-  x.fillStyle = INK; x.font = FONT(40); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(txt, 240, 129); x.restore();
+  x.save(); x.fillStyle = col; x.shadowColor = col; x.shadowBlur = 18; rr(CX - 220, 262, 440, 74, 37); x.fill(); x.shadowBlur = 0;
+  x.fillStyle = INK; x.font = FONT(44); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(txt, CX, 301); x.restore();
 }
 function person(X, Y, k, col = ORG, slump = 0) {
   if (k <= 0.01) return;
@@ -148,7 +149,7 @@ function cross(X, Y, w, k, col = RED) {
 function meter(label, Y, lvl, col) {
   x.save();
   x.fillStyle = "#14131c"; rr(120, Y, 720, 70, 35); x.fill();
-  x.shadowColor = col; x.shadowBlur = 22; x.fillStyle = col; rr(120, Y, Math.max(70, 720 * lvl), 70, 35); x.fill(); x.shadowBlur = 0;
+  x.shadowColor = col; x.shadowBlur = 22; x.fillStyle = col; rr(120, Y, Math.max(250, 720 * lvl), 70, 35); x.fill(); x.shadowBlur = 0;
   x.fillStyle = INK; x.font = FONT(36); x.textAlign = "left"; x.textBaseline = "middle"; x.fillText(label, 150, Y + 37);
   x.restore();
 }
@@ -180,7 +181,7 @@ function frame(t) {
     clock(230, 640, 120, 8, 0, RED, sm(EI - 0.2, EI + 0.1, u));
     note("8 PM", 230, 810, EI, u, RED, 56);
     crackers(CX + 120, 980, sm(CR - 0.2, CR + 0.1, u));
-    neon("A FEW CRACKERS", CX, 330, 80, RED, CR - 0.1, u, 860, true);
+    neon("A FEW CRACKERS", CX, 440,80, RED, CR - 0.1, u, 860, true);
     person(720, 700, 1, RED);
     note("THE FAST IS COMING", CX, 1180, CO - 0.2, u, LINE, 48);
   }
@@ -189,15 +190,15 @@ function frame(t) {
     const mn = 60 * sm(0, 2.4, u);
     clock(230, 640, 120, 10, mn % 60, RED, 1);
     note("10 PM", 230, 810, TE, u, RED, 56);
-    neon("HUNGRY AGAIN", CX, 330, 90, RED, HU - 0.1, u, 860, true);
+    neon("HUNGRY AGAIN", CX, 440,90, RED, HU - 0.1, u, 860, true);
     person(720, 720, 1, RED, sm(HU, HU + 0.6, u));
     meter("HUNGER", 960, 0.25 + 0.7 * sm(HU - 0.2, HU + 0.8, u), RED);
-    neon("THE NIGHT FEELS LONG", CX, 1160, 64, RED, NI - 0.2, u, 860);
+    neon("THE NIGHT FEELS LONG", CX, 1140, 64, RED, NI - 0.2, u, 860);
     void LO;
   }
   if (id === "s4") {
     const NO = at("s4", "normal"), FI = at("s4", "filling"), PR = at("s4", "protein"), VE = at("s4", "vegetables"), CA = at("s4", "carbs");
-    neon("A FILLING DINNER", CX, 330, 84, GRN, NO - 0.1, u, 880, true);
+    neon("A FILLING DINNER", CX, 440,84, GRN, NO - 0.1, u, 880, true);
     dinner(CX, 760, sm(FI - 0.3, FI + 0.1, u), sm(PR - 0.1, PR + 0.15, u), sm(VE - 0.1, VE + 0.15, u), sm(CA - 0.1, CA + 0.15, u), 1.15);
     note("PROTEIN", 220, 1010, PR - 0.05, u, GRN, 50);
     note("VEGETABLES", CX + 20, 1100, VE - 0.05, u, GRN, 50);
@@ -208,19 +209,19 @@ function frame(t) {
     const swap = sm(RE - 0.25, RE + 0.05, u);
     feast(CX, 800, 1 - swap);
     cross(CX, 740, 190, sm(FE + 0.05, FE + 0.45, u) * (1 - swap));
-    if (u < RE - 0.1) neon("NOT A FEAST", CX, 330, 96, RED, -LEAD, u, 860, true);
-    neon("A REAL PLATE", CX, 330, 96, GRN, RE - 0.1, u, 860, true);
+    if (u < RE - 0.1) neon("NOT A FEAST", CX, 440,96, RED, -LEAD, u, 860, true);
+    neon("A REAL PLATE", CX, 440,96, GRN, RE - 0.1, u, 860, true);
     dinner(CX, 800, swap, 1, 1, 1, 1.1);
     note("EATEN SLOWLY", CX, 1080, SL - 0.1, u, GRN, 56);
   }
   if (id === "s6") {
     const FU = at("s6", "full"), FI = at("s6", "first"), EA = at("s6", "easier");
-    neon("FULL AND CALM", CX, 330, 90, GRN, FU - 0.1, u, 860, true);
+    neon("FULL AND CALM", CX, 440,90, GRN, FU - 0.1, u, 860, true);
     person(260, 720, 1, GRN);
     clock(700, 640, 120, 9 + 2 * sm(FI, EA + 0.3, u), (120 * sm(FI, EA + 0.3, u)) % 60, GRN, 1);
     note("FIRST HOURS OF THE FAST", CX, 900, FI - 0.05, u, LINE, 46);
     meter("HUNGER", 990, 0.18, GRN);
-    neon("USUALLY EASIER", CX, 1170, 72, GRN, EA - 0.3, u, 860, true);
+    neon("USUALLY EASIER", CX, 1150, 68, GRN, EA - 0.3, u, 860, true);
   }
   if (id === "s7") {
     neon("A REAL LAST MEAL", CX, 560, 92, ORG, -LEAD, u, 880, true);
