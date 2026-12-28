@@ -261,15 +261,15 @@ function frame(t) {
     const reach = sm(GR - 0.2, GR + 0.5, u);
     person(560 + 80 * reach, 880, 1, RED, 0.1, 0.9);
     shelf(720, 1130, sm(GR - 0.5, GR, u), reach);
-    note("WHATEVER IS CLOSEST", CX, 1210, CL - 0.05, u, RED, 40);
+    note("WHATEVER IS CLOSEST", CX, 590, CL - 0.05, u, RED, 40);
   }
   if (id === "s3") {
     const PA = at("s3", "pastry"), CA = at("s3", "candy"), SO = at("s3", "soon"), HU = at("s3", "hungry");
     neon("QUICK SNACK", CX, 440, 90, RED, -LEAD, u, 860, true);
     pastry(300, 780, sm(PA - 0.3, PA, u));
     candy(660, 780, sm(CA - 0.3, CA, u));
-    person(CX, 1100, sm(SO - 0.6, SO - 0.2, u), RED, 0.5 * sm(HU - 0.2, HU + 0.4, u), 0.8);
-    stamp("HUNGRY AGAIN", CX, 960, HU - 0.05, u, RED);
+    person(CX, 1170, sm(SO - 0.6, SO - 0.2, u), RED, 0.5 * sm(HU - 0.2, HU + 0.4, u), 0.8);
+    stamp("HUNGRY AGAIN", CX, 930, HU - 0.05, u, RED);
   }
   if (id === "s4") {
     const PA = at("s4", "pack"), NI = at("s4", "night"), BE = at("s4", "before");
@@ -293,8 +293,8 @@ function frame(t) {
     neon("WINDOW OPENS", CX, 440, 90, GRN, WI - 0.2, u, 860, true);
     timer(260, 720, 110, sm(-LEAD, OP, u), GRN, 1);
     desk(CX, 1060, 1);
-    lunchBox(CX + 40, 960, sm(OP - 0.3, OP, u), 1, GRN, 0.7);
-    stamp("READY", CX + 40, 1180, WA - 0.05, u, GRN);
+    lunchBox(CX + 130, 960, sm(OP - 0.3, OP, u), 1, GRN, 0.7);
+    stamp("READY", 700, 740, WA - 0.05, u, GRN);
   }
   if (id === "s7") {
     const PL = at("s7", "plan"), FI = at("s7", "first"), BI = at("s7", "bite");
