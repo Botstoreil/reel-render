@@ -1,7 +1,7 @@
 // luna-water (Luna 14) - NIGHT SKY storybook style, helpers copied from luna-pack-trip.
-// Story: bloated on period week -> NEVER stop drinking water -> puffy, skip water all day (full bottle, red cross)
-// -> evening headache, feel worse -> keep sipping, bottle on the desk -> warm tea counts, nice on crampy days
-// -> salty snacks can make bloating worse, go easy -> feeling puffy? keep sipping.
+// Story: bloated on period week -> NEVER stop drinking water -> puffy, the glass is pushed away all day ->
+// evening headache, worse -> keep sipping, a bottle on the desk drains through the day -> warm tea counts too ->
+// salty snacks can make bloating feel worse, go easy -> feeling puffy? keep sipping.
 const { S, W, LEAD, BRAND = {} } = window.__EV;
 const IDS = Object.keys(S);
 const at = (id, word, n = 1, frac = 0.5) => {
@@ -100,77 +100,71 @@ function moon(X, Y, r, a = 1) {
 }
 
 // ---- props for this reel ----
-// water bottle centred at X,Y; level 0..1 of the body filled with water
-function bottle(X, Y, c, a, level = 1, s = 1, t = 0) {
+// water bottle centred at X,Y; level 0..1 of water inside
+function bottle(X, Y, c, a, level = 1, s = 1) {
   if (a <= 0) return;
-  const w = 190, h = 380;
+  const w = 170, h = 380;
   x.save(); x.globalAlpha = cl(a); x.translate(X, Y); x.scale(s, s);
-  // neck + cap
-  x.fillStyle = "rgba(18,10,42,0.95)"; rr(-46, -h / 2 - 64, 92, 74, 16); x.fill(); x.lineWidth = 7; x.strokeStyle = c; glow(c, 12); x.stroke();
-  x.fillStyle = c; rr(-58, -h / 2 - 104, 116, 46, 12); x.fill();
-  // body
-  x.fillStyle = "rgba(18,10,42,0.95)"; rr(-w / 2, -h / 2, w, h, 44); x.fill();
-  // water, clipped to the body
-  x.save(); rr(-w / 2, -h / 2, w, h, 44); x.clip();
-  const top = h / 2 - h * cl(level), wav = 8 * Math.sin(t * 3);
-  x.shadowBlur = 0; x.fillStyle = "rgba(143,184,255,0.55)";
-  x.beginPath(); x.moveTo(-w / 2, top + wav);
-  x.quadraticCurveTo(0, top - wav * 1.6, w / 2, top + wav); x.lineTo(w / 2, h / 2); x.lineTo(-w / 2, h / 2); x.closePath(); x.fill();
-  x.restore();
-  rr(-w / 2, -h / 2, w, h, 44); x.lineWidth = 8; x.strokeStyle = c; glow(c, 14); x.stroke();
-  // shine
-  x.shadowBlur = 0; x.strokeStyle = "rgba(255,255,255,0.35)"; x.lineWidth = 10; x.lineCap = "round";
-  x.beginPath(); x.moveTo(-w / 2 + 34, -h / 2 + 60); x.lineTo(-w / 2 + 34, -h / 2 + 170); x.stroke();
+  // water
+  const lv = cl(level), top = h / 2 - (h - 30) * lv;
+  if (lv > 0.01) {
+    x.save(); rr(-w / 2 + 10, -h / 2 + 10, w - 20, h - 20, 30); x.clip();
+    x.fillStyle = mix(BLUE, "#120a2a", 0.35); x.globalAlpha = cl(a) * 0.9;
+    x.beginPath(); x.moveTo(-w / 2, h / 2);
+    for (let i = 0; i <= 10; i++) { const px = -w / 2 + (w * i) / 10; x.lineTo(px, top + 5 * Math.sin(i * 0.9 + curU * 5)); }
+    x.lineTo(w / 2, h / 2); x.closePath(); x.fill(); x.restore();
+  }
+  // body + cap
+  x.fillStyle = "rgba(18,10,42,0.35)"; rr(-w / 2, -h / 2, w, h, 40);
+  x.lineWidth = 9; x.strokeStyle = c; glow(c, 16); x.stroke();
+  x.fillStyle = "rgba(18,10,42,0.95)"; rr(-46, -h / 2 - 62, 92, 62, 14); x.fill(); x.stroke();
   x.restore();
 }
-// a mug with steam
-function mug(X, Y, c, a, s = 1, t = 0, steam = 1) {
+// glass centred at X,Y; level 0..1
+function glass(X, Y, c, a, level = 1, s = 1) {
   if (a <= 0) return;
   x.save(); x.globalAlpha = cl(a); x.translate(X, Y); x.scale(s, s);
-  x.lineWidth = 9; x.strokeStyle = c; glow(c, 14);
-  x.beginPath(); x.arc(150, 10, 56, -1.2, 1.2); x.stroke();
-  x.fillStyle = "rgba(18,10,42,0.95)"; rr(-150, -110, 300, 230, 40); x.fill(); x.stroke();
-  x.shadowBlur = 0; x.fillStyle = "rgba(255,184,107,0.45)"; rr(-132, -92, 264, 40, 16); x.fill();
-  if (steam > 0) {
-    x.globalAlpha = cl(a) * cl(steam) * 0.85; x.strokeStyle = WHITE; x.lineWidth = 10; x.lineCap = "round"; glow(WHITE, 10);
-    for (let i = -1; i <= 1; i++) {
-      const sx = i * 70, ph = t * 2.2 + i;
-      x.beginPath(); x.moveTo(sx, -130);
-      x.bezierCurveTo(sx + 30 * Math.sin(ph), -180, sx - 30 * Math.sin(ph), -230, sx + 10 * Math.sin(ph + 1), -290); x.stroke();
-    }
+  const pathG = () => { x.beginPath(); x.moveTo(-80, -110); x.lineTo(80, -110); x.lineTo(62, 110); x.lineTo(-62, 110); x.closePath(); };
+  if (level > 0.01) { x.save(); pathG(); x.clip(); x.fillStyle = mix(BLUE, "#120a2a", 0.35); x.fillRect(-90, 110 - 210 * cl(level), 180, 220); x.restore(); }
+  pathG(); x.lineWidth = 9; x.strokeStyle = c; glow(c, 14); x.stroke();
+  x.restore();
+}
+// mug with steam
+function mug(X, Y, c, a, s = 1) {
+  if (a <= 0) return;
+  x.save(); x.globalAlpha = cl(a); x.translate(X, Y); x.scale(s, s); x.lineCap = "round";
+  x.fillStyle = "rgba(18,10,42,0.95)"; rr(-110, -100, 220, 210, 34); x.fill();
+  x.lineWidth = 9; x.strokeStyle = c; glow(c, 16); x.stroke();
+  x.beginPath(); x.arc(130, 5, 48, -1.3, 1.3); x.stroke();
+  x.strokeStyle = WHITE; x.lineWidth = 8; glow(WHITE, 10);
+  for (let i = -1; i <= 1; i++) {
+    const ph = curU * 3 + i * 1.7; x.globalAlpha = cl(a) * (0.5 + 0.3 * Math.sin(ph));
+    x.beginPath(); x.moveTo(i * 55, -125);
+    for (let k = 1; k <= 8; k++) x.lineTo(i * 55 + 14 * Math.sin(ph + k * 0.8), -125 - k * 16);
+    x.stroke();
   }
   x.restore();
 }
-// a round head; pain 0..1 adds lightning around it and a frown
-function head(X, Y, c, a, pain = 0, t = 0) {
+// salt shaker, grains falling when pour > 0
+function shaker(X, Y, c, a, pour = 0, s = 1) {
   if (a <= 0) return;
-  x.save(); x.globalAlpha = cl(a); x.translate(X, Y);
-  x.fillStyle = "rgba(18,10,42,0.95)"; x.beginPath(); x.arc(0, 0, 150, 0, 6.28); x.fill(); x.lineWidth = 8; x.strokeStyle = c; glow(c, 14); x.stroke();
-  x.shadowBlur = 0; x.lineCap = "round"; x.lineWidth = 10;
-  // eyes squeeze shut as pain grows
-  for (const ex of [-52, 52]) { x.beginPath(); x.moveTo(ex - 22, -20 + 8 * pain); x.lineTo(ex + 22, -20 - 8 * pain * (ex < 0 ? -1 : 1) + 8 * pain); x.stroke(); }
-  x.beginPath(); if (pain < 0.5) x.arc(0, 40, 46, 0.6, Math.PI - 0.6); else x.arc(0, 110, 46, Math.PI + 0.6, -0.6); x.stroke();
-  if (pain > 0) {
-    x.strokeStyle = GOLD; x.lineWidth = 12; glow(GOLD, 16); x.globalAlpha = cl(a) * cl(pain);
-    for (const [bx, by, r] of [[-190, -120, -0.4], [190, -120, 0.4], [0, -215, 0]]) {
-      const j = 4 * Math.sin(t * 30 + bx);
-      x.save(); x.translate(bx + j, by); x.rotate(r);
-      x.beginPath(); x.moveTo(-14, -40); x.lineTo(10, -8); x.lineTo(-10, 4); x.lineTo(14, 40); x.stroke(); x.restore();
-    }
+  x.save(); x.globalAlpha = cl(a); x.translate(X, Y); x.scale(s, s);
+  x.save(); x.rotate(Math.PI * 0.85 * cl(pour));
+  x.fillStyle = "rgba(18,10,42,0.95)"; rr(-70, -90, 140, 200, 28); x.fill(); x.lineWidth = 9; x.strokeStyle = c; glow(c, 14); x.stroke();
+  rr(-70, -140, 140, 60, 24); x.fill(); x.stroke();
+  x.shadowBlur = 0; x.fillStyle = c; for (const [hx, hy] of [[-30, -112], [0, -112], [30, -112]]) { x.beginPath(); x.arc(hx, hy, 7, 0, 6.28); x.fill(); }
+  x.restore();
+  if (pour > 0.6) {
+    x.fillStyle = WHITE; const r = rng(7);
+    for (let i = 0; i < 26; i++) { const gx = -40 + r() * 80, sp = 160 + r() * 140, ph = r(); const gy = 130 + ((curU * sp + ph * 300) % 300); x.globalAlpha = cl(a) * cl((pour - 0.6) * 3) * 0.85; x.fillRect(gx, gy, 6, 6); }
   }
   x.restore();
 }
-// a crisp packet
-function snacks(X, Y, c, a, s = 1) {
+// a row of day times
+function clockRow(Y, labels, c, a) {
   if (a <= 0) return;
-  x.save(); x.globalAlpha = cl(a); x.translate(X, Y); x.scale(s, s);
-  x.fillStyle = "rgba(18,10,42,0.95)";
-  x.beginPath(); x.moveTo(-150, -170); for (let i = 0; i <= 10; i++) x.lineTo(-150 + i * 30, -170 + (i % 2 ? -16 : 0));
-  x.lineTo(170, 170); for (let i = 0; i <= 10; i++) x.lineTo(150 - i * 30, 170 + (i % 2 ? 16 : 0)); x.lineTo(-170, 170); x.closePath();
-  x.fill(); x.lineWidth = 8; x.strokeStyle = c; glow(c, 14); x.stroke();
-  x.shadowBlur = 0; x.font = FONT(64); x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = c; x.fillText("SALTY", 0, -20);
-  x.fillStyle = WHITE; for (const [sx, sy] of [[-80, 70], [-20, 95], [50, 65], [95, 105], [-110, 115], [20, 130]]) { x.fillRect(sx, sy, 12, 12); }
-  x.restore();
+  const n = labels.length, step = 230;
+  labels.forEach((L, i) => tag(L, CX - ((n - 1) / 2) * step + i * step, Y, c, cl(a * n - i * 0.7), 38));
 }
 
 function draw(t) {
@@ -183,74 +177,75 @@ function draw(t) {
   x.save(); x.translate(CX, 900); x.scale(z, z); x.translate(-CX, -900);
 
   if (id === "s1") {
-    // a half-full bottle; BLOATED? at "bloated"; at "stop" it gets the red cross
-    const Bl = on("s1", "bloated", u, 0.1, 0.3, 1, 0.5), St = on("s1", "stop", u, 0.05, 0.4, 1, 0.5);
-    bottle(CX, 960, BLUE, sm(0, 0.3, u), 0.6, 0.85, t);
-    tag("BLOATED?", CX, 640, GOLD, Bl, 50);
-    cross(CX, 960, 110, St);
+    // BLOATED? tag; at "stop" the bottle drains and a red cross lands on it
+    const Bl = on("s1", "bloated", u, 0.1, 0.3, 1, 0.5), St = on("s1", "stop", u, 0.05, 0.5, 1, 0.5), Ne = on("s1", "never", u, 0.05, 0.3, 1, 0.5);
+    bottle(CX, 930, BLUE, sm(0, 0.3, u), 0.85 - 0.75 * St, 0.85);
+    tag("BLOATED?", CX + 250, 760, GOLD, Bl, 46);
+    cross(CX, 930, 120, Ne * on("s1", "water", u, 0.2, 0.4, 1, 0.5));
   }
   if (id === "s2") {
-    // PUFFY tag, then the bottle stays full all day: time tags pass, the level never moves, red cross at "skip"
-    const Pu = on("s2", "puffy", u, 0.1, 0.3, 1, 0.5), Sk = on("s2", "skip", u, 0.05, 0.4, 1, 0.5), Da = on("s2", "day", u, 0.05, 0.3, 1, 0.5);
-    bottle(CX, 960, RED, 1, 1, 0.85, t);
-    tag("PUFFY", CX - 250, 700, GOLD, Pu, 46);
-    tag("FULL. UNTOUCHED.", CX, 1140, RED, Da, 44);
-    cross(CX, 960, 110, Sk);
+    // PUFFY tag; the full glass slides away untouched while the day passes
+    const Pu = on("s2", "puffy", u, 0.1, 0.3, 1, 0.5), Sk = on("s2", "skip", u, 0.05, 0.4, 1, 0.5), Da = on("s2", "all", u, 0.05, 0.6, 1, 0.5);
+    tag("PUFFY", CX, 640, GOLD, Pu, 50);
+    glass(CX + 330 * Sk, 930, RED, 1 - 0.6 * Sk, 0.85, 0.9);
+    tag("0 GLASSES", CX - 60, 930, RED, Sk, 50);
+    clockRow(1140, ["9 AM", "1 PM", "5 PM"], RED, Da);
   }
   if (id === "s3") {
-    // evening: the moon rises, a head with a headache
-    const Ev = on("s3", "evening", u, 0.1, 0.4, 1, 0.5), He = on("s3", "headache", u, 0.1, 0.4, 1, 0.5), Wo = on("s3", "worse", u, 0.05, 0.3, 1, 0.5);
-    moon(820, lerp(820, 640, Ev), 70, Ev);
-    head(CX, 980, RED, sm(0, 0.3, u), He, t);
-    tag("HEADACHE", CX, 1160, RED, He, 46);
-    tag("EVEN WORSE", CX - 260, 680, GOLD, Wo, 42);
+    // evening moon; a head with throbbing lines = headache; WORSE tag
+    const He = on("s3", "headache", u, 0.1, 0.3, 1, 0.5), Wo = on("s3", "worse", u, 0.05, 0.3, 1, 0.5), Ev = on("s3", "evening", u, 0.1, 0.3, 1, 0.5);
+    moon(CX + 300, 640, 70, Ev);
+    tag("9 PM", CX + 300, 760, VIOLET, Ev, 38);
+    const shk = He * 5 * Math.sin(u * 38);
+    x.save(); x.globalAlpha = sm(0, 0.3, u); x.translate(CX - 40 + shk, 960);
+    x.fillStyle = "rgba(18,10,42,0.95)"; x.beginPath(); x.arc(0, 0, 150, 0, 6.28); x.fill(); x.lineWidth = 9; x.strokeStyle = RED; glow(RED, 16); x.stroke();
+    x.lineCap = "round"; x.lineWidth = 10; x.beginPath(); x.moveTo(-70, -10); x.lineTo(-25, 5); x.moveTo(70, -10); x.lineTo(25, 5); x.moveTo(-50, 70); x.quadraticCurveTo(0, 40, 50, 70); x.stroke();
+    if (He > 0) { x.globalAlpha = He * (0.6 + 0.4 * Math.sin(u * 14)); for (const [a0, r0] of [[-2.4, 175], [-1.57, 175], [-0.75, 175]]) { x.beginPath(); x.moveTo(Math.cos(a0) * r0, Math.sin(a0) * r0); x.lineTo(Math.cos(a0) * (r0 + 60), Math.sin(a0) * (r0 + 60)); x.stroke(); } }
+    x.restore();
+    tag("HEADACHE", CX - 40, 1160, RED, He, 46);
+    tag("WORSE", CX + 300, 1000, RED, Wo, 46);
   }
   if (id === "s4") {
-    // sip by sip through the day: the level drops in steps, drops fly up; ON YOUR DESK at "desk"
+    // the bottle sits on a desk and drains a little at every time of day, each with a check
     const Si = on("s4", "sipping", u, 0.1, 0.3, 1, 0.5), De = on("s4", "desk", u, 0.1, 0.3, 1, 0.5);
-    const tEnd = Math.max(at("s4", "bottle") , 0.8);
-    const lv = 1 - 0.55 * sm(at("s4", "sipping"), tEnd, u);
-    bottle(CX, 940 - 20 * De, GREEN, 1, lv, 0.85, t);
-    const times = ["9AM", "12PM", "3PM", "6PM"];
-    times.forEach((tm, i) => { const k = cl(Si * 4 * sm(at("s4", "sipping"), tEnd, u) - i + 0.3); tag(tm, i < 2 ? CX - 280 : CX + 280, 760 + (i % 2) * 180, GREEN, k, 40); });
-    // desk under the bottle
-    x.save(); x.globalAlpha = De; x.strokeStyle = ORANGE; x.lineWidth = 12; x.lineCap = "round"; glow(ORANGE, 14);
-    x.beginPath(); x.moveTo(CX - 300, 1125); x.lineTo(CX + 300, 1125); x.moveTo(CX - 250, 1125); x.lineTo(CX - 250, 1180); x.moveTo(CX + 250, 1125); x.lineTo(CX + 250, 1180); x.stroke(); x.restore();
-    tag("ON YOUR DESK", CX, 680, ORANGE, De, 44);
+    const lvl = 1 - 0.7 * sm(at("s4", "sipping"), at("s4", "helps") + 0.3, u);
+    x.save(); x.globalAlpha = sm(0, 0.3, u); x.fillStyle = "rgba(18,10,42,0.95)"; rr(CX - 330, 1110, 660, 34, 14); x.fill(); x.lineWidth = 7; x.strokeStyle = VIOLET; glow(VIOLET, 12); x.stroke(); x.restore();
+    bottle(CX - 120, 900, GREEN, sm(0, 0.3, u), lvl, 0.85);
+    const times = ["9 AM", "1 PM", "5 PM"];
+    times.forEach((L, i) => { const k = sm(at("s4", "sipping") + i * 0.35, at("s4", "sipping") + i * 0.35 + 0.25, u); tag(L, CX + 200, 760 + i * 120, GREEN, k * Si, 40); drop(CX + 340, 760 + i * 120, 0.9, BLUE, k * Si); });
+    tag("ON YOUR DESK", CX, 1060, GOLD, De, 40);
   }
   if (id === "s5") {
-    // a mug of warm tea, steam; TEA COUNTS at "counts", check at "nice"
-    const Co = on("s5", "counts", u, 0.1, 0.3, 1, 0.5), Ni = on("s5", "nice", u, 0.1, 0.3, 1, 0.5), Cr = on("s5", "crampy", u, 0.1, 0.3, 1, 0.5);
-    mug(CX - 20, 1000, ORANGE, sm(0, 0.3, u), 0.95, t, sm(0.2, 0.6, u));
-    tag("WARM TEA COUNTS", CX, 690, ORANGE, Co, 44);
-    check(CX + 260, 880, 0.45, Ni, GREEN);
-    tag("CRAMPY DAY", CX, 1160, VIOLET, Cr, 42);
+    // warm tea mug with steam; COUNTS TOO check; CRAMPY DAY tag
+    const Te = on("s5", "tea", u, 0.1, 0.3, 1, 0.5), Co = on("s5", "counts", u, 0.05, 0.3, 1, 0.5), Cr = on("s5", "crampy", u, 0.1, 0.3, 1, 0.5);
+    mug(CX - 40, 960, ORANGE, Te, 1.15);
+    check(CX + 280, 780, 0.6, Co, GREEN);
+    tag("COUNTS TOO", CX + 230, 880, GREEN, Co, 40);
+    tag("CRAMPY DAY", CX - 40, 1160, VIOLET, Cr, 44);
   }
   if (id === "s6") {
-    // a salty packet; BLOATING tag shakes; GO EASY at "easy" and the packet shrinks away
-    const Sa = on("s6", "salty", u, 0.1, 0.3, 1, 0.5), Bl = on("s6", "bloating", u, 0.1, 0.3, 1, 0.5), Ea = on("s6", "easy", u, 0.1, 0.5, 1, 0.5);
-    snacks(CX, 960, ORANGE, Sa, 1 - 0.3 * Ea);
-    const shk = Bl * 5 * Math.sin(u * 36) * (1 - Ea);
-    tag("MORE BLOATING", CX + shk, 690, RED, Bl, 44);
-    tag("GO EASY", CX, 1160, GREEN, Ea, 48);
+    // salt shaker tips and pours; BLOATING + tag; at "easy" the shaker tips back up
+    const Sa = on("s6", "salty", u, 0.1, 0.3, 1, 0.5), Bl = on("s6", "bloating", u, 0.1, 0.3, 1, 0.5), Ea = on("s6", "easy", u, 0.1, 0.4, 1, 0.5);
+    const pour = sm(at("s6", "snacks") - 0.1, at("s6", "snacks") + 0.3, u) * (1 - Ea);
+    shaker(CX - 60, 880, Ea > 0.5 ? GREEN : ORANGE, Sa, pour, 1);
+    tag("MORE BLOATED", CX + 220, 700, RED, Bl * (1 - Ea), 42);
+    tag("GO EASY", CX + 220, 1130, GREEN, Ea, 50);
   }
   if (id === "s7") {
-    const Ke = on("s7", "keep", u, 0.05, 0.3, 1, 0.5);
-    bottle(CX, 1110, GREEN, 1, 0.75 - 0.15 * sm(at("s7", "keep"), at("s7", "keep") + 1.0, u), 0.55, t);
-    check(CX + 200, 1060, 0.4, sm(0, 0.3, u - at("s7", "sipping")), GREEN);
-    drop(CX - 170, 1060, 1.2, BLUE, Ke);
+    bottle(CX, 1040, GREEN, 1, 0.55, 0.45);
+    check(CX + 190, 1000, 0.4, sm(0, 0.3, u - at("s7", "sipping")), GREEN);
   }
   x.restore();
 
-  if (id === "s1") words(["NEVER STOP", "DRINKING WATER"], RED, 380, 0.0, 1, 140, Math.max(flash(u, 0.05), flash(u, at("s1", "never", 1, 0.5))));
-  if (id === "s2") words(["SKIPPING", "WATER"], RED, 380, 0.0, 1, 150, flash(u, at("s2", "skip")) * 0.6);
-  if (id === "s3") words(["BY EVENING..."], RED, 400, 0.0, 1, 140, flash(u, at("s3", "headache")) * 0.6);
-  if (id === "s4") words(["KEEP", "SIPPING"], GREEN, 380, 0.0, 1, 150, flash(u, at("s4", "sipping")) * 0.6);
-  if (id === "s5") words(["TEA COUNTS", "TOO"], GREEN, 380, 0.0, 1, 140, flash(u, at("s5", "tea")) * 0.6);
-  if (id === "s6") words(["EASY ON", "THE SALT"], GREEN, 380, 0.0, 1, 140, flash(u, at("s6", "easy")) * 0.6);
+  if (id === "s1") words(["NEVER SKIP", "WATER"], RED, 380, 0.0, 1, 150, Math.max(flash(u, 0.05), flash(u, at("s1", "never", 1, 0.5))));
+  if (id === "s2") words(["SKIPPED ALL DAY"], RED, 400, 0.0, 1, 130, flash(u, at("s2", "skip")) * 0.6);
+  if (id === "s3") words(["BY EVENING:", "HEADACHE"], RED, 380, 0.0, 1, 140, flash(u, at("s3", "headache")) * 0.6);
+  if (id === "s4") words(["KEEP SIPPING"], GREEN, 400, 0.0, 1, 150, flash(u, at("s4", "sipping")) * 0.6);
+  if (id === "s5") words(["WARM TEA", "COUNTS"], GREEN, 380, 0.0, 1, 150, flash(u, at("s5", "counts")) * 0.6);
+  if (id === "s6") words(["EASY ON", "THE SALT"], GREEN, 380, 0.0, 1, 150, flash(u, at("s6", "easy")) * 0.6);
   if (id === "s7") {
     words(["FEELING PUFFY?"], ORANGE, 560, 0.0, 1, 120, flash(u, 0.05));
-    words(["KEEP", "SIPPING."], ORANGE, 790, at("s7", "keep") - 0.05, 1, 130, flash(u, at("s7", "sipping")));
+    words(["KEEP", "SIPPING."], ORANGE, 790, at("s7", "keep") - 0.05, 1, 140, flash(u, at("s7", "sipping")));
   }
   if (id === "s8") {
     const [c1 = "GET LUNA", c2 = "PERIOD RPG"] = BRAND.cta || [];
