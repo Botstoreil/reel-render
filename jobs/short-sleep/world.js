@@ -267,7 +267,7 @@ function frame(t) {
     moon(780, 660, sm(SL - 0.4, SL, u), 60);
     const toss = Math.sin(u * 7) * 0.04 * sm(BA - 0.2, BA + 0.3, u);
     x.save(); x.translate(CX, 880); x.rotate(toss); x.translate(-CX, -880); bed(CX, 880, sm(SL - 0.3, SL, u), BLU, 0.6); x.restore();
-    zzz(CX - 120, 740, sm(SL, SL + 0.3, u), u);
+    zzz(CX - 120, 790, sm(SL, SL + 0.3, u), u);
     stamp("SLEPT BADLY", CX, 1100, BA - 0.05, u, RED);
     timer(240, 700, 90, sm(LO - 0.2, LO + 0.8, u), RED, sm(LO - 0.3, LO, u));
   }
@@ -275,7 +275,7 @@ function frame(t) {
     const EX = at("s2", "exhausted"), ST = at("s2", "still"), LG = at("s2", "longest");
     neon("EXHAUSTED...", CX, 440, 90, RED, EX - 0.2, u, 860, true);
     person(330, 800, sm(-LEAD, EX, u), BLU, sm(EX, EX + 0.5, u), 1);
-    zzz(380, 640, sm(EX, EX + 0.3, u), u);
+    zzz(150, 740, sm(EX, EX + 0.3, u), u);
     timer(720, 760, 140, 0.2 + 0.8 * sm(ST, LG + 0.8, u), RED, sm(ST - 0.4, ST, u));
     note("STILL GOING", 720, 960, ST - 0.05, u, RED, 38);
     stamp("LONGEST FAST", CX, 1100, LG - 0.05, u, RED);
