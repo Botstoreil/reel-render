@@ -131,7 +131,7 @@ function pill(txt, Y, color, a, fg = "#fff", px = 56) {
 const quote = (id, from, to) => W[id].words.slice(from, to);
 
 // ---- this reel ----
-const NOTE = { time: "6:02", day: "Friday", who: "Sam", ini: "S", col: PINK, text: "something came up. rain check? 🙏", px: 25 };
+const NOTE = { time: "6:02", day: "Friday", who: "Sam", ini: "S", col: PINK, text: "sorry, rain check? 🙏", px: 28 };
 const SHOT = new Image(); SHOT.src = "assets/vibe.png";
 const shotReady = new Promise((res) => { if (SHOT.complete && SHOT.naturalWidth) res(); else { SHOT.onload = res; SHOT.onerror = res; } });
 
@@ -193,8 +193,8 @@ function frame(t) {
     const HO = at("s1", "hours"), SO = at("s1", "something"), RA = at("s1", "rain");
     pill("THEY: “RAIN CHECK?”", 300, RED, sm(-LEAD, 0.2, u));
     eveningPanel(u, sm(SO - 0.1, SO + 0.2, u), sm(SO - 0.15, SO, u) * (1 - sm(SO + 0.4, SO + 0.6, u)));
-    burst("2 HRS BEFORE!", 240, 520, 110, sm(HO - 0.05, HO + 0.15, u), YELLOW, INKC, 46, -10);
-    burst("RAIN CHECK?", 760, 1080, 120, sm(RA - 0.05, RA + 0.15, u), PINK, INKC, 48, 8);
+    burst("2 HRS!", 230, 520, 105, sm(HO - 0.05, HO + 0.15, u), YELLOW, INKC, 66, -10);
+    burst("BAILED!", 760, 1090, 125, sm(RA - 0.05, RA + 0.15, u), PINK, INKC, 62, 8);
   }
   if (id === "s2") {
     const D = at("s2", "don't"), WO = at("s2", "wow"), Q = at("s2", "quiet");
@@ -212,18 +212,20 @@ function frame(t) {
     nbox("NOW THEY THINK...", CX, 320, sm(TK - 0.2, TK, u), YELLOW);
     panel(90, 400, 820, 720, sm(-LEAD, -LEAD + 0.12, u), (w, h) => {
       text("NEXT WEEK", w / 2, 110, 58, INKC, 900);
-      week(40, 200, (w - 80) / 7, 230, { crossIdx: 5, crossA: sm(DI - 0.05, DI + 0.35, u), fade: sm(PL - 0.3, PL, u) });
-      text("NO PLAN.", w / 2, 560, 70, RED, 900, "center", true);
+      week(40, 200, (w - 80) / 7, 230, { crossIdx: 5, crossA: sm(DI - 0.05, DI + 0.35, u) });
+      const na = sm(DI, DI + 0.2, u);
+      if (na > 0.01) { x.save(); x.globalAlpha *= na; text("NO PLAN.", w / 2, 560, 90, RED, 900, "center", true); x.restore(); }
     });
-    burst("THEY'RE MAD?", 760, 470, 115, sm(MA - 0.05, MA + 0.15, u), RED, "#fff", 46, 8);
+    burst("MAD?!", 770, 1110, 100, sm(MA - 0.05, MA + 0.15, u), RED, "#fff", 70, 8);
     badge("x", 230, 1110, 64, sm(DI - 0.05, DI + 0.2, u), RED);
   }
   if (id === "s4") {
     const K = at("s4", "keep"), NO = at("s4", "no"), SA = at("s4", "saturday");
     nbox("KEEP IT EASY. OFFER A DAY.", CX, 300, sm(K - 0.1, K + 0.1, u), MINT, INKC, 48);
-    bubble(quote("s4", 7), 110, 470, 780, u, { a: sm(NO - 0.3, NO - 0.05, u), color: CYAN, label: "YOU, 6:03 PM", tail: "right", px: 74 });
-    burst("SATURDAY!", 300, 1000, 110, sm(SA - 0.05, SA + 0.15, u), LIME, INKC, 52, -8);
-    badge("v", 760, 1010, 64, sm(SA + 0.5, SA + 0.75, u), "#2bd47a");
+    bubble([{ text: "something", start: -1 }, { text: "came", start: -1 }, { text: "up.", start: -1 }, { text: "rain", start: -1 }, { text: "check?", start: -1 }], 90, 400, 640, u, { a: sm(-LEAD, 0.15, u), color: "#e6e1ee", label: "SAM, 6:02 PM", px: 44 });
+    bubble(quote("s4", 7), 150, 640, 760, u, { a: sm(NO - 0.3, NO - 0.05, u), color: CYAN, label: "YOU, 6:03 PM", tail: "right", px: 70 });
+    burst("SATURDAY!", 290, 1120, 110, sm(SA - 0.05, SA + 0.15, u), LIME, INKC, 52, -8);
+    badge("v", 780, 1120, 64, sm(SA + 0.5, SA + 0.75, u), "#2bd47a");
   }
   if (id === "s5") {
     const D = at("s5", "day"), Y2 = at("s5", "yes");
