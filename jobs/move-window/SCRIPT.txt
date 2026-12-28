@@ -1,0 +1,8 @@
+s1|Dinner with friends tonight? Never cancel it for your fast.
+s2|The wrong way: you sit there with water, watching everyone eat.
+s3|You feel left out, and the fast starts to feel like a punishment.
+s4|The right way: move your window. Start eating later today.
+s5|Skip breakfast that day, and eat lunch and dinner instead.
+s6|Same fasting hours, and you still get the night out.
+s7|Move the window. Keep the friends.
+s8|Download DoFast. Link in bio. General info, not medical advice.
