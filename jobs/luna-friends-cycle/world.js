@@ -148,14 +148,14 @@ function draw(t) {
     tag("HER", 170, 760, BLUE, 1, 44); bar(760, 28, BLUE, Tw); num("28 DAYS", BX(28) + 20, 760, BLUE, Tw);
     tag("YOU", 170, 980, VIOLET, 1, 44); bar(980, 32, VIOLET, Th); num("32 DAYS", BX(32) + 20, 980, VIOLET, Th);
     const shk = Wr * 6 * Math.sin(u * 40) * (1 - sm(0, 0.6, u - at("s2", "wrong", 1, 0.85)));
-    tag("SOMETHING WRONG?", CX + shk, 1160, RED, Wr, 46);
+    tag("SOMETHING WRONG?", CX + shk, 1110, RED, Wr, 46);
   }
   if (id === "s3") {
     // two calendars side by side fill up with "?" - a week of worry
     const Wo = on("s3", "worrying", u, 0.1, 0.8, 1, 0.4), Co = on("s3", "comparing", u, 0.1, 0.3, 1, 0.7);
-    page(300, 960, 1.05, BLUE, sm(0, 0.3, u), Wo, t);
-    page(740, 960, 1.05, VIOLET, sm(0.1, 0.4, u), Wo, t);
-    tag("HER", 300, 760, BLUE, sm(0, 0.3, u), 38); tag("YOURS", 740, 760, VIOLET, sm(0.1, 0.4, u), 38);
+    page(275, 960, 0.95, BLUE, sm(0, 0.3, u), Wo, t);
+    page(765, 960, 0.95, VIOLET, sm(0.1, 0.4, u), Wo, t);
+    tag("HER", 275, 770, BLUE, sm(0, 0.3, u), 38); tag("YOURS", 765, 770, VIOLET, sm(0.1, 0.4, u), 38);
     x.save(); x.globalAlpha = Co; x.font = FONT(64); x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = GOLD; glow(GOLD, 14);
     x.fillText("VS", 520 + Math.sin(u * 8) * 10 * Co, 960); x.restore();
   }
@@ -173,9 +173,9 @@ function draw(t) {
     // your own cycles, cycle after cycle, clustering in one band
     const Pa = on("s5", "pattern", u, 0.1, 0.4, 1, 0.5), Cy = on("s5", "cycle", u, 0.1, 0.9, 1, 0.7);
     const L = [31, 33, 32, 32];
-    zone(30, 34, 630, 1120, Pa);
-    L.forEach((len, i) => { const Y = 690 + i * 120; bar(Y, len, VIOLET, cl(sm(0, 0.4, u) * 2 + Cy * 4 - i - 1)); drop(BX(0) - 40, Y, 0.9, RED, cl(sm(0, 0.4, u) * 2 + Cy * 4 - i - 1)); });
-    tag("YOUR PATTERN", CX, 1200, GREEN, Pa, 42);
+    zone(30, 34, 600, 1040, Pa);
+    L.forEach((len, i) => { const Y = 660 + i * 110; bar(Y, len, VIOLET, cl(sm(0, 0.4, u) * 2 + Cy * 4 - i - 1)); drop(BX(0) - 40, Y, 0.9, RED, cl(sm(0, 0.4, u) * 2 + Cy * 4 - i - 1)); });
+    tag("YOUR PATTERN", CX, 1110, GREEN, Pa, 42);
   }
   if (id === "s6") {
     // steady, steady, steady... then one cycle far off -> ask a doctor
@@ -183,7 +183,7 @@ function draw(t) {
     [32, 32, 31].forEach((len, i) => bar(690 + i * 110, len, VIOLET, sm(0, 0.3, u), 0.6));
     const shk = Ch * 5 * Math.sin(u * 37);
     bar(1020 + shk, 44, ORANGE, Ch); num("!", BX(44) + 18, 1020, ORANGE, Ch, 56);
-    tag("ASK A DOCTOR", CX, 1180, GOLD, Dc, 46);
+    void Dc;
   }
   if (id === "s7") {
     const He = on("s7", "hers", u, 0.05, 0.3, 1, 0.25), Yo = on("s7", "yours", u, 0.05, 0.3, 2, 0.8);
