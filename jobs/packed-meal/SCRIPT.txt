@@ -1,0 +1,8 @@
+s1|Your window opens at work? Never leave your first meal to chance.
+s2|The wrong way: the timer ends, and you grab whatever is closest.
+s3|A pastry or a candy bar, and soon you're hungry again.
+s4|The right way: pack your first meal the night before.
+s5|Something real, like eggs, yogurt, or leftovers from dinner.
+s6|When the window opens, your meal is already waiting.
+s7|Plan the first bite.
+s8|Download DoFast. Link in bio. General info, not medical advice.
