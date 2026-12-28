@@ -122,7 +122,7 @@ function wheel(k, base, s = 1) {
 }
 function label(i, a, s = 1) {
   const p = PH[i];
-  tag(`${i + 1} ${p.key}`, WX + (p.lx - WX) * s, WY + (p.ly - WY) * s, p.c, a, 42);
+  tag(`${i + 1} ${p.key}`, WX + (p.lx - WX) * s, WY + (p.ly - WY) * s, p.c, a, 48);
 }
 // a moon marker riding the ring at cycle fraction f
 function marker(f, a, s = 1) {
@@ -130,7 +130,7 @@ function marker(f, a, s = 1) {
   const A = ang(f);
   moon(WX + Math.cos(A) * WR * s, WY + Math.sin(A) * WR * s, 46 * s, a);
 }
-// an arrow, up (dir=-1) or down (dir=1)
+// an arrow, up (dir=1) or down (dir=-1)
 function arrow(X, Y, dir, c, a, s = 1) {
   if (a <= 0) return;
   x.save(); x.globalAlpha = cl(a); x.translate(X, Y); x.scale(s, s * dir); x.fillStyle = c; glow(c, 18);
@@ -186,13 +186,13 @@ function draw(t) {
   }
   if (id === "s3") {
     // mood faces popping all over, no order; RANDOM? at "random"
-    const pts = [[260, 720, 1], [760, 760, -1], [420, 1000, 0], [700, 1080, 1], [300, 1160, -1], [560, 820, -1]];
+    const pts = [[260, 720, 1], [760, 760, -1], [420, 980, 0], [730, 1020, 1], [200, 940, -1], [560, 820, -1]];
     pts.forEach(([X, Y, m], i) => {
       const k = sm(0.05 + i * 0.22, 0.25 + i * 0.22, u);
       const jit = 6 * Math.sin(u * 23 + i * 2);
       face(X + jit, Y, m > 0 ? GREEN : m < 0 ? RED : GOLD, k, 0.8 + 0.25 * back(0, 1, k), m);
     });
-    tag("RANDOM?", CX, 1200 - 40, RED, on("s3", "random", u, 0.05, 0.3, 1, 0.5), 54);
+    tag("RANDOM?", CX, 1150, RED, on("s3", "random", u, 0.05, 0.3, 1, 0.5), 54);
   }
   if (id === "s4") {
     // 1 PERIOD lights, then 2 AFTER, then an up arrow ENERGY at "climbs"
@@ -200,7 +200,7 @@ function draw(t) {
     wheel([Math.max(Pe, 0), Af, 0, 0], IN(u));
     label(0, Pe); label(1, Af);
     marker(lerp(0.09, 0.34, sm(at("s4", "then") - 0.1, at("s4", "after") + 0.2, u)), Pe);
-    arrow(WX, WY + 10, -1, GREEN, Cl, 0.9 + 0.1 * Math.sin(u * 6));
+    arrow(WX, WY - 10 - 25 * Cl, 1, GREEN, Cl, 0.9 + 0.1 * Math.sin(u * 6));
     tag("ENERGY", WX, WY + 120, GREEN, on("s4", "climbs", u, 0.1, 0.3, 1, 0.5), 38);
   }
   if (id === "s5") {
@@ -209,7 +209,7 @@ function draw(t) {
     wheel([1, 1, Mi, Be], IN(u));
     label(0, IN(u) * 0.7); label(1, IN(u) * 0.7); label(2, Mi); label(3, Be);
     marker(lerp(lerp(0.34, 0.57, Mi), 0.82, sm(at("s5", "and") - 0.1, at("s5", "before") + 0.3, u)), IN(u));
-    arrow(WX, WY - 10, 1, VIOLET, Sl, 0.9);
+    arrow(WX, WY - 30 + 25 * Sl, -1, VIOLET, Sl, 0.9);
     tag("SLOWER", WX, WY + 120, VIOLET, on("s5", "slower", u, 0.1, 0.3, 1, 0.5), 38);
   }
   if (id === "s6") {
@@ -222,7 +222,7 @@ function draw(t) {
     marker(f, IN(u), 1 + 0.25 * Wh);
     // count of tracked cycles
     const n = Math.min(3, 1 + Math.floor(cl(u / tEnd) * 2.15));
-    tag(`CYCLE ${n}`, WX, WY, GOLD, IN(u) * (1 - Wh), 46);
+    tag(`CYCLE ${n}`, WX, WY, GOLD, IN(u) * (1 - on("s6", "know", u, 0.25, 0.0, 1, 0.5)), 46);
     tag("YOU ARE HERE", WX, WY, GREEN, Wh, 46);
   }
   if (id === "s7") {
