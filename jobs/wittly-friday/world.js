@@ -247,7 +247,7 @@ function frame(t) {
     bubble(quote("s1", 3).map((w) => ({ ...w, start: -1 })), 90, 390, 640, u, { a: sm(-LEAD, 0.15, u), color: PINK, label: "AVA", px: 44 });
     bubble(quote("s4", 4), 130, 590, 780, u, { a: sm(M + 0.1, M + 0.35, u), color: CYAN, label: "YOU", tail: "right", px: 66 });
     // friends answer: I'M IN
-    [["LEO", CYAN, 280, 1060], ["MIA", YELLOW, 640, 1060], ["NOA", ORANGE, 460, 1160]].forEach(([n, c, X, Y], i) => {
+    [["LEO", CYAN, 280, 990], ["MIA", YELLOW, 640, 990], ["NOA", ORANGE, 460, 1090]].forEach(([n, c, X, Y], i) => {
       const a = sm(WH + 0.1 + i * 0.12, WH + 0.3 + i * 0.12, u); if (a <= 0.01) return;
       x.save(); pop(X, Y, a, (i - 1) * 4);
       fill(() => circ(-130, 0, 36), c); ink(() => circ(-130, 0, 36), 5); text(n[0], -130, 2, 34, INKC, 900);
