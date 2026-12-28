@@ -1,0 +1,8 @@
+s1|"It always comes on the first." Never count on the same date every month.
+s2|You book a pool day for the fifth, because it always comes on the first.
+s3|This month it starts on the fifth. Pool day, cancelled.
+s4|A cycle isn't a calendar month. If yours is thirty days, the start date drifts a little every month.
+s5|Log the first day of each period, and watch your own pattern.
+s6|Then plan around a window of a few days, not one fixed date.
+s7|Cycles move. Plan the window, not the date.
+s8|Get Luna, the period tracker that's a game. Link in bio.

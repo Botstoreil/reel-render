@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/"
+      } }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #080622; }
+      #world { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="29.406" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="29.406" data-track-index="1" style="position:absolute;inset:0"><canvas id="world" width="1080" height="1920" data-layout-allow-overflow></canvas></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="29.406" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 10"></div>
+      <audio id="vo-s1" class="clip" src="assets/vo/s1.wav" data-start="0.050" data-duration="3.6906666666666665" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s2" class="clip" src="assets/vo/s2.wav" data-start="3.911" data-duration="3.328" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s3" class="clip" src="assets/vo/s3.wav" data-start="7.409" data-duration="2.7946666666666666" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s4" class="clip" src="assets/vo/s4.wav" data-start="10.374" data-duration="5.525333333333333" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s5" class="clip" src="assets/vo/s5.wav" data-start="16.069" data-duration="3.072" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s6" class="clip" src="assets/vo/s6.wav" data-start="19.311" data-duration="3.1146666666666665" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s7" class="clip" src="assets/vo/s7.wav" data-start="22.596" data-duration="2.304" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s8" class="clip" src="assets/vo/s8.wav" data-start="25.070" data-duration="3.136" data-track-index="3" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__EV = {"S":{"s1":[0,3.861],"s2":[3.861,3.498],"s3":[7.359,2.965],"s4":[10.324,5.695],"s5":[16.019,3.242],"s6":[19.261,3.285],"s7":[22.546,2.474],"s8":[25.02,4.386]},"W":{"s1":{"dur":3.6906666666666665,"words":[{"text":"\"It","start":0,"end":0.134},{"text":"always","start":0.134,"end":0.539},{"text":"comes","start":0.539,"end":0.876},{"text":"on","start":0.876,"end":1.01},{"text":"the","start":1.01,"end":1.213},{"text":"first.\"","start":1.213,"end":1.617},{"text":"Never","start":1.617,"end":1.907},{"text":"count","start":1.907,"end":2.198},{"text":"on","start":2.198,"end":2.313},{"text":"the","start":2.313,"end":2.487},{"text":"same","start":2.487,"end":2.72},{"text":"date","start":2.72,"end":2.952},{"text":"every","start":2.952,"end":3.242},{"text":"month.","start":3.242,"end":3.591}]},"s2":{"dur":3.328,"words":[{"text":"You","start":0,"end":0.167},{"text":"book","start":0.167,"end":0.39},{"text":"a","start":0.39,"end":0.445},{"text":"pool","start":0.445,"end":0.668},{"text":"day","start":0.668,"end":0.835},{"text":"for","start":0.835,"end":1.002},{"text":"the","start":1.002,"end":1.169},{"text":"fifth,","start":1.169,"end":1.503},{"text":"because","start":1.503,"end":1.893},{"text":"it","start":1.893,"end":2.004},{"text":"always","start":2.004,"end":2.337},{"text":"comes","start":2.337,"end":2.616},{"text":"on","start":2.616,"end":2.727},{"text":"the","start":2.727,"end":2.894},{"text":"first.","start":2.894,"end":3.228}]},"s3":{"dur":2.7946666666666666,"words":[{"text":"This","start":0,"end":0.251},{"text":"month","start":0.251,"end":0.564},{"text":"it","start":0.564,"end":0.689},{"text":"starts","start":0.689,"end":1.065},{"text":"on","start":1.065,"end":1.191},{"text":"the","start":1.191,"end":1.379},{"text":"fifth.","start":1.379,"end":1.629},{"text":"Pool","start":1.629,"end":1.88},{"text":"day,","start":1.88,"end":2.068},{"text":"cancelled.","start":2.068,"end":2.695}]},"s4":{"dur":5.525333333333333,"words":[{"text":"A","start":0,"end":0.07},{"text":"cycle","start":0.07,"end":0.42},{"text":"isn't","start":0.42,"end":0.77},{"text":"a","start":0.77,"end":0.84},{"text":"calendar","start":0.84,"end":1.401},{"text":"month.","start":1.401,"end":1.821},{"text":"If","start":1.821,"end":2.011},{"text":"yours","start":2.011,"end":2.485},{"text":"is","start":2.485,"end":2.675},{"text":"thirty","start":2.675,"end":2.864},{"text":"days,","start":2.864,"end":3.339},{"text":"the","start":3.339,"end":3.512},{"text":"start","start":3.512,"end":3.802},{"text":"date","start":3.802,"end":4.034},{"text":"drifts","start":4.034,"end":4.382},{"text":"a","start":4.382,"end":4.44},{"text":"little","start":4.44,"end":4.788},{"text":"every","start":4.788,"end":5.077},{"text":"month.","start":5.077,"end":5.425}]},"s5":{"dur":3.072,"words":[{"text":"Log","start":0,"end":0.182},{"text":"the","start":0.182,"end":0.364},{"text":"first","start":0.364,"end":0.667},{"text":"day","start":0.667,"end":0.849},{"text":"of","start":0.849,"end":0.971},{"text":"each","start":0.971,"end":1.213},{"text":"period,","start":1.213,"end":1.577},{"text":"and","start":1.577,"end":1.759},{"text":"watch","start":1.759,"end":2.062},{"text":"your","start":2.062,"end":2.305},{"text":"own","start":2.305,"end":2.487},{"text":"pattern.","start":2.487,"end":2.972}]},"s6":{"dur":3.1146666666666665,"words":[{"text":"Then","start":0,"end":0.251},{"text":"plan","start":0.251,"end":0.502},{"text":"around","start":0.502,"end":0.88},{"text":"a","start":0.88,"end":0.942},{"text":"window","start":0.942,"end":1.319},{"text":"of","start":1.319,"end":1.444},{"text":"a","start":1.444,"end":1.507},{"text":"few","start":1.507,"end":1.696},{"text":"days,","start":1.696,"end":2.01},{"text":"not","start":2.01,"end":2.198},{"text":"one","start":2.198,"end":2.387},{"text":"fixed","start":2.387,"end":2.7},{"text":"date.","start":2.7,"end":3.015}]},"s7":{"dur":2.304,"words":[{"text":"Cycles","start":0,"end":0.378},{"text":"move.","start":0.378,"end":0.693},{"text":"Plan","start":0.693,"end":0.944},{"text":"the","start":0.944,"end":1.133},{"text":"window,","start":1.133,"end":1.511},{"text":"not","start":1.511,"end":1.7},{"text":"the","start":1.7,"end":1.89},{"text":"date.","start":1.89,"end":2.204}]},"s8":{"dur":3.136,"words":[{"text":"Get","start":0,"end":0.169},{"text":"Luna,","start":0.169,"end":0.453},{"text":"the","start":0.453,"end":0.622},{"text":"period","start":0.622,"end":0.962},{"text":"tracker","start":0.962,"end":1.358},{"text":"that's","start":1.358,"end":1.697},{"text":"a","start":1.697,"end":1.753},{"text":"game.","start":1.753,"end":2.036},{"text":"Link","start":2.036,"end":2.436},{"text":"in","start":2.436,"end":2.636},{"text":"bio.","start":2.636,"end":3.036}]}},"LEAD":0.05,"BRAND":{"cta":["GET LUNA","PERIOD RPG"],"sub":"LINK IN BIO"}};
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 29.406);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="world.js"></script>
+  </body>
+</html>
