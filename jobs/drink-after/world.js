@@ -286,8 +286,8 @@ function frame(t) {
     neon("WITH A DRINK", CX, 480, 90, PNK, NE - 0.1, u, 880, true);
     moon(800, 650, sm(TO - 0.4, TO, u), 56);
     timer(260, 760, 110, 0.7 + 0.3 * sm(GO, FI, u), ORG, sm(GO - 0.3, GO, u));
-    cocktail(CX + 60, 1060, sm(DR - 0.3, DR, u));
-    stamp("FIRST THING?", CX, 1180, FI - 0.05, u, RED);
+    cocktail(CX + 60, 990, sm(DR - 0.3, DR, u));
+    stamp("FIRST THING?", CX, 1100, FI - 0.05, u, RED);
   }
   if (id === "s2") {
     const WI = at("s2", "window"), OP = at("s2", "opens"), BA = at("s2", "bar"), AL = at("s2", "alcohol");
@@ -304,17 +304,17 @@ function frame(t) {
     const EM = at("s3", "empty"), ST = at("s3", "stomach"), FA = at("s3", "faster"), HA = at("s3", "harder");
     neon("EMPTY STOMACH", CX, 440, 90, RED, -LEAD, u, 860, true);
     const wob = Math.sin(u * 5) * 0.12 * sm(FA - 0.2, HA + 0.3, u);
-    x.save(); x.translate(CX - 150, 1000); x.rotate(wob); x.translate(-(CX - 150), -1000);
-    person(CX - 150, 1000, 1, RED, 0.3 * sm(FA, HA, u), 1); x.restore();
-    cocktail(CX + 200, 1060, 1, PNK, wob * 0.6);
+    x.save(); x.translate(CX - 150, 920); x.rotate(wob); x.translate(-(CX - 150), -920);
+    person(CX - 150, 920, 1, RED, 0.3 * sm(FA, HA, u), 1); x.restore();
+    cocktail(CX + 200, 980, 1, PNK, wob * 0.6);
     note("NO FOOD", CX + 200, 680, ST - 0.05, u, ORG, 40);
     note("FASTER", CX - 150, 680, FA - 0.05, u, RED, 40);
-    stamp("HITS HARDER", CX, 1180, HA - 0.05, u, RED);
+    stamp("HITS HARDER", CX, 1100, HA - 0.05, u, RED);
     void EM;
   }
   if (id === "s4") {
     const EA = at("s4", "eat"), ME = at("s4", "meal"), DE = at("s4", "decide"), DR = at("s4", "drink");
-    neon("REAL MEAL FIRST", CX, 440, 90, GRN, EA - 0.2, u, 860, true);
+    neon("REAL MEAL FIRST", CX, 440, 90, GRN, -LEAD, u, 860, true);
     bowl(300, 900, sm(ME - 0.3, ME, u), u);
     note("1. FOOD", 300, 1010, ME - 0.05, u, GRN, 44);
     cocktail(780, 930, sm(DE - 0.3, DE, u), PNK, 0, 0.85);
@@ -324,11 +324,11 @@ function frame(t) {
   if (id === "s5") {
     const WA = at("s5", "water"), NI = at("s5", "night");
     neon("+ A GLASS OF WATER", CX, 440, 84, BLU, -LEAD, u, 860, true);
-    cocktail(340, 960, 1, PNK, 0, 0.85);
-    glass(700, 960, sm(WA - 0.3, WA, u), 0.8);
-    note("WATER NEXT TO IT", 700, 1040, WA - 0.05, u, BLU, 38);
-    moon(820, 660, sm(NI - 0.3, NI, u), 50);
-    stamp("ALL NIGHT", CX, 1180, NI - 0.05, u, GRN);
+    cocktail(340, 890, 1, PNK, 0, 0.85);
+    glass(700, 890, sm(WA - 0.3, WA, u), 0.8);
+    note("WATER NEXT TO IT", 700, 960, WA - 0.05, u, BLU, 38);
+    moon(820, 640, sm(NI - 0.3, NI, u), 50);
+    stamp("ALL NIGHT", CX, 1100, NI - 0.05, u, GRN);
   }
   if (id === "s6") {
     const FO = at("s6", "food"), NI = at("s6", "night"), FU = at("s6", "fun");
@@ -336,7 +336,7 @@ function frame(t) {
     moon(800, 650, sm(NI - 0.3, NI, u), 50);
     person(360, 960, 1, GRN, 0, 1);
     person(700, 960, sm(NI - 0.3, NI, u), ORG, 0, 1);
-    stamp("STILL FUN", CX, 1170, FU - 0.05, u, GRN);
+    stamp("STILL FUN", CX, 1100, FU - 0.05, u, GRN);
   }
   if (id === "s7") {
     const EA = at("s7", "eat"), TH = at("s7", "then"), CH = at("s7", "cheers");
