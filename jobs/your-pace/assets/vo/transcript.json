@@ -1,0 +1,68 @@
+[
+  {
+    "text": "Download",
+    "start": 0.04,
+    "end": 0.68,
+    "id": "w0"
+  },
+  {
+    "text": "Do",
+    "start": 0.79,
+    "end": 0.99,
+    "id": "w1"
+  },
+  {
+    "text": "Fast,",
+    "start": 0.99,
+    "end": 1.63,
+    "id": "w2"
+  },
+  {
+    "text": "link",
+    "start": 1.63,
+    "end": 2.09,
+    "id": "w3"
+  },
+  {
+    "text": "in",
+    "start": 2.09,
+    "end": 2.32,
+    "id": "w4"
+  },
+  {
+    "text": "bio.",
+    "start": 2.32,
+    "end": 2.72,
+    "id": "w5"
+  },
+  {
+    "text": "General",
+    "start": 2.76,
+    "end": 3.2,
+    "id": "w6"
+  },
+  {
+    "text": "info,",
+    "start": 3.26,
+    "end": 3.71,
+    "id": "w7"
+  },
+  {
+    "text": "not",
+    "start": 3.71,
+    "end": 3.86,
+    "id": "w8"
+  },
+  {
+    "text": "medical",
+    "start": 4.14,
+    "end": 4.48,
+    "id": "w9"
+  },
+  {
+    "text": "advice.",
+    "start": 4.48,
+    "end": 5.08,
+    "id": "w10"
+  }
+]
