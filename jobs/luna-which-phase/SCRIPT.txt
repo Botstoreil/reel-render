@@ -1,0 +1,8 @@
+s1|Which phase are you in today? Never just guess. Here is a quick map.
+s2|Most people only know two days: period, or not period.
+s3|So every change in mood feels random.
+s4|First, your period. Then the days after it, when energy often climbs.
+s5|Then the middle of your cycle, and the days before your next period, when many people feel slower.
+s6|Track a few cycles, and you start to know where you are.
+s7|Which phase are you in? Tell us below.
+s8|Get Luna, the period tracker that's a game. Link in bio.
