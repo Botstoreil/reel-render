@@ -77,7 +77,7 @@ function stamp(txt, X, Y, T, u, col = RED) {
   x.fillStyle = col; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(txt, 0, 6); x.restore();
 }
 // 24h day bar: sleep zone (moon), meal dots, a bar from a to b (0..1 of the day)
-function dayBar(Y, a, b, col, k = 1, label = "", meals = [0.55, 0.8], sleep = true) {
+function dayBar(Y, a, b, col, k = 1, label = "", meals = [0.55, 0.8], sleep = true, mid = false) {
   if (k <= 0.01) return;
   const X0 = 120, BW = 720;
   x.save(); x.globalAlpha *= k;
@@ -86,7 +86,7 @@ function dayBar(Y, a, b, col, k = 1, label = "", meals = [0.55, 0.8], sleep = tr
     x.fillStyle = BLU; x.beginPath(); x.arc(X0 + 60, Y + 40, 22, 0, TAU); x.fill(); x.fillStyle = "#14131c"; x.beginPath(); x.arc(X0 + 70, Y + 32, 20, 0, TAU); x.fill(); }
   if (b > a) { x.shadowColor = col; x.shadowBlur = 20; x.fillStyle = col; x.globalAlpha *= 0.85; rr(X0 + BW * a, Y + 12, Math.max(30, BW * (b - a)), 56, 28); x.fill(); x.globalAlpha /= 0.85; x.shadowBlur = 0; }
   x.fillStyle = YEL; for (const m of meals) { x.beginPath(); x.arc(X0 + BW * m, Y + 40, 16, 0, TAU); x.fill(); }
-  if (label) { x.fillStyle = col; x.font = FONT(34); x.textAlign = "left"; x.textBaseline = "middle"; x.fillText(label, X0, Y - 34); }
+  if (label) { x.fillStyle = col; x.font = FONT(34); x.textAlign = mid ? "center" : "left"; x.textBaseline = "middle"; x.fillText(label, mid ? X0 + BW / 2 : X0, Y - 34); }
   x.restore();
 }
 function clock(X, Y, R, col, hr, k = 1) {
@@ -174,8 +174,7 @@ function frame(t) {
     const seats = FAM.map((c) => ({ c, pk: sm(EV, EV + 0.4, u) })).concat([{ c: RED, empty: true, s: sm(WA, WA + 0.6, u) * 0.5 }]);
     famTable(CX, 900, seats, 1, LINE);
     note("YOU", seatX(CX, 4, 3), 695, WA - 0.05, u, RED, 36);
-    dayBar(1070, 0.3, 0.3 + 0.55 * sm(WA, WI + 0.4, u), RED, sm(WA - 0.3, WA, u), "STILL FASTING", [0.92], false);
-    note("WINDOW CLOSED", CX, 1195, WI - 0.05, u, RED, 44);
+    dayBar(1110, 0.3, 0.3 + 0.55 * sm(WA, WI + 0.4, u), RED, sm(WA - 0.3, WA, u), u < WI ? "STILL FASTING" : "STILL FASTING, WINDOW CLOSED", [0.92], false, true);
   }
   if (id === "s3") {
     const NO = at("s3", "nothing"), LA = at("s3", "later"), AL = at("s3", "alone"), KI = at("s3", "kitchen");
