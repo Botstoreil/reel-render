@@ -1,0 +1,3 @@
+{"type":"words","model":"small.en","words":[{"text":"Only","start":0,"end":0.212},{"text":"logging","start":0.212,"end":0.582},{"text":"the","start":0.582,"end":0.741},{"text":"date,","start":0.741,"end":1.006},{"text":"never","start":1.006,"end":1.271},{"text":"stop","start":1.271,"end":1.482},{"text":"there.","start":1.482,"end":1.8}],"through":1.8}
+{"type":"words","model":"small.en","words":[{"text":"Here","start":1.8,"end":2.034},{"text":"are","start":2.034,"end":2.21},{"text":"three","start":2.21,"end":2.503},{"text":"more","start":2.503,"end":2.737},{"text":"things","start":2.737,"end":3.089},{"text":"to","start":3.089,"end":3.206},{"text":"log.","start":3.206,"end":3.44}],"through":3.44}
+{"type":"words","model":"small.en","words":[],"through":3.4584375}
