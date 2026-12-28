@@ -219,12 +219,12 @@ function frame(t) {
     const PA = at("s4", "pause"), DR = at("s4", "drink"), SI = at("s4", "simple"), RE = at("s4", "rest");
     neon("PAUSE THE FAST", CX, 440, 90, GRN, PA - 0.2, u, 860, true);
     pauseIcon(CX, 640, 80, sm(PA - 0.1, PA + 0.2, u), GRN);
-    glass(220, 880, sm(DR - 0.2, DR + 0.1, u), BLU, 0.7);
-    note("WATER", 220, 1040, DR, u, BLU, 36);
-    bowl(480, 900, sm(SI - 0.2, SI + 0.1, u), u, GRN);
-    note("SIMPLE FOOD", 480, 1040, SI, u, GRN, 36);
-    bed(740, 900, sm(RE - 0.2, RE + 0.1, u), VIO);
-    note("REST", 740, 1040, RE, u, VIO, 36);
+    glass(190, 880, sm(DR - 0.2, DR + 0.1, u), BLU, 0.7);
+    note("WATER", 190, 1040, DR, u, BLU, 36);
+    bowl(450, 900, sm(SI - 0.2, SI + 0.1, u), u, GRN);
+    note("SIMPLE FOOD", 450, 1040, SI, u, GRN, 36);
+    bed(770, 900, sm(RE - 0.2, RE + 0.1, u), VIO);
+    note("REST", 770, 1040, RE, u, VIO, 36);
   }
   if (id === "s5") {
     const WI = at("s5", "window"), WE = at("s5", "well"), NO = at("s5", "nothing");
