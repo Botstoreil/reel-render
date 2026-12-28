@@ -170,16 +170,16 @@ function frame(t) {
     const NE = at("s1", "never"), HO = at("s1", "home");
     neon("NEVER FAST", CX, 330, 104, RED, -LEAD, u, 880, true);
     neon("ON HOME TIME", CX, 470, 84, YEL, NE - 0.1, u, 880, true);
-    plane(120 + 700 * sm(-LEAD, NE + 0.4, u), 700 - 60 * sm(-LEAD, NE + 0.4, u), 1, LINE, 0.95);
-    clock(300, 980, 120, RED, 2.2 + 0.4 * sm(HO - 0.3, HO + 0.6, u), sm(NE - 0.1, NE + 0.3, u), "HOME");
-    clock(680, 980, 120, GRN, 9.0, sm(NE + 0.1, NE + 0.5, u), "HERE");
+    plane(180 + 460 * sm(-LEAD, NE + 0.4, u), 700 - 60 * sm(-LEAD, NE + 0.4, u), 1, LINE, 0.95);
+    clock(300, 980, 120, RED, 2.2 + 0.4 * sm(HO - 0.3, HO + 0.6, u), sm(0.4, 0.8, u), "HOME");
+    clock(680, 980, 120, GRN, 9.0, sm(0.7, 1.1, u), "HERE");
   }
   if (id === "s2") {
     const CO = at("s2", "count"), HR = at("s2", "hours"), BA = at("s2", "back");
     neon("HOME CLOCK", CX, 440, 84, RED, CO - 0.2, u, 860, true);
     clock(CX, 760, 190, RED, 1 + 6 * sm(CO, CO + 2.4, u), 1);
     note("COUNTING HOURS", CX, 1030, HR - 0.05, u, RED, 48);
-    dayBar(1110, 0.12, 0.12 + 0.5 * sm(HR, HR + 1.6, u), RED, sm(BA - 0.3, BA, u), "", [], false);
+    dayBar(1130, 0.12, 0.12 + 0.5 * sm(HR, HR + 1.6, u), RED, sm(BA - 0.3, BA, u), "", [], false);
   }
   if (id === "s3") {
     const AL = at("s3", "alone"), NI = at("s3", "night"), TI = at("s3", "tired"), CF = at("s3", "confused");
@@ -188,19 +188,19 @@ function frame(t) {
     person(CX, 760, 1, RED, sm(TI - 0.2, TI + 0.4, u));
     table(CX, 900, 1, RED);
     note("ALONE", 260, 640, AL - 0.05, u, RED, 44);
-    stamp("TIRED", 300, 1150, TI - 0.05, u, RED);
-    stamp("CONFUSED", 680, 1150, CF - 0.05, u, RED);
+    stamp("TIRED", 290, 1110, TI - 0.05, u, RED);
+    stamp("CONFUSED", 670, 1110, CF - 0.05, u, RED);
   }
   if (id === "s4") {
     const TR = at("s4", "travel"), FI = at("s4", "fine"), BR = at("s4", "break");
     neon("TRAVEL DAY", CX, 440, 90, GRN, TR - 0.2, u, 860, true);
     plane(160 + 560 * sm(TR - 0.3, TR + 2.4, u), 700, 1, GRN, 0.9);
     person(CX, 960, sm(FI - 0.4, FI, u), GRN, 0, 0.9);
-    note("A BREAK IS FINE", CX, 1150, BR - 0.1, u, GRN, 54);
+    note("A BREAK IS FINE", CX, 1140, BR - 0.1, u, GRN, 66);
   }
   if (id === "s5") {
     const LO = at("s5", "local"), BF = at("s5", "breakfast"), LU = at("s5", "lunch"), DI = at("s5", "dinner");
-    neon("LOCAL MEAL TIMES", CX, 440, 80, GRN, LO - 0.2, u, 880, true);
+    neon("LOCAL MEAL TIMES", CX, 440, 80, GRN, LO - 0.2, u, 800, true);
     clock(CX, 680, 130, GRN, 8 + 10 * sm(BF - 0.2, DI + 0.3, u), 1);
     meal(0, 210, 980, BF - 0.05, u, GRN);
     meal(1, CX, 980, LU - 0.05, u, GRN);
@@ -210,7 +210,7 @@ function frame(t) {
     const WI = at("s6", "window"), NW = at("s6", "new"), BO = at("s6", "body"), CA = at("s6", "catch");
     neon("FIT THE NEW DAY", CX, 440, 80, VIO, WI - 0.2, u, 880, true);
     sun(780, 600, sm(NW - 0.3, NW + 0.3, u));
-    dayBar(720, 0.08, 0.42 * sm(WI - 0.1, NW + 0.4, u) + 0.08, VIO, 1, "YOUR NEW WINDOW", [0.55, 0.8], true);
+    dayBar(720, 0.08, 0.42 * sm(WI - 0.1, NW + 0.4, u) + 0.08, VIO, 1, "YOUR FAST, ON LOCAL TIME", [0.55, 0.8], true);
     person(CX, 1000, sm(BO - 0.4, BO, u), GRN, 0, 0.9);
     note("LET YOUR BODY CATCH UP", CX, 1170, CA - 0.4, u, GRN, 42);
   }
