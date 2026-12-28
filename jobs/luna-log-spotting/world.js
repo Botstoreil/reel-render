@@ -178,7 +178,7 @@ function draw(t) {
       x.fillText("?", DX(i), 785 + r * 140); x.restore();
     });
     tag("WHEN?", CX - 170, 640, GOLD, Wh, 46);
-    tag("HOW OFTEN?", CX + 150, 1180, GOLD, Of, 46);
+    tag("HOW OFTEN?", CX + 180, 640, GOLD, Of, 46);
   }
   if (id === "s4") {
     // one tap: a LOG SPOTTING button presses, the card fills with DAY and AMOUNT
@@ -189,10 +189,9 @@ function draw(t) {
     x.globalAlpha = sm(0, 0.3, u); x.fillStyle = Ta > 0.5 ? mix("#1a0f36", GREEN, 0.45) : "rgba(18,10,42,0.95)"; rr(-230, -50, 460, 100, 50); x.fill();
     x.lineWidth = 6; x.strokeStyle = GREEN; glow(GREEN, 14); x.stroke();
     x.font = FONT(44); x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = GREEN; x.fillText("LOG SPOTTING", 0, 3); x.restore();
-    drop(CX - 270, 840, 0.6, RED, sm(0, 0.3, u));
-    line("DAY  14", CX - 230, 970, WHITE, Da, 52);
-    line("AMOUNT  LIGHT", CX - 230, 1070, WHITE, Mu, 52);
-    check(CX + 210, 1020, 0.35, Mu, GREEN);
+    line("DAY  14", CX - 240, 970, WHITE, Da, 52);
+    line("AMOUNT  LIGHT", CX - 240, 1070, WHITE, Mu, 52);
+    check(CX + 245, 1070, 0.35, Mu, GREEN);
   }
   if (id === "s5") {
     // three cycles stacked; a drop lands in the same column each time; a gold band reveals the pattern
@@ -218,8 +217,8 @@ function draw(t) {
   }
   if (id === "s7") {
     const Lo = on("s7", "log", u, 0.05, 0.3, 1, 0.5);
-    drop(CX - 120, 1100, 1.4, RED, sm(0, 0.3, u));
-    check(CX + 120, 1100, 0.5, Lo, GREEN);
+    drop(CX - 140, 1060, 2.6, RED, sm(0, 0.3, u));
+    check(CX + 140, 1060, 0.8, Lo, GREEN);
   }
   x.restore();
 
