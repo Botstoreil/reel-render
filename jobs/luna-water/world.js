@@ -186,7 +186,7 @@ function draw(t) {
     // a half-full bottle; BLOATED? at "bloated"; at "stop" it gets the red cross
     const Bl = on("s1", "bloated", u, 0.1, 0.3, 1, 0.5), St = on("s1", "stop", u, 0.05, 0.4, 1, 0.5);
     bottle(CX, 960, BLUE, sm(0, 0.3, u), 0.6, 0.85, t);
-    tag("BLOATED?", CX, 680, GOLD, Bl, 50);
+    tag("BLOATED?", CX, 640, GOLD, Bl, 50);
     cross(CX, 960, 110, St);
   }
   if (id === "s2") {
@@ -194,16 +194,16 @@ function draw(t) {
     const Pu = on("s2", "puffy", u, 0.1, 0.3, 1, 0.5), Sk = on("s2", "skip", u, 0.05, 0.4, 1, 0.5), Da = on("s2", "day", u, 0.05, 0.3, 1, 0.5);
     bottle(CX, 960, RED, 1, 1, 0.85, t);
     tag("PUFFY", CX - 250, 700, GOLD, Pu, 46);
-    tag("FULL. UNTOUCHED.", CX, 1190, RED, Da, 44);
-    cross(CX + 250, 720, 60, Sk);
+    tag("FULL. UNTOUCHED.", CX, 1140, RED, Da, 44);
+    cross(CX, 960, 110, Sk);
   }
   if (id === "s3") {
     // evening: the moon rises, a head with a headache
     const Ev = on("s3", "evening", u, 0.1, 0.4, 1, 0.5), He = on("s3", "headache", u, 0.1, 0.4, 1, 0.5), Wo = on("s3", "worse", u, 0.05, 0.3, 1, 0.5);
     moon(820, lerp(820, 640, Ev), 70, Ev);
     head(CX, 980, RED, sm(0, 0.3, u), He, t);
-    tag("HEADACHE", CX, 1190, RED, He, 46);
-    tag("EVEN WORSE", CX - 200, 700, GOLD, Wo, 42);
+    tag("HEADACHE", CX, 1160, RED, He, 46);
+    tag("EVEN WORSE", CX - 260, 680, GOLD, Wo, 42);
   }
   if (id === "s4") {
     // sip by sip through the day: the level drops in steps, drops fly up; ON YOUR DESK at "desk"
@@ -215,7 +215,7 @@ function draw(t) {
     times.forEach((tm, i) => { const k = cl(Si * 4 * sm(at("s4", "sipping"), tEnd, u) - i + 0.3); tag(tm, i < 2 ? CX - 280 : CX + 280, 760 + (i % 2) * 180, GREEN, k, 40); });
     // desk under the bottle
     x.save(); x.globalAlpha = De; x.strokeStyle = ORANGE; x.lineWidth = 12; x.lineCap = "round"; glow(ORANGE, 14);
-    x.beginPath(); x.moveTo(CX - 300, 1125); x.lineTo(CX + 300, 1125); x.moveTo(CX - 250, 1125); x.lineTo(CX - 250, 1210); x.moveTo(CX + 250, 1125); x.lineTo(CX + 250, 1210); x.stroke(); x.restore();
+    x.beginPath(); x.moveTo(CX - 300, 1125); x.lineTo(CX + 300, 1125); x.moveTo(CX - 250, 1125); x.lineTo(CX - 250, 1180); x.moveTo(CX + 250, 1125); x.lineTo(CX + 250, 1180); x.stroke(); x.restore();
     tag("ON YOUR DESK", CX, 680, ORANGE, De, 44);
   }
   if (id === "s5") {
@@ -224,7 +224,7 @@ function draw(t) {
     mug(CX - 20, 1000, ORANGE, sm(0, 0.3, u), 0.95, t, sm(0.2, 0.6, u));
     tag("WARM TEA COUNTS", CX, 690, ORANGE, Co, 44);
     check(CX + 260, 880, 0.45, Ni, GREEN);
-    tag("CRAMPY DAY", CX, 1190, VIOLET, Cr, 42);
+    tag("CRAMPY DAY", CX, 1160, VIOLET, Cr, 42);
   }
   if (id === "s6") {
     // a salty packet; BLOATING tag shakes; GO EASY at "easy" and the packet shrinks away
@@ -232,7 +232,7 @@ function draw(t) {
     snacks(CX, 960, ORANGE, Sa, 1 - 0.3 * Ea);
     const shk = Bl * 5 * Math.sin(u * 36) * (1 - Ea);
     tag("MORE BLOATING", CX + shk, 690, RED, Bl, 44);
-    tag("GO EASY", CX, 1190, GREEN, Ea, 48);
+    tag("GO EASY", CX, 1160, GREEN, Ea, 48);
   }
   if (id === "s7") {
     const Ke = on("s7", "keep", u, 0.05, 0.3, 1, 0.5);
