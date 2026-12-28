@@ -266,43 +266,43 @@ function frame(t) {
     neon("NEVER PUSH A LONG FAST", CX, 480, 74, RED, NE - 0.1, u, 880, true);
     moon(780, 660, sm(SL - 0.4, SL, u), 60);
     const toss = Math.sin(u * 7) * 0.04 * sm(BA - 0.2, BA + 0.3, u);
-    x.save(); x.translate(CX, 960); x.rotate(toss); x.translate(-CX, -960); bed(CX, 960, sm(SL - 0.3, SL, u), BLU, 0.6); x.restore();
-    zzz(CX - 120, 820, sm(SL, SL + 0.3, u), u);
-    stamp("SLEPT BADLY", CX, 1170, BA - 0.05, u, RED);
+    x.save(); x.translate(CX, 880); x.rotate(toss); x.translate(-CX, -880); bed(CX, 880, sm(SL - 0.3, SL, u), BLU, 0.6); x.restore();
+    zzz(CX - 120, 740, sm(SL, SL + 0.3, u), u);
+    stamp("SLEPT BADLY", CX, 1100, BA - 0.05, u, RED);
     timer(240, 700, 90, sm(LO - 0.2, LO + 0.8, u), RED, sm(LO - 0.3, LO, u));
   }
   if (id === "s2") {
     const EX = at("s2", "exhausted"), ST = at("s2", "still"), LG = at("s2", "longest");
     neon("EXHAUSTED...", CX, 440, 90, RED, EX - 0.2, u, 860, true);
-    person(330, 900, sm(-LEAD, EX, u), BLU, sm(EX, EX + 0.5, u), 1);
-    zzz(380, 740, sm(EX, EX + 0.3, u), u);
-    timer(720, 860, 140, 0.2 + 0.8 * sm(ST, LG + 0.8, u), RED, sm(ST - 0.4, ST, u));
-    note("STILL GOING", 720, 1060, ST - 0.05, u, RED, 38);
-    stamp("LONGEST FAST", CX, 1190, LG - 0.05, u, RED);
+    person(330, 800, sm(-LEAD, EX, u), BLU, sm(EX, EX + 0.5, u), 1);
+    zzz(380, 640, sm(EX, EX + 0.3, u), u);
+    timer(720, 760, 140, 0.2 + 0.8 * sm(ST, LG + 0.8, u), RED, sm(ST - 0.4, ST, u));
+    note("STILL GOING", 720, 960, ST - 0.05, u, RED, 38);
+    stamp("LONGEST FAST", CX, 1100, LG - 0.05, u, RED);
   }
   if (id === "s3") {
     const HU = at("s3", "hunger"), CR = at("s3", "cravings"), ST = at("s3", "stronger"), TI = at("s3", "tired");
     neon("TIRED = HUNGRIER", CX, 440, 90, RED, -LEAD, u, 860, true);
     note("MANY PEOPLE FIND", CX, 580, -LEAD, u, LINE, 36);
-    person(CX, 1060, 1, BLU, 0.6, 0.85);
+    person(CX, 960, 1, BLU, 0.6, 0.85);
     const pull = sm(CR - 0.2, ST + 0.4, u);
     pastry(250 + 60 * pull, 800, sm(CR - 0.3, CR, u), 0.8);
     candy(730 - 60 * pull, 800, sm(CR - 0.1, CR + 0.2, u), 0.8);
     note("HUNGER", 250, 690, HU - 0.05, u, ORG, 38);
     note("CRAVINGS", 730, 690, CR - 0.05, u, PNK, 38);
-    stamp("STRONGER", CX, 1200, ST - 0.05, u, RED);
+    stamp("STRONGER", CX, 1110, ST - 0.05, u, RED);
   }
   if (id === "s4") {
     const KE = at("s4", "keep"), SH = at("s4", "short"), BR = at("s4", "break");
     neon("KEEP IT SHORT TODAY", CX, 440, 80, GRN, KE - 0.2, u, 860, true);
-    dayBar(700, 0.3, 0.3 + 0.55 * (1 - 0.5 * sm(SH - 0.2, SH + 0.5, u)), RED, sm(KE - 0.3, KE, u), "", [0.6, 0.85]);
-    note("SHORTER FAST", CX, 840, SH - 0.05, u, GRN, 40);
-    timer(CX, 1060, 120, 0.35, GRN, sm(BR - 0.6, BR - 0.2, u), sm(BR - 0.1, BR + 0.2, u));
-    note("OR TAKE A BREAK", CX, 1230, BR - 0.05, u, GRN, 40);
+    dayBar(640, 0.3, 0.3 + 0.55 * (1 - 0.5 * sm(SH - 0.2, SH + 0.5, u)), RED, 1, "", [0.6, 0.85]);
+    note("SHORTER FAST", CX, 780, SH - 0.05, u, GRN, 40);
+    timer(CX, 960, 110, 0.35, GRN, sm(BR - 0.6, BR - 0.2, u), sm(BR - 0.1, BR + 0.2, u));
+    note("OR TAKE A BREAK", CX, 1120, BR - 0.05, u, GRN, 40);
   }
   if (id === "s5") {
     const WA = at("s5", "water"), ME = at("s5", "meals"), BE = at("s5", "bed"), TO = at("s5", "tonight");
-    neon("LOOK AFTER TODAY", CX, 440, 84, GRN, WA - 0.3, u, 860, true);
+    neon("LOOK AFTER TODAY", CX, 440, 84, GRN, -LEAD, u, 860, true);
     glass(220, 800, sm(WA - 0.3, WA, u), 0.75);
     note("WATER", 220, 870, WA - 0.05, u, BLU, 38);
     bowl(CX + 220, 780, sm(ME - 0.3, ME, u), u);
@@ -315,9 +315,9 @@ function frame(t) {
     const TM = at("s6", "tomorrow"), RE = at("s6", "rested"), NO = at("s6", "normal"), WI = at("s6", "window");
     neon("TOMORROW", CX, 440, 96, GRN, TM - 0.2, u, 860, true);
     sun(780, 660, sm(TM - 0.3, TM, u), 56, u);
-    person(320, 920, sm(TM - 0.2, RE, u), GRN, 0, 1);
-    stamp("RESTED", 320, 1100, RE - 0.05, u, GRN);
-    dayBar(1180, 0.3, 0.3 + 0.55 * sm(NO - 0.2, WI + 0.3, u), GRN, sm(NO - 0.4, NO, u), "NORMAL WINDOW", [0.6, 0.85]);
+    person(320, 860, sm(TM - 0.2, RE, u), GRN, 0, 1);
+    stamp("RESTED", 720, 880, RE - 0.05, u, GRN);
+    dayBar(1080, 0.3, 0.3 + 0.55 * sm(NO - 0.2, WI + 0.3, u), GRN, sm(NO - 0.4, NO, u), "NORMAL WINDOW", [0.6, 0.85]);
   }
   if (id === "s7") {
     const SL = at("s7", "sleep"), FA = at("s7", "fast"), SE = at("s7", "second");
