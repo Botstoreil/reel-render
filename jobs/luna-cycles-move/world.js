@@ -182,7 +182,8 @@ function draw(t) {
     const shk = Ca * 5 * Math.sin(u * 47);
     x.save(); x.globalAlpha = Fi; x.strokeStyle = RED; x.lineWidth = 8; glow(RED, 18); rr(px - 44 + shk, py - 34, 88, 68, 14); x.stroke(); x.restore();
     tag("CAME ON THE 5TH", 360, 660, RED, Fi, 40);
-    tag("POOL DAY CANCELLED", CX, 1290, RED, Ca, 40);
+    tag("CANCELLED", 770, 660, RED, Ca, 40);
+    cross(px, py, 30, Ca);
   }
   if (id === "s4") {
     // a 30-day cycle on real dates: JAN 1 -> JAN 31 -> MAR 2
@@ -211,12 +212,12 @@ function draw(t) {
     const [p0x, p0y] = pos(1), [p1x] = pos(5);
     tag("YOUR WINDOW", (p0x + p1x) / 2, 660, GREEN, Wi, 42);
     x.save(); x.globalAlpha = Fx; x.strokeStyle = RED; x.lineWidth = 7; glow(RED, 14); rr(pos(0)[0] - 40, pos(0)[1] - 30, 80, 60, 12); x.stroke(); x.restore();
-    tag("ONE DATE", 300, 1290, RED, Fx, 36);
-    cross(300 + 150, 1290, 26, Fx);
+    tag("ONE DATE", 250, 570, RED, Fx, 36);
+    cross(250 + 140, 570, 24, Fx);
   }
   if (id === "s7") {
-    grid(CX, 1170, VIOLET, 0.7, (i) => (i >= 1 && i <= 5 ? [GREEN, "glow", 1] : null));
-    check(CX + 300, 1310, 0.45, on("s7", "window", u, 0.05, 0.3));
+    grid(CX, 1040, VIOLET, 0.7, (i) => (i >= 1 && i <= 5 ? [GREEN, "glow", 1] : null));
+    check(CX + 300, 1190, 0.45, on("s7", "window", u, 0.05, 0.3));
   }
   x.restore();
 
