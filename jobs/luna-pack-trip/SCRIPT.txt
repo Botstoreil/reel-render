@@ -1,0 +1,8 @@
+s1|Packing for a trip? Never close the bag before you check when your period is due.
+s2|You pack for the beach, and nothing else.
+s3|Day two of the trip, it starts, and you have nothing with you.
+s4|Check your tracker. Does the trip fall in your period window?
+s5|Pack pads or a cup, spare underwear, and something warm for cramps.
+s6|Travel and stress can shift your cycle, so pack for a few days early too.
+s7|Check the date. Then pack the bag.
+s8|Get Luna, the period tracker that's a game. Link in bio.
