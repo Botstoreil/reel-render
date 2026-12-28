@@ -173,8 +173,8 @@ function draw(t) {
     // 1 FLOW row, then three drops grow light / medium / heavy
     logRow(1, "FLOW", 760, BLUE, Math.max(IN(u), on("s4", "flow", u)));
     const L = on("s4", "light", u, 0.1, 0.25, 1, 0.5), M = on("s4", "medium", u, 0.1, 0.25, 1, 0.5), H = on("s4", "heavy", u, 0.1, 0.25, 1, 0.5);
-    [[L, 0.8, "LIGHT"], [M, 1.25, "MEDIUM"], [H, 1.7, "HEAVY"]].forEach(([k, s, lab], i) => {
-      const X = CX - 250 + i * 250; drop(X, 960, s * back(0, 1, k), RED, k); tag(lab, X, 1100, RED, k, 36);
+    [[L, 1.5, "LIGHT"], [M, 2.3, "MEDIUM"], [H, 3.1, "HEAVY"]].forEach(([k, s, lab], i) => {
+      const X = CX - 270 + i * 270; drop(X, 950, s * back(0, 1, k), RED, k); tag(lab, X, 1110, RED, k, 44);
     });
   }
   if (id === "s5") {
