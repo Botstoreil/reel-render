@@ -189,20 +189,28 @@ function seated(X, Y, s, color, o = {}) {
   const legs = [];
   for (const sg of [1, -1]) {
     // sg = 1: viewer-right knee; its foot lies on the viewer-left side
+    const hj = [sg * 55, hip[1] - 5];
     const kC = [sg * 150, -55], fC = [-sg * 45, -24];
-    const kL = [sg * 168, -92 - lift * 0.3], fL = [-sg * 78, hip[1] - 18];
-    const fS = [sg * 95, 70], kS = L2(hip, fS, 0.5);
+    const kL = [sg * 178, -36], fL = [-sg * 112, hip[1] - 22 - (sg === 1 ? 26 : 0)];
+    const fS = [sg * 105, 75], kS = L2(hj, fS, 0.5);
     let kn = L2(kC, kL, lotus), ft = L2(fC, fL, lotus);
-    if (pull > 0 && sg === 1) ft = [ft[0] - 20 * pull, ft[1] - 40 * pull];
+    if (pull > 0 && sg === 1) ft = [ft[0] - 10 * pull, ft[1] - 45 * pull];
     kn = L2(kn, kS, stretch); ft = L2(ft, fS, stretch);
-    legs.push({ sg, kn, ft });
+    legs.push({ sg, hj, kn, ft });
   }
-  // the leg whose foot is on top is drawn last
+  // the leg whose foot is on top (viewer-right knee) is drawn last
   for (const L of legs.slice().reverse()) {
-    line(L.sg === 1 ? color : mix(color, BG, 0.2), 24, hip, L.kn, L.ft);
+    const c = L.sg === 1 ? color : mix(color, BG, 0.15);
+    line(c, 24, L.hj, L.kn, L.ft);
     const [fx, fy] = P(L.ft);
-    x.strokeStyle = color; x.lineWidth = 9 * s; x.beginPath();
-    x.ellipse(fx, fy, 30 * s, 16 * s, lotus > 0.5 ? -0.5 * L.sg : (stretch > 0.5 ? Math.PI / 2 : 0), 0, Math.PI * 2); x.stroke();
+    const rot = stretch > 0.5 ? Math.PI / 2 : (lotus > 0.5 ? -0.35 * L.sg : 0);
+    const big = 1 + 0.45 * lotus;
+    x.strokeStyle = c; x.lineWidth = 10 * s; x.beginPath();
+    x.ellipse(fx, fy, 34 * s * big, 17 * s * big, rot, 0, Math.PI * 2); x.stroke();
+    if (lotus > 0.5) { // toes pointing out past the thigh
+      x.fillStyle = c;
+      for (let i = 0; i < 4; i++) { const tx = fx - L.sg * (44 + 7 * i) * s * big * Math.cos(rot) * 0.9, ty = fy - (12 - 8 * i) * s * big; x.beginPath(); x.arc(tx, ty, 5.5 * s, 0, Math.PI * 2); x.fill(); }
+    }
   }
   // torso
   const shR = [150, neckY + 12], shL = [-150, neckY + 12];
@@ -210,7 +218,8 @@ function seated(X, Y, s, color, o = {}) {
   line(color, 26, shL, [0, neckY], shR);
   // arms: hands rest on the knees; the viewer-left hand can grab the foot on its thigh
   const kR = legs[0].kn, kLf = legs[1].kn, footTop = legs[0].ft;
-  const handR = [kR[0] - 5, kR[1] - 22], handL0 = [kLf[0] + 5, kLf[1] - 22];
+  const handR = L2([kR[0] - 5, kR[1] - 22], [125, hip[1] + 10], stretch);
+  const handL0 = L2([kLf[0] + 5, kLf[1] - 22], [-125, hip[1] + 10], stretch);
   const handL = L2(handL0, [footTop[0] - 10, footTop[1] - 8], pull);
   line(color, 22, shR, L2(shR, handR, 0.5).map((v, i) => v + (i === 0 ? 40 : 0)), handR);
   line(color, 22, shL, L2(shL, handL, 0.5).map((v, i) => v + (i === 0 ? -40 : 0)), handL);
