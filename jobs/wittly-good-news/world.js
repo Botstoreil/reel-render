@@ -140,7 +140,7 @@ function confetti(X, Y, a, u) {
   for (let i = 0; i < 26; i++) {
     const ang = (i * 137.5) * Math.PI / 180, r = 120 + (i % 7) * 40 * a + 30 * u;
     const px = X + Math.cos(ang) * r * 1.3, py = Y + Math.sin(ang) * r * 0.8 + 40 * u;
-    x.save(); x.translate(px, py); x.rotate(ang + u * 3); fill(() => x.rect(-12, -6, 24, 12), C[i % 6]); x.restore();
+    x.save(); x.translate(px, py); x.rotate(ang + u * 3); fill(() => x.rect(-20, -10, 40, 20), C[i % 6]); ink(() => x.rect(-20, -10, 40, 20), 3); x.restore();
   }
   x.restore();
 }
@@ -166,11 +166,11 @@ function frame(t) {
   if (id === "s1") {
     const JO = at("s1", "job");
     pill("BIG NEWS", 300, ORANGE, sm(-LEAD, 0.2, u));
-    panel(90, 400, 820, 640, sm(-LEAD, -LEAD + 0.12, u), (w, h) => {
-      ava("I got the job!!", 110, 200, sm(-LEAD + 0.1, 0.3, u), 70);
+    panel(90, 480, 820, 420, sm(-LEAD, -LEAD + 0.12, u), (w, h) => {
+      ava("I got the job!!", 110, 110, sm(-LEAD + 0.1, 0.3, u), 80);
     });
-    confetti(CX, 720, sm(JO - 0.05, JO + 0.5, u), Math.max(0, u - JO));
-    burst("YESSS", 760, 1110, 110, sm(JO - 0.05, JO + 0.15, u), YELLOW, INKC, 64, 8);
+    confetti(CX, 690, sm(JO - 0.05, JO + 0.5, u), Math.max(0, u - JO));
+    burst("YESSS", 760, 990, 110, sm(JO - 0.05, JO + 0.15, u), YELLOW, INKC, 64, 8);
   }
   if (id === "s2") {
     const D = at("s2", "don't"), ME = at("s2", "me"), LA = at("s2", "last");
@@ -188,9 +188,9 @@ function frame(t) {
     panel(90, 400, 820, 640, sm(-LEAD, -LEAD + 0.12, u), (w, h) => {
       // their news shrinks and greys, your story grows
       x.save(); x.globalAlpha *= 1 - 0.55 * g; ava("I got the job!!", 110, 70, 1, 56, "#ece7f5", 1 - 0.35 * g); x.restore();
-      mine("me too, last year", 470 + 20 * g, 400 + 20 * g, 1, "#ffd0d5", 62 + 18 * g);
+      mine("me too, last year", 470 - 60 * g, 400 + 20 * g, 1, "#ffd0d5", 62 + 10 * g);
       const la = sm(ST - 0.1, ST + 0.15, u);
-      if (la > 0.01) { x.save(); x.globalAlpha *= la; text("YOUR STORY", 470, 560, 54, RED, 900); x.restore(); }
+      if (la > 0.01) { x.save(); x.globalAlpha *= la; text("YOUR STORY", 410, 560, 54, RED, 900); x.restore(); }
     });
     nbox("SPOTLIGHT STOLEN", CX, 320, sm(TH - 0.15, TH + 0.05, u), YELLOW, INKC, 56);
     burst("OOPS.", 760, 1130, 105, sm(TH - 0.05, TH + 0.15, u), RED, "#fff", 70, 8);
@@ -214,7 +214,7 @@ function frame(t) {
   }
   if (id === "s5") {
     const AS = at("s5", "ask"), WH = at("s5", "when"), STA = at("s5", "start");
-    nbox("THEN ASK", CX, 420, sm(AS - 0.15, AS + 0.05, u), LIME, INKC, 90, -3);
+    nbox("THEN ASK", CX, 420, sm(-LEAD, 0.1, u), LIME, INKC, 90, -3);
     mine("when do you start?", CX, 680, sm(WH - 0.1, WH + 0.15, u), CYAN, 80, -3);
     const ra = sm(STA + 0.2, STA + 0.45, u);
     if (ra > 0.01) {
