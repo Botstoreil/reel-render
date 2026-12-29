@@ -64,7 +64,7 @@ maker.add(box(0.02, 0.012, 0.005, -0.12, 0.028, 0.18, glow(0xffa040, 2.2), false
 const LENS_L = V3(0.11, 0.5, 0.172);
 const lens = new THREE.Mesh(new THREE.SphereGeometry(0.008, 12, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(0x08081a), toneMapped: false }));
 lens.position.copy(LENS_L); maker.add(lens);
-const glint = new THREE.Mesh(new THREE.SphereGeometry(0.016, 12, 8), glow(WHITE, 3)); glint.position.copy(LENS_L); glint.position.z += 0.004; maker.add(glint);
+const glint = new THREE.Mesh(new THREE.SphereGeometry(0.0065, 12, 8), glow(WHITE, 2.2)); glint.position.copy(LENS_L); glint.position.z += 0.004; maker.add(glint);
 // the hidden camera inside the head (shows when the head goes see-through)
 const inCam = new THREE.Group(); inCam.position.set(0.11, 0.5, 0.12); maker.add(inCam);
 inCam.add(box(0.06, 0.045, 0.06, 0, 0, -0.01, glow(RED, 0.9), false));
@@ -90,7 +90,7 @@ const P_PILLOW = V3(BED.x + 0.75, 0.62, BED.z);
 
 // sight line, scan bar, flashlight, guest phone
 const sight = beam(RED, 3.0, 0.014);
-const scan = box(0.012, 0.16, 0.012, 0, 0, 0, glow(VIOLET, 2.2), false); scene.add(scan);
+const scan = box(0.008, 0.09, 0.008, 0, 0, 0, glow(VIOLET, 2.2), false); scene.add(scan);
 const FL = V3(0.95, 1.3, -0.95); // off-frame, behind the s5 camera
 const flPhone = box(0.08, 0.15, 0.012, FL.x, FL.y, FL.z, mat(0x1a1830, 0.1), false); scene.add(flPhone);
 const flDot = new THREE.Mesh(new THREE.SphereGeometry(0.012, 10, 6), glow(WHITE, 3)); scene.add(flDot);
@@ -137,7 +137,7 @@ const SH = [
   // s2: maker on the left, bed on the right, the line between
   { at: T.s2, K: st([1.4, 1.85, 1.6, -0.1, 0.8, -1.9, 60], [1.3, 1.8, 1.4, -0.1, 0.8, -1.9, 58]) },
   // s3: 3/4 on the maker + clock
-  { at: T.s3, K: st([0.35, 1.3, -1.6, -0.95, 1.02, -2.62, 46], [0.28, 1.28, -1.68, -0.95, 1.02, -2.62, 45]) },
+  { at: T.s3, K: st([0.4, 1.34, -1.55, -0.88, 1.12, -2.62, 47], [0.34, 1.33, -1.62, -0.88, 1.12, -2.62, 46]) },
   // s4: close on the front, the hole
   { at: T.s4, K: st([-0.17, 1.35, -2.27, -0.58, 1.27, -2.62, 42], [-0.23, 1.34, -2.32, -0.58, 1.27, -2.62, 40]) },
   // s5: dark, flashlight from the room
@@ -202,7 +202,7 @@ run("coffee-maker", (t) => {
   const dark = sm(T.off - 0.1, T.off + 0.15, t) * (1 - sm(T.turn + 0.3, T.s7 - 0.1, t));
   for (const [l, i0] of LIGHTS) l.intensity = i0 * (1 - 0.72 * dark);
   lampM.color.set(0xfff0d8).multiplyScalar(0.8 * (1 - 0.9 * dark));
-  const flOn = sm(T.sweep - 0.1, T.sweep + 0.1, t) * (1 - sm(T.s6 + 0.1, T.s6 + 0.3, t));
+  const flOn = sm(T.sweep - 0.1, T.sweep + 0.1, t) * (1 - sm(T.s6 - 0.25, T.s6 - 0.05, t));
   flPhone.visible = false;
   flDot.position.set(FL.x, FL.y + 0.05, FL.z - 0.01); flDot.visible = false;
   const u = sm(T.sweep, T.flashlight + 0.1, t);
