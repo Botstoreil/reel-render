@@ -138,7 +138,7 @@ function confetti(X, Y, a, u) {
   const C = [LIME, PINK, CYAN, YELLOW, VIOLET, MINT];
   x.save(); x.globalAlpha *= cl(a * 2);
   for (let i = 0; i < 26; i++) {
-    const ang = (i * 137.5) * Math.PI / 180, r = 120 + (i % 7) * 40 * a + 30 * u;
+    const ang = (i * 137.5) * Math.PI / 180, r = 330 + (i % 7) * 22 * a + 30 * u;
     const px = X + Math.cos(ang) * r * 1.3, py = Y + Math.sin(ang) * r * 0.8 + 40 * u;
     x.save(); x.translate(px, py); x.rotate(ang + u * 3); fill(() => x.rect(-20, -10, 40, 20), C[i % 6]); ink(() => x.rect(-20, -10, 40, 20), 3); x.restore();
   }
@@ -201,7 +201,7 @@ function frame(t) {
     nbox("CELEBRATE FIRST", CX, 300, sm(CE - 0.1, CE + 0.1, u), MINT, INKC, 60);
     ava("I got the job!!", 150, 400, sm(-LEAD, 0.1, u), 52);
     bubble(quote("s4", 2), 110, 640, 800, u, { a: sm(YE - 0.25, YE, u), color: CYAN, label: "YOU", tail: "right", px: 70 });
-    confetti(CX, 760, sm(YO, YO + 0.5, u), Math.max(0, u - YO));
+    confetti(CX, 800, sm(YO, YO + 0.5, u), Math.max(0, u - YO));
     const ra = sm(YO + 0.15, YO + 0.4, u);
     if (ra > 0.01) {
       x.save(); pop(420, 1085, ra, -3);
