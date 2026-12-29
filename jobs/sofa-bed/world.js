@@ -86,7 +86,7 @@ function bigPhone(hex) {
   const G = new THREE.Group(); G.add(box(0.12, 0.24, 0.018, 0, 0, 0, mat(0x1a1830, 0.1), false));
   const s = box(0.105, 0.21, 0.002, 0, 0, 0.01, glow(hex, 1.6), false); G.add(s); G.userData.screen = s; scene.add(G); return G;
 }
-const GPH = V3(0.22, 1.08, -2.3);
+const GPH = V3(0.8, 1.0, -2.35);
 const gph = bigPhone(GREEN);
 
 // rings (face the camera every frame)
@@ -127,17 +127,17 @@ const SH = [
   // s2: wide from the right, door on the left, sofa bed in front
   { at: T.s2, K: st([2.7, 2.3, 1.2, -0.75, 0.8, -1.4, 64], [2.6, 2.25, 1.1, -0.75, 0.8, -1.4, 63]) },
   // s3: straight at the wall from over the mattress
-  { at: T.s3, K: st(GAD(0.35, 56), GAD(0.2, 55)) },
+  { at: T.s3, K: st(GAD(0.75, 64), GAD(0.6, 63)) },
   // s4a: pillow POV (lower, from the pillow)
   { at: T.s4, K: st([0.22, 0.98, 0.85, 0.22, 0.95, -2.8, 52], [0.22, 0.97, 0.75, 0.22, 0.95, -2.8, 51]) },
   // s4b: high from behind the pillow: the lines run from the wall (top) down to the pillow (bottom)
   { at: T.faces - 0.1, K: st([1.0, 3.6, 2.4, 0.2, 0.6, -1.1, 64], [0.95, 3.55, 2.3, 0.2, 0.6, -1.1, 63]) },
   // s5: dark, straight at the wall, flashlight sweep
-  { at: T.s5, K: st(GAD(0.4, 56), GAD(0.25, 55)) },
+  { at: T.s5, K: st(GAD(0.7, 64), GAD(0.55, 63)) },
   // s6a: close on the speaker, the glint
   { at: T.s6, K: st([0.63, 0.82, -1.95, 0.5, 0.66, -2.65, 40], [0.61, 0.8, -2.02, 0.5, 0.66, -2.65, 38]) },
   // s6b: covered, green phone
-  { at: T.cover - 0.1, K: st([0.8, 1.2, -1.0, 0.4, 0.85, -2.6, 50], [0.77, 1.18, -1.1, 0.4, 0.85, -2.6, 49]) },
+  { at: T.cover - 0.1, K: st([0.75, 1.2, -1.0, 0.6, 0.85, -2.6, 52], [0.73, 1.18, -1.1, 0.6, 0.85, -2.6, 51]) },
   // s7-s8: calm wide
   { at: T.s7, calm: 1, K: [[0, WIDE], [5, [2.7, 2.15, 1.25, -0.05, 0.7, -1.1, 60]]] },
 ];
