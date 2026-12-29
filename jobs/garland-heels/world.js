@@ -178,13 +178,13 @@ function impact(X, Y, k) {
 // ---------- chalk person in a deep squat, SIDE view, facing right. Units, y up = negative.
 // Root = toe (planted). an ankle, heel, k knee, hip, mid (middle of the spine), sh, head, e elbow, h hands (prayer).
 const POSE = {
-  tiptoe: { toe: [64, 0], an: [30, -56], heel: [6, -34], k: [118, -160], hip: [0, -130], mid: [6, -230], sh: [18, -326], head: [34, -410], e: [78, -246], h: [60, -292] },
-  half:   { toe: [64, 0], an: [16, -40], heel: [-10, -20], k: [104, -146], hip: [-16, -108], mid: [-30, -204], sh: [-38, -300], head: [-36, -386], e: [24, -246], h: [70, -262] },
+  tiptoe: { toe: [64, 0], an: [30, -56], heel: [6, -34], k: [124, -150], hip: [4, -98], mid: [30, -184], sh: [62, -266], head: [96, -342], e: [120, -192], h: [100, -236] },
+  half:   { toe: [64, 0], an: [16, -40], heel: [-10, -20], k: [106, -140], hip: [-16, -88], mid: [-22, -180], sh: [-20, -272], head: [-8, -356], e: [40, -226], h: [84, -240] },
   forced: { toe: [64, 0], an: [0, -18], heel: [-30, 0], k: [86, -122], hip: [-34, -80], mid: [-76, -170], sh: [-100, -266], head: [-110, -350], e: [-30, -240], h: [50, -226] },
   round:  { toe: [64, 0], an: [0, -18], heel: [-30, 0], k: [86, -122], hip: [-34, -80], mid: [-112, -150], sh: [-110, -250], head: [-66, -312], e: [-20, -196], h: [44, -158] },
-  squat:  { toe: [64, 0], an: [0, -18], heel: [-30, 0], k: [84, -136], hip: [-36, -92], mid: [-20, -190], sh: [6, -284], head: [30, -368], e: [70, -200], h: [48, -246] },
-  blanket:{ toe: [64, 0], an: [20, -50], heel: [-6, -40], k: [104, -158], hip: [-18, -108], mid: [-6, -206], sh: [14, -300], head: [36, -384], e: [76, -214], h: [56, -262] },
-  tall:   { toe: [64, 0], an: [20, -50], heel: [-6, -40], k: [104, -158], hip: [-18, -108], mid: [-24, -208], sh: [-20, -306], head: [-12, -392], e: [36, -232], h: [30, -276] },
+  squat:  { toe: [64, 0], an: [0, -18], heel: [-30, 0], k: [84, -136], hip: [-36, -70], mid: [-6, -158], sh: [30, -240], head: [64, -318], e: [96, -168], h: [78, -214] },
+  blanket:{ toe: [64, 0], an: [22, -66], heel: [-8, -56], k: [110, -164], hip: [-20, -104], mid: [8, -192], sh: [44, -274], head: [78, -352], e: [112, -204], h: [92, -250] },
+  tall:   { toe: [64, 0], an: [22, -66], heel: [-8, -56], k: [110, -164], hip: [-20, -104], mid: [-14, -198], sh: [-8, -292], head: [6, -378], e: [52, -226], h: [44, -270] },
   seat:   { toe: [64, 0], an: [0, -18], heel: [-30, 0], k: [90, -140], hip: [-46, -118], mid: [-44, -218], sh: [-38, -316], head: [-28, -402], e: [26, -236], h: [22, -282] },
 };
 const PAR = { an: "toe", heel: "an", k: "an", hip: "k", mid: "hip", sh: "hip", head: "sh", e: "sh", h: "e" };
@@ -246,14 +246,14 @@ function drawInk(t) {
   const z = 1 + 0.035 * cl(u / Math.max(1, d)) + 0.05 * cut * cut;
   x.save(); x.translate(CX, 900); x.scale(z, z); x.translate(-CX, -900);
 
-  const FY = 1150, SC = 1.6, PX = 560; // floor above the caption pill (~1265-1320); PX = toe-root x (toe tip at PX + 64*SC)
-  const BLR = 24 * SC, BLX = PX - 10 * SC; // blanket radius, blanket centre x (under the heel)
+  const FY = 1150, SC = 1.3, PX = 480; // floor above the caption pill (~1265-1320); PX = toe-root x (toe tip at PX + 64*SC)
+  const BLR = 28 * SC, BLX = PX - 8 * SC; // blanket radius, blanket centre x (under the heel)
   if (id === "s1") {
     // up on the toes in a deep squat; on "force" the heels are pushed down and the body starts to tip back (red)
     const F = sm(at("s1", "force") - 0.1, at("s1", "down") + 0.3, u);
     mat(CX, FY, 860, 1);
     const B = fig(PX, FY, SC, F > 0.2 ? RED : VIOLET, LP(POSE.tiptoe, POSE.half, F));
-    tag("DEEP SQUAT", 820, 640, VIOLET, sm(0.0, 0.2, u) * (1 - F), 48);
+    tag("DEEP SQUAT", 820, 560,VIOLET, sm(0.0, 0.2, u) * (1 - F), 48);
     const [hx, hy] = B.heel;
     arrow(hx - 40, hy - 190, hx - 6, hy - 40, RED, on("s1", "force", u, 0.05, 0.3), 14);
     tag("FORCING IT", 230, 820, RED, on("s1", "force", u, 0.05, 0.3), 46);
@@ -272,7 +272,7 @@ function drawInk(t) {
     tag("WON'T REACH", 230, 820, RED, Rc, 46);
     const [sx, sy] = B.sh;
     carrow(hx, hy - 40, Math.hypot(sx - hx, sy - hy) * 0.9, -1.75, -2.35, RED, on("s2", "tips", u, 0.05, 0.4), 13);
-    tag("TIPPING BACK", 820, 640, RED, on("s2", "tips", u, 0.05, 0.3), 46);
+    tag("TIPPING BACK", 820, 560,RED, on("s2", "tips", u, 0.05, 0.3), 46);
   }
   if (id === "s3") {
     // back rounds (strain on the spine), then rolls back onto the floor (impact)
@@ -282,9 +282,9 @@ function drawInk(t) {
     mat(CX, FY, 860, 1);
     const B = fig(X3, FY, SC, RED, LP(POSE.forced, POSE.round, Rd), 1, -0.08 - 1.2 * Rl, Rl);
     strain(B.mid[0] - 20, B.mid[1], 50, Rd * (1 - Rl), u);
-    tag("ROUNDED BACK", 820, 640, RED, Rd * (1 - Rl), 46);
+    tag("ROUNDED BACK", 820, 560,RED, Rd * (1 - Rl), 46);
     impact(B.mid[0], FY - 40, on("s3", "floor", u, 0.1, 0.35));
-    tag("ON THE FLOOR", 820, 640, RED, on("s3", "floor", u, 0.05, 0.3), 46);
+    tag("ON THE FLOOR", 820, 560,RED, on("s3", "floor", u, 0.05, 0.3), 46);
   }
   if (id === "s4") {
     // green: a rolled blanket rolls in under the heels; the heels settle onto it, balanced
@@ -295,7 +295,7 @@ function drawInk(t) {
     blanket(bx, FY, BLR, Sl > 0 ? 1 : 0, -(bx - BLX) / BLR);
     const B = fig(PX, FY, SC, Dn > 0.3 ? GREEN : RED, LP(POSE.tiptoe, POSE.blanket, Dn));
     tag("ROLLED BLANKET", 250, 850, BLUE, on("s4", "blanket", u, 0.0, 0.3), 46);
-    check(820, 640, 0.6, on("s4", "heels", u, 0.0, 0.4));
+    check(840, 680,0.6, on("s4", "heels", u, 0.0, 0.4));
   }
   if (id === "s5") {
     // feet wide (double arrow at the feet), knees over toes (dashed knee->toe, ring), then the chest lifts
@@ -307,16 +307,16 @@ function drawInk(t) {
     const [tx] = B.toe;
     arrow(tx - 30, FY + 40, tx + 110, FY + 40, GREEN, Fw, 12);
     arrow(tx - 30, FY + 40, tx - 170, FY + 40, GREEN, Fw, 12);
-    tag("FEET WIDE", 820, 640, GREEN, Fw, 46);
+    tag("FEET WIDE", 820, 560,GREEN, Fw, 46);
     const [kx, ky] = B.knee, [tox, toy] = B.toe;
     const Kn = on("s5", "knees", u, 0.05, 0.3) * (1 - Ch * 0.8);
     ring(kx, ky, 44, GREEN, Kn, 8);
     dline(kx, ky + 40, tox, toy - 10, GREEN, Kn);
-    tag("KNEES OVER TOES", 820, 640, GREEN, Kn, 44);
+    tag("KNEES OVER TOES", 820, 560,GREEN, Kn, 44);
     const [sx, sy] = B.sh;
     arrow(sx - 90, sy + 120, sx - 90, sy - 20, GREEN, Ch, 14);
-    tag("CHEST UP", 230, 820, GREEN, Ch, 50);
-    check(820, 640, 0.55, on("s5", "chest", u, 0.0, 0.5));
+    tag("CHEST UP", 200, 640, GREEN, Ch, 50);
+    check(840, 680,0.55, on("s5", "chest", u, 0.0, 0.5));
   }
   if (id === "s6") {
     // still too deep: a block slides in under the seat and the figure sits on it (heels down, blanket rolls away)
@@ -328,14 +328,14 @@ function drawInk(t) {
     const hipX = PX + POSE.seat.hip[0] * SC, bh = -POSE.seat.hip[1] * SC - 26 * SC;
     block(lerp(-140, hipX - 10, Sl), FY, 150, bh, Sl > 0 ? 1 : 0);
     const B = fig(PX, FY, SC, GREEN, P);
-    tag("TOO DEEP?", 820, 640, GREEN, sm(0.0, 0.2, u) * (1 - Sl), 50);
+    tag("TOO DEEP?", 820, 560,GREEN, sm(0.0, 0.2, u) * (1 - Sl), 50);
     tag("BLOCK", 230, 860, WOOD, on("s6", "block", u, 0.0, 0.3), 50);
-    check(820, 640, 0.6, on("s6", "instead", u, 0.0, 0.4));
+    check(840, 680,0.6, on("s6", "instead", u, 0.0, 0.4));
   }
   if (id === "s7") {
     mat(CX + 20, 1200, 600, 0.7, GREEN);
-    blanket(CX - 10 * 0.8, 1200, 24 * 0.8, 0.9, 0);
-    x.save(); x.globalAlpha = 0.85; fig(CX, 1200, 0.8, GREEN, POSE.tall); x.restore();
+    blanket(CX - 60 - 8 * 0.65, 1200, 28 * 0.65, 0.9, 0);
+    x.save(); x.globalAlpha = 0.85; fig(CX - 60, 1200, 0.65, GREEN, POSE.tall); x.restore();
   }
   x.restore();
 
