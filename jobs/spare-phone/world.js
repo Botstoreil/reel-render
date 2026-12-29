@@ -79,14 +79,14 @@ const aim = Math.atan2(BED.x - P0.x, BED.z - P0.z);
 PH.position.copy(P0); PH.rotation.y = aim; phBody.rotation.x = -0.12;
 
 // charger cable: phone bottom -> back edge of the dresser -> wall socket low on the back wall
-const SOCK = V3(-2.22, 0.32, -2.94);
+const SOCK = V3(-0.45, 0.32, -2.94);
 scene.add(box(0.12, 0.16, 0.02, SOCK.x, SOCK.y, SOCK.z + 0.01, mat(0xe8e4ff, 0.3), false));
 const plug = box(0.06, 0.07, 0.05, SOCK.x, SOCK.y, SOCK.z + 0.04, mat(0xe8e4ff, 0.35), false); scene.add(plug);
 const mCable = mat(0xe8e4ff, 0.3);
 const rods = [0, 1, 2, 3].map(() => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 1, 6), mCable); scene.add(m); return m; });
 const UPv = V3(0, 1, 0), tmpV = V3(0, 0, 0);
 function rod(m, a, b) { tmpV.subVectors(b, a); const L = tmpV.length(); m.position.copy(a).addScaledVector(tmpV, 0.5); m.scale.set(1, L, 1); m.quaternion.setFromUnitVectors(UPv, tmpV.normalize()); }
-const CA = V3(P0.x, DTOP + 0.01, -2.9), CB = V3(-1.97, DTOP + 0.01, -2.93), CD = V3(-2.05, 0.45, -2.93), CC = V3(SOCK.x, SOCK.y + 0.06, SOCK.z + 0.04);
+const CA = V3(P0.x, DTOP + 0.01, -2.9), CB = V3(-0.67, DTOP + 0.01, -2.93), CD = V3(-0.55, 0.45, -2.93), CC = V3(SOCK.x, SOCK.y + 0.06, SOCK.z + 0.04);
 
 // ---------- the tablet lying flat on the dresser, screen up ----------
 const TAB0 = V3(DX + 0.35, DTOP + 0.012, -2.6);
@@ -103,8 +103,8 @@ function bigPhone(hex) {
   const G = new THREE.Group(); G.add(box(0.12, 0.24, 0.018, 0, 0, 0, mat(0x1a1830, 0.1), false));
   const s = box(0.105, 0.21, 0.002, 0, 0, 0.01, glow(hex, 1.6), false); G.add(s); G.userData.screen = s; scene.add(G); return G;
 }
-const UPH = V3(-1.62, 1.3, -2.62);
-const uph = bigPhone(RED); uph.scale.setScalar(1.3); uph.position.copy(UPH);
+const UPH = V3(-0.85, 1.22, -2.85);
+const uph = bigPhone(RED); uph.scale.setScalar(1.0); uph.position.copy(UPH);
 const packets = [0, 1, 2, 3].map(() => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.018, 10, 8), glow(RED, 2.5)); scene.add(m); return m; });
 const link = beam(RED, 1.2, 0.006);
 const sight = BED_PTS.map(() => beam(VIOLET, 1.6, 0.01));
@@ -142,11 +142,11 @@ const OPEN1 = [0.35, 1.6, 0.0, -1.1, 0.82, -2.45, 46], OPEN2 = [-0.15, 1.35, -1.
 const SH = [
   { at: 0, K: [[0, OPEN1], [3.3, OPEN2]] },
   // s2: phone + tablet + the unknown phone above, from the bed side
-  { at: T.s2, K: st([-0.3, 1.32, -1.5, -1.18, 1.0, -2.55, 48], [-0.36, 1.3, -1.55, -1.18, 1.0, -2.55, 45]) },
+  { at: T.s2, K: st([-0.2, 1.32, -1.5, -1.05, 1.0, -2.6, 50], [-0.25, 1.3, -1.55, -1.05, 1.0, -2.6, 47]) },
   // s3: close on the phone screen (unknown phone still top left)
   { at: T.s3, K: st([-0.75, 1.12, -1.85, -1.4, 1.0, -2.55, 44], [-0.8, 1.11, -1.9, -1.4, 1.0, -2.55, 42]) },
   // s4a: phone, cable and socket
-  { at: T.s4, K: st([-0.85, 1.15, -1.45, -1.8, 0.68, -2.8, 52], [-0.9, 1.13, -1.5, -1.8, 0.68, -2.8, 50]) },
+  { at: T.s4, K: st([-0.15, 1.15, -1.55, -0.95, 0.62, -2.8, 56], [-0.2, 1.13, -1.6, -0.95, 0.62, -2.8, 54]) },
   // s4b: high wide, sight lines from the phone to the bed
   { at: T.pointed - 0.12, K: st([0.3, 2.45, 1.4, -0.3, 0.6, -1.6, 58], [0.25, 2.42, 1.3, -0.3, 0.6, -1.6, 57]) },
   // s5: the dresser front, drawer + tablet
