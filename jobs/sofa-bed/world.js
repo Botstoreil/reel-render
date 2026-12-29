@@ -52,7 +52,13 @@ const lensSp = new THREE.Mesh(new THREE.SphereGeometry(0.007, 12, 8), new THREE.
 lensSp.position.copy(LENS_SP); scene.add(lensSp);
 const glint = new THREE.Mesh(new THREE.SphereGeometry(0.006, 12, 8), glow(WHITE, 2.2)); glint.position.copy(LENS_SP); glint.position.z += 0.003; scene.add(glint);
 // cloth that drops over it
-const cloth = box(0.24, 0.34, 0.22, SP.x, SP.y + 0.02, SP.z, mat(0x2fae6a, 0.3), false); scene.add(cloth);
+// a thin towel: a top sheet and three hanging panels (not a solid block)
+const cloth = new THREE.Group(); scene.add(cloth);
+const clothM = mat(0xdcd6ff, 0.22);
+cloth.add(box(0.27, 0.008, 0.25, 0, 0.165, 0, clothM, false));        // over the top
+cloth.add(box(0.27, 0.34, 0.008, 0, 0.0, 0.125, clothM, false));       // front, hangs past the lens
+cloth.add(box(0.008, 0.3, 0.25, -0.135, 0.02, 0, clothM, false), box(0.008, 0.3, 0.25, 0.135, 0.02, 0, clothM, false));
+cloth.children[1].rotation.x = -0.06;
 
 // ---------- router on a wall shelf ----------
 const RT = V3(1.0, 1.4, -2.85);
@@ -68,8 +74,9 @@ const SB = V3(0.15, 0, 0.3);
 const sofa = new THREE.Group(); scene.add(sofa);
 sofa.add(box(1.9, 0.32, 2.0, SB.x, 0.16, SB.z, mat(0x4a40c0)));                    // frame
 sofa.add(box(1.8, 0.14, 1.85, SB.x, 0.39, SB.z - 0.05, mat(0xe8e4ff, 0.12)));     // mattress
-sofa.add(box(1.9, 0.62, 0.26, SB.x, 0.62, SB.z + 1.0, mat(0x2e2890)));            // backrest
-sofa.add(box(0.16, 0.55, 0.6, SB.x - 1.03, 0.45, SB.z + 0.75, mat(0x2e2890)), box(0.16, 0.55, 0.6, SB.x + 1.03, 0.45, SB.z + 0.75, mat(0x2e2890)));
+sofa.add(box(1.9, 0.9, 0.26, SB.x, 0.76, SB.z + 1.05, mat(0x2e2890)));             // backrest (tall, reads as a sofa)
+sofa.add(box(0.86, 0.42, 0.14, SB.x - 0.45, 0.78, SB.z + 0.86, mat(0x5a50d8, 0.22)), box(0.86, 0.42, 0.14, SB.x + 0.45, 0.78, SB.z + 0.86, mat(0x5a50d8, 0.22))); // back cushions
+sofa.add(box(0.2, 0.7, 0.7, SB.x - 1.05, 0.5, SB.z + 0.8, mat(0x3a34b0)), box(0.2, 0.7, 0.7, SB.x + 1.05, 0.5, SB.z + 0.8, mat(0x3a34b0))); // arms
 sofa.add(box(0.7, 0.12, 0.34, SB.x, 0.52, SB.z + 0.66, mat(0xffffff, 0.2), false)); // pillow
 sofa.add(box(1.7, 0.04, 1.1, SB.x, 0.48, SB.z - 0.35, mat(0x7d6cff, 0.25), false)); // blanket
 solid(sofa);
@@ -123,7 +130,8 @@ const WIDE = [2.6, 2.1, 1.1, -0.05, 0.65, -1.1, 60];
 const GAD = (z, f) => [0.22, 1.25, z, 0.22, 1.05, -2.8, f]; // straight at the wall: TV, speaker, router
 const SH = [
   // s1: close on the pillow end, pulls back to the side-front wide
-  { at: 0, K: [[0, [1.0, 1.15, -0.4, 0.15, 0.58, 0.8, 50]], [2.6, [2.5, 2.05, 1.0, -0.05, 0.65, -1.0, 58]]] },
+  // (from the foot end, so the backrest, cushions and arms stay in frame: it reads as a sofa)
+  { at: 0, K: [[0, [1.0, 1.15, -0.4, 0.15, 0.62, 0.8, 50]], [2.6, [1.9, 1.95, -1.85, 0.15, 0.6, 0.75, 58]]] },
   // s2: wide from the right, door on the left, sofa bed in front
   { at: T.s2, K: st([2.7, 2.3, 1.2, -0.75, 0.8, -1.4, 64], [2.6, 2.25, 1.1, -0.75, 0.8, -1.4, 63]) },
   // s3: straight at the wall from over the mattress
@@ -195,8 +203,8 @@ run("sofa-bed", (t) => {
   // ---- s6: the cloth drops over the speaker on "cover" ----
   const cd = sm(T.cover - 0.05, T.cover + 0.35, t);
   cloth.visible = t > T.cover - 0.05;
-  cloth.position.set(SP.x, SP.y + 0.02 + 0.7 * (1 - cd), SP.z);
-  cloth.scale.set(1, 0.3 + 0.7 * cd, 1);
+  cloth.position.set(SP.x, SP.y + 0.6 * (1 - cd), SP.z);
+  cloth.scale.set(1.3 - 0.3 * cd, 0.35 + 0.65 * cd, 1.3 - 0.3 * cd); // falls open, then settles
 
   // ---- s6: the guest's green phone ----
   const gA = sm(T.tell - 0.1, T.tell + 0.15, t) * (1 - sm(T.s7 - 0.15, T.s7, t));
