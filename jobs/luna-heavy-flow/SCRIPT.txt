@@ -1,0 +1,8 @@
+s1|Period much heavier than usual? Never shrug it off.
+s2|"It's nothing," you think, and forget it.
+s3|Next month it's heavy again, and you can't remember last time.
+s4|Write it down that day. Log how heavy.
+s5|How often you change, and how many days.
+s6|Very heavy? Show your notes to a doctor.
+s7|Heavier than usual? Write it down. Tell a doctor.
+s8|Get Luna, the period tracker that's a game. Link in bio.
