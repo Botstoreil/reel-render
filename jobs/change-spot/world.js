@@ -1,5 +1,5 @@
 // NEVER CHANGE BEFORE YOU CHECK THE ROOM (Hidden Cam 60). Rental bedroom: a tall mirror against the back wall on the left with a
-// floor spot in front of it (where you change), the bed on the right. Facing that spot: a shelf on the left wall with a small box,
+// floor spot in front of it (where you change), the bed on the right. Facing that spot: a small shelf on the back wall with a box,
 // a wall clock on the back wall and a plug-in charger low on the back wall (with a tiny dark lens).
 // s1 wide: mirror + bed, red zone on the spot on "change". s2 violet scan over the bed on "bed", then the mirror spot glows red on
 // "mirror". s3 red sight lines from the shelf box, the clock and the charger to the spot, each on its word. s4 green zone on the
@@ -110,7 +110,7 @@ function bigPhone(hex) {
   const G = new THREE.Group(); G.add(box(0.12, 0.24, 0.018, 0, 0, 0, mat(0x1a1830, 0.1), false));
   const s = box(0.105, 0.21, 0.002, 0, 0, 0.01, glow(hex, 1.6), false); G.add(s); G.userData.screen = s; scene.add(G); return G;
 }
-const GPH = V3(-0.45, 1.05, -2.05);
+const GPH = V3(-0.14, 0.86, -2.3);
 const gph = bigPhone(GREEN);
 
 // rings (face the camera every frame)
@@ -159,7 +159,7 @@ const SH = [
   // s5b: close on the charger, the glint
   { at: T.glint - 0.15, K: st([-0.3, 0.85, -1.75, 0.05, 0.5, -2.95, 46], [-0.3, 0.83, -1.85, 0.05, 0.5, -2.95, 43]) },
   // s6: the cloth over the charger, the green phone
-  { at: T.s6, K: st([0.45, 1.2, -0.7, -0.15, 0.75, -2.8, 54], [0.5, 1.22, -0.55, -0.15, 0.78, -2.8, 56]) },
+  { at: T.s6, K: st([0.25, 0.78, -0.95, 0.0, 0.5, -2.9, 46], [0.28, 0.8, -0.85, 0.0, 0.52, -2.9, 47]) },
   // s7-s8: calm wide
   { at: T.s7, calm: 1, K: [[0, WIDE], [5, [1.4, 2.25, 1.7, -0.45, 0.8, -2.0, 56]]] },
 ];
@@ -223,7 +223,7 @@ run("change-spot", (t) => {
   cloth.visible = cd > 0.01;
   cloth.position.y = SOCK.y + 0.7 * (1 - cd);
   const gA = sm(T.tell - 0.1, T.tell + 0.15, t) * (1 - sm(T.s7 - 0.15, T.s7, t));
-  gph.visible = gA > 0.01; gph.scale.setScalar(Math.max(0.001, 1.3 * gA));
+  gph.visible = gA > 0.01; gph.scale.setScalar(Math.max(0.001, 0.9 * gA));
   gph.position.set(GPH.x, GPH.y + 0.03 * Math.sin(t * 2.5), GPH.z);
   gph.userData.screen.material.color.set(GREEN).multiplyScalar(0.45 + 0.35 * flash(t, T.host));
   rG.position.copy(gph.position);
