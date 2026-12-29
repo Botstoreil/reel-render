@@ -231,7 +231,7 @@ function drawInk(t) {
     // hips slide back behind the knees; the low back crunches (strain on it)
     mat(CX, FY, 820, 1);
     const Sl = on("s2", "slide", u, 0.2, 0.3);
-    const B = fig(PX, FY, SC, RED, ROTH(LP(LP(POSE.kneel, POSE.drop, 0.75), POSE.drop, Sl), 0.015 * Math.sin(u * 9)));
+    const B = fig(400, FY, 1.45, RED, ROTH(LP(LP(POSE.kneel, POSE.drop, 0.75), POSE.drop, Sl), 0.015 * Math.sin(u * 9)));
     const [kx, ky] = B.knee;
     plumb(kx, ky - 10, ky - 300, VIOLET, on("s2", "hips", u, 0.1, 0.2) * 0.8);
     const [hx, hy] = B.hip;
@@ -246,15 +246,15 @@ function drawInk(t) {
   if (id === "s3") {
     // head hangs back; strain on the neck
     mat(CX, FY, 820, 1);
-    const B = fig(PX, FY, SC, RED, ROTH(POSE.drop, 0.02 * Math.sin(u * 11)));
+    const B = fig(400, FY, 1.45, RED, ROTH(POSE.drop, 0.02 * Math.sin(u * 11)));
     const [nx, ny] = B.neck, [hx, hy] = B.head;
     const Hg = on("s3", "hangs", u, 0.05, 0.3);
     arrow(hx + 10, hy - 110, hx + 30, hy - 30, RED, Hg, 11);
-    tag("HEAD HANGS", 300, 760, RED, Hg * (1 - on("s3", "neck", u, 0.05, 0.2)), 48);
+    tag("HEAD HANGS", 300, 640, RED, Hg * (1 - on("s3", "neck", u, 0.05, 0.2)), 48);
     const Nk = on("s3", "neck", u, 0.05, 0.3);
     ring(nx, ny, 56, RED, Nk, 8);
     strain(nx, ny - 4, 90, on("s3", "strain", u, 0.05, 0.3), u);
-    tag("NECK STRAIN", 300, 760, RED, Nk, 48);
+    tag("NECK STRAIN", 300, 640, RED, Nk, 48);
   }
   if (id === "s4") {
     // green: come back up to kneeling, hands move to the lower back
@@ -274,7 +274,7 @@ function drawInk(t) {
     const B = fig(PX, FY, SC, GREEN, LP(POSE.hands, POSE.lift, Lf));
     const [kx, ky] = B.knee;
     plumb(kx - 40, ky - 10, ky - 210, VIOLET, on("s5", "hips", u, 0.05, 0.3));
-    tag("HIPS OVER KNEES", 230, 1040, GREEN, on("s5", "knees", u, 0.1, 0.25), 40);
+    tag("HIPS OVER KNEES", 210, 900, GREEN, on("s5", "knees", u, 0.1, 0.25), 36);
     const [sx, sy] = B.sh;
     arrow(sx - 80, sy + 70, sx - 80, sy - 120, GREEN, on("s5", "chest", u, 0.05, 0.3), 14);
     tag("CHEST UP", 790, 720, GREEN, on("s5", "chest", u, 0.05, 0.25), 50);
