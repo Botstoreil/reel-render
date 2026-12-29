@@ -216,12 +216,12 @@ function frame(t) {
   if (id === "s3") {
     const SK = at("s3", "skips"), NO = at("s3", "now"), AL = at("s3", "alone");
     mine("you'll be fine.", 690, 360, sm(-LEAD, 0.1, u), "#ffd0d5", 64, 2);
-    burst("SKIPPED.", 250, 470, 100, sm(SK - 0.05, SK + 0.2, u), YELLOW, INKC, 60, -8);
+    burst("SKIPPED", 270, 520, 140, sm(SK - 0.05, SK + 0.2, u), YELLOW, INKC, 64, -8);
     // Zoe stays worried; her typing dots stop, then she answers
     face(CX, 760, 190, sm(-LEAD, 0.1, u), -1, sm(NO - 0.2, NO + 0.3, u), 2);
     dots(CX, 1060, sm(-LEAD, 0.15, u) * (1 - sm(NO + 0.1, NO + 0.5, u)), sm(SK, NO + 0.3, u));
     nbox("ok... thanks i guess", CX, 1060, sm(NO + 0.1, NO + 0.4, u), "#ece7f5", INKC, 54, -2);
-    burst("ALONE?", 800, 620, 110, sm(AL - 0.15, AL + 0.1, u), RED, "#fff", 72, 6);
+    burst("ALONE?", 810, 640, 125, sm(AL - 0.15, AL + 0.1, u), RED, "#fff", 72, 6);
   }
   if (id === "s4") {
     const NA = at("s4", "name"), TS = at("s4", "that's"), HA = at("s4", "hard");
