@@ -180,7 +180,7 @@ function frame(t) {
     const SO = at("s1", "sorry"), PA = at("s1", "party");
     pill("SHE SAYS SORRY", 300, ORANGE, sm(-LEAD, 0.2, u));
     panel(90, 480, 820, 440, sm(-LEAD, -LEAD + 0.12, u), (w, h) => {
-      noa(SORRY, 110, 90, sm(SO - 0.3, SO, u), 70);
+      noa(SORRY, 90, 100, sm(-LEAD + 0.05, 0.3, u), 62);
     });
     burst("OOF.", 760, 1010, 105, sm(PA - 0.05, PA + 0.15, u), YELLOW, INKC, 70, 8);
   }
@@ -199,14 +199,16 @@ function frame(t) {
     nbox("IT STAYS WITH YOU", CX, 320, sm(ST - 0.15, ST + 0.05, u), YELLOW, INKC, 56);
     panel(90, 400, 820, 680, sm(-LEAD, -LEAD + 0.12, u), (w, h) => {
       jar(250, 600, 0.15 + 0.8 * sm(ST, CO, u), sm(CO - 0.05, CO + 0.15, u));
-      mine("and ANOTHER thing...", 560, 170, sm(LA - 0.2, LA + 0.05, u), "#ffd0d5", 46, 3);
+      mine("and ANOTHER", 590, 150, sm(LA - 0.2, LA + 0.05, u), "#ffd0d5", 50, 3);
+      mine("thing...", 620, 260, sm(LA - 0.1, LA + 0.15, u), "#ffd0d5", 50, -2);
     });
-    burst("LATER: BOOM", 760, 1140, 120, sm(LA - 0.05, LA + 0.15, u), RED, "#fff", 54, 8);
+    burst("BOOM.", 760, 1150, 115, sm(LA - 0.05, LA + 0.15, u), RED, "#fff", 72, 8);
   }
   if (id === "s4") {
     const HO = at("s4", "honest"), TH = at("s4", "thanks"), THE = at("s4", "there");
     nbox("HONEST + KIND", CX, 300, sm(HO - 0.15, HO + 0.05, u), MINT, INKC, 60);
-    noa(SORRY, 150, 390, sm(-LEAD, 0.1, u), 44);
+    noa(SORRY, 150, 390, sm(-LEAD, 0.1, u), 56);
+    burst("BE REAL", 760, 1110, 95, sm(HO - 0.05, HO + 0.15, u) * (1 - sm(TH - 0.1, TH + 0.1, u)), YELLOW, INKC, 60, 8);
     bubble(quote("s4", 4), 110, 640, 820, u, { a: sm(TH - 0.25, TH, u), color: CYAN, label: "YOU", tail: "right", px: 64 });
     const ra = sm(THE + 0.1, THE + 0.35, u);
     if (ra > 0.01) {
@@ -220,7 +222,8 @@ function frame(t) {
   }
   if (id === "s5") {
     const CL = at("s5", "close"), GO = at("s5", "good"), CF = at("s5", "coffee"), WE = at("s5", "week");
-    nbox("THEN CLOSE IT", CX, 400, sm(CL - 0.15, CL + 0.05, u), LIME, INKC, 84, -3);
+    nbox("THEN CLOSE IT", CX, 300, sm(CL - 0.15, CL + 0.05, u), LIME, INKC, 84, -3);
+    noa("missed you too!!", 130, 400, sm(-LEAD, 0.1, u), 50, "#c9f7dd");
     mine("We're good.", CX + 60, 620, sm(GO - 0.2, GO + 0.05, u), CYAN, 70, -2);
     mine("Coffee this week?", CX + 20, 790, sm(CF - 0.2, CF + 0.05, u), CYAN, 70, 2);
     const ra = sm(WE + 0.15, WE + 0.4, u);
