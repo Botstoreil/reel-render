@@ -200,7 +200,7 @@ function draw(t) {
   }
   if (id === "s2") {
     // "it's nothing" thought bubble, then it fades at "forget"; the notes stay empty
-    const No = on("s2", "nothing", u, 0.25, 0.2), Fo = on("s2", "forget", u, 0.05, 0.45);
+    const No = sm(-0.05, 0.25, u), Fo = on("s2", "forget", u, 0.05, 0.45);
     bubble(CX, 720, "IT'S NOTHING", No, Fo);
     emptyNotes(CX, 1110, sm(0.1, 0.5, u));
     tag("FORGOTTEN", CX, 1110, RED, Fo, 46);
@@ -223,10 +223,10 @@ function draw(t) {
     phone(CX, 860, 820, 680, ph);
     moon(CX - 300, 590, 26, ph);
     tag("TODAY'S LOG", CX + 30, 590, VIOLET, ph, 34);
-    const Wr = s4 ? on("s4", "write", u, 0.05, 0.3) : 1, Hv = s4 ? on("s4", "heavy", u, 0.05, 0.6) : 1;
+    const Wr = s4 ? sm(0.05, 0.35, u) : 1, Hv = s4 ? sm(at("s4", "down"), at("s4", "heavy") + 0.2, u) : 1;
     tag("FLOW", 250, 720, VIOLET, Wr, 36);
     flowRow(620, 720, 4 * Hv, Wr, RED, 26, 84);
-    if (s4) { tag("HEAVY", 620, 810, RED, on("s4", "heavy", u, 0.0, 0.3), 34); check(800, 1080, 0.55, on("s4", "down", u, 0.05, 0.4)); }
+    if (s4) { tag("HEAVY", 620, 810, RED, on("s4", "heavy", u, 0.0, 0.3), 34); check(800, 1080, 0.55, on("s4", "heavy", u, 0.0, 0.4)); }
     if (!s4) {
       const Of = on("s5", "often", u, 0.05, 0.3), Ch = on("s5", "change", u, 0.05, 0.3), Dy = on("s5", "days", u, 0.3, 0.3);
       tag("CHANGES", 280, 870, VIOLET, Of, 36);
@@ -266,7 +266,8 @@ function draw(t) {
   if (id === "s5") words(["HOW OFTEN?", "HOW MANY DAYS?"], GREEN, 380, 0.0, 1, 140, flash(u, at("s5", "days")) * 0.6);
   if (id === "s6") words(["SHOW YOUR NOTES", "TO A DOCTOR"], VIOLET, 400, 0.0, 1, 140, flash(u, at("s6", "doctor")) * 0.6);
   if (id === "s7") {
-    words(["WRITE IT DOWN."], ORANGE, 560, 0.0, 1, 130, Math.max(flash(u, 0.05), flash(u, at("s7", "write"))));
+    tag("HEAVIER THAN USUAL?", CX, 600, RED, sm(0, 0.25, u) * (1 - on("s7", "write", u, 0.25, 0.0)), 50);
+    words(["WRITE IT DOWN."], ORANGE, 560, at("s7", "write") - 0.05, 1, 130, flash(u, at("s7", "down")));
     words(["TELL A DOCTOR."], ORANGE, 760, at("s7", "tell") - 0.05, 1, 130, flash(u, at("s7", "doctor")));
   }
   if (id === "s8") {
