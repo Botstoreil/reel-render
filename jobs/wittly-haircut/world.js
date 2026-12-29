@@ -212,14 +212,14 @@ function frame(t) {
       nia("new haircut!!", 90, 450, sm(NE - 0.3, NE - 0.05, u), 60);
       nia("thoughts?", 90, 630, sm(TH - 0.3, TH - 0.05, u), 70);
     });
-    burst("NEW HAIR!", 780, 560, 105, sm(SE - 0.05, SE + 0.15, u), YELLOW, INKC, 64, 8);
+    burst("NEW HAIR!", 740, 560, 100, sm(SE - 0.05, SE + 0.15, u), YELLOW, INKC, 64, 8);
   }
   if (id === "s2") {
     const D = at("s2", "don't"), NI = at("s2", "nice");
     nbox("DON'T SEND THIS", CX, 320, sm(D - 0.1, D + 0.1, u), RED, "#fff", 60);
     selfie(260, 560, 220, sm(-LEAD, 0.1, u), 1, 0, -3);
     nia("thoughts?", 420, 500, sm(-LEAD, 0.1, u), 54);
-    bubble(quote("s2", 2), 330, 800, 500, u, { a: sm(NI - 0.25, NI, u), color: "#ffd0d5", label: "YOU", tail: "right", px: 100 });
+    bubble(quote("s2", 2), 330, 800, 500, u, { a: sm(-LEAD, 0.1, u), color: "#ffd0d5", label: "YOU", tail: "right", px: 100 });
     badge("x", 280, 1100, 64, sm(NI + 0.25, NI + 0.45, u), RED);
   }
   if (id === "s3") {
@@ -231,32 +231,33 @@ function frame(t) {
     selfie(CX, 760, 380, sm(-LEAD, 0.1, u), sad > 0.5 ? -1 : 1, 0, 2);
     dots(CX, 1040, sm(-LEAD, 0.15, u) * (1 - sm(SO + 0.1, SO + 0.5, u)), sm(ON, SO + 0.3, u));
     nbox("oh... ok.", CX, 1040, sm(SO + 0.1, SO + 0.4, u), "#ece7f5", INKC, 54, -2);
-    burst("YOU HATE IT?", 760, 560, 125, sm(HA - 0.1, HA + 0.15, u), RED, "#fff", 56, 6);
+    burst("HATE IT?", 790, 590, 120, sm(HA - 0.1, HA + 0.15, u), RED, "#fff", 66, 6);
   }
   if (id === "s4") {
     const NA = at("s4", "name"), BA = at("s4", "bangs"), SU = at("s4", "suit"), TB = at("s4", "the");
     nbox("NAME ONE THING YOU LOVE", CX, 300, sm(NA - 0.1, Math.min(NA + 0.1, 0.15), u), MINT, INKC, 54);
     selfie(300, 560, 300, sm(-LEAD, 0.1, u), 1, sm(BA - 0.1, BA + 0.2, u), -3);
     nia("thoughts?", 520, 470, sm(-LEAD, 0.1, u), 50);
-    bubble(quote("s4", 5), 110, 780, 820, u, { a: sm(TB - 0.12, TB + 0.05, u), color: CYAN, label: "YOU", tail: "right", px: 70 });
-    burst("SPECIFIC.", 790, 1180, 100, sm(SU - 0.05, SU + 0.15, u), LIME, INKC, 60, 8);
+    bubble(quote("s4", 5), 110, 780, 820, u, { a: sm(-LEAD, Math.min(TB, 0.2), u), color: CYAN, label: "YOU", tail: "right", px: 70 });
+    burst("SPECIFIC.", 830, 760, 90, sm(SU - 0.05, SU + 0.15, u), LIME, INKC, 60, 8);
   }
   if (id === "s5") {
     const AS = at("s5", "ask"), WH = at("s5", "where"), DO = at("s5", "done");
     nbox("ASK ABOUT IT", CX, 300, sm(-LEAD, Math.min(AS + 0.1, 0.15), u), YELLOW, INKC, 76, -3);
     mine("The bangs really suit you!", CX, 460, sm(-LEAD, 0.1, u), CYAN, 50, 2);
     mine("where did you get it done?", CX, 640, sm(WH - 0.15, WH + 0.05, u), CYAN, 56, -3);
-    const ra = sm(DO + 0.1, DO + 0.35, u);
+    const ra = sm(DO - 0.05, DO + 0.15, u);
     if (ra > 0.01) {
-      x.save(); pop(430, 860, ra, 3);
+      x.save(); pop(470, 850, ra, 3);
       fill(() => circ(-250, 0, 40), PINK); ink(() => circ(-250, 0, 40), 5); text("N", -250, 2, 38, INKC, 900);
-      fill(() => rr(-195, -50, 650, 100, 40), "#c9f7dd"); ink(() => rr(-195, -50, 650, 100, 40), 6);
-      text("omg thank you!! a spot downtown", 130, 3, 40, INKC, 900);
+      fill(() => rr(-195, -50, 520, 100, 40), "#c9f7dd"); ink(() => rr(-195, -50, 520, 100, 40), 6);
+      text("omg thank you!!", 65, 3, 50, INKC, 900);
       x.restore();
-      badge("ok", 945, 860, 56, ra, MINT);
+      badge("ok", 880, 850, 56, ra, MINT);
     }
-    selfie(300, 1110, 220, sm(DO + 0.2, DO + 0.45, u), 1, 0, -4);
-    burst("MADE HER DAY!", 700, 1110, 150, sm(DO + 0.25, DO + 0.5, u), LIME, INKC, 50, 6);
+    // Nia waits (flat face) from the first frame, then lights up when she answers
+    selfie(300, 1100, 240, sm(-LEAD, 0.1, u), ra > 0.5 ? 1 : 0, 0, -4);
+    burst("MADE HER DAY!", 720, 1100, 140, sm(DO + 0.1, DO + 0.3, u), LIME, INKC, 50, 6);
   }
   if (id === "s6") shotScene(u);
   if (id === "s7") {
@@ -270,6 +271,7 @@ function frame(t) {
 // s8 brand card: wittly wordmark, FOLLOW / @WITTLYCHAT, APP COMING SOON. Text only.
 function cta(u) {
   const [c1 = "FOLLOW", c2 = "@WITTLYCHAT"] = BRAND.cta || [];
+  u += 0.25; // the card is already on screen in the first frame of s8
   const k0 = back(0, 0.35, u);
   const br = 1 + 0.02 * Math.sin(u * 3); x.translate(CX, 800); x.scale(br, br); x.translate(-CX, -800);
   x.save(); x.translate(CX, 520); x.scale(k0, k0); text("wittly", 0, 0, 130, LIME, 900); x.restore();
