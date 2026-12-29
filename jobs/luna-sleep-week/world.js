@@ -291,7 +291,7 @@ function draw(t) {
     const A = sm(-0.1, 0.15, u), Ex = at("s3", "exhausted"), Bl = at("s3", "blame");
     face(CX, 780, 130, A, -1, RED);
     zz(CX + 140, 660, A * 0.8, DIM);
-    battery(CX, 1010, A, lerp(0.85, 0.1, sm(Ex - 0.3, Ex + 0.5, u)));
+    battery(CX, 1010, A, lerp(0.85, 0.1, sm(0.1, Ex + 0.3, u)));
     tag("NEXT DAY", CX - 230, 610, VIOLET, A, 34);
     tag("MY FAULT?", CX, 1170, RED, sm(Bl - 0.05, Bl + 0.25, u), 44);
   }
@@ -302,6 +302,12 @@ function draw(t) {
     tag("FOR MANY PEOPLE", CX, 640, VIOLET, sm(Ma - 0.1, Ma + 0.2, u), 34);
     const lit = {}; for (let i = 21; i < 28; i++) lit[i] = VIOLET;
     month(CX, 890, 64, A, { 0: RED, 1: RED }, 1, DIM);
+    const Ha = at("s4", "harder"), Lo2 = 1 - sm(Lo - 0.1, Lo + 0.1, u);
+    const [r0x, r0y] = mPos(CX, 890, 64, 21), [r1x] = mPos(CX, 890, 64, 27);
+    const Hk = sm(Ha - 0.2, Ha + 0.1, u);
+    if (Hk > 0) { x.save(); x.globalAlpha = Hk; x.setLineDash([12, 10]); x.strokeStyle = VIOLET; x.lineWidth = 6; glow(VIOLET, 12); rr(r0x - 42, r0y - 42, r1x - r0x + 84, 84, 20); x.stroke(); x.restore(); }
+    tag("WEEK BEFORE", CX, 1180, VIOLET, Hk * Lo2, 38);
+    drop(r1x + 10, r0y + 80, 18, Hk * Lo2);
     for (let i = 21; i < 28; i++) {
       const k = sm(Lo + (i - 21) * 0.08, Lo + 0.2 + (i - 21) * 0.08, u);
       const [gx, gy] = mPos(CX, 890, 64, i);
@@ -317,10 +323,10 @@ function draw(t) {
   if (id === "s5") {
     // three kind things: on "wind" a moon + clock at 10 EARLY; on "phone" the blue phone dims and gets an X PHONE AWAY; on "cool" a snowflake COOL ROOM
     const A = sm(-0.1, 0.15, u), Wi = at("s5", "wind"), Ph = at("s5", "phone"), Co = at("s5", "cool");
-    const a1 = sm(Wi - 0.15, Wi + 0.15, u), a2 = sm(Ph - 0.15, Ph + 0.15, u), a3 = sm(Co - 0.15, Co + 0.15, u);
-    clock(CX - 280, 830, 90, a1, 10);
+    const a1 = sm(-0.1, 0.15, u), a2 = sm(Ph - 0.15, Ph + 0.15, u), a3 = sm(Co - 0.15, Co + 0.15, u);
+    clock(CX - 280, 830, 90, a1, lerp(12.5, 10, sm(Wi - 0.3, Wi + 0.3, u)));
     moon(CX - 220, 740, 30, a1);
-    tag("EARLY", CX - 280, 1010, GREEN, a1, 34);
+    tag("EARLY", CX - 280, 1010, GREEN, sm(Wi - 0.1, Wi + 0.2, u), 34);
     scrollPhone(CX, 840, a2 * (1 - 0.6 * sm(Ph + 0.3, Ph + 0.7, u)), 0.2);
     cross(CX, 840, 60, sm(Ph + 0.3, Ph + 0.55, u));
     tag("PHONE AWAY", CX, 1010, GREEN, sm(Ph + 0.2, Ph + 0.45, u), 34);
@@ -344,10 +350,10 @@ function draw(t) {
   if (id === "s7") {
     // the sleeper finally asleep: shut eyes, a smile, z letters and the moon
     const A = sm(-0.1, 0.2, u);
-    bed(CX, 1080, 520, A);
-    face(CX - 156, 990, 48, A, 1, GOLD, "shut");
-    zz(CX - 100, 930, A);
-    moon(CX + 200, 900, 46, A);
+    bed(CX, 1120, 520, A);
+    face(CX - 156, 1030, 48, A, 1, GOLD, "shut");
+    zz(CX - 70, 1010, A);
+    moon(CX + 200, 950, 46, A);
   }
   x.restore();
 
