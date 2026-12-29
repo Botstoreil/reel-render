@@ -149,9 +149,9 @@ const POSE = {
   // up on the toes, knees placed high on the upper arms, hips lifted
   tiptoe: mkP({ head: [-206, -252], sh: [-130, -212], bk: [-50, -238], hip: [30, -238], k: [-96, -162], f: [14, -8], e: [-102, -112], h: [-122, 0], fc: [-1, 0.1] }),
   // crow: both feet off the floor, tucked behind, weight balanced over the hands
-  crow: mkP({ head: [-214, -250], sh: [-136, -214], bk: [-60, -256], hip: [10, -272], k: [-96, -166], f: [48, -204], e: [-102, -114], h: [-122, 0], fc: [-1, 0.1] }),
+  crow: mkP({ head: [-214, -250], sh: [-136, -214], bk: [-60, -256], hip: [10, -272], k: [-96, -166], f: [-8, -250], e: [-102, -114], h: [-122, 0], fc: [-1, 0.1] }),
   // weight thrown forward: shoulders far past the wrists, head dropping
-  fwd: mkP({ head: [-262, -196], sh: [-178, -188], bk: [-92, -240], hip: [-22, -282], k: [-116, -164], f: [22, -252], e: [-110, -96], h: [-122, 0], fc: [-1, 0.45] }),
+  fwd: mkP({ head: [-262, -196], sh: [-178, -188], bk: [-92, -240], hip: [-22, -282], k: [-116, -164], f: [-34, -262], e: [-110, -96], h: [-122, 0], fc: [-1, 0.45] }),
   // arms give way: elbows bend deep and out behind, chest and head sink toward the mat
   sag: mkP({ head: [-252, -118], sh: [-170, -146], bk: [-92, -204], hip: [-14, -256], k: [-112, -150], f: [42, -268], e: [-70, -74], h: [-122, 0], fc: [-0.8, 0.6] }),
   // tipped over: face on the mat, hips and legs flipped up over the head
@@ -206,18 +206,18 @@ function drawInk(t) {
   const z = 1 + 0.035 * cl(u / Math.max(1, d)) + 0.05 * cut * cut;
   x.save(); x.translate(CX, 900); x.scale(z, z); x.translate(-CX, -900);
 
-  const FY = 1150, SC = 1.3, PX = 620; // floor above the caption pill (~1265-1320); hands at PX - 122*SC
-  const PILX = PX - 300 * SC; // pillow in front of the head
+  const FY = 1150, SC = 1.45, PX = 670; // floor above the caption pill (~1265-1320); hands at PX - 122*SC
+  const PILX = PX - 310 * SC, TY = 600; // pillow in front of the head; tags above the figure, under the title
   if (id === "s1") {
     // squat -> crow on "crow", then throws the weight forward on "throw" (turns red)
     const Cr = sm(0.0, 0.4, u);
     const Fw = sm(at("s1", "throw") - 0.05, at("s1", "forward") + 0.2, u);
     mat(CX, FY, 860, 1);
     const B = fig(PX, FY, SC, Fw > 0.3 ? RED : VIOLET, LP(LP(POSE.squat, POSE.crow, Cr), POSE.fwd, Fw));
-    tag("CROW POSE", 790, 760, VIOLET, sm(0.05, 0.3, u) * (1 - Fw), 46);
+    tag("CROW POSE", 700, TY, VIOLET, sm(0.05, 0.3, u) * (1 - Fw), 46);
     const [hx, hy] = B.hip;
     arrow(hx + 40, hy - 70, hx - 230, hy - 70, RED, on("s1", "weight", u, 0.1, 0.3), 13);
-    tag("ALL WEIGHT FORWARD", 560, 760, RED, on("s1", "weight", u, 0.05, 0.25), 44);
+    tag("ALL WEIGHT FORWARD", 560, TY, RED, on("s1", "weight", u, 0.05, 0.25), 44);
   }
   if (id === "s2") {
     // elbows flare out behind, the arms give way: chest and head sink
@@ -228,9 +228,9 @@ function drawInk(t) {
     const El = on("s2", "elbows", u, 0.05, 0.3);
     ring(ex, ey, 54, RED, El, 8);
     arrow(ex + 20, ey - 10, ex + 120, ey - 30, RED, on("s2", "flare", u, 0.05, 0.3), 11);
-    tag("ELBOWS OUT", 790, 760, RED, El * (1 - Gv), 46);
+    tag("ELBOWS OUT", 700, TY, RED, El * (1 - Gv), 46);
     strain(ex, ey, 80, Gv, u);
-    tag("ARMS GIVE WAY", 560, 760, RED, Gv, 46);
+    tag("ARMS GIVE WAY", 560, TY, RED, Gv, 46);
   }
   if (id === "s3") {
     // tip over: face hits the mat, legs flip up
@@ -240,8 +240,8 @@ function drawInk(t) {
     const [hx, hy] = B.head;
     const Ld = on("s3", "land", u, 0.0, 0.25);
     strain(hx - 10, hy + 20, 110, Ld, u);
-    arrow(PX + 60, FY - 520, PX - 140, FY - 380, RED, on("s3", "tip", u, 0.05, 0.35), 12);
-    tag("FACE PLANT", 300, 760, RED, on("s3", "face", u, 0.1, 0.25), 52);
+    arrow(PX + 150, FY - 560, PX - 90, FY - 420, RED, on("s3", "tip", u, 0.05, 0.35), 12);
+    tag("FACE PLANT", 300, TY + 60, RED, on("s3", "face", u, 0.1, 0.25), 52);
   }
   if (id === "s4") {
     // green: back to a squat, a pillow drops onto the mat in front
@@ -249,31 +249,31 @@ function drawInk(t) {
     mat(CX, FY, 860, 1, GREEN);
     fig(PX, FY, SC, Up > 0.3 ? GREEN : RED, LP(POSE.plant, POSE.squat, Up));
     const Pl = sm(at("s4", "pillow") - 0.1, at("s4", "pillow") + 0.45, u);
-    pillow(PILX, FY, Pl);
+    pillow(PILX, FY, Pl, GREEN, 1.25);
     tag("PILLOW", PILX + 40, 900, GREEN, on("s4", "pillow", u, 0.0, 0.3) * (1 - on("s4", "front", u, 0.0, 0.2)), 50);
     tag("IN FRONT", PILX + 40, 900, GREEN, on("s4", "front", u, 0.0, 0.2), 50);
   }
   if (id === "s5") {
     // hands shoulder width (ring), knees high on the upper arms (squat -> tiptoe), look forward (gaze arrow)
     mat(CX, FY, 860, 1, GREEN);
-    pillow(PILX, FY, 1);
+    pillow(PILX, FY, 1, GREEN, 1.25);
     const Kn = sm(at("s5", "knees") - 0.1, at("s5", "arms") + 0.1, u);
     const B = fig(PX, FY, SC, GREEN, LP(POSE.squat, POSE.tiptoe, Kn));
     const [hx, hy] = B.hand;
     const Hd = on("s5", "hands", u, 0.05, 0.25), Kk = on("s5", "knees", u, 0.05, 0.3), Lk = on("s5", "look", u, 0.05, 0.3);
     ring(hx - 10, hy - 10, 50, GREEN, Hd * (1 - Kk), 8);
-    tag("SHOULDER WIDTH", 560, 760, GREEN, Hd * (1 - Kk), 44);
+    tag("SHOULDER WIDTH", 560, TY, GREEN, Hd * (1 - Kk), 44);
     const [kx, ky] = B.knee;
     ring(kx, ky, 50, GREEN, Kk * (1 - Lk), 8);
-    tag("KNEES ON ARMS", 560, 760, GREEN, Kk * (1 - Lk), 44);
+    tag("KNEES ON ARMS", 560, TY, GREEN, Kk * (1 - Lk), 44);
     const [gx, gy] = B.head;
     arrow(gx - 70, gy, gx - 260, gy + 30, GREEN, Lk, 12);
-    tag("LOOK FORWARD", 560, 760, GREEN, Lk, 44);
+    tag("LOOK FORWARD", 560, TY, GREEN, Lk, 44);
   }
   if (id === "s6") {
     // one foot lifts, then the other (crow); "wobbly?" sways, "step back down" -> tiptoe
     mat(CX, FY, 860, 1, GREEN);
-    pillow(PILX, FY, 1);
+    pillow(PILX, FY, 1, GREEN, 1.25);
     const L1 = sm(at("s6", "lift") - 0.05, at("s6", "foot") + 0.15, u);
     const L2 = sm(at("s6", "other") - 0.25, at("s6", "other") + 0.2, u);
     const Sd = sm(at("s6", "step") - 0.05, at("s6", "down") + 0.2, u);
@@ -285,9 +285,9 @@ function drawInk(t) {
     const sway = 14 * wob * Math.sin(u * 16);
     for (const j of ["head", "sh", "bk", "hip"]) P[j] = [P[j][0] + sway, P[j][1]];
     fig(PX, FY, SC, GREEN, P);
-    tag("ONE FOOT...", 560, 760, GREEN, on("s6", "lift", u, 0.05, 0.25) * (1 - on("s6", "other", u, 0.1, 0.2)), 48);
-    tag("...THEN THE OTHER", 560, 760, GREEN, on("s6", "other", u, 0.1, 0.2) * (1 - on("s6", "wobbly", u, 0.05, 0.2)), 48);
-    tag("WOBBLY? STEP DOWN", 560, 760, GREEN, on("s6", "wobbly", u, 0.05, 0.2), 46);
+    tag("ONE FOOT...", 560, TY, GREEN, on("s6", "lift", u, 0.05, 0.25) * (1 - on("s6", "other", u, 0.1, 0.2)), 48);
+    tag("...THEN THE OTHER", 560, TY, GREEN, on("s6", "other", u, 0.1, 0.2) * (1 - on("s6", "wobbly", u, 0.05, 0.2)), 48);
+    tag("WOBBLY? STEP DOWN", 560, TY, GREEN, on("s6", "wobbly", u, 0.05, 0.2), 46);
   }
   if (id === "s7") {
     mat(CX, 1200, 600, 0.7, GREEN);
