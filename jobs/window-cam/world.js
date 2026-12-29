@@ -58,7 +58,7 @@ function cam() {
   const lens = new THREE.Mesh(new THREE.SphereGeometry(0.016, 12, 8), glow(VIOLET, 1.5)); lens.position.set(0.05, 0, 0); G.add(lens);
   G.userData.lens = lens; scene.add(G); return G;
 }
-const P_C1 = V3(WX - 0.3, WY + 0.25, WZ + 0.02), P_C2 = V3(WX + 0.12, WY + 0.38, WZ + 0.02), P_C3 = V3(WX + 0.52, WY - 0.32, WZ + 0.02);
+const P_C1 = V3(WX - 0.3, WY + 0.25, WZ + 0.02), P_C2 = V3(WX + 0.12, WY + 0.38, WZ + 0.02), P_C3 = V3(WX + 0.3, WY - 0.3, WZ + 0.02);
 const c1 = cam(), c2 = cam(), c3 = cam();
 c1.position.copy(P_C1); c2.position.copy(P_C2); c3.position.copy(P_C3);
 
@@ -79,7 +79,7 @@ bed.add(box(2.1, 0.3, 1.4, BED.x, 0.15, BED.z, mat(0x4a40c0)), box(2.0, 0.18, 1.
 bed.add(box(0.35, 0.12, 0.8, BED.x + 0.78, 0.53, BED.z, mat(0xffffff, 0.2), false), box(0.08, 0.95, 1.4, BED.x + 1.08, 0.48, BED.z, mat(0x2e2890)));
 bed.add(box(1.1, 0.04, 1.34, BED.x - 0.35, 0.49, BED.z, mat(0x7d6cff, 0.25), false));
 solid(bed);
-const P_PILLOW = V3(BED.x + 0.7, 0.62, BED.z);
+const P_PILLOW = V3(BED.x - 0.1, 0.56, BED.z);
 scene.add(box(0.45, 0.5, 0.4, BED.x + 1.45, 0.25, BED.z - 0.5, mat(0x5a48c8, 0.25)));
 const shadeM = new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffe0a0), toneMapped: false });
 const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.16, 0.2, 20), shadeM); shade.position.set(BED.x + 1.45, 0.75, BED.z - 0.5); scene.add(shade);
@@ -99,7 +99,7 @@ function bigPhone(hex) {
   const G = new THREE.Group(); G.add(box(0.12, 0.24, 0.018, 0, 0, 0, mat(0x1a1830, 0.1), false));
   const s = box(0.105, 0.21, 0.002, 0, 0, 0.01, glow(hex, 1.6), false); G.add(s); G.userData.screen = s; scene.add(G); return G;
 }
-const GPH = V3(0.35, 1.45, -1.6);
+const GPH = V3(0.25, 1.35, -1.3);
 const gph = bigPhone(GREEN);
 
 // rings (face the camera every frame)
@@ -108,7 +108,7 @@ function ringOf(hex, r) {
   const m = new THREE.MeshBasicMaterial({ color: new THREE.Color(hex).multiplyScalar(2), toneMapped: false, transparent: true, opacity: 0, depthTest: false });
   const o = new THREE.Mesh(new THREE.TorusGeometry(r, 0.008, 8, 48), m); o.renderOrder = 21; scene.add(o); RINGS.push(o); return o;
 }
-const rWin = ringOf(RED, 0.95), rC1 = ringOf(VIOLET, 0.09), rC2 = ringOf(VIOLET, 0.09), rC3 = ringOf(VIOLET, 0.09), rSee = ringOf(RED, 0.11), rG = ringOf(GREEN, 0.09);
+const rWin = ringOf(RED, 0.95), rC1 = ringOf(VIOLET, 0.09), rC2 = ringOf(VIOLET, 0.09), rC3 = ringOf(VIOLET, 0.09), rSee = ringOf(RED, 0.11), rCur = ringOf(RED, 0.16), rG = ringOf(GREEN, 0.09);
 
 // ---------- text ----------
 title("NEVER LEAVE THE CURTAINS OPEN");
@@ -140,7 +140,7 @@ const SH = [
   // s5b: check the room
   { at: T.check - 0.1, K: st([2.0, 2.0, 1.8, 0.0, 1.0, -1.8, 64], [1.9, 2.0, 1.65, 0.0, 1.0, -1.8, 62]) },
   // s6: green phone in front of the shut curtains
-  { at: T.s6, K: st([0.15, 1.55, -0.6, -0.3, 1.5, -2.6, 52], [0.12, 1.55, -0.7, -0.3, 1.5, -2.6, 50]) },
+  { at: T.s6, K: st([1.0, 1.7, 0.6, -0.35, 1.4, -2.7, 56], [0.9, 1.68, 0.45, -0.35, 1.4, -2.7, 54]) },
   // s7-s8: calm wide
   { at: T.s7, calm: 1, K: [[0, WIDE], [5, [1.8, 2.05, 2.2, -0.1, 1.2, -2.4, 60]]] },
 ];
@@ -191,6 +191,11 @@ run("window-cam", (t) => {
   const sc = sm(T.check - 0.05, T.roomW + 0.4, t);
   scan.visible = scanF.visible = t > T.check - 0.05 && t < T.s6 - 0.05;
   scan.position.x = scanF.position.x = -2.2 + 5.0 * sc;
+
+  // ---- s6: red ring on the shut curtain where the cam is, on "camera" ----
+  rCur.position.set(P_C2.x, P_C2.y, WZ + 0.16);
+  rCur.material.opacity = sm(T.camera6 - 0.05, T.camera6 + 0.12, t) * (1 - sm(T.ask - 0.1, T.ask + 0.1, t)) * pul;
+  rCur.scale.setScalar(1 + 0.5 * flash(t, T.camera6));
 
   // ---- s6: the guest's green phone ----
   const gA = sm(T.ask - 0.1, T.ask + 0.15, t) * (1 - sm(T.s7 - 0.15, T.s7, t));
