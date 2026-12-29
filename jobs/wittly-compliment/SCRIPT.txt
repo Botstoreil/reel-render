@@ -1,0 +1,8 @@
+s1|Your friend texts: "You crushed that presentation!"
+s2|Don't reply "lol no, I was a mess."
+s3|That's a gift, handed back. Now they have to argue with you.
+s4|Just take it. "Thank you! That means a lot."
+s5|Then pass one back: "Your notes saved me."
+s6|Screenshot it. Wittly writes three replies.
+s7|Take the compliment.
+s8|Follow wittlychat. App coming soon.
