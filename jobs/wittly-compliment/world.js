@@ -190,7 +190,7 @@ function frame(t) {
     mine("lol no, I was a mess.", CX, 380, sm(-LEAD, 0.1, u), "#ffd0d5", 54, 2);
     // the gift pops in on "gift" and slides back to Jules (left) on "back"
     const gx = CX + 120 - 300 * sm(BA - 0.1, BA + 0.4, u);
-    gift(gx, 760, sm(GI - 0.15, GI + 0.1, u), "COMPLIMENT", -3, 42);
+    gift(gx, 760, sm(Math.min(GI - 0.15, 0), Math.min(GI + 0.1, 0.25), u), "COMPLIMENT", -3, 34);
     nbox("HANDED BACK", 700, 560, sm(BA - 0.1, BA + 0.1, u), YELLOW, INKC, 56, 3);
     maya("no really, you were great!", 100, 1000, sm(AR - 0.3, AR - 0.05, u), 46);
     badge("x", 880, 760, 60, sm(AR, AR + 0.25, u), RED);
@@ -205,17 +205,17 @@ function frame(t) {
   }
   if (id === "s5") {
     const PA = at("s5", "pass"), YO = at("s5", "your"), SA = at("s5", "saved");
-    nbox("PASS ONE BACK", CX, 300, sm(PA - 0.1, PA + 0.1, u), YELLOW, INKC, 72, -3);
+    nbox("PASS ONE BACK", CX, 300, sm(-LEAD, Math.min(PA + 0.1, 0.15), u), YELLOW, INKC, 72, -3);
     mine("Thank you! That means a lot.", CX, 480, sm(-LEAD, 0.1, u), CYAN, 50, 2);
     mine("your notes saved me.", CX, 680, sm(YO - 0.15, YO + 0.05, u), CYAN, 76, -3);
     const ra = sm(SA + 0.2, SA + 0.45, u);
     if (ra > 0.01) {
       x.save(); pop(430, 900, ra, 3);
       fill(() => circ(-220, 0, 40), CYAN); ink(() => circ(-220, 0, 40), 5); text("J", -220, 2, 38, INKC, 900);
-      fill(() => rr(-165, -50, 540, 100, 40), "#c9f7dd"); ink(() => rr(-165, -50, 540, 100, 40), 6);
-      text("aww. stop. thank you!!", 105, 3, 42, INKC, 900);
+      fill(() => rr(-165, -50, 600, 100, 40), "#c9f7dd"); ink(() => rr(-165, -50, 600, 100, 40), 6);
+      text("aww. stop. thank you!!", 135, 3, 42, INKC, 900);
       x.restore();
-      badge("ok", 840, 900, 60, ra, MINT);
+      badge("ok", 935, 900, 56, ra, MINT);
     }
   }
   if (id === "s6") shotScene(u);
