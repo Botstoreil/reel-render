@@ -229,9 +229,9 @@ function draw(t) {
   if (id === "s2") {
     // at work (laptop), then an empty open bag with a red X on "nothing"
     const Wo = on("s2", "work", u, 0.15, 0.25), No = on("s2", "nothing", u, 0.05, 0.3);
-    laptop(290, 900, 0.95, Wo);
+    laptop(290, 900, 0.95, sm(-0.1, 0.2, u));
     tag("AT WORK", 290, 1010, RED, Wo, 40);
-    bag(730, 920, 0.8, on("s2", "there's", u, 0.1, 0.25));
+    bag(730, 920, 0.8, sm(0.05, 0.35, u));
     cross(730, 930, 0.9, sm(at("s2", "nothing"), at("s2", "bag") + 0.1, u));
     tag("EMPTY BAG", 730, 1110, RED, No, 40);
   }
@@ -251,11 +251,20 @@ function draw(t) {
   if (id === "s4") {
     // A FEW DAYS BEFORE, then three signs pop on their words: tired, breakouts, bloating
     const Da = on("s4", "days", u, 0.1, 0.3), Ti = on("s4", "tired", u, 0.05, 0.25), Br = on("s4", "breakouts", u, 0.05, 0.25), Bl = on("s4", "bloating", u, 0.05, 0.25);
-    tag("A FEW DAYS BEFORE", CX, 640, GREEN, Da, 42);
-    sleepy(210, 880, 1.05, Ti); tag("TIRED", 210, 1030, VIOLET, Ti, 38);
-    spots(CX, 880, 1.05, Br); tag("BREAKOUTS", CX, 1030, VIOLET, Br, 38);
-    balloon(810, 870, 1.0, Bl, sm(at("s4", "bloating"), at("s4", "bloating") + 0.5, u)); tag("BLOATING", 800, 1030, VIOLET, Bl, 38);
-    tag("FOR MANY PEOPLE", CX, 1150, GREEN, sm(0.1, 0.4, u), 34);
+    // week row from the first frame: period day 4, the days before light up green on "days" with a bracket
+    const Ro = sm(-0.1, 0.25, u);
+    for (let i = 0; i < 7; i++) cell(i, 650, i === DAY ? RED : GREEN, cl(Ro * 7 - i * 0.6), i >= 1 && i < DAY ? Da : 0);
+    drop(DX(DAY), 650, 22, Ro);
+    if (Da > 0) {
+      x.save(); x.globalAlpha = Da; x.strokeStyle = GREEN; x.lineWidth = 8; glow(GREEN, 16); x.lineCap = "round";
+      const x0 = DX(1) - 50, x1 = lerp(DX(1) - 50, DX(DAY - 1) + 50, Da);
+      x.beginPath(); x.moveTo(x0, 715); x.lineTo(x0, 740); x.lineTo(x1, 740); x.lineTo(x1, 715); x.stroke(); x.restore();
+    }
+    tag("A FEW DAYS BEFORE", CX, 800, GREEN, Da, 40);
+    tag("FOR MANY PEOPLE", CX, 800, VIOLET, sm(0.05, 0.3, u) * (1 - sm(at("s4", "days") - 0.2, at("s4", "days"), u)), 40);
+    sleepy(210, 960, 1.15, Ti); tag("TIRED", 210, 1110, VIOLET, Ti, 38);
+    spots(CX, 960, 1.15, Br); tag("BREAKOUTS", CX, 1110, VIOLET, Br, 38);
+    balloon(810, 950, 1.1, Bl, sm(at("s4", "bloating"), at("s4", "bloating") + 0.5, u)); tag("BLOATING", 800, 1110, VIOLET, Bl, 38);
   }
   if (id === "s5") {
     // the week row: the three signs logged as gold dots on the days before day 4, +XP; on "pattern" a bracket
@@ -267,7 +276,7 @@ function draw(t) {
       if (k > 0) { x.save(); x.globalAlpha = k; x.fillStyle = GOLD; glow(GOLD, 14); x.beginPath(); x.arc(DX(i), 880, 20, 0, 6.28); x.fill(); x.restore(); }
     }
     drop(DX(DAY), 880, 24, sm(0.1, 0.4, u));
-    tag("+XP", DX(2), 735, GOLD, on("s5", "them", u, 0.05, 0.3), 40);
+    tag("+XP", DX(2), 630, GOLD, on("s5", "them", u, 0.05, 0.3), 40);
     // bracket over the sign days + the period day
     if (Pa > 0) {
       x.save(); x.globalAlpha = Pa; x.strokeStyle = GREEN; x.lineWidth = 8; glow(GREEN, 16); x.lineCap = "round";
@@ -278,11 +287,11 @@ function draw(t) {
   }
   if (id === "s6") {
     // the signs show (small icons), a pad drops into a green bag on "pad" -> PACKED + check
-    const Sg = sm(0, 0.3, u), Pd = on("s6", "pad", u, 0.05, 0.3);
+    const Sg = sm(-0.1, 0.2, u), Pd = on("s6", "pad", u, 0.05, 0.3);
     sleepy(250, 650, 0.6, Sg); spots(CX, 650, 0.6, Sg); balloon(770, 650, 0.6, Sg, 0.3);
     const f = sm(at("s6", "pack") - 0.05, at("s6", "pad") + 0.3, u);
     pad(CX, lerp(760, 940, f), 0.75, lerp(-0.5, 0, f), sm(at("s6", "pack") - 0.2, at("s6", "pack"), u) * (1 - sm(0.85, 1, f) * 0.85));
-    bag(CX, 1010, 0.8, sm(0.1, 0.4, u), GREEN);
+    bag(CX, 1010, 0.8, sm(-0.05, 0.25, u), GREEN);
     tag("PACKED", CX - 210, 1180, GREEN, on("s6", "that", u, 0.05, 0.3), 42);
     check(CX + 260, 1050, 0.45, on("s6", "day", u, 0.05, 0.3));
   }
@@ -299,8 +308,8 @@ function draw(t) {
   if (id === "s5") words(["LOG", "THE SIGNS"], GREEN, 420, 0.0, 1, 140, flash(u, at("s5", "pattern")) * 0.6);
   if (id === "s6") words(["SIGNS?", "PACK A PAD"], VIOLET, 400, 0.0, 1, 140, flash(u, at("s6", "pad")) * 0.6);
   if (id === "s7") {
-    words(["KNOW YOUR SIGNS."], ORANGE, 560, 0.0, 1, 130, flash(u, at("s7", "signs")));
-    words(["PACK AHEAD."], ORANGE, 790, at("s7", "pack") - 0.05, 1, 130, flash(u, at("s7", "pack")));
+    words(["KNOW YOUR", "SIGNS."], ORANGE, 520, 0.0, 1, 130, flash(u, at("s7", "signs")));
+    words(["PACK AHEAD."], ORANGE, 820, at("s7", "pack") - 0.05, 1, 130, flash(u, at("s7", "pack")));
   }
   if (id === "s8") {
     const [c1 = "GET LUNA", c2 = "PERIOD RPG"] = BRAND.cta || [];
