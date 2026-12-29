@@ -91,7 +91,7 @@ const P_PILLOW = V3(BED.x + 0.75, 0.62, BED.z);
 // sight line, scan bar, flashlight, guest phone
 const sight = beam(RED, 3.0, 0.014);
 const scan = box(0.012, 0.16, 0.012, 0, 0, 0, glow(VIOLET, 2.2), false); scene.add(scan);
-const FL = V3(-0.05, 1.25, -1.55);
+const FL = V3(0.95, 1.3, -0.95); // off-frame, behind the s5 camera
 const flPhone = box(0.08, 0.15, 0.012, FL.x, FL.y, FL.z, mat(0x1a1830, 0.1), false); scene.add(flPhone);
 const flDot = new THREE.Mesh(new THREE.SphereGeometry(0.012, 10, 6), glow(WHITE, 3)); scene.add(flDot);
 const flCore = beam(0xfff4dc, 1.0, 0.015), flWide = beam(0xfff4dc, 0.25, 0.07);
@@ -99,7 +99,7 @@ function bigPhone(hex) {
   const G = new THREE.Group(); G.add(box(0.12, 0.24, 0.018, 0, 0, 0, mat(0x1a1830, 0.1), false));
   const s = box(0.105, 0.21, 0.002, 0, 0, 0.01, glow(hex, 1.6), false); G.add(s); G.userData.screen = s; scene.add(G); return G;
 }
-const GPH = V3(0.05, 1.15, -2.25);
+const GPH = V3(-0.12, 1.22, -2.3);
 const gph = bigPhone(GREEN);
 
 // rings (face the camera every frame)
@@ -108,7 +108,7 @@ function ringOf(hex, r) {
   const m = new THREE.MeshBasicMaterial({ color: new THREE.Color(hex).multiplyScalar(2), toneMapped: false, transparent: true, opacity: 0, depthTest: false });
   const o = new THREE.Mesh(new THREE.TorusGeometry(r, 0.006, 8, 40), m); o.renderOrder = 21; scene.add(o); RINGS.push(o); return o;
 }
-const rMaker = ringOf(RED, 0.36), rGad1 = ringOf(VIOLET, 0.34), rGad2 = ringOf(VIOLET, 0.16), rCam = ringOf(RED, 0.07), rHole = ringOf(RED, 0.035), rG = ringOf(GREEN, 0.2);
+const rMaker = ringOf(RED, 0.36), rGad1 = ringOf(VIOLET, 0.24), rGad2 = ringOf(VIOLET, 0.16), rCam = ringOf(RED, 0.07), rHole = ringOf(RED, 0.035), rG = ringOf(GREEN, 0.2);
 const P_MAKER = V3(CM.x, CM.y + 0.28, CM.z);
 
 // all scene lights, dimmed on "off"
@@ -121,7 +121,7 @@ cap("s2", "bed", "FACING THE BED", RED, { boom: 0.3 });
 cap("s3", "gadgets", "ALWAYS POWERED", VIOLET);
 cap("s3", "camera", "EASY TO HIDE IN", RED, { boom: 0.3 });
 cap("s4", "front", "CHECK THE FRONT", VIOLET);
-cap("s4", "hole", "A HOLE THAT DOESN'T BELONG?", RED, { boom: 0.3 });
+cap("s4", "hole", "ODD HOLE?", RED, { boom: 0.3 });
 cap("s5", "off", "LIGHTS OFF", GREEN);
 cap("s5", "sweep", "FLASHLIGHT SWEEP", VIOLET, { boom: 0.3 });
 cap("s6", "glint", "STEADY GLINT?", RED, { boom: 0.3 });
@@ -137,13 +137,13 @@ const SH = [
   // s2: maker on the left, bed on the right, the line between
   { at: T.s2, K: st([1.4, 1.85, 1.6, -0.1, 0.8, -1.9, 60], [1.3, 1.8, 1.4, -0.1, 0.8, -1.9, 58]) },
   // s3: 3/4 on the maker + clock
-  { at: T.s3, K: st([0.05, 1.3, -1.6, -0.85, 1.0, -2.65, 50], [0.0, 1.28, -1.7, -0.85, 1.02, -2.65, 48]) },
+  { at: T.s3, K: st([0.35, 1.3, -1.6, -0.95, 1.02, -2.62, 46], [0.28, 1.28, -1.68, -0.95, 1.02, -2.62, 45]) },
   // s4: close on the front, the hole
-  { at: T.s4, K: st([-0.38, 1.36, -2.05, -0.72, 1.27, -2.55, 44], [-0.42, 1.34, -2.12, -0.72, 1.28, -2.55, 40]) },
+  { at: T.s4, K: st([-0.17, 1.35, -2.27, -0.58, 1.27, -2.62, 42], [-0.23, 1.34, -2.32, -0.58, 1.27, -2.62, 40]) },
   // s5: dark, flashlight from the room
   { at: T.s5, K: st([0.55, 1.45, -0.9, -0.75, 1.05, -2.6, 54], [0.5, 1.42, -1.05, -0.75, 1.05, -2.6, 52]) },
   // s6a: close, the glint
-  { at: T.s6, K: st([-0.4, 1.35, -2.08, -0.72, 1.27, -2.55, 42], [-0.43, 1.34, -2.13, -0.72, 1.28, -2.55, 40]) },
+  { at: T.s6, K: st([-0.2, 1.34, -2.3, -0.58, 1.27, -2.62, 40], [-0.24, 1.33, -2.34, -0.58, 1.27, -2.62, 38]) },
   // s6b: it turns to the wall, green phone
   { at: T.turn - 0.1, K: st([0.6, 1.55, -0.8, -0.55, 1.05, -2.6, 54], [0.55, 1.52, -0.95, -0.55, 1.05, -2.6, 52]) },
   // s7-s8: calm wide
@@ -203,8 +203,8 @@ run("coffee-maker", (t) => {
   for (const [l, i0] of LIGHTS) l.intensity = i0 * (1 - 0.72 * dark);
   lampM.color.set(0xfff0d8).multiplyScalar(0.8 * (1 - 0.9 * dark));
   const flOn = sm(T.sweep - 0.1, T.sweep + 0.1, t) * (1 - sm(T.s6 + 0.1, T.s6 + 0.3, t));
-  flPhone.visible = t > T.sweep - 0.15 && t < T.s6 + 0.3;
-  flDot.position.set(FL.x, FL.y + 0.05, FL.z - 0.01); flDot.visible = flOn > 0.01;
+  flPhone.visible = false;
+  flDot.position.set(FL.x, FL.y + 0.05, FL.z - 0.01); flDot.visible = false;
   const u = sm(T.sweep, T.flashlight + 0.1, t);
   if (u < 0.5) tmp.copy(CLK).lerp(P_MAKER, u * 2); else tmp.copy(P_MAKER).lerp(LW, (u - 0.5) * 2);
   tmp.x += 0.05 * Math.sin(t * 3) * (1 - u);
