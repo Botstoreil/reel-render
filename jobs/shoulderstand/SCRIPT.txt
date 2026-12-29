@@ -1,0 +1,8 @@
+s1|Shoulderstand? Never turn your head to look around.
+s2|Your weight is on your shoulders and your neck.
+s3|Turn your head, and your neck twists under that load.
+s4|Instead, fold a blanket under your shoulders.
+s5|Gaze up toward your chest. Keep your head still.
+s6|Want to look around? Come down first. Neck feels it? Legs up the wall.
+s7|Eyes up. Head still.
+s8|Download YogaFlow. The link is in our bio.
