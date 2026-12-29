@@ -256,8 +256,8 @@ function frame(t) {
       badge("ok", 880, 850, 56, ra, MINT);
     }
     // Nia waits (flat face) from the first frame, then lights up when she answers
-    selfie(300, 1100, 240, sm(-LEAD, 0.1, u), ra > 0.5 ? 1 : 0, 0, -4);
-    burst("MADE HER DAY!", 720, 1100, 140, sm(DO + 0.1, DO + 0.3, u), LIME, INKC, 50, 6);
+    selfie(290, 1050, 220, sm(-LEAD, 0.1, u), ra > 0.5 ? 1 : 0, 0, -4);
+    burst("MADE HER DAY!", 710, 1050, 140, sm(DO + 0.1, DO + 0.3, u), LIME, INKC, 50, 6);
   }
   if (id === "s6") shotScene(u);
   if (id === "s7") {
