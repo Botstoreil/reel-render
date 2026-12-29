@@ -216,7 +216,7 @@ function drawInk(t) {
     const off = (1 - sm(0, 1, k)) * 520;
     x.save(); x.globalAlpha = cl(k * 3); x.strokeStyle = c; x.lineWidth = 9; x.lineJoin = "round";
     x.fillStyle = "rgba(166,242,180,0.16)";
-    const bx = X + 40 * s + off, by = Y - 88 * s, bw = 130 * s, bh = 88 * s;
+    const bx = X + 30 * s + off, by = Y - 88 * s, bw = 112 * s, bh = 88 * s;
     rr(bx, by, bw, bh, 10); x.fill(); x.stroke();
     x.globalAlpha = cl(k * 3) * 0.5; x.lineWidth = 5; x.beginPath(); x.moveTo(bx + 14, by + 16); x.lineTo(bx + bw - 14, by + 16); x.stroke();
     x.restore();
@@ -224,8 +224,8 @@ function drawInk(t) {
   // rolled towel under the ankles (a spiral); k = 0 off, 1 rolled in place
   const towel = (X, Y, s, k) => {
     if (k <= 0) return;
-    const cx = X + (150 + (1 - sm(0, 1, k)) * 260) * s, cy = Y - 16 * s, R = 22 * s;
-    x.save(); x.globalAlpha = cl(k * 3); x.strokeStyle = GREEN; x.lineWidth = 7; x.lineCap = "round";
+    const R = 30 * s, cx = X + (176 + (1 - sm(0, 1, k)) * 260) * s, cy = Y - R;
+    x.save(); x.globalAlpha = cl(k * 3); x.strokeStyle = GREEN; x.lineWidth = 9; x.lineCap = "round";
     x.beginPath(); for (let i = 0; i <= 40; i++) { const A = i / 40 * Math.PI * 4 + k * 6, r = R * (0.25 + 0.75 * i / 40); const px = cx + Math.cos(A) * r, py = cy + Math.sin(A) * r; i ? x.lineTo(px, py) : x.moveTo(px, py); } x.stroke();
     x.restore();
   };
@@ -248,11 +248,11 @@ function drawInk(t) {
     const B = fig(PX - 30, FY, 1.35, RED, ROTH(LP(POSE.hover, POSE.forced, Pu * 0.6), 0.012 * Math.sin(u * 9)));
     const [hx, hy] = B.hip;
     plumb(hx + 30, hy + 40, FY - 6, VIOLET, on("s2", "hips", u, 0.1, 0.3) * (1 - Pu));
-    tag("CAN'T REACH", 800, 900, RED, on("s2", "reach", u, 0.05, 0.25) * (1 - Pu), 46);
+    tag("CAN'T REACH", 800, 700, RED, on("s2", "reach", u, 0.05, 0.25) * (1 - Pu), 46);
     arrow(hx + 120, hy - 200, hx + 120, hy - 60, RED, Pu, 13);
     const [kx, ky] = B.knee;
     strain(kx, ky - 10, 70, on("s2", "give", u, 0.0, 0.3), u);
-    tag("SOMETHING GIVES", 520, 640, RED, on("s2", "give", u, 0.05, 0.3), 44);
+    tag("SOMETHING GIVES", 260, 860, RED, on("s2", "give", u, 0.05, 0.3), 40);
   }
   if (id === "s3") {
     // seat forced down; the strain lands on the knees
@@ -261,7 +261,6 @@ function drawInk(t) {
     const [kx, ky] = B.knee;
     ring(kx, ky - 10, 70, RED, on("s3", "knees", u, 0.05, 0.3), 9);
     strain(kx, ky - 10, 100, on("s3", "strain", u, 0.05, 0.3), u);
-    tag("KNEES TAKE IT", 560, 760, RED, on("s3", "knees", u, 0.05, 0.25), 48);
   }
   if (id === "s4") {
     // green: rise a little, the block slides in under the seat, sit down onto it
@@ -282,9 +281,9 @@ function drawInk(t) {
     const B = fig(PX, FY, SC, GREEN, LP(POSE.block, POSE.tall, Tl));
     const [kx, ky] = B.knee;
     ring(kx, ky - 10, 60, GREEN, on("s5", "knees", u, 0.05, 0.3), 8);
-    tag("KNEES TOGETHER", 300, 900, GREEN, on("s5", "knees", u, 0.05, 0.25) * (1 - Tl), 40);
+    tag("KNEES TOGETHER", 260, 840, GREEN, on("s5", "knees", u, 0.05, 0.25) * (1 - Tl), 40);
     const [sx, sy] = B.sh;
-    arrow(sx - 90, sy + 90, sx - 90, sy - 110, GREEN, Tl, 14);
+    arrow(sx - 170, sy + 90, sx - 170, sy - 110, GREEN, Tl, 14);
     tag("SIT TALL", 790, 720, GREEN, Tl, 50);
     check(780, 940, 0.8, on("s5", "hold", u, 0.05, 0.4));
   }
@@ -298,7 +297,7 @@ function drawInk(t) {
     const B = fig(PX, FY, SC, GREEN, LP(POSE.tall, POSE.kneel, Ou));
     const [ax, ay] = B.W2("f1");
     ring(ax + 10, ay - 4, 50, GREEN, on("s6", "ankles", u, 0.05, 0.3) * (1 - Tw), 8);
-    tag("TOWEL", 800, 1060, GREEN, Tw * (1 - on("s6", "knees", u, 0.05, 0.2)), 50);
+    tag("TOWEL", 820, 970, GREEN, Tw * (1 - on("s6", "knees", u, 0.05, 0.2)), 50);
     const [kx, ky] = B.knee;
     ring(kx, ky - 10, 60, GREEN, on("s6", "knees", u, 0.05, 0.3) * (1 - Ou), 8);
     tag("COME OUT", 790, 720, GREEN, Ou, 50);
