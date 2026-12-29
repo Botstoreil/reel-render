@@ -79,14 +79,14 @@ const aim = Math.atan2(BED.x - P0.x, BED.z - P0.z);
 PH.position.copy(P0); PH.rotation.y = aim; phBody.rotation.x = -0.12;
 
 // charger cable: phone bottom -> back edge of the dresser -> wall socket low on the back wall
-const SOCK = V3(DX - 0.45, 0.32, -2.94);
+const SOCK = V3(-2.22, 0.32, -2.94);
 scene.add(box(0.12, 0.16, 0.02, SOCK.x, SOCK.y, SOCK.z + 0.01, mat(0xe8e4ff, 0.3), false));
 const plug = box(0.06, 0.07, 0.05, SOCK.x, SOCK.y, SOCK.z + 0.04, mat(0xe8e4ff, 0.35), false); scene.add(plug);
 const mCable = mat(0xe8e4ff, 0.3);
-const rods = [0, 1, 2].map(() => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 1, 6), mCable); scene.add(m); return m; });
+const rods = [0, 1, 2, 3].map(() => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 1, 6), mCable); scene.add(m); return m; });
 const UPv = V3(0, 1, 0), tmpV = V3(0, 0, 0);
 function rod(m, a, b) { tmpV.subVectors(b, a); const L = tmpV.length(); m.position.copy(a).addScaledVector(tmpV, 0.5); m.scale.set(1, L, 1); m.quaternion.setFromUnitVectors(UPv, tmpV.normalize()); }
-const CA = V3(P0.x, DTOP + 0.01, -2.9), CB = V3(SOCK.x, DTOP + 0.01, -2.93), CC = V3(SOCK.x, SOCK.y + 0.06, SOCK.z + 0.04);
+const CA = V3(P0.x, DTOP + 0.01, -2.9), CB = V3(-1.97, DTOP + 0.01, -2.93), CD = V3(-2.05, 0.45, -2.93), CC = V3(SOCK.x, SOCK.y + 0.06, SOCK.z + 0.04);
 
 // ---------- the tablet lying flat on the dresser, screen up ----------
 const TAB0 = V3(DX + 0.35, DTOP + 0.012, -2.6);
@@ -103,15 +103,15 @@ function bigPhone(hex) {
   const G = new THREE.Group(); G.add(box(0.12, 0.24, 0.018, 0, 0, 0, mat(0x1a1830, 0.1), false));
   const s = box(0.105, 0.21, 0.002, 0, 0, 0.01, glow(hex, 1.6), false); G.add(s); G.userData.screen = s; scene.add(G); return G;
 }
-const UPH = V3(-1.75, 1.42, -2.2);
-const uph = bigPhone(RED); uph.scale.setScalar(1.6); uph.position.copy(UPH);
+const UPH = V3(-1.62, 1.3, -2.62);
+const uph = bigPhone(RED); uph.scale.setScalar(1.3); uph.position.copy(UPH);
 const packets = [0, 1, 2, 3].map(() => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.018, 10, 8), glow(RED, 2.5)); scene.add(m); return m; });
 const link = beam(RED, 1.2, 0.006);
 const sight = BED_PTS.map(() => beam(VIOLET, 1.6, 0.01));
 
 // the guest's own phone (green), floats by the bed in s6
 const GPH = V3(0.55, 1.25, -0.55);
-const gph = bigPhone(GREEN); gph.scale.setScalar(1.8); gph.position.copy(GPH);
+const gph = bigPhone(GREEN); gph.scale.setScalar(1.3); gph.position.copy(GPH);
 
 // rings (face the camera every frame)
 const RINGS = [];
@@ -119,7 +119,7 @@ function ringOf(hex, r) {
   const m = new THREE.MeshBasicMaterial({ color: new THREE.Color(hex).multiplyScalar(2), toneMapped: false, transparent: true, opacity: 0, depthTest: false });
   const o = new THREE.Mesh(new THREE.TorusGeometry(r, 0.006, 8, 40), m); o.renderOrder = 21; scene.add(o); RINGS.push(o); return o;
 }
-const rPhone = ringOf(RED, 0.19), rLens = ringOf(RED, 0.035), rTab = ringOf(RED, 0.24), rPlug = ringOf(GREEN, 0.09), rBed = ringOf(VIOLET, 0.5), rDrawer = ringOf(GREEN, 0.3), rG = ringOf(GREEN, 0.26);
+const rPhone = ringOf(RED, 0.19), rLens = ringOf(RED, 0.035), rTab = ringOf(RED, 0.17), rPlug = ringOf(GREEN, 0.09), rBed = ringOf(VIOLET, 0.5), rDrawer = ringOf(GREEN, 0.3), rG = ringOf(GREEN, 0.2);
 
 // ---------- text ----------
 title("NEVER IGNORE THE SPARE PHONE");
@@ -137,19 +137,20 @@ endCard([["IT'S A CAMERA.", 1], ["PUT IT AWAY.", 1]]);
 
 // ---------- shots: [cx, cy, cz, lookx, looky, lookz, fov] ----------
 const st = (a, b = a) => [[0, a], [3, b]];
-const WIDE = [1.3, 2.2, 1.9, -0.4, 0.65, -1.9, 56], WIDE2 = [0.7, 1.75, 0.9, -1.0, 0.72, -2.3, 50];
+const WIDE = [1.3, 2.2, 1.9, -0.4, 0.65, -1.9, 56];
+const OPEN1 = [0.35, 1.6, 0.0, -1.1, 0.82, -2.45, 46], OPEN2 = [-0.15, 1.35, -1.1, -1.3, 0.9, -2.58, 42];
 const SH = [
-  { at: 0, K: [[0, WIDE], [2.6, WIDE2]] },
+  { at: 0, K: [[0, OPEN1], [3.3, OPEN2]] },
   // s2: phone + tablet + the unknown phone above, from the bed side
-  { at: T.s2, K: st([-0.35, 1.3, -1.45, -1.3, 0.98, -2.5, 46], [-0.42, 1.28, -1.5, -1.3, 0.98, -2.5, 43]) },
+  { at: T.s2, K: st([-0.3, 1.32, -1.5, -1.18, 1.0, -2.55, 48], [-0.36, 1.3, -1.55, -1.18, 1.0, -2.55, 45]) },
   // s3: close on the phone screen (unknown phone still top left)
   { at: T.s3, K: st([-0.75, 1.12, -1.85, -1.4, 1.0, -2.55, 44], [-0.8, 1.11, -1.9, -1.4, 1.0, -2.55, 42]) },
   // s4a: phone, cable and socket
-  { at: T.s4, K: st([-0.55, 1.15, -1.4, -1.55, 0.7, -2.75, 52], [-0.6, 1.13, -1.45, -1.55, 0.7, -2.75, 50]) },
+  { at: T.s4, K: st([-0.85, 1.15, -1.45, -1.8, 0.68, -2.8, 52], [-0.9, 1.13, -1.5, -1.8, 0.68, -2.8, 50]) },
   // s4b: high wide, sight lines from the phone to the bed
-  { at: T.pointed - 0.12, K: st([0.2, 2.45, 1.3, -0.1, 0.55, -1.5, 58], [0.15, 2.42, 1.2, -0.1, 0.55, -1.5, 57]) },
+  { at: T.pointed - 0.12, K: st([0.3, 2.45, 1.4, -0.3, 0.6, -1.6, 58], [0.25, 2.42, 1.3, -0.3, 0.6, -1.6, 57]) },
   // s5: the dresser front, drawer + tablet
-  { at: T.s5, K: st([-0.7, 1.45, -0.85, -1.2, 0.68, -2.5, 50], [-0.72, 1.43, -0.9, -1.2, 0.68, -2.5, 48]) },
+  { at: T.s5, K: st([-0.55, 1.6, -0.5, -1.2, 0.68, -2.5, 52], [-0.58, 1.58, -0.58, -1.2, 0.68, -2.5, 50]) },
   // s6: the room, closed drawer, tablet face down, the guest's green phone by the bed
   { at: T.s6, K: st([1.1, 1.95, 1.5, -0.25, 0.85, -1.5, 56], [1.0, 1.93, 1.35, -0.25, 0.85, -1.5, 54]) },
   // s7-s8: calm wide
@@ -176,7 +177,7 @@ run("spare-phone", (t) => {
   PH.updateMatrixWorld(true);
   lens.getWorldPosition(wLens); phBody.getWorldPosition(wPh);
   wBottom.set(0, -0.12, 0); phBody.localToWorld(wBottom);
-  rod(rods[0], wBottom, CA); rod(rods[1], CA, CB); rod(rods[2], CB, CC);
+  rod(rods[0], wBottom, CA); rod(rods[1], CA, CB); rod(rods[2], CB, CD); rod(rods[3], CD, CC);
 
   // phone screen: clock, goes dark on "dark", stays dark
   const dark = sm(T.dark - 0.05, T.dark + 0.15, t);
@@ -230,9 +231,9 @@ run("spare-phone", (t) => {
 
   // ---- s6: the guest's own phone by the bed ----
   const gA = sm(T.s6 + 0.05, T.s6 + 0.3, t) * (1 - sm(T.s7 - 0.15, T.s7, t));
-  gph.visible = gA > 0.01; gph.scale.setScalar(Math.max(0.001, 1.8 * gA));
+  gph.visible = gA > 0.01; gph.scale.setScalar(Math.max(0.001, 1.3 * gA));
   gph.position.set(GPH.x, GPH.y + 0.03 * Math.sin(t * 2.5), GPH.z);
-  gph.userData.screen.material.color.set(GREEN).multiplyScalar(1.2 + 1.2 * flash(t, T.ask));
+  gph.userData.screen.material.color.set(GREEN).multiplyScalar(0.7 + 0.8 * flash(t, T.ask));
   rG.position.copy(gph.position);
   rG.material.opacity = sm(T.ask - 0.05, T.ask + 0.1, t) * (1 - sm(T.s7 - 0.15, T.s7, t)) * pul;
 
