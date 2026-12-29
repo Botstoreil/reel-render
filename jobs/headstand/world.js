@@ -205,7 +205,7 @@ function drawInk(t) {
   const z = 1 + 0.035 * cl(u / Math.max(1, d)) + 0.05 * cut * cut;
   x.save(); x.translate(CX, 900); x.scale(z, z); x.translate(-CX, -900);
 
-  const FY = 1170, SC = 1.1, DS = 1.3; // floor above the caption pill (~1265-1320)
+  const FY = 1170, SC = 1.0, DS = 1.3; // floor above the caption pill (~1265-1320)
   if (id === "s1") {
     // a mixed class in prep; on "headstand" all three kick up, the main one turns red
     const Up = on("s1", "headstand", u, 0.05, 0.7);
@@ -263,7 +263,6 @@ function drawInk(t) {
     arrow(B.hip[0] + 90, B.hip[1] + 90, B.hip[0] + 90, B.hip[1] - 60, GREEN, Hi, 12);
     tag("HIPS HIGH", 800, B.hip[1] - 110, GREEN, Hi, 42);
     gap(B.head[0], B.head[1] + 46, FY - 4, VIOLET, Hd);
-    tag("HEAD OFF THE FLOOR", 300, FY - 400, VIOLET, on("s5", "floor", u, 0.05, 0.25), 38);
   }
   if (id === "s6") {
     // neck feels it (ring)? come down into child's pose
