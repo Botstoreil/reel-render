@@ -126,8 +126,8 @@ function heart(X, Y, on) {
 }
 function mirrorInset(a, rider) {    // big wing-mirror close-up with the driver's eyes
   if (a <= 0) return;
-  x.save(); const s = 0.6 + 0.4 * back(0, 1, a); x.translate(520, 600); x.scale(s, s); x.globalAlpha = cl(a * 1.4);
-  x.strokeStyle = WHITE; x.lineWidth = 5; x.beginPath(); x.moveTo(60, 120); x.lineTo(70, 190); x.stroke();
+  x.save(); const s = 0.6 + 0.4 * back(0, 1, a); x.translate(520, 560); x.scale(0.8 * s, 0.8 * s); x.globalAlpha = cl(a * 1.4);
+  x.strokeStyle = WHITE; x.lineWidth = 6; x.beginPath(); x.moveTo(-82, 125); x.lineTo(-82, 160); x.stroke();
   x.fillStyle = "#1c1c22"; rr(-310, -130, 620, 260, 70); x.fill();
   const g = x.createLinearGradient(0, -110, 0, 110); g.addColorStop(0, "#9fc4dc"); g.addColorStop(1, "#4c6d86");
   x.fillStyle = g; rr(-290, -110, 580, 220, 56); x.fill();
@@ -165,13 +165,13 @@ function frame(t) {
     bx = L3 + 14 * crash; brot = 1.2 * crash; lives = crash > 0.5 ? 2 : 3;
     L.push(() => tag("LANE CHANGE", 540, TY, ORANGE, sm(Ch - 0.1, Ch + 0.15, u) * (1 - sm(In - 0.2, In, u)), 62));
     L.push(() => tag("RIGHT INTO YOU", 540, TY, RED, sm(In - 0.05, In + 0.15, u), 62));
-    L.push(() => stampX(700, 940, sm(In + 0.1, In + 0.4, u)));
+    L.push(() => stampX(600, 900,sm(In + 0.1, In + 0.4, u)));
   }
   if (id >= "s4") { lives = 2; }
   if (id === "s4") {
     const St = at("s4", "stay", 1, 0.3), Pa = at("s4", "pass", 1, 0.5), Dr = at("s4", "drop", 1, 0.78);
     blindA = 0.6 * (1 - sm(Pa, Pa + 0.4, u));
-    by = lerp(238, 160, sm(Pa - 0.1, Pa + 0.5, u)); by = lerp(by, 290, sm(Dr - 0.1, Dr + 0.45, u));
+    by = lerp(238, 160, sm(Pa - 0.1, Pa + 0.5, u)); by = lerp(by, 270, sm(Dr - 0.1, Dr + 0.45, u));
     mirA = sm(Dr, Dr + 0.3, u);
     L.push(() => tag("DON'T STAY THERE", 540, TY, GREEN, sm(St - 0.1, St + 0.15, u) * (1 - sm(Pa - 0.2, Pa, u)), 58));
     L.push(() => tag("PASS IT", 540, TY, GREEN, sm(Pa - 0.05, Pa + 0.15, u) * (1 - sm(Dr - 0.2, Dr, u)), 66));
@@ -179,21 +179,22 @@ function frame(t) {
   }
   if (id === "s5") {
     const Ey = at("s5", "eyes", 1, 0.4), Th = at("s5", "they", 1, 0.7);
-    by = 290; mirA = 1; inset = sm(0.0, 0.35, u); insetRider = sm(Th - 0.2, Th + 0.1, u);
+    by = 270; mirA = 1; inset = sm(0.0, 0.35, u); insetRider = sm(Th - 0.2, Th + 0.1, u);
     L.push(() => tag("SEE THEIR EYES?", 540, TY, GREEN, sm(Ey - 0.2, Ey + 0.05, u) * (1 - sm(Th - 0.25, Th - 0.05, u)), 62));
     L.push(() => tag("THEY SEE YOU", 540, TY, GREEN, sm(Th - 0.1, Th + 0.15, u), 66));
   }
   if (id === "s6") {
     const Ro = at("s6", "room", 1, 0.6), Aw = at("s6", "away", 1, 0.85);
-    by = 290; mirA = 1; escA = sm(Ro - 0.2, Ro + 0.2, u);
+    by = 270; mirA = 1; escA = sm(Ro - 0.2, Ro + 0.2, u);
     L.push(() => tag("WHERE THEY SEE YOU", 540, TY, GREEN, sm(0, 0.2, u) * (1 - sm(Ro - 0.25, Ro - 0.05, u)), 54));
     L.push(() => tag("ROOM TO GET AWAY", 540, TY, GREEN, sm(Ro - 0.1, Ro + 0.15, u), 58));
     L.push(() => check(820, 560, sm(Aw, Aw + 0.3, u)));
   }
-  if (id >= "s7") { by = 290; mirA = 1; bg = 1; }
+  if (id >= "s7") { by = 270; mirA = 1; bg = 1; }
 
   // ---- draw the pixel world ----
   const scroll = t * 70;
+  p.setTransform(1.6, 0, 0, 1.6, -120, -146);   // zoom in on the car and the rider
   world(t, scroll);
   car(L1, ((t * 26) % 620) - 60, "#d9d9d9", false, t, false);          // slower traffic in the left lane
   car(L1, ((t * 26 + 310) % 620) - 60, "#f0c03a", false, t, false);
@@ -204,11 +205,12 @@ function frame(t) {
   car(carX, carY, "#e2403a", sig, t);
   bike(bx, by + Math.sin(t * 3) * 0.6, brot);
   if (crash > 0) { p.save(); p.globalAlpha = crash * (1 - sm(d - 0.5, d, u) * 0); p.fillStyle = "#fff36b"; const c0 = [carX + 12, carY + 24]; [[0, -8], [6, -5], [8, 0], [6, 6], [0, 8], [-6, 6], [-8, 0], [-6, -5]].forEach(([a1, b1]) => p.fillRect(c0[0] + a1 * crash * 1.4 - 2, c0[1] + b1 * crash * 1.4 - 2, 4, 4)); p.restore(); }
+  p.setTransform(1, 0, 0, 1, 0, 0);
   x.drawImage(off, 0, 0, 1080, 1920);
   // CRT scanlines
   x.fillStyle = "rgba(0,0,0,0.13)"; for (let y = 0; y < 1920; y += 8) x.fillRect(0, y, 1080, 3);
   if (crash > 0.05 && crash < 0.9) { x.fillStyle = `rgba(255,60,60,${0.25 * (1 - crash)})`; x.fillRect(0, 0, 1080, 1920); }
-  for (let i = 0; i < 3; i++) heart(60 + i * 66, 1150, i < lives);
+  for (let i = 0; i < 3; i++) if (id !== "s1") heart(70 + i * 66, 372, i < lives);
   mirrorInset(inset, insetRider);
   L.forEach((fn) => fn());
 
