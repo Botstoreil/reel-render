@@ -1,0 +1,8 @@
+s1|Your friend sends a selfie: "New haircut! Thoughts?"
+s2|Don't reply "nice."
+s3|One word, and it sounds like you hate it.
+s4|Name one thing you love: "The bangs really suit you!"
+s5|Then ask about it: "Where did you get it done?"
+s6|Screenshot it. Wittly writes three replies.
+s7|Be specific. That's what feels real.
+s8|Follow wittlychat. App coming soon.
