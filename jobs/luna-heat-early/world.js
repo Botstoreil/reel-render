@@ -94,7 +94,7 @@ function meter(X, Y, level, a, shake = 0) {
   x.save(); x.globalAlpha = cl(a); x.translate(X + shake, Y);
   x.fillStyle = "rgba(18,10,42,0.9)"; rr(-Wd / 2, -H / 2, Wd, H, 60); x.fill();
   x.lineWidth = 8; x.strokeStyle = DIM; x.stroke();
-  const c = mix(GREEN, RED, lv * 1.2);
+  const c = lv < 0.45 ? mix(GREEN, GOLD, lv / 0.45) : mix(GOLD, RED, (lv - 0.45) / 0.4);
   x.fillStyle = c; glow(c, 22);
   const fh = Math.max(40, (H - 24) * lv);
   rr(-Wd / 2 + 12, H / 2 - 12 - fh, Wd - 24, fh, 48); x.fill();
@@ -221,17 +221,17 @@ function draw(t) {
   if (id === "s1") {
     // first cramp: bolt + meter starts to rise; the heat pad sits cold, "PEAK?" at the top of the meter
     const Cr = on("s1", "cramp", u, 0.05, 0.3), Pe = on("s1", "peak", u, 0.05, 0.3), He = on("s1", "heat", u, 0.05, 0.3);
-    meter(300, 860, lerp(0.12, 0.3, sm(at("s1", "cramp"), d, u)), sm(0, 0.3, u));
+    meter(300, 860, lerp(0.1, 0.35, sm(at("s1", "cramp"), d, u)), sm(0, 0.3, u));
     bolt(300, 1150, 0.7, Cr);
-    tag("FIRST CRAMP", 300, 560, RED, Cr, 38);
-    tag("PEAK?", 300, 640, RED, Pe, 44);
+    tag("FIRST CRAMP", 300, 570, RED, Cr, 38);
+    tag("PEAK?", 450, 680, RED, Pe, 44);
     heatPad(700, 900, 0.85, sm(0.1, 0.5, u), He * 0.4);
     tag("HEAT", 700, 1060, GOLD, He, 44);
   }
   if (id === "s2") {
     // "it's fine": meter creeps up while you keep going (arrow away from the pad)
     const Fi = on("s2", "fine", u, 0.05, 0.3), Ke = on("s2", "keep", u, 0.05, 0.3);
-    meter(300, 860, lerp(0.3, 0.45, sm(0, d, u)), 1);
+    meter(300, 860, lerp(0.35, 0.62, sm(0, d, u)), 1);
     heatPad(700, 900, 0.85, 1 - 0.6 * Ke, 0);
     tag("IT'S FINE", 300, 580, RED, Fi, 44);
     tag("KEEP GOING", 700, 1080, RED, Ke, 42);
@@ -243,7 +243,7 @@ function draw(t) {
     const shk = Fu * 8 * Math.sin(u * 40) * (1 - sm(0, 0.6, u - at("s3", "full")));
     clock(260, 640, 90, sm(0, at("s3", "later") + 0.3, u), Ho);
     tag("+1 HOUR", 260, 780, RED, Ho, 40);
-    meter(760, 760, lerp(0.45, 1, Fu), 1, shk);
+    meter(760, 760, lerp(0.62, 1, Fu), 1, shk);
     tag("FULL STRENGTH", 640, 1020, RED, Fu * (1 - Cu), 40);
     couch(CX, 1100, Cu, Cu);
     bolt(760, 560, 0.55, Fu);
