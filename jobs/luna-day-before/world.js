@@ -231,13 +231,13 @@ function draw(t) {
   if (id === "s1") {
     // the week on the tracker, a drop on tomorrow (day 4); on "pack" / "full" plan cards pile onto the day before
     const To = on("s1", "tomorrow", u, 0.05, 0.3), Fu = on("s1", "full", u, 0.05, 0.3);
-    phone(CX, 900, 860, 360, sm(-0.1, 0.15, u));
-    for (let i = 0; i < 7; i++) cell(i, 920, i === DAY ? RED : VIOLET, cl(sm(-0.1, 0.35, u) * 7 - i * 0.5), i === DAY ? To : (i === BEFORE ? Fu : 0));
-    drop(DX(DAY), 920, 26, sm(0.0, 0.3, u));
-    tag("TOMORROW", DX(DAY) + 60, 1130, RED, To, 40);
+    phone(CX, 870, 860, 480, sm(-0.1, 0.15, u));
+    for (let i = 0; i < 7; i++) cell(i, 980, i === DAY ? RED : VIOLET, cl(sm(-0.1, 0.35, u) * 7 - i * 0.5), i === DAY ? To : (i === BEFORE ? Fu : 0));
+    drop(DX(DAY), 980, 26, sm(0.0, 0.3, u));
+    tag("TOMORROW", DX(DAY) + 60, 1170, RED, To, 40);
     const P0 = at("s1", "pack") - 0.1;
-    for (let j = 0; j < 4; j++) block(DX(BEFORE), 920 - j * 58, 0.62, sm(P0 + j * 0.14, P0 + j * 0.14 + 0.22, u), [ORANGE, RED, ORANGE, RED][j]);
-    tag("FULL", DX(BEFORE) - 230, 790, RED, Fu, 44);
+    for (let j = 0; j < 4; j++) block(DX(BEFORE), 980 - j * 62, 0.7, sm(P0 + j * 0.14, P0 + j * 0.14 + 0.22, u), [ORANGE, RED, ORANGE, RED][j]);
+    tag("FULL", DX(BEFORE) - 220, 820, RED, Fu, 46);
   }
   if (id === "s2") {
     // three things pop on their words: a stack of plans, a late clock with a moon, an empty plate crossed out
