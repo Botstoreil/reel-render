@@ -199,9 +199,9 @@ function frame(t) {
     nbox("SILENCE...", 320, 640, sm(QU + 0.4, QU + 0.7, u), "#ece7f5", INKC, 54, -2);
     // calendar flips from 2027 to 2028 on "another year"
     const fl = sm(AN - 0.05, AN + 0.25, u);
-    calendar(CX, 960, sm(QU - 0.2, QU + 0.1, u) * (1 - fl), "JAN", "2027", RED, -3);
-    calendar(CX, 960, fl, "JAN", "2028", RED, 3);
-    nbox("SEE YOU NEXT YEAR", CX, 1240, sm(AN + 0.1, AN + 0.3, u), RED, "#fff", 54, 2);
+    calendar(CX, 900, sm(QU - 0.2, QU + 0.1, u) * (1 - fl), "JAN", "2027", RED, -3);
+    calendar(CX, 900, fl, "JAN", "2028", RED, 3);
+    nbox("SEE YOU NEXT YEAR", CX, 1130, sm(AN + 0.1, AN + 0.3, u), RED, "#fff", 54, 2);
   }
   if (id === "s4") {
     const AD = at("s4", "add"), HA = at("s4", "happy"), MI = at("s4", "missed");
@@ -224,7 +224,7 @@ function frame(t) {
       x.restore();
       badge("ok", 935, 880, 56, ra, MINT);
     }
-    calendar(CX, 1180, sm(MO + 0.15, MO + 0.4, u), "JAN", "SAT", MINT, -3);
+    burst("PLAN MADE!", 700, 1080, 115, sm(MO + 0.15, MO + 0.4, u), LIME, INKC, 54, 6);
   }
   if (id === "s6") shotScene(u);
   if (id === "s7") {
