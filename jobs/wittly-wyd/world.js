@@ -218,10 +218,12 @@ function frame(t) {
   if (id === "s4") {
     const GI = at("s4", "give"), BU = at("s4", "burning"), PA = at("s4", "pasta");
     nbox("GIVE ONE REAL DETAIL", CX, 300, sm(GI - 0.1, Math.min(GI + 0.1, 0.15), u), MINT, INKC, 64);
-    rae("wyd?", 150, 400, sm(-LEAD, 0.1, u), 50);
-    bubble(quote("s4", 4), 110, 620, 820, u, { a: sm(BU - 0.25, BU, u), color: CYAN, label: "YOU", tail: "right", px: 70 });
-    pan(400, 1150, sm(BU + 0.1, BU + 0.35, u), sm(BU + 0.2, PA + 0.6, u));
-    burst("REAL.", 820, 1180, 100, sm(PA - 0.05, PA + 0.15, u), LIME, INKC, 70, 8);
+    mine("wyd?", 800, 420, sm(-LEAD, 0.1, u), "#ece7f5", 44, 3);
+    bubble(quote("s4", 4), 110, 480, 820, u, { a: sm(BU - 0.12, BU + 0.05, u), color: CYAN, label: "YOU", tail: "right", px: 70 });
+    x.save(); x.translate(330, 1050); x.scale(0.8, 0.8); x.translate(-330, -1050);
+    pan(330, 1050, sm(BU + 0.1, BU + 0.35, u), sm(BU + 0.2, PA + 0.6, u));
+    x.restore();
+    burst("REAL.", 810, 1030, 100, sm(PA - 0.05, PA + 0.15, u), LIME, INKC, 70, 8);
   }
   if (id === "s5") {
     const TO = at("s5", "toss"), CO = at("s5", "come"), JU = at("s5", "judge");
@@ -237,7 +239,7 @@ function frame(t) {
       x.restore();
       badge("ok", 935, 880, 56, ra, MINT);
     }
-    burst("CHAT ALIVE!", 700, 1080, 120, sm(JU + 0.25, JU + 0.5, u), LIME, INKC, 52, 6);
+    burst("CHAT ALIVE!", 680, 1070, 150, sm(JU + 0.25, JU + 0.5, u), LIME, INKC, 52, 6);
   }
   if (id === "s6") shotScene(u);
   if (id === "s7") {
