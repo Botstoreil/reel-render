@@ -195,19 +195,19 @@ function frame(t) {
     // Sam's long message, small, with one line picked out in yellow on "detail"
     const DE = at("s4", "detail"), fade = sm(WA - 0.2, WA + 0.2, u);
     x.save(); x.globalAlpha *= 1 - 0.55 * fade;
-    vent(170, 390, 520, 20, sm(-LEAD, 0.1, u), 14, 20);
+    vent(170, 380, 520, 20, sm(-LEAD, 0.1, u), 12, 20);
     const hl = sm(DE - 0.15, DE + 0.15, u);
-    if (hl > 0.01) { x.save(); x.globalAlpha *= hl; fill(() => rr(196, 390 + 58 + 7 * 14, 470 * hl, 14, 7), YELLOW); ink(() => rr(196, 390 + 58 + 7 * 14, 470 * hl, 14, 7), 3); x.restore(); }
+    if (hl > 0.01) { x.save(); x.globalAlpha *= hl; fill(() => rr(196, 380 + 58 + 7 * 12, 470 * hl, 14, 7), YELLOW); ink(() => rr(196, 380 + 58 + 7 * 12, 470 * hl, 14, 7), 3); x.restore(); }
     x.restore();
-    bubble(quote("s4", 4), 110, 790, 800, u, { a: sm(WA - 0.25, WA, u), color: CYAN, label: "YOU", tail: "right", px: 64 });
+    bubble(quote("s4", 4), 110, 720, 800, u, { a: sm(WA - 0.25, WA, u), color: CYAN, label: "YOU", tail: "right", px: 64 });
     const ra = sm(UN + 0.1, UN + 0.35, u);
     if (ra > 0.01) {
-      x.save(); pop(420, 1170, ra, -3);
+      x.save(); pop(420, 1085, ra, -3);
       fill(() => circ(-230, 0, 40), PINK); ink(() => circ(-230, 0, 40), 5); text("S", -230, 2, 38, INKC, 900);
       fill(() => rr(-175, -50, 500, 100, 40), "#c9f7dd"); ink(() => rr(-175, -50, 500, 100, 40), 6);
       text("YES!! THANK YOU", 75, 3, 46, INKC, 900);
       x.restore();
-      badge("ok", 840, 1170, 60, ra, MINT);
+      badge("ok", 840, 1085, 60, ra, MINT);
     }
   }
   if (id === "s5") {
