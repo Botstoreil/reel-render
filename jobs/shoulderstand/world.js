@@ -160,11 +160,11 @@ function weight(X, Y, label, c, a) {
 // ---------- side-view chalk person (faces left). Joints in units, origin on the floor, y up = negative. ----------
 const POSE = {
   // lying on the back, head on the left, legs along the floor to the right
-  flat: { head: [-90, -42], sh: [0, -30], hip: [230, -30], k1: [350, -30], f1: [465, -24], k2: [345, -26], f2: [460, -20], e1: [70, -16], h1: [170, -16], e2: [60, -14], h2: [160, -14] },
+  flat: { head: [-90, -42], sh: [0, -30], hip: [230, -30], k1: [330, -95], f1: [425, -20], k2: [322, -90], f2: [415, -16], e1: [70, -16], h1: [170, -16], e2: [60, -14], h2: [160, -14] },
   // shoulderstand: shoulders on the floor, torso + legs straight up, hands on the back, elbows down
-  ss:   { head: [-90, -42], sh: [0, -30], hip: [10, -260], k1: [15, -380], f1: [20, -495], k2: [5, -380], f2: [0, -495], e1: [75, -18], h1: [45, -150], e2: [85, -18], h2: [55, -140] },
+  ss:   { head: [-90, -42], sh: [0, -30], hip: [10, -260], k1: [15, -380], f1: [20, -495], k2: [5, -380], f2: [0, -495], e1: [75, -18], h1: [32, -145], e2: [85, -18], h2: [42, -135] },
   // same on a folded blanket (shoulders 40 up, head stays on the floor)
-  bl:   { head: [-95, -42], sh: [0, -70], hip: [10, -300], k1: [15, -420], f1: [20, -535], k2: [5, -420], f2: [0, -535], e1: [75, -58], h1: [45, -190], e2: [85, -58], h2: [55, -180] },
+  bl:   { head: [-95, -42], sh: [0, -70], hip: [10, -300], k1: [15, -420], f1: [20, -535], k2: [5, -420], f2: [0, -535], e1: [75, -58], h1: [32, -185], e2: [85, -58], h2: [42, -175] },
   // legs up the wall: lying, hips by the wall, legs straight up it
   wall: { head: [-180, -42], sh: [-90, -30], hip: [140, -35], k1: [148, -155], f1: [152, -270], k2: [143, -155], f2: [147, -270], e1: [-30, -16], h1: [50, -16], e2: [-40, -14], h2: [40, -14] },
 };
@@ -186,8 +186,8 @@ function fig(X, Y, s, color, P, a = 1, nose = UP) {
   limb(color, 24, "hip", "k1", "f1"); limb(color, 22, "sh", "e1", "h1");
   x.lineWidth = 14 * s; x.beginPath(); x.arc(hx, hy, R, 0, Math.PI * 2); x.stroke();
   // face: a nose out of the head circle + an eye, so the viewer sees where the head points
-  x.lineWidth = 12 * s; x.beginPath(); x.moveTo(hx + Math.cos(nose) * R, hy + Math.sin(nose) * R); x.lineTo(hx + Math.cos(nose) * R * 1.4, hy + Math.sin(nose) * R * 1.4); x.stroke();
-  x.fillStyle = color; x.beginPath(); x.arc(hx + Math.cos(nose - 0.75) * R * 0.5, hy + Math.sin(nose - 0.75) * R * 0.5, 7 * s, 0, Math.PI * 2); x.fill();
+  x.lineWidth = 14 * s; x.beginPath(); x.moveTo(hx + Math.cos(nose) * R, hy + Math.sin(nose) * R); x.lineTo(hx + Math.cos(nose) * R * 1.55, hy + Math.sin(nose) * R * 1.55); x.stroke();
+  x.fillStyle = color; x.beginPath(); x.arc(hx + Math.cos(nose - 0.75) * R * 0.5, hy + Math.sin(nose - 0.75) * R * 0.5, 9 * s, 0, Math.PI * 2); x.fill();
   x.restore();
   return { W2, neck: [lerp(sx, hx, 0.45), lerp(sy, hy, 0.45)], head: [hx, hy], hip: W2("hip"), feet: W2("f1"), fore: W2("h1"), elbow: W2("e1") };
 }
@@ -209,6 +209,16 @@ function curl(X, Y, r, a0, a1, c, k, w = 10) {
   x.beginPath(); x.arc(X, Y, r, a0, e, dir < 0); x.stroke();
   const ex = X + Math.cos(e) * r, ey = Y + Math.sin(e) * r, T = e + dir * Math.PI / 2, h = w * 2.4;
   x.beginPath(); x.moveTo(ex - h * Math.cos(T - 0.5), ey - h * Math.sin(T - 0.5)); x.lineTo(ex, ey); x.lineTo(ex - h * Math.cos(T + 0.5), ey - h * Math.sin(T + 0.5)); x.stroke();
+  x.restore();
+}
+// dashed eye line from the head along the nose direction (where the person looks)
+function gazeLine(head, ang, len, c, k, s = 1) {
+  if (k <= 0) return;
+  const r0 = 70 * s, x0 = head[0] + Math.cos(ang) * r0, y0 = head[1] + Math.sin(ang) * r0;
+  const L = len * cl(k * 1.3), x1 = x0 + Math.cos(ang) * L, y1 = y0 + Math.sin(ang) * L;
+  x.save(); x.globalAlpha = cl(k * 1.5); x.strokeStyle = c; x.lineWidth = 9; x.lineCap = "round"; x.setLineDash([18, 14]);
+  x.beginPath(); x.moveTo(x0, y0); x.lineTo(x1, y1); x.stroke(); x.setLineDash([]);
+  x.lineWidth = 7; x.beginPath(); x.arc(x1, y1, 16, 0, Math.PI * 2); x.stroke();
   x.restore();
 }
 // a folded blanket under the shoulders (units, origin on the floor), drops in along a
@@ -239,7 +249,7 @@ function drawInk(t) {
   const z = 1 + 0.035 * cl(u / Math.max(1, d)) + 0.05 * cut * cut;
   x.save(); x.translate(CX, 900); x.scale(z, z); x.translate(-CX, -900);
 
-  const FY = 1170, SC = 1.1, FX = 430; // floor above the caption pill (~1265-1320); shoulders at FX
+  const FY = 1170, SC = 1.2, FX = 400; // floor above the caption pill (~1265-1320); shoulders at FX
   if (id === "s1") {
     // lying flat, rolls up into shoulderstand on "shoulderstand"; on "turn" the head swings to the side, red
     const Up = on("s1", "shoulderstand", u, 0.05, 0.75);
@@ -248,7 +258,8 @@ function drawInk(t) {
     mat(CX, FY, 860, 1);
     const B = fig(FX, FY, SC, Tu > 0.3 ? RED : VIOLET, LP(POSE.flat, POSE.ss, Up), 1, lerp(UP, TURNED, Tu) + 0.12 * Math.sin(u * 6) * Lk);
     tag("SHOULDERSTAND", 760, 700, VIOLET, on("s1", "shoulderstand", u, 0.05, 0.2) * (1 - Tu), 44);
-    curl(B.head[0], B.head[1], 95, UP, TURNED, RED, Tu, 10);
+    curl(B.head[0], B.head[1], 112, UP, TURNED, RED, Tu, 12);
+    gazeLine(B.head, lerp(UP, TURNED, Tu), 110, RED, Lk, SC);
     tag("LOOK AROUND?", 230, 860, RED, Lk, 44);
   }
   if (id === "s2") {
@@ -273,7 +284,8 @@ function drawInk(t) {
     mat(CX, FY, 860, 1);
     const sway = 0.1 * Math.sin(u * 7) * Tw;
     const B = fig(FX, FY, SC, RED, POSE.ss, 1, lerp(UP, TURNED, Tu) + sway);
-    curl(B.head[0], B.head[1], 95, UP, TURNED, RED, Tu, 10);
+    curl(B.head[0], B.head[1], 112, UP, TURNED, RED, Tu, 12);
+    gazeLine(B.head, lerp(UP, TURNED, Tu) + sway, 110, RED, Tu, SC);
     strain(B.neck[0], B.neck[1], 80, Tw, u);
     tag("TWIST", 200, 960, RED, Tw, 48);
     arrow(B.feet[0] + 120, B.feet[1] + 10, B.feet[0] + 120, FY - 120, RED, Lo, 14);
@@ -298,8 +310,7 @@ function drawInk(t) {
     mat(CX, FY, 860, 1, GREEN);
     blanket(FX, FY, SC, 1);
     const B = fig(FX, FY, SC, GREEN, POSE.bl, 1, lerp(UP, CHEST, Ga));
-    const cp = B.W2("sh"), cy2 = cp[1] - 110;
-    arrow(B.head[0] + 30, B.head[1] - 60, cp[0] - 40, cy2, GREEN, Ch, 10);
+    gazeLine(B.head, CHEST, 120, GREEN, Ch, SC);
     tag("TO YOUR CHEST", 760, 720, GREEN, Ch, 42);
     ring(B.head[0], B.head[1], 72, VIOLET, St, 8);
     tag("HEAD STILL", 230, 930, VIOLET, St, 44);
@@ -324,7 +335,7 @@ function drawInk(t) {
   }
   if (id === "s7") {
     mat(CX, 1210, 560, 0.7, GREEN);
-    x.save(); x.globalAlpha = 0.85; blanket(CX - 20, 1210, 0.55, 1); fig(CX - 20, 1210, 0.55, GREEN, POSE.bl, 1, CHEST); x.restore();
+    x.save(); x.globalAlpha = 0.85; blanket(CX - 20, 1210, 0.42, 1); fig(CX - 20, 1210, 0.42, GREEN, POSE.bl, 1, CHEST); x.restore();
   }
   x.restore();
 
