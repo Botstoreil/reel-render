@@ -281,10 +281,10 @@ function draw(t) {
   if (id === "s4") {
     // four things that can shift a cycle pop in on their words, then a drop slides later on "shift"
     const St = on("s4", "stress", u, 0.15, 0.3), Tr = on("s4", "travel", u, 0.05, 0.3), Si = on("s4", "sick", u, 0.05, 0.3), Sl = on("s4", "sleep", u, 0.05, 0.3), Sh = on("s4", "shift", u, 0.05, 0.3);
-    bolt(300, 690, 1.05, St); tag("STRESS", 300, 800, VIOLET, St, 34);
-    plane(720, 690, 0.95, Tr); tag("TRAVEL", 720, 800, VIOLET, Tr, 34);
-    thermo(300, 920, 0.95, Si); tag("SICK", 300, 1030, VIOLET, Si, 34);
-    sleepy(720, 925, 0.95, Sl); tag("BAD SLEEP", 720, 1030, VIOLET, Sl, 34);
+    bolt(300, 680, 1.15, St); tag("STRESS", 300, 800, VIOLET, St, 40);
+    plane(720, 680, 1.05, Tr); tag("TRAVEL", 720, 800, VIOLET, Tr, 40);
+    thermo(300, 915, 1.05, Si); tag("SICK", 300, 1035, VIOLET, Si, 40);
+    sleepy(720, 920, 1.05, Sl); tag("BAD SLEEP", 720, 1035, VIOLET, Sl, 40);
     // the shift: drop moves right along a dotted track
     const mv = sm(at("s4", "shift"), at("s4", "cycle") + 0.3, u);
     x.save(); x.globalAlpha = Sh; x.setLineDash([10, 14]); x.lineWidth = 6; x.strokeStyle = GREEN; x.beginPath(); x.moveTo(280, 1140); x.lineTo(760, 1140); x.stroke(); x.restore();
@@ -299,8 +299,8 @@ function draw(t) {
       phone(CX, 840, 860, 360, A * sm(0, 0.2, u), GREEN);
       for (let i = 0; i < 7; i++) cell(i, 860, i === 5 ? RED : GREEN, A * cl(sm(0, 0.3, u) * 7 - i * 0.6), i === 5 ? Lt : 0, i === DUE);
       x.save(); x.globalAlpha = A; drop(DX(5), 860, 24, Lt); x.restore();
-      tag("LOGGED", DX(5) - 120, 720, GREEN, A * Lt, 38);
-      tag("+XP",DX(5), 1010, GOLD, A * on("s5", "too", u, 0.05, 0.3), 40);
+      tag("LOGGED", DX(5) - 130, 1090, GREEN, A * Lt, 46);
+      tag("+XP", DX(5) + 110, 1090, GOLD, A * on("s5", "too", u, 0.05, 0.3), 46);
     }
     if (swap > 0) {
       history(CX, 860, swap, 3, Od, Pa);
