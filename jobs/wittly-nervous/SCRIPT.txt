@@ -1,0 +1,8 @@
+s1|Your friend texts: "Big exam tomorrow. So nervous."
+s2|Don't reply "you'll be fine."
+s3|It skips the feeling. Now they feel alone.
+s4|Name it: "That's scary. You studied so hard."
+s5|Then show up: "Text me after?"
+s6|Screenshot it. Wittly writes three replies.
+s7|Heard beats fixed.
+s8|Follow wittlychat. App coming soon.
