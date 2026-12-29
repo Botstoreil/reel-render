@@ -36,14 +36,14 @@ const P_DOOR = V3(DOOR.x, 1.1, DOOR.z + 0.1);
 
 // ---------- TV stand + TV ----------
 const stand = box(1.8, 0.45, 0.45, 0.05, 0.225, -2.75, mat(0x5a4ce0, 0.28)); scene.add(stand); solid(stand);
-const TV = V3(-0.4, 0.8, -2.85);
+const TV = V3(-0.25, 0.8, -2.85);
 scene.add(box(0.2, 0.06, 0.14, TV.x, 0.48, TV.z + 0.05, mat(0x23203f, 0.18), false));
 scene.add(box(0.95, 0.54, 0.04, TV.x, TV.y, TV.z, mat(0x1a1830, 0.12), false));
 const tvScreen = box(0.9, 0.49, 0.004, TV.x, TV.y, TV.z + 0.022, glow(0x2a3a8a, 0.55), false); scene.add(tvScreen);
 const LENS_TV = V3(TV.x, TV.y + 0.255, TV.z + 0.024);
 
 // ---------- speaker on the stand (front = +z) ----------
-const SP = V3(0.42, 0.6, -2.7);
+const SP = V3(0.5, 0.6, -2.7);
 scene.add(box(0.18, 0.3, 0.16, SP.x, SP.y, SP.z, mat(0x23203f, 0.18), false));
 scene.add(box(0.15, 0.2, 0.004, SP.x, SP.y - 0.02, SP.z + 0.081, mat(0x3a3470, 0.3), false)); // grille
 scene.add(box(0.018, 0.01, 0.005, SP.x - 0.05, SP.y + 0.12, SP.z + 0.082, glow(0x60b0ff, 2.0), false)); // status LED
@@ -86,7 +86,7 @@ function bigPhone(hex) {
   const G = new THREE.Group(); G.add(box(0.12, 0.24, 0.018, 0, 0, 0, mat(0x1a1830, 0.1), false));
   const s = box(0.105, 0.21, 0.002, 0, 0, 0.01, glow(hex, 1.6), false); G.add(s); G.userData.screen = s; scene.add(G); return G;
 }
-const GPH = V3(0.1, 1.0, -2.25);
+const GPH = V3(0.22, 1.08, -2.3);
 const gph = bigPhone(GREEN);
 
 // rings (face the camera every frame)
@@ -118,26 +118,28 @@ endCard([["YOU SLEEP HERE.", 1], ["SO CHECK HERE.", 1]]);
 
 // ---------- shots: [cx, cy, cz, lookx, looky, lookz, fov] ----------
 const st = (a, b = a) => [[0, a], [3, b]];
-const WIDE = [1.2, 2.15, 3.1, 0.1, 0.7, -1.4, 58];
+// side-front of the sofa bed (never behind the backrest): pillow, mattress and the wall in one frame
+const WIDE = [2.6, 2.1, 1.1, -0.05, 0.65, -1.1, 60];
+const GAD = (z, f) => [0.22, 1.25, z, 0.22, 1.05, -2.8, f]; // straight at the wall: TV, speaker, router
 const SH = [
-  // s1: on the made-up sofa bed, pulls back to show the room
-  { at: 0, K: [[0, [1.3, 1.45, 2.4, 0.15, 0.5, 0.2, 50]], [2.6, [1.2, 2.1, 3.0, 0.1, 0.7, -1.0, 56]]] },
+  // s1: close on the pillow end, pulls back to the side-front wide
+  { at: 0, K: [[0, [1.0, 1.15, -0.4, 0.15, 0.58, 0.8, 50]], [2.6, [2.5, 2.05, 1.0, -0.05, 0.65, -1.0, 58]]] },
   // s2: wide from the right, door on the left, sofa bed in front
-  { at: T.s2, K: st([1.7, 2.3, 3.0, -0.7, 0.8, -1.1, 62], [1.6, 2.25, 2.85, -0.7, 0.8, -1.1, 61]) },
-  // s3: from behind the sofa toward the wall: TV, speaker, router
-  { at: T.s3, K: st([0.2, 1.4, 1.1, 0.15, 0.95, -2.8, 56], [0.18, 1.38, 0.95, 0.15, 0.95, -2.8, 55]) },
-  // s4a: pillow POV
-  { at: T.s4, K: st([0.15, 0.98, 0.85, 0.15, 0.9, -2.8, 58], [0.15, 0.97, 0.78, 0.15, 0.9, -2.8, 57]) },
-  // s4b: side shot, the lines to the pillow
-  { at: T.faces - 0.1, K: st([2.4, 1.9, 1.3, 0.05, 0.75, -1.0, 60], [2.35, 1.88, 1.2, 0.05, 0.75, -1.0, 59]) },
-  // s5: dark, from the pillow, flashlight sweep
-  { at: T.s5, K: st([0.25, 1.4, 1.3, 0.15, 0.95, -2.8, 56], [0.23, 1.38, 1.15, 0.15, 0.95, -2.8, 55]) },
+  { at: T.s2, K: st([2.7, 2.3, 1.2, -0.75, 0.8, -1.4, 64], [2.6, 2.25, 1.1, -0.75, 0.8, -1.4, 63]) },
+  // s3: straight at the wall from over the mattress
+  { at: T.s3, K: st(GAD(0.35, 56), GAD(0.2, 55)) },
+  // s4a: pillow POV (lower, from the pillow)
+  { at: T.s4, K: st([0.22, 0.98, 0.85, 0.22, 0.95, -2.8, 52], [0.22, 0.97, 0.75, 0.22, 0.95, -2.8, 51]) },
+  // s4b: high from behind the pillow: the lines run from the wall (top) down to the pillow (bottom)
+  { at: T.faces - 0.1, K: st([1.0, 3.6, 2.4, 0.2, 0.6, -1.1, 64], [0.95, 3.55, 2.3, 0.2, 0.6, -1.1, 63]) },
+  // s5: dark, straight at the wall, flashlight sweep
+  { at: T.s5, K: st(GAD(0.4, 56), GAD(0.25, 55)) },
   // s6a: close on the speaker, the glint
-  { at: T.s6, K: st([0.55, 0.82, -1.95, 0.42, 0.66, -2.65, 40], [0.53, 0.8, -2.02, 0.42, 0.66, -2.65, 38]) },
+  { at: T.s6, K: st([0.63, 0.82, -1.95, 0.5, 0.66, -2.65, 40], [0.61, 0.8, -2.02, 0.5, 0.66, -2.65, 38]) },
   // s6b: covered, green phone
-  { at: T.cover - 0.1, K: st([0.75, 1.2, -1.0, 0.3, 0.8, -2.6, 50], [0.72, 1.18, -1.1, 0.3, 0.8, -2.6, 49]) },
+  { at: T.cover - 0.1, K: st([0.8, 1.2, -1.0, 0.4, 0.85, -2.6, 50], [0.77, 1.18, -1.1, 0.4, 0.85, -2.6, 49]) },
   // s7-s8: calm wide
-  { at: T.s7, calm: 1, K: [[0, WIDE], [5, [1.3, 2.2, 3.25, 0.1, 0.75, -1.4, 58]]] },
+  { at: T.s7, calm: 1, K: [[0, WIDE], [5, [2.7, 2.15, 1.25, -0.05, 0.7, -1.1, 60]]] },
 ];
 
 const tmp = V3(0, 0, 0);
