@@ -206,8 +206,8 @@ function draw(t) {
     phone(CX, 880, 480, 560, A, GRAY);
     tag("TRACKER", CX, 670, GRAY, A, 32);
     month(CX, 880, 50, A, {}, 1, GRAY);
-    face(CX + 300, 640, 58, sm(Bo - 0.15, Bo + 0.2, u), 0, GRAY);
-    zz(CX + 380, 560, sm(Bo + 0.1, Bo + 0.4, u));
+    face(CX + 290, 660, 58, sm(Bo - 0.15, Bo + 0.2, u), 0, GRAY);
+    zz(CX + 300, 570, sm(Bo + 0.1, Bo + 0.4, u));
     tag("NOTHING BACK", CX, 1110, RED, sm(No - 0.1, No + 0.25, u), 40);
   }
   if (id === "s2") {
@@ -243,9 +243,9 @@ function draw(t) {
     const [px, py] = mPos(CX, 860, 64, 10);
     tap(px, py, cl((u - Ta + 0.05) / 0.6));
     drop(px, py + 4, 14, sm(Ta + 0.05, Ta + 0.3, u));
-    const Fl = sm(Xp - 0.3, Xp + 0.3, u);
-    tag("+10 XP", px + 40, py - 60 - 120 * Fl, GOLD, Fl, 46);
-    for (let j = 0; j < 2; j++) star(px - 120 + j * 260, py - 90 - 60 * Fl, 22, sm(Xp - 0.1 + j * 0.1, Xp + 0.2 + j * 0.1, u));
+    const Ea = at("s4", "earn"), Fl = sm(Ea - 0.25, Xp + 0.05, u);
+    tag("+10 XP", CX, 690 - 30 * Fl, GOLD, Fl, 50);
+    for (let j = 0; j < 2; j++) star(CX - 190 + j * 380, 665, 26, sm(Ea - 0.1 + j * 0.1, Ea + 0.2 + j * 0.1, u));
     tag("SAME LOG", CX, 1150, VIOLET, P, 38);
   }
   if (id === "s5") {
