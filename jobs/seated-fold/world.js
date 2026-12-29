@@ -162,7 +162,7 @@ const POSE = {
   // seated tall on the floor, legs long to the left, hands by the hips
   sit:   { head: [76, -318], sh: [80, -226], bk: [84, -130], hip: [86, -34], k1: [-56, -30], f1: [-192, -24], k2: [-46, -30], f2: [-182, -24], e1: [62, -136], h1: [40, -44], e2: [74, -136], h2: [52, -44] },
   // yanking the toes: back rounded into a hunch, head down by the knees, hands hooked on the feet
-  yank:  { head: [-92, -150], sh: [-24, -212], bk: [96, -190], hip: [86, -34], k1: [-56, -30], f1: [-192, -24], k2: [-46, -30], f2: [-182, -24], e1: [-110, -150], h1: [-196, -78], e2: [-98, -150], h2: [-186, -78] },
+  yank:  { head: [-118, -145], sh: [-40, -170], bk: [40, -215], hip: [86, -34], k1: [-56, -30], f1: [-192, -24], k2: [-46, -30], f2: [-182, -24], e1: [-90, -80], h1: [-190, -64], e2: [-78, -82], h2: [-180, -66] },
   // seated tall on a folded blanket (hips higher)
   sitB:  { head: [72, -376], sh: [78, -284], bk: [82, -188], hip: [86, -92], k1: [-54, -58], f1: [-192, -24], k2: [-44, -58], f2: [-182, -24], e1: [60, -196], h1: [40, -110], e2: [72, -196], h2: [52, -110] },
   // knees bent, back tall, hands on a strap around the feet
@@ -257,7 +257,7 @@ function drawInk(t) {
   const z = 1 + 0.035 * cl(u / Math.max(1, d)) + 0.05 * cut * cut;
   x.save(); x.translate(CX, 900); x.scale(z, z); x.translate(-CX, -900);
 
-  const FY = 1150, SC = 1.5, PX = CX + 40; // floor above the caption pill (~1265-1320)
+  const FY = 1150, SC = 1.3, PX = CX + 40; // floor above the caption pill (~1265-1320)
   const blanket = (k, c = GREEN) => { // folded blanket under the hips, drops in with k
     if (k <= 0) return;
     const X0 = PX + 0 * SC, X1 = PX + 170 * SC, Y0 = FY - 2, H = 56 * SC, dy = (1 - back(0, 1, k)) * -160;
@@ -290,8 +290,8 @@ function drawInk(t) {
     const Yk = sm(at("s1", "yank") - 0.05, at("s1", "yank") + 0.3, u);
     mat(CX, FY, 820, 1);
     const B = fig(PX, FY, SC, Yk > 0.3 ? RED : VIOLET, LP(POSE.sit, POSE.yank, Yk));
-    tag("SEATED FORWARD FOLD", CX, 700, VIOLET, on("s1", "seated", u) * (1 - Yk), 44);
-    tag("YANK!", 220, 760, RED, Yk, 56);
+    tag("SEATED FORWARD FOLD", 330, 880, VIOLET, on("s1", "seated", u) * (1 - Yk), 44);
+    tag("YANK!", 250, 780, RED, Yk, 56);
     const [hx, hy] = B.W2("h1");
     if (Yk > 0.5) { const p = 0.5 + 0.5 * Math.sin(u * 14); arrow(hx + 40, hy - 70, hx + 130 + 20 * p, hy - 120, RED, Yk, 11); }
   }
@@ -301,10 +301,10 @@ function drawInk(t) {
     const B = fig(PX, FY, SC, RED, ROTF(POSE.yank, 0.012 * Math.sin(u * 9)));
     const [hx, hy] = B.W2("h1");
     ring(hx, hy, 58, RED, on("s2", "grabbing", u, 0.05, 0.25), 8);
-    tag("GRAB", 200, 860, RED, on("s2", "grabbing", u, 0.05, 0.25), 50);
+    tag("GRAB", 300, 950, RED, on("s2", "grabbing", u, 0.05, 0.25), 50);
     const Rd = on("s2", "rounds", u, 0.05, 0.3);
     spine(B, RED, Rd);
-    tag("ROUNDED", 830, 700, RED, Rd, 52);
+    tag("ROUNDED", 850, 740, RED, Rd, 52);
   }
   if (id === "s3") {
     // strain on the lower back, pull arrows from the hands
@@ -313,11 +313,11 @@ function drawInk(t) {
     const [lx, ly] = B.W2("hip"), [bx, by] = B.W2("bk");
     const Lw = on("s3", "lower", u, 0.05, 0.3);
     strain(lerp(lx, bx, 0.45) + 44, lerp(ly, by, 0.45), 70, Lw, u);
-    tag("LOWER BACK", 830, 700, RED, Lw, 50);
+    tag("LOWER BACK", 850, 820, RED, Lw, 50);
     const Pl = on("s3", "pulling", u, 0.05, 0.3);
     const [hx, hy] = B.W2("h1"), p = 0.5 + 0.5 * Math.sin(u * 16);
     arrow(lerp(lx, bx, 0.45) + 130, lerp(ly, by, 0.45) - 10, hx + 60 + 14 * p, hy - 10, RED, Pl, 11);
-    tag("DOING THE PULLING", 340, 640, RED, Pl, 42);
+    tag("DOING THE PULLING", 340, 700, RED, Pl, 42);
   }
   if (id === "s4") {
     // green: a folded blanket drops under the hips, sitting up tall on it
@@ -327,8 +327,8 @@ function drawInk(t) {
     blanket(Bl);
     const P = LP(POSE.yank, POSE.sit, Up);
     const B = fig(PX, FY, SC, Up > 0.3 ? GREEN : RED, LP(P, POSE.sitB, Bl));
-    tag("SIT UP", 230, 700, GREEN, Up * (1 - on("s4", "blanket", u, 0.05, 0.25)), 50);
-    tag("FOLDED BLANKET", 800, 1040, GREEN, on("s4", "blanket", u, 0.05, 0.25), 40);
+    tag("SIT UP", 250, 800, GREEN, Up * (1 - on("s4", "blanket", u, 0.05, 0.25)), 50);
+    tag("FOLDED BLANKET", 330, 960, GREEN, on("s4", "blanket", u, 0.05, 0.25), 40);
     check(240, 760, 0.55, sm(at("s4", "blanket") + 0.25, at("s4", "blanket") + 0.6, u));
   }
   if (id === "s5") {
@@ -340,9 +340,9 @@ function drawInk(t) {
     const B = fig(PX, FY, SC, GREEN, LP(POSE.sitB, POSE.strap, Bd));
     const [kx, ky] = B.W2("k1");
     ring(kx, ky, 42, ORANGE, on("s5", "knees", u, 0.05, 0.3), 7);
-    tag("BEND YOUR KNEES", 330, 700, GREEN, on("s5", "knees", u, 0.05, 0.25) * (1 - St), 42);
+    tag("BEND YOUR KNEES", 330, 760, GREEN, on("s5", "knees", u, 0.05, 0.25) * (1 - St), 42);
     strap(B, St);
-    tag("STRAP", 230, 760, ORANGE, St, 52);
+    tag("STRAP", 200, 900, ORANGE, St, 52);
   }
   if (id === "s6") {
     // hinge from the hips, back long, chest first; stop where it's easy
@@ -353,14 +353,14 @@ function drawInk(t) {
     strap(B, 1);
     const [sx, sy] = B.W2("sh");
     arrow(sx - 30, sy + 60, sx - 190, sy - 20, GREEN, on("s6", "chest", u, 0.05, 0.3), 12);
-    tag("CHEST FIRST", 280, 640, GREEN, on("s6", "chest", u, 0.05, 0.25) * (1 - on("s6", "stop", u, 0.05, 0.2)), 46);
+    tag("CHEST FIRST", 300, 600, GREEN, on("s6", "chest", u, 0.05, 0.25) * (1 - on("s6", "stop", u, 0.05, 0.2)), 46);
     spine(B, GREEN, on("s6", "chest", u, 0.1, 0.4));
-    tag("STOP WHERE IT'S EASY", CX, 640, GREEN, on("s6", "stop", u, 0.05, 0.25), 42);
+    tag("STOP WHERE IT'S EASY", CX, 600, GREEN, on("s6", "stop", u, 0.05, 0.25), 42);
     check(860, 820, 0.5, sm(at("s6", "easy") + 0.1, at("s6", "easy") + 0.45, u));
   }
   if (id === "s7") {
     mat(CX, 1180, 560, 0.7, GREEN);
-    x.save(); x.globalAlpha = 0.85; fig(CX - 30, 1180, 0.6, GREEN, POSE.lead); x.restore();
+    x.save(); x.globalAlpha = 0.85; fig(CX + 20, 1180, 0.8, GREEN, POSE.lead); x.restore();
   }
   x.restore();
 
