@@ -86,8 +86,10 @@ function ln(pts, col = WHITE, w = 6, dash = null) {
 }
 function wheel(c, rot, col = WHITE) {
   x.save(); x.strokeStyle = col; x.lineWidth = 7;
+  x.fillStyle = "rgba(127,214,255,0.16)"; x.beginPath(); x.arc(c[0], c[1], WR, 0, Math.PI * 2); x.arc(c[0], c[1], WR - 22, 0, Math.PI * 2, true); x.fill();   // fat tyre
   x.beginPath(); x.arc(c[0], c[1], WR, 0, Math.PI * 2); x.stroke();
-  x.lineWidth = 3; x.beginPath(); x.arc(c[0], c[1], WR - 22, 0, Math.PI * 2); x.stroke();
+  x.lineWidth = 4; x.beginPath(); x.arc(c[0], c[1], WR - 22, 0, Math.PI * 2); x.stroke();
+  x.beginPath(); x.arc(c[0], c[1], 40, 0, Math.PI * 2); x.stroke();   // brake disc
   x.lineWidth = 3;
   for (let i = 0; i < 10; i++) { const a = rot + (i * Math.PI) / 5; x.beginPath(); x.moveTo(c[0], c[1]); x.lineTo(c[0] + Math.cos(a) * (WR - 22), c[1] + Math.sin(a) * (WR - 22)); x.stroke(); }
   x.fillStyle = col; x.beginPath(); x.arc(c[0], c[1], 12, 0, Math.PI * 2); x.fill();
@@ -122,8 +124,14 @@ function bike(rotF, rotR) {
   ln([RW, [470, 990], [612, 1010]]);                       // swing arm, lower frame
   x.save(); x.strokeStyle = WHITE; x.lineWidth = 6; x.strokeRect(470, 926, 140, 96);   // engine block
   x.lineWidth = 3; for (let i = 0; i < 4; i++) { x.beginPath(); x.moveTo(486, 944 + i * 18); x.lineTo(594, 944 + i * 18); x.stroke(); } x.restore();
-  ln([[612, 1010], [724, 836]]);                            // down tube to the steering head
-  ln([[420, 872], [560, 868], [600, 850], [700, 846], [724, 836]], WHITE, 7);   // seat + tank top
+  ln([[612, 1010], [724, 836]], WHITE, 9);                  // down tube to the steering head
+  x.save(); x.fillStyle = "rgba(127,214,255,0.22)"; x.strokeStyle = WHITE; x.lineWidth = 7; x.lineJoin = "round";   // fuel tank
+  x.beginPath(); x.moveTo(560, 868); x.quadraticCurveTo(600, 818, 700, 826); x.lineTo(722, 840); x.quadraticCurveTo(690, 900, 600, 912); x.closePath(); x.fill(); x.stroke();
+  x.fillStyle = "rgba(127,214,255,0.14)"; x.beginPath(); x.moveTo(400, 878); x.quadraticCurveTo(470, 852, 562, 866); x.lineTo(560, 890); x.lineTo(410, 896); x.closePath(); x.fill(); x.stroke();   // seat
+  x.fillStyle = "rgba(127,214,255,0.12)"; x.fillRect(470, 926, 140, 96);
+  x.restore();
+  x.save(); x.strokeStyle = WHITE; x.lineWidth = 6; x.fillStyle = "rgba(255,240,170,0.35)"; x.beginPath(); x.arc(752, 846, 24, -1.2, 1.2); x.closePath(); x.fill(); x.stroke(); x.restore();   // headlight
+  x.save(); x.strokeStyle = WHITE; x.lineWidth = 7; x.beginPath(); x.arc(FW[0], FW[1], WR + 18, -2.3, -1.0); x.stroke(); x.beginPath(); x.arc(RW[0], RW[1], WR + 18, -2.6, -1.4); x.stroke(); x.restore();
   ln([[560, 868], [600, 930]], WHITE, 5);
   ln([[350, 900], [420, 872]], WHITE, 6);                   // tail
   ln([FW, [724, 836]], WHITE, 9);                           // fork
@@ -181,10 +189,11 @@ function topBox(a, col) {
 // camera keys (absolute time): [t, zoom, focus x, focus y]
 const st = (id) => S[id][0];
 const CAM = [
-  [0, 1.0, 560, 900], [st("s2") - 0.2, 1.0, 560, 900], [st("s2") + 0.5, 1.28, 700, 860], [st("s3") + 0.2, 1.28, 700, 860],
-  [st("s3") + 0.7, 1.22, 740, 960], [st("s4") + 0.1, 1.22, 740, 960], [st("s4") + 0.6, 1.2, 420, 880], [st("s5") + 0.1, 1.2, 440, 880],
-  [st("s5") + 0.6, 1.05, 560, 880], [st("s6") + 0.1, 1.1, 560, 880], [st("s6") + 0.6, 1.3, 690, 820], [st("s7"), 1.3, 690, 820], [99, 1.3, 690, 820],
+  [0, 1.0, 620, 900], [st("s2") - 0.2, 1.0, 620, 900], [st("s2") + 0.5, 1.14, 690, 880], [st("s3") + 0.2, 1.14, 690, 880],
+  [st("s3") + 0.7, 1.1, 720, 940], [st("s4") + 0.1, 1.1, 720, 940], [st("s4") + 0.6, 1.1, 480, 900], [st("s5") + 0.1, 1.1, 500, 900],
+  [st("s5") + 0.6, 1.03, 600, 900], [st("s6") + 0.1, 1.05, 620, 900], [st("s6") + 0.6, 1.14, 680, 860], [st("s7"), 1.14, 680, 860], [99, 1.14, 680, 860],
 ];
+const BASE = 1.3;                              // the whole drawing at 1.3x so it fills the frame
 function camAt(t) {
   for (let i = 0; i < CAM.length - 1; i++) { const [t0, z0, x0, y0] = CAM[i], [t1, z1, x1, y1] = CAM[i + 1]; if (t <= t1) { const k = sm(t0, t1, t); return [lerp(z0, z1, k), lerp(x0, x1, k), lerp(y0, y1, k)]; } }
   return CAM[CAM.length - 1].slice(1);
@@ -210,7 +219,7 @@ function frame(t) {
     pitch = -0.1 * back(St, St + 0.45, u);
     L.push(() => tag("CATCHES THE WHEEL", 540, TY, RED, sm(Ca - 0.1, Ca + 0.15, u) * (1 - sm(St - 0.25, St - 0.05, u)), 56));
     L.push(() => tag("STOPS IT DEAD", 540, TY, RED, sm(St - 0.05, St + 0.15, u), 62));
-    L.push(() => stampX(720, 640, sm(St + 0.15, St + 0.45, u)));
+    L.push(() => stampX(780, 620, sm(St + 0.15, St + 0.45, u)));
   }
   if (id === "s4") {
     const To = at("s4", "top", 1, 0.36), Sr = at("s4", "strap", 1, 0.55);
@@ -241,8 +250,10 @@ function frame(t) {
   const scroll = tm * 260;
   grid(scroll);
   const [z, fx, fy] = camAt(t);
-  const sx = lerp(fx, 540, 0.45), sy = lerp(fy, 880, 0.45);
-  x.setTransform(z, 0, 0, z, sx - fx * z, sy - fy * z);
+  const Z = BASE * z;
+  const bx0 = 520 + (fx - 620) * BASE, by0 = 963 + (fy - 900) * BASE, pull = cl((z - 1) / 0.14) * 0.35;
+  const sx = lerp(bx0, 520, pull), sy = lerp(by0, 900, pull);
+  x.setTransform(Z, 0, 0, Z, sx - fx * Z, sy - fy * Z);
   x.shadowColor = CYAN; x.shadowBlur = 14;
   groundLine(scroll);
   // whole bike pitches forward around the front tyre contact when the wheel locks
@@ -271,7 +282,7 @@ function frame(t) {
   }
   // s2: steering pulled - a red curved arrow round the steering head and a dashed swing arc
   if (steerA > 0) {
-    arcArrow(724, 836, 120, -2.2, -0.7, RED, steerA, 9);
+    arcArrow(724, 836, 140, -2.2, -0.7, RED, steerA, 13);
     x.save(); x.globalAlpha = steerA; x.strokeStyle = RED; x.lineWidth = 3; x.setLineDash([10, 10]); x.beginPath(); x.arc(H[0], H[1], 150, 0.9, 2.2); x.stroke(); x.restore();
   }
   if (id === "s3" && hitK > 0.6) { x.save(); x.strokeStyle = RED; x.lineWidth = 9; x.shadowColor = RED; x.shadowBlur = 30; x.globalAlpha = sm(0.6, 1, hitK); x.beginPath(); x.arc(FW[0], FW[1], WR + 14, 0, Math.PI * 2); x.stroke(); x.restore(); }
@@ -287,7 +298,7 @@ function frame(t) {
   if (id === "s3") { const St = at("s3", "stop", 1, 0.66); const f = flash(u, St + 0.05); if (f > 0) { x.fillStyle = `rgba(255,74,74,${0.22 * f})`; x.fillRect(0, 0, 1080, 1920); } }
   L.forEach((fn) => fn());
 
-  if (id === "s1") words(["NEVER HANG A BAG", "ON YOUR HANDLEBAR"], RED, 410, -0.6, 1, 150, Math.max(flash(u, at("s1", "never", 1, 0.4)), flash(u, at("s1", "handlebar", 1, 0.8))));
+  if (id === "s1") words(["NEVER HANG A BAG", "ON YOUR HANDLEBAR"], RED, 378, -0.6, 1, 128, Math.max(flash(u, at("s1", "never", 1, 0.4)), flash(u, at("s1", "handlebar", 1, 0.8))));
   if (id === "s7") {
     x.save(); x.fillStyle = rgba(BG, 0.9 * bg); x.fillRect(0, 0, 1080, 1920); x.restore();
     words(["SHOPPING?"], ORANGE, 640, 0.0, 1, 170, flash(u, at("s7", "shopping", 1, 0.1)));
