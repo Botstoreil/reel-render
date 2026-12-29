@@ -97,7 +97,7 @@ function meter(X, Y, level, a, shake = 0) {
   const c = lv < 0.45 ? mix(GREEN, GOLD, lv / 0.45) : mix(GOLD, RED, (lv - 0.45) / 0.4);
   x.fillStyle = c; glow(c, 22);
   const fh = Math.max(40, (H - 24) * lv);
-  rr(-Wd / 2 + 12, H / 2 - 12 - fh, Wd - 24, fh, 48); x.fill();
+  rr(-Wd / 2 + 12, H / 2 - 12 - fh, Wd - 24, fh, Math.min(48, fh / 2 - 1)); x.fill();
   x.shadowBlur = 0; x.strokeStyle = "rgba(255,255,255,0.25)"; x.lineWidth = 4;
   for (let i = 1; i < 4; i++) { const yy = H / 2 - (H * i) / 4; x.beginPath(); x.moveTo(Wd / 2 + 6, yy); x.lineTo(Wd / 2 + 26, yy); x.stroke(); }
   x.restore();
