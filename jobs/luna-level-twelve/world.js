@@ -195,24 +195,24 @@ function draw(t) {
     const A = sm(-0.1, 0.2, u), Q = on("s1", "quitting", u, 0.1, 0.4), Nv = at("s1", "never");
     const save = sm(Nv - 0.05, Nv + 0.35, u);
     const tilt = 0.28 * Q * (1 - save), dx = 140 * Q * (1 - save);
-    x.save(); x.translate(CX - 60 + dx, 930); x.rotate(tilt); x.translate(-(CX - 60 + dx), -930);
-    phone(CX - 60 + dx, 930, 440, 640, A, save > 0.5 ? GREEN : VIOLET);
-    tag("MONTH 1", CX - 60 + dx, 700, VIOLET, A, 30);
-    month(CX - 60 + dx, 940, 44, A, { 9: RED, 10: RED });
+    x.save(); x.translate(CX - 60 + dx, 880); x.rotate(tilt); x.translate(-(CX - 60 + dx), -880);
+    phone(CX - 60 + dx, 880, 460, 580, A, save > 0.5 ? GREEN : VIOLET);
+    tag("MONTH 1", CX - 60 + dx, 670, VIOLET, A, 34);
+    month(CX - 60 + dx, 870, 48, A, { 9: RED, 10: RED });
     x.restore();
-    cross(840, 1180, 50, Q * (1 - save));
-    tag("DELETE?", 820, 1290, RED, Q * (1 - save), 36);
-    tag("KEEP IT", CX - 60, 1290, GREEN, save, 38);
+    cross(870, 1010, 50, Q * (1 - save));
+    tag("DELETE?", 870, 1110, RED, Q * (1 - save), 38);
+    tag("KEEP IT", CX - 60, 1070, GREEN, save, 40);
   }
   if (id === "s2") {
     // MONTH 1 grid, empty; drops on "dates", two dots on "dots"; a flat face + MEH tag on "pointless"
     const A = sm(-0.1, 0.15, u), Da = at("s2", "dates"), Do = at("s2", "dots"), Po = at("s2", "pointless");
-    tag("MONTH 1", CX, 620, VIOLET, A, 36);
-    month(CX, 880, 92, A, { 8: RED, 9: RED, 10: RED }, sm(Da - 0.2, Da + 0.2, u));
-    for (const i of [8, 9, 10]) { const [px, py] = mPos(CX, 880, 92, i); drop(px, py + 4, 16, sm(Da - 0.2 + (i - 8) * 0.08, Da + 0.15 + (i - 8) * 0.08, u)); }
-    for (const [j, i] of [[0, 17], [1, 23]]) { const [px, py] = mPos(CX, 880, 92, i); x.save(); x.globalAlpha = sm(Do - 0.1 + j * 0.15, Do + 0.15 + j * 0.15, u); x.fillStyle = VIOLET; glow(VIOLET, 10); x.beginPath(); x.arc(px, py, 14, 0, 6.28); x.fill(); x.restore(); }
-    face(CX, 1210, 70, sm(Po - 0.15, Po + 0.2, u), 0);
-    tag("FEELS POINTLESS", CX, 1340, DIM, sm(Po - 0.05, Po + 0.25, u), 34);
+    tag("MONTH 1", CX, 600, VIOLET, A, 36);
+    month(CX, 800, 92, A, { 8: RED, 9: RED, 10: RED }, sm(Da - 0.2, Da + 0.2, u));
+    for (const i of [8, 9, 10]) { const [px, py] = mPos(CX, 800, 92, i); drop(px, py + 4, 16, sm(Da - 0.2 + (i - 8) * 0.08, Da + 0.15 + (i - 8) * 0.08, u)); }
+    for (const [j, i] of [[0, 17], [1, 23]]) { const [px, py] = mPos(CX, 800, 92, i); x.save(); x.globalAlpha = sm(Do - 0.1 + j * 0.15, Do + 0.15 + j * 0.15, u); x.fillStyle = VIOLET; glow(VIOLET, 10); x.beginPath(); x.arc(px, py, 14, 0, 6.28); x.fill(); x.restore(); }
+    face(CX - 230, 1110, 55, sm(Po - 0.15, Po + 0.2, u), 0, VIOLET);
+    tag("FEELS POINTLESS", CX + 90, 1110, VIOLET, sm(Po - 0.05, Po + 0.25, u), 38);
   }
   if (id === "s3") {
     // the 12-month path: node 1 lit, a hero dot stops on it; QUIT sign; nodes 2-12 dim with ?, far end glows gold on "show"
@@ -260,12 +260,12 @@ function draw(t) {
     }
     const B = sm(Co - 0.15, Co + 0.25, u);
     if (B > 0) { x.save(); x.globalAlpha = B; x.strokeStyle = GOLD; x.lineWidth = 7; x.setLineDash([16, 12]); glow(GOLD, 14); rr(CX + 1 * 112 - 64, 760, 240, 140, 28); x.stroke(); x.restore(); }
-    tag("SEEN COMING", CX + 1.5 * 112, 960, GOLD, B, 34);
+    tag("SEEN COMING", CX + 1.5 * 112, 960, GOLD, B, 38);
     // a little arrow from TODAY (day 1) to the bracket
-    tag("TODAY", CX - 3 * 112, 960, GREEN, A, 28);
-    dline(CX - 3 * 112 + 60, 1020, CX + 1 * 112 - 40, 1020, B, GREEN, sm(Co - 0.1, Co + 0.5, u), false, 7);
-    check(CX, 1170, 0.6, sm(Co + 0.35, Co + 0.7, u));
-    tag("PLAN AHEAD", CX, 1290, GREEN, sm(Co + 0.4, Co + 0.7, u), 34);
+    tag("TODAY", CX - 3 * 112, 960, GREEN, A, 36);
+    dline(CX - 3 * 112 + 80, 960, CX + 1 * 112 - 150, 960, B, GREEN, sm(Co - 0.1, Co + 0.5, u), false, 7);
+    check(CX - 190, 1120, 0.55, sm(Co + 0.35, Co + 0.7, u));
+    tag("PLAN AHEAD", CX + 80, 1120, GREEN, sm(Co + 0.4, Co + 0.7, u), 40);
   }
   if (id === "s6") {
     // the 12 month nodes light up gold one by one (one log at a time), XP bar fills, a big LV badge counts to 12 on "twelve"
@@ -280,18 +280,17 @@ function draw(t) {
     tag("XP", 170, 940, GOLD, A, 34);
     bar(CX + 60, 940, 580, A, lerp(0.05, 1, fillK), GOLD);
     const lv = Math.max(1, Math.round(lerp(1, 12, fillK)));
-    badge(lv, CX, 1120, sm(-0.1, 0.2, u), lv >= 12 ? GOLD : VIOLET, 90);
-    tag("LEVEL", CX, 1250, GOLD, sm(0.0, 0.25, u), 34);
-    for (let j = 0; j < 2; j++) star(CX - 190 + j * 380, 1120, 28, sm(Tw + 0.2 + j * 0.1, Tw + 0.5 + j * 0.1, u));
-    tag("ONE LOG AT A TIME", CX, 1340, VIOLET, sm(On - 0.1, On + 0.2, u), 32);
+    badge(lv, CX, 1060, sm(-0.1, 0.2, u), lv >= 12 ? GOLD : VIOLET, 75);
+    for (let j = 0; j < 2; j++) star(CX - 170 + j * 340, 1060, 30, sm(Tw + 0.2 + j * 0.1, Tw + 0.5 + j * 0.1, u));
+    tag("ONE LOG AT A TIME", CX, 1185, VIOLET, sm(On - 0.1, On + 0.2, u), 36);
   }
   if (id === "s7") {
     // badge 1 (dim, flat face) vs badge 12 (gold, stars)
     const A = sm(-0.1, 0.2, u), Tw = at("s7", "twelve");
-    badge(1, CX - 220, 1080, A, DIM, 80);
-    face(CX - 220, 1210, 36, A, 0);
-    badge(12, CX + 220, 1080, sm(Tw - 0.15, Tw + 0.25, u), GOLD, 96);
-    for (let j = 0; j < 3; j++) star(CX + 100 + j * 120, 1230, 24, sm(Tw + j * 0.1, Tw + j * 0.1 + 0.25, u));
+    badge(1, CX - 220, 980, A, DIM, 80);
+    face(CX - 220, 1120, 36, A, 0);
+    badge(12, CX + 220, 980, sm(Tw - 0.15, Tw + 0.25, u), GOLD, 96);
+    for (let j = 0; j < 3; j++) star(CX + 100 + j * 120, 1140, 26, sm(Tw + j * 0.1, Tw + j * 0.1 + 0.25, u));
   }
   x.restore();
 
