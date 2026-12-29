@@ -182,11 +182,11 @@ function draw(t) {
     const Ny = on("s1", "year", u, 0.1, 0.25), Ha = on("s1", "habit", u, 0.1, 0.25), Bg = on("s1", "big", u, 0.05, 0.3);
     tag("2027", CX, 680, GOLD, Ny * (1 - sm(at("s1", "never") - 0.1, at("s1", "never") + 0.1, u)), 64);
     for (let j = 0; j < 4; j++) star(CX - 300 + j * 200, 640 + (j % 2) * 60, 30, Ny * (1 - sm(at("s1", "never") - 0.1, at("s1", "never") + 0.1, u)));
-    const n = Math.floor(lerp(2, 10.99, sm(at("s1", "start"), at("s1", "big") + 0.3, u)));
+    const n = Math.floor(lerp(2, 9.99, sm(at("s1", "start"), at("s1", "big") + 0.3, u)));
     const shk = Bg * (1 - sm(at("s1", "big") + 0.3, at("s1", "big") + 0.9, u)) * 8 * Math.sin(u * 40);
     phone(CX, 1000, 560, 600, Ha, RED);
     for (let j = 0; j < n; j++) row(CX + shk, 1230 - j * 72, 460, Ha * sm(0, 0.15, u - (j > 1 ? at("s1", "start") + (j - 2) * 0.08 : 0)), RED);
-    tag("TOO BIG", 800, 1310, RED, Bg, 48);
+    tag("TOO BIG", 830, 1000, RED, Bg, 46);
   }
   if (id === "s2") {
     // DAY 1: a long form fills the phone; MOOD / FOOD / SLEEP / ALL OF IT tick on their words
@@ -203,11 +203,11 @@ function draw(t) {
     // DAY 4: the same long form, rows unticked; HOMEWORK; on "quit" the phone slides down and fades, a red cross
     const Hw = on("s3", "homework", u, 0.05, 0.3), Qu = at("s3", "quit");
     const fall = sm(Qu - 0.05, Qu + 0.5, u);
-    tag("DAY 4", CX, 620, RED, on("s3", "four", u, 0.1, 0.25), 46);
     x.save(); x.translate(0, fall * 120); x.globalAlpha = 1 - 0.6 * fall;
     phone(CX, 930, 760, 760, sm(-0.1, 0.15, u), RED);
     for (let j = 0; j < 7; j++) row(CX - 60, 730 + j * 82, 440, sm(-0.1, 0.2, u), DIM);
     x.restore();
+    tag("DAY 4", CX, 620, RED, on("s3", "day", u, 0.1, 0.25), 46);
     tag("HOMEWORK", 780, 820, RED, Hw, 42);
     cross(CX, 980, 1.3, sm(Qu, Qu + 0.4, u));
     tag("QUIT", CX, 1180, RED, sm(Qu, Qu + 0.3, u), 48);
@@ -216,14 +216,14 @@ function draw(t) {
     // a small phone with three faces; on "tap" one face is pressed; ONE TAP, then HOW YOU FEEL
     const Ti = on("s4", "tiny", u, 0.1, 0.25), Tp = at("s4", "tap"), Fe = on("s4", "feel", u, 0.05, 0.3);
     const s0 = lerp(760, 560, sm(-0.1, at("s4", "tiny") + 0.3, u));
-    phone(CX, 930, s0, lerp(760, 460, sm(-0.1, at("s4", "tiny") + 0.3, u)), sm(-0.1, 0.15, u), GREEN);
-    tag("TINY", 800, 690, GREEN, Ti * (1 - sm(Tp - 0.2, Tp, u)), 40);
-    const fa = sm(at("s4", "one") - 0.3, at("s4", "one") + 0.1, u);
+    phone(CX, 930, s0, lerp(760, 380, sm(-0.1, at("s4", "tiny") + 0.3, u)), sm(-0.1, 0.15, u), GREEN);
+    tag("TINY", 800, 720, GREEN, Ti * (1 - sm(Tp - 0.2, Tp, u)), 40);
+    const fa = sm(at("s4", "tiny") + 0.1, at("s4", "tiny") + 0.45, u);
     face(CX - 160, 950, 62, fa, -0.8, VIOLET);
     face(CX, 950, 62, fa, 0, VIOLET);
     face(CX + 160, 950, 62, fa, 0.9, GREEN, sm(Tp, Tp + 0.5, u));
-    tag("ONE TAP", CX, 700, GREEN, on("s4", "tap", u, 0.05, 0.25), 44);
-    tag("HOW YOU FEEL", CX, 1220, GREEN, Fe, 40);
+    tag("ONE TAP", CX, 720, GREEN, on("s4", "tap", u, 0.05, 0.25), 44);
+    tag("HOW YOU FEEL", CX, 1180, GREEN, Fe, 40);
   }
   if (id === "s5") {
     // +XP floats up from the tap; the streak row fills day by day; LEVEL UP badge 2 with stars
@@ -236,24 +236,24 @@ function draw(t) {
     const lvA = sm(Lv - 0.1, Lv + 0.2, u);
     xpbar(CX, 1100, 640, sm(-0.1, 0.15, u), lerp(0.15, 1, sm(0.1, Lv, u)) * (1 - lvA) + 0.1 * lvA);
     badge(2, CX + 260, 1010, lvA, GOLD, 54);
-    for (let j = 0; j < 3; j++) star(CX + 160 + j * 110, 1220, 30, sm(Lv + j * 0.1, Lv + j * 0.1 + 0.2, u));
-    tag("LEVEL UP", CX - 100, 1220, GOLD, on("s5", "level", u, 0.05, 0.25), 42);
+    for (let j = 0; j < 3; j++) star(CX + 130 + j * 100, 1185, 28, sm(Lv + j * 0.1, Lv + j * 0.1 + 0.2, u));
+    tag("LEVEL UP", CX - 120, 1185, GOLD, on("s5", "level", u, 0.05, 0.25), 44);
   }
   if (id === "s6") {
     // three cycles as three week rows; a drop lands near the same column each time; on "pattern" a green band holds them
     const Cy = at("s6", "cycles"), Pa = on("s6", "pattern", u, 0.05, 0.35);
     const COLS = [4, 5, 4];
     for (let r = 0; r < 3; r++) {
-      const a = sm(Cy - 0.5 + r * 0.22, Cy - 0.3 + r * 0.22, u), Y = 760 + r * 150;
+      const a = Math.max(sm(-0.1, 0.15, u) * (r === 0 ? 1 : 0), sm(Cy - 0.5 + r * 0.22, Cy - 0.3 + r * 0.22, u)), Y = 720 + r * 140;
       tag("CYCLE " + (r + 1), 170, Y, VIOLET, a, 30);
       for (let i = 0; i < 7; i++) cellAt(380 + i * 82, Y, 70, VIOLET, a);
       drop(380 + COLS[r] * 82, Y, 18, sm(Cy - 0.3 + r * 0.22, Cy + r * 0.22, u));
     }
     if (Pa > 0) {
       x.save(); x.globalAlpha = Pa; x.strokeStyle = GREEN; x.lineWidth = 8; glow(GREEN, 18);
-      rr(380 + 3.5 * 82, 680, 82 * 2, 470, 26); x.stroke(); x.restore();
+      rr(380 + 3.5 * 82, 640, 82 * 2, 440, 26); x.stroke(); x.restore();
     }
-    tag("YOUR PATTERN", 600, 1250, GREEN, Pa, 42);
+    tag("YOUR PATTERN", 600, 1165, GREEN, Pa, 42);
   }
   if (id === "s7") {
     for (let i = 0; i < 7; i++) cellAt(CX - 3 * 112 + i * 112, 1120, 80, GREEN, sm(0, 0.3, u), sm(i * 0.08, i * 0.08 + 0.2, u));
