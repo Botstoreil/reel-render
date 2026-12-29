@@ -157,11 +157,11 @@ function block(X, Y, s, a, c = WOOD) {
 const POSE = {
   stand:  { hip: [0, -240], mid: [0, -340], sh: [0, -440], head: [0, -535], k1: [0, -120], f1: [0, 0], k2: [28, -122], f2: [58, -2], e1: [-100, -400], h1: [-196, -370], e2: [100, -400], h2: [196, -370] },
   // straining for the floor: chest dropped, spine rounded, fingertips just off the floor, top arm sagging
-  strain: { hip: [0, -240], mid: [-86, -262], sh: [-186, -196], head: [-252, -132], k1: [0, -120], f1: [0, 0], k2: [116, -224], f2: [232, -206], e1: [-196, -102], h1: [-204, -20], e2: [-168, -298], h2: [-146, -394] },
+  strain: { hip: [0, -240], mid: [-86, -262], sh: [-186, -196], head: [-282, -164], k1: [0, -120], f1: [0, 0], k2: [116, -224], f2: [232, -206], e1: [-196, -102], h1: [-204, -20], e2: [-168, -298], h2: [-146, -394] },
   // chest even lower, back more rounded (s2)
-  drop:   { hip: [0, -240], mid: [-80, -276], sh: [-178, -172], head: [-236, -100], k1: [0, -120], f1: [0, 0], k2: [116, -222], f2: [232, -204], e1: [-190, -78], h1: [-200, -8], e2: [-150, -270], h2: [-118, -362] },
+  drop:   { hip: [0, -240], mid: [-80, -276], sh: [-178, -172], head: [-272, -128], k1: [0, -120], f1: [0, 0], k2: [116, -222], f2: [232, -204], e1: [-190, -78], h1: [-200, -8], e2: [-150, -270], h2: [-118, -362] },
   // top hip rolled down: lifted leg drops toward the floor (s3)
-  roll:   { hip: [0, -236], mid: [-80, -272], sh: [-178, -170], head: [-236, -98], k1: [0, -118], f1: [0, 0], k2: [102, -164], f2: [196, -92], e1: [-190, -76], h1: [-200, -8], e2: [-150, -268], h2: [-118, -360] },
+  roll:   { hip: [0, -236], mid: [-80, -272], sh: [-178, -170], head: [-272, -126], k1: [0, -118], f1: [0, 0], k2: [102, -164], f2: [196, -92], e1: [-190, -76], h1: [-200, -8], e2: [-150, -268], h2: [-118, -360] },
   // hand on a block (block top at -70), chest open and level, leg still a little low
   block:  { hip: [0, -240], mid: [-100, -250], sh: [-200, -252], head: [-292, -262], k1: [0, -120], f1: [0, 0], k2: [118, -212], f2: [234, -186], e1: [-200, -162], h1: [-200, -76], e2: [-200, -352], h2: [-200, -450] },
   // stacked: hand under the shoulder, top hip stacked, lifted leg level
@@ -232,12 +232,12 @@ function drawInk(t) {
     const St = sm(at("s1", "strain") - 0.15, at("s1", "strain") + 0.45, u);
     mat(CX, FY, 860, 1);
     const B = fig(PX, FY, SC, St > 0.3 ? RED : VIOLET, LP(POSE.stand, POSE.strain, St));
-    tag("HALF MOON", 790, 760, VIOLET, (1 - St) * sm(0.0, 0.2, u), 48);
+    tag("HALF MOON", 820, 1060, VIOLET, (1 - St) * sm(0.0, 0.2, u), 48);
     const [hx, hy] = B.hand;
     const R = on("s1", "floor", u, 0.05, 0.3);
     plumb(hx, hy + 12, FY - 4, RED, R);
     strain(hx, hy - 30, 60, R * (0.8 + 0.2 * Math.sin(u * 9)), u);
-    tag("REACHING...", 260, 1000, RED, R, 46);
+    tag("REACHING...", 800, 1020, RED, R, 46);
   }
   if (id === "s2") {
     // hand can't reach: gap ring; chest drops; back rounds (dashed straight line vs curved spine)
@@ -246,7 +246,7 @@ function drawInk(t) {
     const B = fig(PX, FY, SC, RED, LP(POSE.strain, POSE.drop, Dr));
     const [hx, hy] = B.hand;
     ring(hx, lerp(hy, FY, 0.5), 50, RED, on("s2", "reach", u, 0.05, 0.3) * (1 - Dr), 8);
-    tag("CAN'T REACH", 270, 1000, RED, on("s2", "reach", u, 0.05, 0.3) * (1 - Dr * 0.9), 46);
+    tag("CAN'T REACH", 800, 1020, RED, on("s2", "reach", u, 0.05, 0.3) * (1 - Dr * 0.9), 46);
     const [sx, sy] = B.sh;
     arrow(sx + 10, sy - 150, sx + 10, sy - 40, RED, on("s2", "drops", u, 0.05, 0.35), 13);
     const [px, py] = B.hip, [mx, my] = B.mid;
@@ -293,14 +293,15 @@ function drawInk(t) {
   if (id === "s6") {
     // wobbly: the figure sways around the foot; on "look" a gaze line goes to the floor and the sway settles
     const Lk = sm(at("s6", "look") - 0.05, at("s6", "floor") + 0.3, u);
-    const sway = 0.05 * Math.sin(u * 7.5) * on("s6", "wobbly", u, 0.2, 0.2) * (1 - Lk);
+    const sway = 0.075 * Math.sin(u * 7.5) * on("s6", "wobbly", u, 0.2, 0.2) * (1 - Lk);
     mat(CX, FY, 860, 1, GREEN);
     block(BX, FY, SC, 1);
     const B = fig(PX, FY, SC, GREEN, POSE.stack, 1, sway);
     tag("WOBBLY?", 790, 700, GREEN, on("s6", "wobbly", u, 0.05, 0.3) * (1 - Lk), 50);
     const [hx, hy] = B.head;
-    dline(hx, hy + 50, hx - 30, FY - 10, GREEN, Lk);
-    ring(hx - 30, FY - 6, 30, GREEN, on("s6", "floor", u, 0.0, 0.3), 7);
+    dline(hx - 10, hy + 50, hx - 70, FY - 40, GREEN, Lk);
+    arrow(hx - 50, FY - 110, hx - 72, FY - 30, GREEN, Lk, 12);
+    ring(hx - 74, FY - 10, 40, GREEN, on("s6", "floor", u, 0.0, 0.3), 9);
     tag("GAZE DOWN", 790, 700, GREEN, Lk, 50);
     check(820, 560, 0.55, on("s6", "floor", u, 0.0, 0.5));
   }
