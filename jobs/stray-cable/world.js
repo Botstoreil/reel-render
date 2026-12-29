@@ -91,7 +91,7 @@ function bigPhone(hex) {
   const G = new THREE.Group(); G.add(box(0.12, 0.24, 0.018, 0, 0, 0, mat(0x1a1830, 0.1), false));
   const s = box(0.105, 0.21, 0.002, 0, 0, 0.01, glow(hex, 1.6), false); G.add(s); G.userData.screen = s; scene.add(G); return G;
 }
-const GPH = V3(1.33, 1.4, -2.25);
+const GPH = V3(1.22, 1.44, -2.6);
 const gph = bigPhone(GREEN);
 
 // rings (face the camera every frame)
@@ -101,7 +101,7 @@ function ringOf(hex, r, tube = 0.008) {
   const o = new THREE.Mesh(new THREE.TorusGeometry(r, tube, 8, 48), m); o.renderOrder = 21; scene.add(o); RINGS.push(o); return o;
 }
 const rBox1 = ringOf(RED, 0.2), rSock = ringOf(VIOLET, 0.16), rPlant = ringOf(VIOLET, 0.2), rFrame = ringOf(VIOLET, 0.2), rBox3 = ringOf(RED, 0.2),
-  rBox5 = ringOf(RED, 0.2), rHole = ringOf(RED, 0.022, 0.0018), rG = ringOf(GREEN, 0.09);
+  rBox5 = ringOf(RED, 0.2), rHole = ringOf(RED, 0.022, 0.0018), rG = ringOf(GREEN, 0.075, 0.005);
 
 // ---------- text ----------
 title("NEVER IGNORE A STRAY CABLE");
@@ -183,7 +183,7 @@ run("stray-cable", (t) => {
   const gA = sm(T.host - 0.35, T.host - 0.05, t) * (1 - sm(T.s7 - 0.15, T.s7, t));
   gph.visible = gA > 0.01; gph.scale.setScalar(Math.max(0.001, 0.8 * gA));
   gph.position.set(GPH.x, GPH.y + 0.02 * Math.sin(t * 2.5), GPH.z);
-  gph.userData.screen.material.color.set(GREEN).multiplyScalar(0.45 + 0.35 * flash(t, T.host));
+  gph.userData.screen.material.color.set(GREEN).multiplyScalar(0.4 + 0.15 * flash(t, T.host));
   rG.position.copy(gph.position);
   rG.material.opacity = sm(T.host - 0.05, T.host + 0.1, t) * (1 - sm(T.s7 - 0.15, T.s7, t)) * pul;
 
