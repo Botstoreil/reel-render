@@ -1,0 +1,56 @@
+[
+  {
+    "text": "Download",
+    "start": 0.04,
+    "end": 0.45,
+    "id": "w0"
+  },
+  {
+    "text": "Hidden",
+    "start": 0.53,
+    "end": 0.94,
+    "id": "w1"
+  },
+  {
+    "text": "Cam.",
+    "start": 0.94,
+    "end": 1.36,
+    "id": "w2"
+  },
+  {
+    "text": "The",
+    "start": 1.41,
+    "end": 1.57,
+    "id": "w3"
+  },
+  {
+    "text": "link",
+    "start": 1.57,
+    "end": 1.85,
+    "id": "w4"
+  },
+  {
+    "text": "is",
+    "start": 1.85,
+    "end": 1.99,
+    "id": "w5"
+  },
+  {
+    "text": "in",
+    "start": 1.99,
+    "end": 2.13,
+    "id": "w6"
+  },
+  {
+    "text": "our",
+    "start": 2.13,
+    "end": 2.34,
+    "id": "w7"
+  },
+  {
+    "text": "bio.",
+    "start": 2.34,
+    "end": 2.62,
+    "id": "w8"
+  }
+]
