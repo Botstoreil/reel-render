@@ -1,0 +1,68 @@
+[
+  {
+    "text": "Get",
+    "start": 0.05,
+    "end": 0.12,
+    "id": "w0"
+  },
+  {
+    "text": "Luna",
+    "start": 0.19,
+    "end": 0.44,
+    "id": "w1"
+  },
+  {
+    "text": "the",
+    "start": 0.44,
+    "end": 0.55,
+    "id": "w2"
+  },
+  {
+    "text": "period",
+    "start": 0.7,
+    "end": 1,
+    "id": "w3"
+  },
+  {
+    "text": "tracker",
+    "start": 1.04,
+    "end": 1.43,
+    "id": "w4"
+  },
+  {
+    "text": "that's",
+    "start": 1.49,
+    "end": 1.83,
+    "id": "w5"
+  },
+  {
+    "text": "a",
+    "start": 1.83,
+    "end": 1.89,
+    "id": "w6"
+  },
+  {
+    "text": "game.",
+    "start": 1.89,
+    "end": 2.2,
+    "id": "w7"
+  },
+  {
+    "text": "Link",
+    "start": 2.25,
+    "end": 2.67,
+    "id": "w8"
+  },
+  {
+    "text": "in",
+    "start": 2.67,
+    "end": 2.91,
+    "id": "w9"
+  },
+  {
+    "text": "bio.",
+    "start": 2.91,
+    "end": 3.35,
+    "id": "w10"
+  }
+]
