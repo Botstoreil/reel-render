@@ -176,7 +176,7 @@ function frame(t) {
     const CA = at("s1", "can"), MO = at("s1", "move"), SA = at("s1", "saturday");
     pill("MOVING DAY", 300, ORANGE, sm(-LEAD, 0.2, u));
     panel(90, 440, 820, 560, sm(-LEAD, -LEAD + 0.12, u), (w, h) => {
-      ava("can you help me", 90, 70, sm(CA - 0.15, CA + 0.1, u), 62);
+      ava("can you help me", 90, 70, sm(-LEAD + 0.05, 0.15, u), 62);
       ava("move saturday??", 90, 270, sm(SA - 0.2, SA + 0.05, u), 62);
     });
     box3(260, 1130, sm(MO - 0.1, MO + 0.25, u), -6);
@@ -210,24 +210,26 @@ function frame(t) {
   }
   if (id === "s4") {
     const SA = at("s4", "say"), CN = at("s4", "can't", 2), SO = at("s4", "sorry");
-    nbox("SAY SO", CX, 300, sm(SA - 0.15, SA + 0.05, u), MINT, INKC, 70);
+    nbox("SAY SO", CX, 300, sm(-LEAD, 0.1, u), MINT, INKC, 70);
     ava("move saturday??", 150, 400, sm(-LEAD, 0.1, u), 52);
     bubble(quote("s4", 5), 110, 640, 800, u, { a: sm(CN - 0.25, CN, u), color: CYAN, label: "YOU", tail: "right", px: 70 });
     badge("ok", 230, 1130, 64, sm(SO + 0.05, SO + 0.3, u), MINT);
     burst("HONEST.", 760, 1130, 110, sm(SO - 0.05, SO + 0.15, u), LIME, INKC, 64, 8);
   }
   if (id === "s5") {
-    const OF = at("s5", "offer"), PI = at("s5", "pizza"), SU = at("s5", "sunday");
-    nbox("THEN OFFER", CX, 420, sm(OF - 0.15, OF + 0.05, u), LIME, INKC, 90, -3);
-    mine("pizza on me sunday?", CX, 680, sm(PI - 0.1, PI + 0.15, u), CYAN, 76, -3);
-    const ra = sm(SU + 0.15, SU + 0.4, u);
+    const SO = at("s5", "something"), SU = at("s5", "sunday");
+    nbox("THEN OFFER", CX, 300, sm(-LEAD, 0.1, u), LIME, INKC, 90, -3);
+    ava("move saturday??", 150, 420, sm(-LEAD, 0.1, u), 46);
+    mine("can't saturday, sorry!", 560, 600, sm(-LEAD, 0.1, u), "#bdebf7", 44, 2);
+    mine("pizza on me sunday?", CX, 760, sm(SO - 0.1, SO + 0.15, u), CYAN, 76, -3);
+    const ra = sm(SU - 0.15, SU + 0.1, u);
     if (ra > 0.01) {
-      x.save(); pop(400, 900, ra, 3);
+      x.save(); pop(400, 960, ra, 3);
       fill(() => circ(-200, 0, 40), CYAN); ink(() => circ(-200, 0, 40), 5); text("L", -200, 2, 38, INKC, 900);
       fill(() => rr(-145, -50, 420, 100, 40), "#c9f7dd"); ink(() => rr(-145, -50, 420, 100, 40), 6);
       text("DEAL!! THANKS", 65, 3, 46, INKC, 900);
       x.restore();
-      badge("ok", 820, 900, 60, ra, MINT);
+      badge("ok", 820, 960, 60, ra, MINT);
     }
   }
   if (id === "s6") shotScene(u);
