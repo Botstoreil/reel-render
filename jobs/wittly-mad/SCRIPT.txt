@@ -1,0 +1,8 @@
+s1|Your friend texts: "Are you mad at me?"
+s2|Don't reply "no."
+s3|Short and flat, and it sounds like yes.
+s4|Say it warm: "Not at all! Just a crazy day."
+s5|Then show it: "Coffee tomorrow?"
+s6|Screenshot it. Wittly writes three replies.
+s7|Warm beats short.
+s8|Follow wittlychat. App coming soon.
