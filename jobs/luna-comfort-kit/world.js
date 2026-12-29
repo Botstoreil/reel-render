@@ -355,10 +355,10 @@ function draw(t) {
   if (id === "s1") {
     // a closed fridge + a PERIOD WEEK tag with a drop; on "empty" the door swings open on bare shelves + EMPTY
     const A = sm(-0.15, 0.1, u), We = at("s1", "week"), Em = at("s1", "empty");
-    fridge(CX - 60, 900, A, sm(Em - 0.35, Em + 0.1, u));
-    tag("PERIOD WEEK", CX + 250, 680, RED, sm(We - 0.15, We + 0.15, u), 38);
-    drop(CX + 250, 790, 24, sm(We, We + 0.25, u));
-    tag("EMPTY", CX - 60, 900, BLUE, sm(Em, Em + 0.25, u), 48);
+    fridge(CX - 120, 900, A, sm(Em - 0.35, Em + 0.1, u));
+    tag("PERIOD WEEK", CX + 300, 700, RED, sm(We - 0.15, We + 0.15, u), 38);
+    drop(CX + 300, 820, 26, sm(We, We + 0.25, u));
+    tag("EMPTY", CX - 120, 900, BLUE, sm(Em, Em + 0.25, u), 48);
   }
   if (id === "s2") {
     // a sad face with red cramp zaps on "cramps"; the open empty fridge on "fridge"; on "tired" the battery is red and a door gets a red X
@@ -394,14 +394,14 @@ function draw(t) {
       cellAt(gx, gy, 58, RED, k, k);
       drop(gx, gy + 2, 13, k);
     }
-    tag("USUALLY DUE", CX - 110, 1180, RED, sm(Du, Du + 0.25, u) * (1 - sm(Ki - 0.1, Ki + 0.1, u)), 38);
+    tag("USUALLY DUE", CX - 110, 1205, RED, sm(Du, Du + 0.25, u) * (1 - sm(Ki - 0.1, Ki + 0.1, u)), 38);
     const [bx, by] = mPos(CX - 110, 880, 58, 20);
     const K = sm(St - 0.1, St + 0.25, u);
     cellAt(bx, by, 58, GOLD, K, K);
     star(bx, by, 18, K);
     basket(CX + 330, 1000, 0.62, K);
     if (K > 0) { x.save(); x.globalAlpha = K; x.setLineDash([12, 10]); x.strokeStyle = GOLD; x.lineWidth = 6; glow(GOLD, 10); x.beginPath(); x.moveTo(CX + 330, 930); x.quadraticCurveTo(CX + 300, by - 60, bx + 34, by - 10); x.stroke(); x.restore(); }
-    tag("COMFORT KIT", CX, 1180, GOLD, sm(Ki - 0.05, Ki + 0.25, u), 40);
+    tag("COMFORT KIT", CX, 1205, GOLD, sm(Ki - 0.05, Ki + 0.25, u), 40);
   }
   if (id === "s5") {
     // three things land in a row on their words: soup + tea (WARM), apple (SNACK), chocolate (A LITTLE); checks after "chocolate"
@@ -420,16 +420,17 @@ function draw(t) {
     // more for the kit: heat pad on "heat", sock on "socks", TV on "show"; they drop into the gold basket at the end
     const He = at("s6", "heat"), So = at("s6", "socks"), Sh = at("s6", "show");
     const a1 = sm(He - 0.25, He + 0.05, u), a2 = sm(So - 0.25, So + 0.05, u), a3 = sm(Sh - 0.25, Sh + 0.05, u);
-    const into = sm(Sh + 0.35, Sh + 0.8, u);
+    // each item drops into the basket ~0.45s after its word; the TV (last word) stays above, by the basket
+    const i1 = sm(He + 0.45, He + 0.85, u), i2 = sm(So + 0.45, So + 0.85, u);
     basket(CX, 1090, 0.9, sm(-0.1, 0.15, u));
-    heatpad(lerp(CX - 290, CX - 90, into), lerp(780, 1010, into), lerp(0.85, 0.55, into), a1);
-    sock(lerp(CX, CX + 10, into), lerp(780, 990, into), lerp(0.85, 0.5, into), a2);
-    tv(lerp(CX + 290, CX + 100, into), lerp(780, 1000, into), lerp(0.8, 0.5, into), a3);
-    const L = 1 - into;
-    tag("HEAT", CX - 290, 630, RED, a1 * L, 36);
-    tag("COZY", CX, 630, VIOLET, a2 * L, 36);
-    tag("YOUR SHOW", CX + 290, 630, BLUE, a3 * L, 36);
-    star(CX + 200, 980, 26, sm(Sh + 0.7, Sh + 0.95, u));
+    heatpad(lerp(CX - 290, CX - 60, i1), lerp(780, 1010, i1), lerp(0.85, 0.5, i1), a1);
+    sock(lerp(CX, CX + 50, i2), lerp(780, 985, i2), lerp(0.85, 0.45, i2), a2);
+    tv(CX + 290, 780, 0.8, a3);
+    tag("HEAT", CX - 290, 630, RED, a1, 36);
+    tag("COZY", CX, 630, VIOLET, a2, 36);
+    tag("YOUR SHOW", CX + 290, 630, BLUE, a3, 36);
+    star(CX - 150, 980, 22, sm(He + 0.8, He + 1.0, u));
+    star(CX + 150, 980, 22, sm(So + 0.8, So + 1.0, u));
   }
   if (id === "s7") {
     // the full kit (basket with bowl, chocolate, sock) and a comment bubble typing; a gold arrow points down to the comments
