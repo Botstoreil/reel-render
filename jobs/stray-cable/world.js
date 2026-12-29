@@ -85,22 +85,23 @@ const dot = new THREE.Mesh(new THREE.SphereGeometry(0.035, 16, 12), glow(VIOLET,
 
 // ---------- towel that drops over the box, scan, phone ----------
 const towel = new THREE.Group(); scene.add(towel);
-towel.add(box(0.36, 0.01, 0.26, 0, 0.075, 0, mat(0xffffff, 0.35), false), box(0.36, 0.11, 0.01, 0, 0.02, 0.125, mat(0xffffff, 0.35), false));
+const towelM = mat(0xd8d2ff, 0.08);
+towel.add(box(0.36, 0.01, 0.26, 0, 0.075, 0, towelM, false), box(0.36, 0.11, 0.01, 0, 0.02, 0.125, towelM, false));
 function bigPhone(hex) {
   const G = new THREE.Group(); G.add(box(0.12, 0.24, 0.018, 0, 0, 0, mat(0x1a1830, 0.1), false));
   const s = box(0.105, 0.21, 0.002, 0, 0, 0.01, glow(hex, 1.6), false); G.add(s); G.userData.screen = s; scene.add(G); return G;
 }
-const GPH = V3(1.15, 1.42, -2.2);
+const GPH = V3(1.33, 1.4, -2.25);
 const gph = bigPhone(GREEN);
 
 // rings (face the camera every frame)
 const RINGS = [];
-function ringOf(hex, r) {
+function ringOf(hex, r, tube = 0.008) {
   const m = new THREE.MeshBasicMaterial({ color: new THREE.Color(hex).multiplyScalar(2), toneMapped: false, transparent: true, opacity: 0, depthTest: false });
-  const o = new THREE.Mesh(new THREE.TorusGeometry(r, 0.008, 8, 48), m); o.renderOrder = 21; scene.add(o); RINGS.push(o); return o;
+  const o = new THREE.Mesh(new THREE.TorusGeometry(r, tube, 8, 48), m); o.renderOrder = 21; scene.add(o); RINGS.push(o); return o;
 }
 const rBox1 = ringOf(RED, 0.2), rSock = ringOf(VIOLET, 0.16), rPlant = ringOf(VIOLET, 0.2), rFrame = ringOf(VIOLET, 0.2), rBox3 = ringOf(RED, 0.2),
-  rBox5 = ringOf(RED, 0.2), rHole = ringOf(RED, 0.03), rG = ringOf(GREEN, 0.09);
+  rBox5 = ringOf(RED, 0.2), rHole = ringOf(RED, 0.022, 0.0018), rG = ringOf(GREEN, 0.09);
 
 // ---------- text ----------
 title("NEVER IGNORE A STRAY CABLE");
@@ -120,19 +121,19 @@ endCard([["FOLLOW THE CORD.", 1], ["THEN LOOK CLOSER.", 1]]);
 
 // ---------- shots: [cx, cy, cz, lookx, looky, lookz, fov] ----------
 const st = (a, b = a) => [[0, a], [3, b]];
-const WIDE = [0.4, 1.9, 2.4, 0.1, 0.8, -2.6, 62];
+const WIDE = [0.1, 1.9, 3.2, 0.1, 0.9, -2.6, 62];
 const SH = [
-  { at: 0, K: [[0, [0.3, 1.8, 2.0, 0.0, 0.7, -2.7, 60]], [2.4, [0.25, 1.75, 1.7, 0.0, 0.72, -2.7, 58]]] },
+  { at: 0, K: [[0, [0.1, 1.85, 3.0, 0.1, 0.85, -2.7, 60]], [2.4, [0.1, 1.8, 2.75, 0.1, 0.85, -2.7, 60]]] },
   // s2: low and close on the socket, the cord running off to the right
   { at: T.s2, K: st([-1.0, 0.55, -1.6, -1.35, 0.25, -2.9, 50], [-1.05, 0.52, -1.8, -1.35, 0.25, -2.9, 48]) },
   // s3: the shelf, straight on
-  { at: T.s3, K: st([1.15, 1.4, -1.35, 1.12, 1.25, -2.85, 52], [1.15, 1.38, -1.5, 1.12, 1.25, -2.85, 50]) },
+  { at: T.s3, K: st([1.13, 1.38, -0.5, 1.13, 1.25, -2.85, 56], [1.13, 1.36, -0.7, 1.13, 1.25, -2.85, 54]) },
   // s4: track along the cord with the dot (keys in absolute time below)
   { at: T.s4, K: [[0, [-1.2, 0.6, -1.7, -1.5, 0.15, -2.9, 52]], [T.end4 - T.s4 + 0.3, [1.2, 1.45, -1.6, 1.45, 1.15, -2.85, 52]], [6, [1.25, 1.45, -1.65, 1.5, 1.15, -2.85, 50]]] },
   // s5: the box, pushing in on "closer"
   { at: T.s5, K: [[0, [1.4, 1.42, -1.75, 1.55, 1.22, -2.8, 50]], [T.closer - T.s5, [1.55, 1.3, -2.25, 1.6, 1.22, -2.8, 44]], [6, [1.58, 1.28, -2.35, 1.6, 1.22, -2.8, 42]]] },
   // s6: extreme close on the hole, then back a bit for the towel + phone
-  { at: T.s6, K: [[0, [1.64, 1.27, -2.45, 1.63, 1.255, -2.76, 40]], [T.cover - T.s6 - 0.1, [1.64, 1.27, -2.5, 1.63, 1.255, -2.76, 40]], [T.cover - T.s6 + 0.5, [1.4, 1.45, -1.7, 1.45, 1.25, -2.75, 52]], [8, [1.38, 1.45, -1.6, 1.45, 1.25, -2.75, 52]]] },
+  { at: T.s6, K: [[0, [1.63, 1.265, -2.28, 1.63, 1.255, -2.76, 42]], [T.cover - T.s6 - 0.1, [1.63, 1.265, -2.34, 1.63, 1.255, -2.76, 42]], [T.cover - T.s6 + 0.5, [1.4, 1.45, -1.7, 1.45, 1.25, -2.75, 52]], [8, [1.38, 1.45, -1.6, 1.45, 1.25, -2.75, 52]]] },
   // s7-s8: calm wide
   { at: T.s7, calm: 1, K: [[0, WIDE], [5, [0.4, 1.95, 2.6, 0.1, 0.85, -2.6, 62]]] },
 ];
