@@ -226,7 +226,7 @@ function draw(t) {
   if (id === "s2") {
     // a week row: the good days get gold smiles one by one on "good"; day 4 gets a red frown on "bad", which fades on "gone"
     // leaving a dashed empty cell: GONE
-    const A = sm(-0.1, 0.15, u), Go = at("s2", "good"), Bd = at("s2", "bad"), Gn = at("s2", "gone");
+    const A = sm(-0.1, 0.15, u), Go = 0.35, Bd = at("s2", "bad"), Gn = at("s2", "gone");
     tag("THIS MONTH", CX, 640, VIOLET, A, 36);
     const good = [0, 1, 2, 4, 5, 6];
     for (let i = 0; i < WK; i++) {
@@ -260,7 +260,7 @@ function draw(t) {
     tag("LUNA", CX, 610, GREEN, A, 32);
     tag("CRAMPS", CX - 130, 690, RED, A, 34);
     check(CX + 120, 690, 0.36, sm(Cr - 0.05, Cr + 0.3, u));
-    body(CX - 150, 960, 0.5, A, 0.6, VIOLET, sm(Hu - 0.15, Hu + 0.2, u));
+    body(CX - 150, 950, 0.6, A, 0.6, VIOLET, sm(Hu - 0.15, Hu + 0.2, u));
     tag("WHERE", CX - 150, 1130, GOLD, sm(Hu - 0.05, Hu + 0.2, u), 32);
     painLevel(CX + 160, 930, sm(at("s4", "how") - 0.3, at("s4", "how"), u), lerp(0, 2, sm(Bd - 0.15, Bd + 0.3, u)));
     tag("HOW BAD", CX + 160, 1030, ORANGE, on("s4", "bad", u, 0.1, 0.25), 32);
@@ -276,7 +276,7 @@ function draw(t) {
     badge(5, CX, 1080, sm(Lv + 0.2, Lv + 0.5, u), GOLD, 70);
     tag("LEVEL UP", CX, 1190, GOLD, sm(Lv + 0.3, Lv + 0.55, u), 38);
     for (let j = 0; j < 2; j++) star(CX - 150 - j * 110, 1080, 28, sm(Lv + 0.4 + j * 0.1, Lv + 0.7 + j * 0.1, u));
-    tag("FOR CRAMPS", CX + 230, 1080, RED, sm(Cr - 0.1, Cr + 0.2, u), 30);
+    tag("FOR CRAMPS", CX + 250, 1080, RED, sm(Cr - 0.1, Cr + 0.2, u), 40);
   }
   if (id === "s6") {
     // three cycle rows, a red drop near the same column each time: USUALLY HERE (green band);
