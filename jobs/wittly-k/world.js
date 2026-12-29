@@ -11,7 +11,8 @@ const at = (id, word, n = 1) => {
 const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const sm = (a, b, v) => { const t = cl((v - a) / (b - a)); return t * t * (3 - 2 * t); };
 const back = (a, b, v) => { const t = cl((v - a) / (b - a)); const c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
-const sceneOf = (t) => { let id = IDS[0]; for (const q of IDS) if (t >= S[q][0]) id = q; return { id, u: t - S[id][0] - LEAD }; };
+const A0 = (u) => sm(-LEAD - 0.12, -LEAD + 0.12, u); // scene base: already half-popped on the first frame
+const sceneOf =(t) => { let id = IDS[0]; for (const q of IDS) if (t >= S[q][0]) id = q; return { id, u: t - S[id][0] - LEAD }; };
 
 const cv = document.getElementById("world");
 const x = cv.getContext("2d");
@@ -178,7 +179,7 @@ function shotScene(u) {
     fill(() => x.rect(0, 0, pw, ph), "#000");
     x.save(); rr(30, 30, w, h, 30); x.clip(); if (SHOT.naturalWidth) x.drawImage(SHOT, 30, 30, w, h); x.restore();
   }, { tilt: -2 });
-  nbox("SCREENSHOT THE CHAT", CX, 310, sm(-LEAD, 0.1, u), LIME, INKC, 50);
+  nbox("SCREENSHOT THE CHAT", CX, 310, A0(u), LIME, INKC, 50);
   burst("MASKED", 770, 640, 110, sm(CH - 0.05, CH + 0.15, u), MINT, INKC, 64, 8);
   burst("3 REPLIES", 230, 1000, 115, sm(TH - 0.05, TH + 0.15, u), LIME, INKC, 54, -10);
 }
@@ -192,43 +193,47 @@ function frame(t) {
   x.save(); const z = 1 + 0.016 * Math.max(0, u); x.translate(CX, 760); x.scale(z, z); x.translate(-CX, -760);
   if (id === "s1") {
     const PL = at("s1", "plan"), TO = at("s1", "tonight");
-    pill("NEW MESSAGE", 300, VIOLET, sm(-LEAD, 0.2, u), "#0b0814");
-    panel(90, 400, 820, 760, sm(-LEAD, -LEAD + 0.12, u), (w, h) => {
+    pill("NEW MESSAGE", 300, VIOLET, A0(u), "#0b0814");
+    panel(90, 400, 820, 760, A0(u), (w, h) => {
       text("TODAY 5:48 PM", w / 2, 55, 38, "#8a8498", 900);
-      face(w / 2, 250, 120, sm(-LEAD, 0.15, u), 1);
-      jess("dinner at 7?", 70, 420, sm(-LEAD, 0.15, u), 56);
+      face(w / 2, 250, 120, A0(u), 1);
+      jess("dinner at 7?", 70, 420, A0(u), 56);
       jess("Rosa's, my treat!", 70, 580, sm(PL - 0.2, PL + 0.05, u), 50);
     });
     burst("THE PLAN!", 790, 520, 110, sm(TO - 0.05, TO + 0.15, u), YELLOW, INKC, 60, 8);
   }
   if (id === "s2") {
     const D = at("s2", "don't"), JU = at("s2", "just"), KK = at("s2", "k");
-    nbox("DON'T SEND THIS", CX, 320, sm(-LEAD, 0.1, u), RED, "#fff", 60);
-    jess("Rosa's, my treat!", 140, 430, sm(-LEAD, 0.1, u), 50);
-    mine("k.", 640, 780, sm(Math.max(-LEAD, KK - 0.35), KK + 0.05, u), "#ffd0d5", 180, 3);
+    nbox("DON'T SEND THIS", CX, 320, A0(u), RED, "#fff", 60);
+    jess("Rosa's, my treat!", 140, 430, A0(u), 50);
+    // the "k." reply is already typed when the scene opens, and jumps when the word is said
+    const kp = 1 + 0.12 * Math.sin(Math.PI * sm(KK - 0.05, KK + 0.25, u));
+    x.save(); x.translate(640, 780); x.scale(kp, kp); x.translate(-640, -780);
+    mine("k.", 640, 780, A0(u), "#ffd0d5", 180, 3);
+    x.restore();
     burst("1 LETTER", 250, 800, 110, sm(JU - 0.05, JU + 0.15, u), YELLOW, INKC, 60, -8);
     badge("x", 820, 1010, 64, sm(KK + 0.05, KK + 0.25, u), RED);
   }
   if (id === "s3") {
-    const ON = at("s3", "one"), MA = at("s3", "mad");
-    mine("k.", 760, 360, sm(-LEAD, 0.1, u), "#ffd0d5", 90, 3);
-    face(CX, 720, 170, sm(-LEAD, 0.1, u), -1, sm(ON, MA + 0.3, u), 2);
-    dots(CX, 1010, sm(-LEAD, 0.15, u) * (1 - sm(MA - 0.35, MA - 0.1, u)));
-    nbox("wait... are you mad?", CX, 1010, sm(MA - 0.3, MA, u), "#ece7f5", INKC, 54, -2);
-    burst("MAD?", 230, 480, 100, sm(MA - 0.05, MA + 0.15, u), RED, "#fff", 70, -8);
+    const ON = at("s3", "one"), SO3 = at("s3", "sounds"), LI = at("s3", "like");
+    mine("k.", 760, 360, A0(u), "#ffd0d5", 90, 3);
+    face(CX, 720, 170, A0(u), -1, sm(ON, LI + 0.4, u), 2);
+    dots(CX, 1010, A0(u) * (1 - sm(LI - 0.25, LI, u)));
+    nbox("wait... are you mad?", CX, 1010, sm(LI - 0.1, LI + 0.15, u), "#ece7f5", INKC, 54, -2);
+    burst("MAD?", 230, 480, 100, sm(SO3 - 0.05, SO3 + 0.15, u), RED, "#fff", 70, -8);
   }
   if (id === "s4") {
     const SA = at("s4", "say"), SO = at("s4", "sounds"), SE = at("s4", "seven");
     nbox("SAY IT WARM", CX, 300, sm(-LEAD, Math.min(SA + 0.1, 0.15), u), MINT, INKC, 70);
-    face(190, 540, 100, sm(-LEAD, 0.1, u), 0, 0, -3);
-    jess("dinner at 7?", 300, 470, sm(-LEAD, 0.1, u), 46);
+    face(190, 540, 100, A0(u), 0, 0, -3);
+    jess("dinner at 7?", 300, 470, A0(u), 46);
     bubble(quote("s4", 3), 110, 760, 820, u, { a: sm(SO - 0.2, SO + 0.02, u), color: CYAN, label: "YOU", tail: "right", px: 72 });
     burst("WARM.", 820, 1150, 95, sm(SE - 0.05, SE + 0.15, u), LIME, INKC, 64, 8);
   }
   if (id === "s5") {
     const IL = at("s5", "i'll"), SN = at("s5", "snacks");
-    nbox("THEN ADD ONE THING", CX, 300, sm(-LEAD, 0.15, u), YELLOW, INKC, 70, -3);
-    mine("Sounds great! See you at 7.", CX, 460, sm(-LEAD, 0.1, u), CYAN, 48, 2);
+    nbox("THEN ADD ONE THING", CX, 300, A0(u), YELLOW, INKC, 70, -3);
+    mine("Sounds great! See you at 7.", CX, 460, A0(u), CYAN, 48, 2);
     mine("I'll bring snacks!", 580, 640, sm(IL - 0.15, IL + 0.05, u), CYAN, 70, -3);
     const ra = sm(SN + 0.05, SN + 0.25, u);
     if (ra > 0.01) {
@@ -239,7 +244,7 @@ function frame(t) {
       x.restore();
       badge("ok", 800, 850, 56, ra, MINT);
     }
-    face(290, 1080, 120, sm(-LEAD, 0.1, u), ra > 0.5 ? 1 : 0, 0, -4);
+    face(290, 1080, 120, A0(u), ra > 0.5 ? 1 : 0, 0, -4);
     burst("CAN'T WAIT!", 720, 1080, 125, sm(SN + 0.15, SN + 0.35, u), LIME, INKC, 56, 6);
   }
   if (id === "s6") shotScene(u);
