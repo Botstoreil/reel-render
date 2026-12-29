@@ -98,7 +98,7 @@ function burst(cx, cy, r, txt, a, fill = YEL, edge = RED, px = 92) {   // onomat
 }
 
 // ---------- paper + panel ----------
-const P = { x: 60, y: 560, w: 960, h: 1000 };
+const P = { x: 60, y: 520, w: 960, h: 1040 };
 function paper() {
   x.fillStyle = PAPER; x.fillRect(0, 0, 1080, 1920);
   x.fillStyle = "rgba(232,50,43,0.10)";
@@ -275,7 +275,7 @@ function bar(x0, y, len, h, col, label, a) {
   x.save(); x.font = FONT(46); x.textAlign = "left"; x.textBaseline = "middle"; x.lineJoin = "round"; x.lineWidth = 10; x.strokeStyle = INK; x.strokeText(label, x0 + 6, y - h / 2 - 40); x.fillStyle = WHITE; x.fillText(label, x0 + 6, y - h / 2 - 40); x.restore();
 }
 // s5 route map
-const ROUTE = [[180, 1480], [300, 1380], [640, 1360], [860, 1240], [760, 1100], [330, 1060], [220, 930], [420, 820], [780, 800], [880, 680]];
+const ROUTE = [[170, 1200], [300, 1130], [640, 1120], [860, 1030], [760, 930], [330, 900], [210, 790], [420, 700], [780, 690], [880, 600]];
 const SEG = []; let RLEN = 0; for (let i = 1; i < ROUTE.length; i++) { const L = Math.hypot(ROUTE[i][0] - ROUTE[i - 1][0], ROUTE[i][1] - ROUTE[i - 1][1]); SEG.push(L); RLEN += L; }
 function routeAt(f) { let d = cl(f) * RLEN; for (let i = 0; i < SEG.length; i++) { if (d <= SEG[i]) { const k = d / SEG[i]; return [lerp(ROUTE[i][0], ROUTE[i + 1][0], k), lerp(ROUTE[i][1], ROUTE[i + 1][1], k)]; } d -= SEG[i]; } return ROUTE[ROUTE.length - 1]; }
 function pin(px, py, a, txt) {
@@ -294,34 +294,34 @@ function frame(t) {
   x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.shadowBlur = 0;
   paper();
   const L = [];
-  const GY = 1390;
+  const GY = 1215;
 
   if (id === "s1") {
     panelOpen(u + 0.5, "#ff9b54", "#7b4bb8");
-    x.fillStyle = "#ffd46b"; x.beginPath(); x.arc(820, 1120, 110, 0, 6.283); x.fill();            // setting sun
-    x.fillStyle = "#3d2a5c"; for (let i = 0; i < 6; i++) x.fillRect(60 + i * 170, 1020 + (i % 3) * 60, 130, 400);   // skyline
+    x.fillStyle = "#ffd46b"; x.beginPath(); x.arc(820, 980, 110, 0, 6.283); x.fill();            // setting sun
+    x.fillStyle = "#3d2a5c"; for (let i = 0; i < 6; i++) x.fillRect(60 + i * 170, 880 + (i % 3) * 60, 130, 400);   // skyline
     road(GY, t * 520);
-    speedLines(0.8, 1180, 1330);
+    speedLines(0.8, 1000, 1180);
     const sl = sm(0.2, 1.4, u), eo = lerp(0.85, 0.15, sm(0.6, 2.2, u)) + 0.25 * flash(u, 1.6) * 0;
-    moto(480, GY, 1.0, { rot: t * 9, slump: sl, eyeOpen: eo });
-    zzz(700, 760, sm(1.3, 1.7, u), t);
+    moto(480, GY, 0.95, { rot: t * 9, slump: sl, eyeOpen: eo });
+    zzz(700, 640, sm(1.3, 1.7, u), t);
     panelClose();
     words(["NEVER RIDE WHEN", "YOU'RE TIRED"], RED, 330, -0.6, 1, 128, Math.max(flash(u, at("s1", "never", 1, 0.4)), flash(u, at("s1", "exhausted", 1, 0.8))));
   }
   if (id === "s2") {
     const Re = at("s2", "reacts", 1, 0.25), Mo = at("s2", "more", 1, 0.65), St = at("s2", "stop", 1, 0.85);
     panelOpen(u, "#bfe8ff", "#e9f7ff");
-    const bs = lerp(1.25, 0.95, sm(Mo - 0.4, Mo, u)), by = lerp(1000, 820, sm(Mo - 0.4, Mo, u));
+    const bs = lerp(1.25, 0.95, sm(Mo - 0.4, Mo, u)), by = lerp(860, 700, sm(Mo - 0.4, Mo, u));
     brain(400, by, bs, 0.3, t);
     const ca = sm(Re - 0.15, Re + 0.2, u);
     if (ca > 0) { x.save(); x.globalAlpha = ca; clockFace(780, by - 30, 110 * bs, -Math.PI / 2 + cl(u - Re) * 1.2); x.restore(); }
     const ba = sm(Mo - 0.3, Mo, u);
     if (ba > 0) {
       x.save(); x.globalAlpha = ba;
-      road(1300, 0, "#5a5f66");
+      road(GY, 0, "#5a5f66");
       const gR = sm(Mo - 0.1, Mo + 0.5, u), gT = sm(Mo + 0.05, St + 0.4, u);
-      bar(110, 1130, 330 * gR, 56, GREEN, "RESTED", 1);
-      bar(110, 1250, 820 * gT, 56, RED, "TIRED", 1);
+      bar(110, 960, 330 * gR, 56, GREEN, "RESTED", 1);
+      bar(110, 1110, 820 * gT, 56, RED, "TIRED", 1);
       x.restore();
     }
     panelClose();
@@ -333,7 +333,7 @@ function frame(t) {
     panelOpen(u, "#ffe07a", "#ffb24a");
     const hit = u >= Av, tm = hit ? Av : u;
     road(GY, (S.s3[0] + tm) * 420);
-    speedLines(hit ? 0 : 0.8, 900, 1300);
+    speedLines(hit ? 0 : 0.8, 800, 1150);
     const brk = u > Sl - 0.1 ? 1 : 0;
     const shake = hit ? Math.sin(u * 70) * 16 * (1 - sm(Av, Av + 0.5, u)) : 0;
     car(830 + shake, GY, 0.95, BLUE, { brake: brk, rot: brk ? 0 : t * 8 });
@@ -341,12 +341,12 @@ function frame(t) {
     x.save(); x.translate(rx + 260, GY); x.rotate(hit ? -0.12 * back(Av, Av + 0.3, u) : 0); x.translate(-(rx + 260), -GY);
     moto(rx, GY, 0.85, { rot: tm * 9, slump: 0.7, eyeOpen: lerp(0.35, 0.2, sm(0, 1, u)) + (hit ? 0.8 : 0) });
     x.restore();
-    stopwatch(300, 800, 100, sm(Sl, Sl + 1.0, u), sm(Sl - 0.1, Sl + 0.2, u) * (1 - sm(Av - 0.2, Av, u)), "+1 SEC");
-    burst(640, 1080, 210, "CRASH!", sm(Av, Av + 0.25, u));
+    stopwatch(650, 670, 90, sm(Sl, Sl + 1.0, u), sm(Sl - 0.1, Sl + 0.2, u) * (1 - sm(Av - 0.2, Av, u)), "+1 SEC");
+    burst(600, 900, 210, "CRASH!", sm(Av, Av + 0.25, u));
     panelClose();
     L.push(() => tag("ONE SLOW SECOND", 540, TY, YEL, sm(Sl - 0.1, Sl + 0.15, u) * (1 - sm(Av - 0.3, Av - 0.1, u)), 64));
     L.push(() => tag("TOO LATE", 540, TY, RED, sm(Av - 0.05, Av + 0.15, u), 72));
-    L.push(() => stampX(820, 760, sm(Av + 0.3, Av + 0.6, u)));
+    L.push(() => stampX(840, 700, sm(Av + 0.3, Av + 0.6, u)));
     const f = flash(u, Av + 0.05); if (f > 0) L.push(() => { x.fillStyle = `rgba(255,255,255,${0.5 * f})`; x.fillRect(0, 0, 1080, 1920); });
   }
   if (id === "s4") {
@@ -354,13 +354,13 @@ function frame(t) {
     panelOpen(u, "#bff0c8", "#e8fbe9");
     x.fillStyle = "#7cc47f"; x.fillRect(P.x, GY, P.w, 200); x.strokeStyle = INK; x.lineWidth = 9; x.beginPath(); x.moveTo(P.x, GY); x.lineTo(P.x + P.w, GY); x.stroke();
     // a tree and a bench: a rest stop
-    shape(() => x.rect(905, 980, 40, 410), "#8a5a33", 8); shape(() => x.arc(925, 930, 120, 0, 6.283), GREEN, 9);
+    shape(() => x.rect(905, 800, 40, 415), "#8a5a33", 8); shape(() => x.arc(925, 750, 120, 0, 6.283), GREEN, 9);
     moto(300, GY, 0.72, { rider: false });
-    shape(() => x.rect(160, 1250, 18, 140), "#555", 5);                   // kickstand-ish post + P sign
-    shape(() => x.roundRect(110, 1130, 118, 118, 16), BLUE, 8);
-    x.font = FONT(90); x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = WHITE; x.fillText("P", 169, 1194);
+    shape(() => x.rect(160, 1075, 18, 140), "#555", 5);                   // kickstand-ish post + P sign
+    shape(() => x.roundRect(110, 955, 118, 118, 16), BLUE, 8);
+    x.font = FONT(90); x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = WHITE; x.fillText("P", 169, 1019);
     const wk = u > Wa - 0.1 ? (u - Wa + 0.1) * 9 : 0, px = 700 + (wk ? Math.sin(wk * 0.25) * 60 : 0);
-    person(px, GY, 1.0, { walk: wk, drink: sm(Dr - 0.15, Dr + 0.25, u) * (1 - sm(Wa - 0.2, Wa, u)), eyeOpen: lerp(0.5, 1, sm(Dr, Dr + 0.6, u)) });
+    person(px, GY, 0.85, { walk: wk, drink: sm(Dr - 0.15, Dr + 0.25, u) * (1 - sm(Wa - 0.2, Wa, u)), eyeOpen: lerp(0.5, 1, sm(Dr, Dr + 0.6, u)) });
     panelClose();
     L.push(() => tag("TAKE A BREAK", 540, TY, GREEN, sm(Br - 0.1, Br + 0.15, u) * (1 - sm(Dr - 0.25, Dr - 0.05, u)), 70));
     L.push(() => tag("DRINK WATER", 540, TY, BLUE, sm(Dr - 0.05, Dr + 0.15, u) * (1 - sm(Wa - 0.25, Wa - 0.05, u)), 70));
@@ -370,7 +370,7 @@ function frame(t) {
     const Lo = at("s5", "long", 1, 0.08), Ev = at("s5", "every", 1, 0.42), Re = at("s5", "rest", 1, 0.85);
     panelOpen(u, "#d9f2c4", "#c4e6a8");
     // blocks of map
-    x.fillStyle = "rgba(255,255,255,0.45)"; [[120, 620, 220, 160], [700, 900, 240, 150], [140, 1180, 160, 120], [520, 1450, 300, 90], [470, 600, 170, 140]].forEach(([a, b, c, d]) => x.fillRect(a, b, c, d));
+    x.fillStyle = "rgba(255,255,255,0.45)"; [[120, 560, 220, 160], [700, 760, 240, 150], [140, 1000, 160, 120], [520, 1300, 300, 120], [470, 560, 170, 110]].forEach(([a, b, c, d]) => x.fillRect(a, b, c, d));
     x.save(); x.lineCap = "round"; x.lineJoin = "round"; x.beginPath(); ROUTE.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b)));
     x.strokeStyle = INK; x.lineWidth = 58; x.stroke(); x.strokeStyle = "#f2f2f2"; x.lineWidth = 42; x.stroke();
     x.setLineDash([26, 22]); x.strokeStyle = ORANGE; x.lineWidth = 8; x.stroke(); x.restore();
@@ -378,37 +378,40 @@ function frame(t) {
     const stops = [0.36, 0.7];
     stops.forEach((sf, i) => { const [px, py] = routeAt(sf); pin(px, py, sm(Ev + i * 0.35 - 0.1, Ev + i * 0.35 + 0.15, u), i === 0 ? "1-2 H" : "1-2 H"); });
     const [rx, ry] = routeAt(f);
-    shape(() => x.arc(rx, ry, 34, 0, 6.283), RED, 8);
-    x.fillStyle = WHITE; x.font = FONT(30); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("YOU", rx, ry + 2);
-    shape(() => { x.arc(880, 640, 40, 0, 6.283); }, YEL, 8);           // destination flag dot
+    shape(() => x.arc(rx, ry, 46, 0, 6.283), RED, 9);
+    x.fillStyle = WHITE; x.font = FONT(36); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("YOU", rx, ry + 2);
+    shape(() => { x.arc(880, 600, 40, 0, 6.283); }, YEL, 8);           // destination flag dot
     panelClose();
     L.push(() => tag("LONG TRIP?", 540, TY, YEL, sm(Lo - 0.1, Lo + 0.15, u) * (1 - sm(Ev - 0.3, Ev - 0.1, u)), 72));
     L.push(() => tag("STOP EVERY 1-2 HOURS", 540, TY, GREEN, sm(Ev - 0.05, Ev + 0.15, u), 58));
-    L.push(() => check(830, 1430, sm(Re, Re + 0.3, u)));
+    L.push(() => check(840, 1390, sm(Re, Re + 0.3, u)));
   }
   if (id === "s6") {
     const Ya = at("s6", "yawning", 1, 0.1), Le = at("s6", "leave", 1, 0.3), An = at("s6", "another", 1, 0.75), Wy = at("s6", "way", 1, 0.9);
     panelOpen(u, "#2a2f5c", "#5a4b8c");
-    x.fillStyle = "#fff6c0"; x.beginPath(); x.arc(860, 700, 60, 0, 6.283); x.fill(); x.fillStyle = "#2a2f5c"; x.beginPath(); x.arc(885, 685, 55, 0, 6.283); x.fill();   // moon
+    x.fillStyle = "#fff6c0"; x.beginPath(); x.arc(860, 640, 60, 0, 6.283); x.fill(); x.fillStyle = "#2a2f5c"; x.beginPath(); x.arc(885, 625, 55, 0, 6.283); x.fill();   // moon
     road(GY, 0);
     moto(290, GY, 0.72, { rider: false });
     const pa = 1 - sm(Wy - 0.2, Wy + 0.1, u);
-    if (pa > 0) { x.save(); x.globalAlpha = pa; person(690, GY, 1.0, { yawn: sm(Ya - 0.1, Ya + 0.2, u) * (1 - sm(Le + 0.3, Le + 0.6, u)), eyeOpen: 0.3, wave: sm(An - 0.2, An + 0.15, u) }); x.restore(); }
+    if (pa > 0) { x.save(); x.globalAlpha = pa; person(700, GY, 0.85, { yawn: sm(Ya - 0.1, Ya + 0.2, u) * (1 - sm(Le + 0.3, Le + 0.6, u)), eyeOpen: 0.3, wave: sm(An - 0.2, An + 0.15, u) }); x.restore(); }
     const tx = lerp(1400, 700, sm(An - 0.1, Wy + 0.1, u));
     if (u > An - 0.2) car(tx, GY, 0.9, YEL, { taxi: true, rot: t * 8 });
     // key leaves the bike at "leave"
     const ka = sm(Le - 0.1, Le + 0.2, u) * (1 - sm(An - 0.2, An, u));
-    if (ka > 0) { x.save(); x.globalAlpha = ka; x.translate(380, lerp(1110, 1000, ka)); shape(() => x.arc(0, 0, 28, 0, 6.283), YEL, 7); shape(() => x.rect(24, -8, 80, 16), YEL, 6); x.restore(); }
+    const pk = sm(Le - 0.1, Le + 0.25, u);
+    if (pk > 0) { x.save(); x.translate(150, 1000); const s2 = 0.4 + 0.6 * back(0, 1, pk); x.scale(s2, s2); shape(() => x.rect(-9, 0, 18, 215), "#888", 5); shape(() => x.roundRect(-62, -124, 124, 124, 16), BLUE, 8);
+      x.font = FONT(96); x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = WHITE; x.fillText("P", 0, -58); x.restore(); }
+    if (ka > 0) { x.save(); x.globalAlpha = ka; x.translate(420, 860); shape(() => { x.arc(0, -30, 34, Math.PI, 0); x.lineTo(34, -30); x.lineTo(22, -30); x.arc(0, -30, 22, 0, Math.PI, true); x.closePath(); }, "#c9ced6", 6); shape(() => x.roundRect(-48, -32, 96, 80, 12), YEL, 8); x.restore(); }
     panelClose();
     L.push(() => tag("STILL YAWNING?", 540, TY, YEL, sm(Ya - 0.2, Ya + 0.1, u) * (1 - sm(Le - 0.25, Le - 0.05, u)), 68));
     L.push(() => tag("LEAVE THE BIKE", 540, TY, RED, sm(Le - 0.05, Le + 0.15, u) * (1 - sm(An - 0.25, An - 0.05, u)), 66));
     L.push(() => tag("GET HOME ANOTHER WAY", 540, TY, GREEN, sm(An - 0.05, An + 0.15, u), 54));
-    L.push(() => check(860, 820, sm(Wy + 0.05, Wy + 0.35, u)));
+    L.push(() => check(860, 760, sm(Wy + 0.05, Wy + 0.35, u)));
   }
   L.forEach((fn) => fn());
 
   if (id === "s7") {
-    panelOpen(u, YEL, ORANGE); panelClose();
+    panelOpen(u, YEL, YEL); panelClose();
     words(["TIRED?"], WHITE, 820, 0.0, 1, 190, flash(u, at("s7", "tired", 1, 0.1)));
     words(["DON'T RIDE."], RED, 1160, at("s7", "don't", 1, 0.3) - 0.05, 1, 170, flash(u, at("s7", "ride", 1, 0.6) + 0.1));
   }
