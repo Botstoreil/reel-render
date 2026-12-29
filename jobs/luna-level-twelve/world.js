@@ -207,7 +207,7 @@ function draw(t) {
   if (id === "s2") {
     // MONTH 1 grid, empty; drops on "dates", two dots on "dots"; a flat face + MEH tag on "pointless"
     const A = sm(-0.1, 0.15, u), Da = at("s2", "dates"), Do = at("s2", "dots"), Po = at("s2", "pointless");
-    tag("MONTH 1", CX, 600, VIOLET, A, 36);
+    tag("MONTH 1", CX, 548, VIOLET, A, 34);
     month(CX, 800, 92, A, { 8: RED, 9: RED, 10: RED }, sm(Da - 0.2, Da + 0.2, u));
     for (const i of [8, 9, 10]) { const [px, py] = mPos(CX, 800, 92, i); drop(px, py + 4, 16, sm(Da - 0.2 + (i - 8) * 0.08, Da + 0.15 + (i - 8) * 0.08, u)); }
     for (const [j, i] of [[0, 17], [1, 23]]) { const [px, py] = mPos(CX, 800, 92, i); x.save(); x.globalAlpha = sm(Do - 0.1 + j * 0.15, Do + 0.15 + j * 0.15, u); x.fillStyle = VIOLET; glow(VIOLET, 10); x.beginPath(); x.arc(px, py, 14, 0, 6.28); x.fill(); x.restore(); }
