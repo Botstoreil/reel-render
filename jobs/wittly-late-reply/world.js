@@ -231,7 +231,7 @@ function frame(t) {
     burst("BACKWARDS!", 250, 540, 140, sm(NO - 0.05, NO + 0.2, u), YELLOW, INKC, 64, -8);
     face(CX, 760, 180, sm(-LEAD, 0.1, u), -1, sm(NO, CO + 0.3, u), 2);
     dots(CX, 1050, sm(-LEAD, 0.15, u) * (1 - sm(CO - 0.2, CO + 0.1, u)), 0);
-    nbox("omg no!! it's ok, don't worry!!", CX, 1050, sm(CO - 0.15, CO + 0.15, u), "#ece7f5", INKC, 44, -2);
+    nbox("omg no!! it's ok, don't worry!!", CX, 1050, sm(CO - 0.15, CO + 0.15, u), "#ece7f5", INKC, 52, -2);
     burst("THEIR JOB?", 810, 620, 120, sm(CO + 0.1, CO + 0.35, u), RED, "#fff", 60, 6);
   }
   if (id === "s4") {
@@ -239,7 +239,7 @@ function frame(t) {
     nbox("KEEP IT LIGHT", CX, 300, sm(KE - 0.1, Math.min(KE + 0.1, 0.15), u), MINT, INKC, 70);
     face(190, 540, 100, sm(-LEAD, 0.1, u), 0, 0, -3);
     sam("hike on saturday?", 300, 470, sm(-LEAD, 0.1, u), 46);
-    bubble(quote("s4", 3), 110, 760, 820, u, { a: sm(-LEAD, Math.min(SO, 0.2), u), color: CYAN, label: "YOU", tail: "right", px: 72 });
+    bubble(quote("s4", 3), 110, 760, 820, u, { a: sm(SO - 0.2, SO + 0.02, u), color: CYAN, label: "YOU", tail: "right", px: 72 });
     burst("LIGHT.", 820, 1150, 95, sm(BU - 0.05, BU + 0.15, u), LIME, INKC, 64, 8);
   }
   if (id === "s5") {
