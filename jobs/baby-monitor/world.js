@@ -63,26 +63,26 @@ function babyCam(hex, ledHex) {
 }
 
 // host monitor on a dresser against the left wall, aimed at the crib
-scene.add(box(0.45, 0.8, 0.9, -2.3, 0.4, -0.6, mat(0x4a40c0)));
-const HMP = V3(-2.2, 0.8, -0.6);
-const HM = babyCam(0xe8e4ff, RED); HM.g.position.copy(HMP);
+scene.add(box(0.45, 0.8, 0.9, -2.3, 0.4, -1.3, mat(0x4a40c0)));
+const HMP = V3(-2.2, 0.8, -1.3);
+const HM = babyCam(0xe8e4ff, RED); HM.g.position.copy(HMP); HM.g.scale.setScalar(1.5);
 const hAim = face([HMP.x, HMP.z], [CRB.x, CRB.z]), hWall = Math.PI / 2;
 HM.g.rotation.y = hAim;
 // power strip on the floor + the cable (dresser top -> front edge -> floor -> plug)
-const STRIP = V3(-2.2, 0.03, 0.2);
+const STRIP = V3(-2.2, 0.03, -0.5);
 scene.add(box(0.12, 0.05, 0.4, STRIP.x, STRIP.y, STRIP.z, mat(0xe8e4ff, 0.2), false));
 const stripLed = box(0.03, 0.01, 0.03, STRIP.x, 0.06, STRIP.z + 0.15, glow(GREEN, 2), false); scene.add(stripLed);
-const mCable = new THREE.MeshStandardMaterial({ color: 0x1a1830, roughness: 0.6 });
-const rods = [0, 1, 2].map(() => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 1, 6), mCable); scene.add(m); return m; });
+const mCable = mat(0xe8e4ff, 0.3);
+const rods = [0, 1, 2].map(() => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.013, 1, 6), mCable); scene.add(m); return m; });
 const plug = box(0.05, 0.05, 0.07, 0, 0, 0, mat(0xe8e4ff, 0.3), false); scene.add(plug);
 const UP = V3(0, 1, 0), tmpV = V3(0, 0, 0);
 function rod(m, a, b) { tmpV.subVectors(b, a); const L = tmpV.length(); m.position.copy(a).addScaledVector(tmpV, 0.5); m.scale.set(1, L, 1); m.quaternion.setFromUnitVectors(UP, tmpV.normalize()); }
-const CA = V3(-2.2, 0.81, -0.5), CB = V3(-2.2, 0.81, -0.12), CC = V3(-2.2, 0.05, -0.12);
-const PLUG_IN = V3(STRIP.x, 0.08, STRIP.z - 0.05), PLUG_OUT = V3(-1.95, 0.3, 0.25);
+const CA = V3(-2.2, 0.81, -1.15), CB = V3(-2.2, 0.81, -0.83), CC = V3(-2.2, 0.05, -0.83);
+const PLUG_IN = V3(STRIP.x, 0.08, STRIP.z - 0.12), PLUG_OUT = V3(-1.9, 0.35, -0.35);
 
 // your own monitor (green) on a stool next to the crib, facing the crib
-scene.add(box(0.3, 0.45, 0.3, 0.0, 0.225, -2.3, mat(0x5a4ce0, 0.2)));
-const OM = babyCam(0x3dff8a, GREEN); OM.g.position.set(0.0, 0.45, -2.3); OM.g.rotation.y = face([0, -2.3], [CRB.x, CRB.z]);
+scene.add(box(0.3, 0.45, 0.3, 0.05, 0.225, -2.3, mat(0x5a4ce0, 0.2)));
+const OM = babyCam(0x3dff8a, GREEN); OM.g.position.set(0.05, 0.45, -2.3); OM.g.rotation.y = face([0.05, -2.3], [CRB.x, CRB.z]);
 
 // bed on the right with a second monitor on a shelf over it (no crib in that view)
 const bed = new THREE.Group(); scene.add(bed);
@@ -93,7 +93,7 @@ scene.add(box(0.6, 0.04, 0.25, 2.2, 1.6, -2.85, mat(0x5a4ce0, 0.2)));
 const M2 = babyCam(0xe8e4ff, RED); M2.g.position.set(2.2, 1.62, -2.82); M2.g.rotation.y = Math.PI; M2.head.rotation.x = -0.35;
 
 // the unknown phone the host monitor streams to (floats high by the left wall)
-const UPH = V3(-1.55, 2.25, 0.7);
+const UPH = V3(-1.75, 1.9, -0.9);
 const uph = phone(RED); uph.rotation.set(0, 0.6, 0); uph.scale.setScalar(2.6); uph.position.copy(UPH); scene.add(uph);
 const packets = [0, 1, 2, 3].map(() => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.025, 10, 8), glow(RED, 2.5)); scene.add(m); return m; });
 const link = beam(RED, 1.2, 0.008);
@@ -111,7 +111,7 @@ const waves = [0, 1, 2].map(() => ringOf(RED, 0.05));
 // ---------- the guest (by the crib in s4) ----------
 const P = human({ hex: 0x3d7bff });
 const ph = P.hold(phone(GREEN));
-const GS = [0.75, -1.35];
+const GS = [0.85, -2.55];
 const hp = V3(0, 0, 0), wLens = V3(0, 0, 0), wMic = V3(0, 0, 0), wHead = V3(0, 0, 0), wOM = V3(0, 0, 0), wM2 = V3(0, 0, 0);
 
 // ---------- text ----------
@@ -129,21 +129,21 @@ endCard([["YOUR BABY.", 1], ["YOUR MONITOR.", 1]]);
 
 // ---------- shots: [cx, cy, cz, lookx, looky, lookz, fov] ----------
 const st = (a, b = a) => [[0, a], [3, b]];
-const WIDE = [0.8, 2.0, 2.2, -1.6, 0.75, -1.4, 56], WIDE2 = [0.7, 1.95, 1.9, -1.6, 0.75, -1.4, 54];
+const WIDE = [0.9, 2.3, 2.0, -1.6, 0.75, -1.8, 60], WIDE2 = [0.8, 2.25, 1.7, -1.6, 0.75, -1.8, 58];
 const SH = [
   { at: 0, K: [[0, WIDE], [2.4, WIDE2]] },
   // s2: close on the host monitor's lens, from the crib side
-  { at: T.s2, K: st([-1.77, 1.03, -1.21, -2.2, 0.96, -0.6, 40], [-1.85, 1.02, -1.1, -2.2, 0.96, -0.6, 36]) },
-  // s3: the monitor low right, the unknown phone high left
-  { at: T.s3, K: st([-0.45, 1.35, -1.85, -1.9, 1.55, -0.05, 56], [-0.5, 1.38, -1.7, -1.9, 1.55, -0.05, 54]) },
-  // s4: the crib, your own monitor on the stool and the guest with his phone
-  { at: T.s4, K: st([1.7, 1.6, 0.4, -0.35, 0.8, -2.0, 52], [1.6, 1.58, 0.2, -0.35, 0.8, -2.0, 50]) },
+  { at: T.s2, K: st([-1.6, 1.1, -1.8, -2.2, 1.05, -1.3, 40], [-1.65, 1.09, -1.75, -2.2, 1.05, -1.3, 37]) },
+  // s3: the monitor low, the unknown phone high, both in frame
+  { at: T.s3, K: st([-0.15, 1.45, -2.1, -1.95, 1.45, -1.1, 50], [-0.25, 1.45, -2.05, -1.95, 1.45, -1.1, 48]) },
+  // s4: the crib, your own monitor on the stool, the guest behind it with his phone
+  { at: T.s4, K: st([1.9, 1.55, 0.6, -0.5, 0.8, -2.2, 50], [1.8, 1.53, 0.4, -0.5, 0.8, -2.2, 48]) },
   // s5: the host monitor on the dresser and the plug on the floor
-  { at: T.s5, K: st([-1.0, 1.25, -1.15, -2.2, 0.55, -0.25, 52], [-1.05, 1.22, -1.0, -2.2, 0.55, -0.25, 50]) },
-  // s6: the bed with the shelf monitor, crib out of frame
-  { at: T.s6, K: st([1.75, 1.5, 0.5, 2.2, 1.1, -2.4, 50], [1.8, 1.48, 0.3, 2.2, 1.1, -2.4, 48]) },
+  { at: T.s5, K: st([-0.6, 1.0, -1.5, -2.2, 0.5, -0.9, 54], [-0.65, 0.98, -1.45, -2.2, 0.5, -0.9, 52]) },
+  // s6: the bed with the shelf monitor (low enough to stay under the caption), crib out of frame
+  { at: T.s6, K: st([1.75, 1.75, 0.5, 2.2, 1.4, -2.4, 50], [1.8, 1.73, 0.3, 2.2, 1.4, -2.4, 48]) },
   // s7-s8: calm wide
-  { at: T.s7, calm: 1, K: [[0, WIDE], [5, [0.9, 2.05, 2.3, -1.6, 0.8, -1.4, 56]]] },
+  { at: T.s7, calm: 1, K: [[0, WIDE], [5, [1.0, 2.35, 2.1, -1.6, 0.8, -1.8, 60]]] },
 ];
 
 run("baby-monitor", (t) => {
@@ -179,7 +179,7 @@ run("baby-monitor", (t) => {
   rMic.position.copy(wMic); rMic.material.opacity = mic * pul;
   waves.forEach((w, i) => {
     const ph0 = ((t - T.micro) * 1.4 + i / 3) % 1;
-    w.position.copy(wMic); w.scale.setScalar(1 + 3 * ph0); w.material.opacity = mic * (1 - ph0) * 0.8;
+    w.position.copy(wMic); w.scale.setScalar(1 + 1.3 * ph0); w.material.opacity = mic * (1 - ph0) * 0.55;
   });
 
   // ---- s3: packets fly from the monitor to the unknown phone ----
@@ -195,7 +195,7 @@ run("baby-monitor", (t) => {
 
   // ---- s4: your own monitor pops by the crib on "bring", green link to the guest's phone on "set" ----
   const om = sm(T.bring - 0.1, T.bring + 0.25, t);
-  OM.g.scale.setScalar(Math.max(0.001, om * (1 + 0.25 * Math.sin(Math.min(1, om) * Math.PI))));
+  OM.g.scale.setScalar(Math.max(0.001, 1.5 * om * (1 + 0.25 * Math.sin(Math.min(1, om) * Math.PI))));
   OM.g.visible = om > 0.01;
   rOM.position.copy(wOM); rOM.material.opacity = sm(T.bring, T.bring + 0.2, t) * (1 - sm(T.s5 - 0.15, T.s5, t)) * pul;
   const inS4 = t >= T.s4 - 0.1 && t < T.s5;
@@ -217,6 +217,7 @@ run("baby-monitor", (t) => {
 
   const { punch } = shoot(SH, t);
   for (const r of RINGS) r.quaternion.copy(camera.quaternion);
+  uph.lookAt(camera.position);
   unclip();
   const spike = overlays(t);
   bloom.strength = 0.8 + 0.6 * punch * punch + spike;
