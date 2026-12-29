@@ -161,8 +161,8 @@ function weight(X, Y, label, c, a) {
 const POSE = {
   prep:  { head: [0, -42], sh: [12, -115], hip: [175, -205], k1: [215, -22], f1: [335, -14], k2: [200, -22], f2: [320, -14], e1: [-95, -12], h1: [-22, -30], e2: [95, -12], h2: [22, -30] },
   kick:  { head: [0, -42], sh: [5, -115], hip: [45, -300], k1: [25, -420], f1: [-30, -520], k2: [150, -250], f2: [250, -130], e1: [-95, -12], h1: [-22, -30], e2: [95, -12], h2: [22, -30] },
-  hs:    { head: [0, -42], sh: [0, -115], hip: [0, -335], k1: [6, -455], f1: [10, -575], k2: [-6, -455], f2: [-10, -575], e1: [-95, -12], h1: [-22, -30], e2: [95, -12], h2: [22, -30] },
-  dol:   { head: [-40, -105], sh: [0, -160], hip: [200, -380], k1: [290, -195], f1: [380, -14], k2: [280, -195], f2: [365, -14], e1: [10, -14], h1: [-150, -14], e2: [-5, -14], h2: [-165, -14] },
+  hs:    { head: [0, -42], sh: [0, -125], hip: [0, -345], k1: [28, -465], f1: [55, -580], k2: [-22, -465], f2: [-45, -580], e1: [-120, -12], h1: [-38, -72], e2: [120, -12], h2: [38, -72] },
+  dol:   { head: [-45, -135], sh: [0, -190], hip: [200, -400], k1: [290, -205], f1: [380, -14], k2: [280, -205], f2: [365, -14], e1: [10, -14], h1: [-160, -14], e2: [-5, -14], h2: [-175, -14] },
   child: { head: [-20, -45], sh: [50, -90], hip: [250, -100], k1: [140, -22], f1: [300, -12], k2: [130, -22], f2: [290, -12], e1: [-60, -14], h1: [-180, -12], e2: [-70, -14], h2: [-190, -12] },
 };
 const LP = (A, B, k) => { const o = {}; for (const j in A) o[j] = [lerp(A[j][0], B[j][0], k), lerp(A[j][1], B[j][1], k)]; return o; };
@@ -205,7 +205,7 @@ function drawInk(t) {
   const z = 1 + 0.035 * cl(u / Math.max(1, d)) + 0.05 * cut * cut;
   x.save(); x.translate(CX, 900); x.scale(z, z); x.translate(-CX, -900);
 
-  const FY = 1170, SC = 1.0; // floor above the caption pill (~1265-1320)
+  const FY = 1170, SC = 1.1, DS = 1.3; // floor above the caption pill (~1265-1320)
   if (id === "s1") {
     // a mixed class in prep; on "headstand" all three kick up, the main one turns red
     const Up = on("s1", "headstand", u, 0.05, 0.7);
@@ -237,15 +237,17 @@ function drawInk(t) {
     const B = fig(CX - 40, FY, SC, RED, ROT(POSE.hs, 0.03 * Math.sin(u * 7)));
     ring(B.neck[0], B.neck[1], 70, RED, Ne, 9);
     strain(B.neck[0], B.neck[1], 85, Lo, u);
-    weight(B.feet[0], B.feet[1] - 20, "BODY", RED, Lo);
-    tag("NECK", 260, B.neck[1] - 10, RED, Ne, 46);
-    tag("A LOT TO ASK", 780, 760, RED, on("s3", "lot", u, 0.05, 0.3), 42);
+    arrow(B.hip[0] - 150, B.hip[1] - 60, B.neck[0] - 90, B.neck[1] - 50, RED, Lo, 12);
+    arrow(B.hip[0] + 150, B.hip[1] - 60, B.neck[0] + 90, B.neck[1] - 50, RED, Lo, 12);
+    tag("WHOLE BODY", 790, B.hip[1] - 130, RED, Lo, 42);
+    tag("NECK", 230, B.neck[1] - 10, RED, Ne, 46);
+    tag("A LOT TO ASK", 250, 640, RED, on("s3", "lot", u, 0.05, 0.3), 42);
   }
   if (id === "s4") {
     // come down from headstand into dolphin, green
     const Dn = on("s4", "offer", u, 0.05, 0.7);
     mat(CX, FY, 860, 1, GREEN);
-    fig(CX - 140 * Dn, FY, SC, Dn > 0.4 ? GREEN : RED, LP(POSE.hs, POSE.dol, Dn));
+    fig(CX - 140 * Dn, FY, lerp(SC, DS, Dn), Dn > 0.4 ? GREEN : RED, LP(POSE.hs, POSE.dol, Dn));
     tag("DOLPHIN POSE", 760, 620, GREEN, on("s4", "dolphin", u, 0.05, 0.25), 46);
     check(260, 660, 0.55, sm(at("s4", "dolphin") + 0.3, at("s4", "dolphin") + 0.7, u));
   }
@@ -255,20 +257,20 @@ function drawInk(t) {
     const Hi = on("s5", "hips", u, 0.05, 0.3);
     const Hd = on("s5", "head", u, 0.05, 0.3);
     mat(CX, FY, 860, 1, GREEN);
-    const B = fig(CX - 140, FY, SC, GREEN, POSE.dol);
-    arrow(B.fore[0] + 60, FY - 190, B.fore[0] + 60, FY - 40, GREEN, Fa, 12);
-    tag("FOREARMS DOWN", 230, FY - 250, GREEN, Fa, 40);
+    const B = fig(CX - 140, FY, DS, GREEN, POSE.dol);
+    arrow(B.fore[0] + 30, FY - 170, B.fore[0] + 30, FY - 40, GREEN, Fa, 12);
+    tag("FOREARMS DOWN", 230, FY - 240, GREEN, Fa, 40);
     arrow(B.hip[0] + 90, B.hip[1] + 90, B.hip[0] + 90, B.hip[1] - 60, GREEN, Hi, 12);
     tag("HIPS HIGH", 800, B.hip[1] - 110, GREEN, Hi, 42);
     gap(B.head[0], B.head[1] + 46, FY - 4, VIOLET, Hd);
-    tag("HEAD OFF THE FLOOR", 470, FY - 470, VIOLET, on("s5", "floor", u, 0.05, 0.25), 38);
+    tag("HEAD OFF THE FLOOR", 300, FY - 400, VIOLET, on("s5", "floor", u, 0.05, 0.25), 38);
   }
   if (id === "s6") {
     // neck feels it (ring)? come down into child's pose
     const Ne = on("s6", "neck", u, 0.05, 0.3);
     const Cd = on("s6", "come", u, 0.1, 0.7);
     mat(CX, FY, 860, 1, GREEN);
-    const B = fig(CX - 140 + 40 * Cd, FY, SC, GREEN, LP(POSE.dol, POSE.child, Cd));
+    const B = fig(CX - 140 + 40 * Cd, FY, DS, GREEN, LP(POSE.dol, POSE.child, Cd));
     ring(B.neck[0], B.neck[1], 60, VIOLET, Ne * (1 - Cd), 8);
     tag("FEEL IT?", 260, 760, VIOLET, Ne * (1 - Cd), 44);
     tag("CHILD'S POSE", 760, 760, GREEN, on("s6", "child", u, 0.05, 0.25), 44);
