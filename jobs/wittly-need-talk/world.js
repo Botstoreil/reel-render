@@ -237,10 +237,10 @@ function frame(t) {
     pill("MAX", 1180, CYAN, A0(u), INKC, 48);
   }
   if (id === "s4") {
-    const SA = at("s4", "say"), CA = at("s4", "can"), TN = at("s4", "tonight");
+    const SA = at("s4", "say"), TN = at("s4", "tonight");
     nbox("SAY THE TOPIC", CX, 300, sm(-LEAD, Math.min(SA + 0.1, 0.15), u), MINT, INKC, 70);
     face(CX, 520, 105, A0(u), sm(TN, TN + 0.15, u) > 0.5 ? 1 : 0, 0, -3);
-    bubble(quote("s4", 3), 110, 700, 820, u, { a: sm(CA - 0.2, CA + 0.02, u), color: CYAN, label: "YOU", tail: "right", px: 72 });
+    bubble(quote("s4", 3), 110, 700, 820, u, { a: A0(u), color: CYAN, label: "YOU", tail: "right", px: 72 });
     burst("CLEAR.", 820, 1160, 95, sm(TN - 0.05, TN + 0.15, u), LIME, INKC, 64, 8);
   }
   if (id === "s5") {
