@@ -1,0 +1,8 @@
+s1|Just checked in? Never change before you check the room.
+s2|Most people check the bed, then change by the mirror.
+s3|But that spot can face a shelf, a clock or a charger.
+s4|Stand where you change. Look at what faces you.
+s5|Lights off, flashlight on. A glint that stays put is a warning.
+s6|Not sure? Cover it, and tell the host.
+s7|Check first. Then change.
+s8|Download Hidden Cam. The link is in our bio.

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/"
+      } }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #080622; }
+      #world { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="23.455" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="23.455" data-track-index="1" style="position:absolute;inset:0"><canvas id="world" width="1080" height="1920" data-layout-allow-overflow></canvas></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="23.455" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 10"></div>
+      <audio id="vo-s1" class="clip" src="assets/vo/s1.wav" data-start="0.050" data-duration="2.8586666666666667" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s2" class="clip" src="assets/vo/s2.wav" data-start="3.079" data-duration="2.7306666666666666" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s3" class="clip" src="assets/vo/s3.wav" data-start="5.980" data-duration="2.986666666666667" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s4" class="clip" src="assets/vo/s4.wav" data-start="9.137" data-duration="2.496" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s5" class="clip" src="assets/vo/s5.wav" data-start="11.803" data-duration="3.6906666666666665" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s6" class="clip" src="assets/vo/s6.wav" data-start="15.664" data-duration="2.026666666666667" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s7" class="clip" src="assets/vo/s7.wav" data-start="17.861" data-duration="1.6213333333333333" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s8" class="clip" src="assets/vo/s8.wav" data-start="19.652" data-duration="2.6026666666666665" data-track-index="3" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__EV = {"S":{"s1":[0,3.029],"s2":[3.029,2.901],"s3":[5.93,3.157],"s4":[9.087,2.666],"s5":[11.753,3.861],"s6":[15.614,2.197],"s7":[17.811,1.791],"s8":[19.602,3.853]},"W":{"s1":{"dur":2.8586666666666667,"words":[{"text":"Just","start":0,"end":0.245},{"text":"checked","start":0.245,"end":0.552},{"text":"in?","start":0.552,"end":0.736},{"text":"Never","start":0.736,"end":1.042},{"text":"change","start":1.042,"end":1.41},{"text":"before","start":1.41,"end":1.777},{"text":"you","start":1.777,"end":1.962},{"text":"check","start":1.962,"end":2.268},{"text":"the","start":2.268,"end":2.452},{"text":"room.","start":2.452,"end":2.759}]},"s2":{"dur":2.7306666666666666,"words":[{"text":"Most","start":0,"end":0.239},{"text":"people","start":0.239,"end":0.598},{"text":"check","start":0.598,"end":0.897},{"text":"the","start":0.897,"end":1.076},{"text":"bed,","start":1.076,"end":1.315},{"text":"then","start":1.315,"end":1.554},{"text":"change","start":1.554,"end":1.913},{"text":"by","start":1.913,"end":2.033},{"text":"the","start":2.033,"end":2.212},{"text":"mirror.","start":2.212,"end":2.631}]},"s3":{"dur":2.986666666666667,"words":[{"text":"But","start":0,"end":0.206},{"text":"that","start":0.206,"end":0.481},{"text":"spot","start":0.481,"end":0.756},{"text":"can","start":0.756,"end":0.962},{"text":"face","start":0.962,"end":1.237},{"text":"a","start":1.237,"end":1.305},{"text":"shelf,","start":1.305,"end":1.718},{"text":"a","start":1.718,"end":1.787},{"text":"clock","start":1.787,"end":2.131},{"text":"or","start":2.131,"end":2.268},{"text":"a","start":2.268,"end":2.337},{"text":"charger.","start":2.337,"end":2.887}]},"s4":{"dur":2.496,"words":[{"text":"Stand","start":0,"end":0.308},{"text":"where","start":0.308,"end":0.614},{"text":"you","start":0.614,"end":0.798},{"text":"change.","start":0.798,"end":1.229},{"text":"Look","start":1.229,"end":1.474},{"text":"at","start":1.474,"end":1.598},{"text":"what","start":1.598,"end":1.843},{"text":"faces","start":1.843,"end":2.151},{"text":"you.","start":2.151,"end":2.396}]},"s5":{"dur":3.6906666666666665,"words":[{"text":"Lights","start":0,"end":0.414},{"text":"off,","start":0.414,"end":0.691},{"text":"flashlight","start":0.691,"end":1.381},{"text":"on.","start":1.381,"end":1.588},{"text":"A","start":1.588,"end":1.657},{"text":"glint","start":1.657,"end":2.002},{"text":"that","start":2.002,"end":2.279},{"text":"stays","start":2.279,"end":2.624},{"text":"put","start":2.624,"end":2.831},{"text":"is","start":2.831,"end":2.97},{"text":"a","start":2.97,"end":3.038},{"text":"warning.","start":3.038,"end":3.591}]},"s6":{"dur":2.026666666666667,"words":[{"text":"Not","start":0,"end":0.193},{"text":"sure?","start":0.193,"end":0.514},{"text":"Cover","start":0.514,"end":0.835},{"text":"it,","start":0.835,"end":0.963},{"text":"and","start":0.963,"end":1.156},{"text":"tell","start":1.156,"end":1.413},{"text":"the","start":1.413,"end":1.606},{"text":"host.","start":1.606,"end":1.927}]},"s7":{"dur":1.6213333333333333,"words":[{"text":"Check","start":0,"end":0.346},{"text":"first.","start":0.346,"end":0.761},{"text":"Then","start":0.761,"end":1.037},{"text":"change.","start":1.037,"end":1.521}]},"s8":{"dur":2.6026666666666665,"words":[{"text":"Download","start":0,"end":0.556},{"text":"Hidden","start":0.556,"end":0.973},{"text":"Cam.","start":0.973,"end":1.251},{"text":"The","start":1.251,"end":1.46},{"text":"link","start":1.46,"end":1.738},{"text":"is","start":1.738,"end":1.877},{"text":"in","start":1.877,"end":2.016},{"text":"our","start":2.016,"end":2.224},{"text":"bio.","start":2.224,"end":2.503}]}},"LEAD":0.05,"BRAND":{"cta":["DOWNLOAD","HIDDEN CAM"],"sub":"LINK IN BIO"}};
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 23.455);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="world.js"></script>
+  </body>
+</html>
