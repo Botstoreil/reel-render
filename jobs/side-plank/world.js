@@ -153,11 +153,11 @@ const POSE = {
   // thrown, hips sagged even lower (s3)
   sag:    { head: [-284, -210], sh: [-196, -182], hip: [-36, -44], k1: [98, -28], f1: [226, -14], k2: [102, -26], f2: [232, -12], e1: [-250, -98], h1: [-312, -10], e2: [-178, -272], h2: [-150, -358] },
   // bottom knee down, shoulder stacked over the wrist, hips still low; top hand on the hip
-  kneeLow: { head: [-262, -232], sh: [-180, -196], hip: [-26, -52], k1: [94, -16], f1: [190, -64], k2: [104, -44], f2: [232, -14], e1: [-182, -102], h1: [-184, -10], e2: [-120, -150], h2: [-40, -96] },
+  kneeLow: { head: [-262, -232], sh: [-180, -196], hip: [-26, -62], k1: [90, -14], f1: [150, -44], k2: [103, -38], f2: [232, -14], e1: [-182, -102], h1: [-184, -10], e2: [-174, -290], h2: [-168, -384] },
   // bottom knee down, hips lifted onto the shoulder-knee line, top arm up
-  kneeUp:  { head: [-262, -238], sh: [-180, -202], hip: [-20, -96], k1: [94, -16], f1: [190, -64], k2: [104, -62], f2: [232, -14], e1: [-182, -104], h1: [-184, -10], e2: [-174, -296], h2: [-168, -390] },
+  kneeUp:  { head: [-262, -238], sh: [-180, -202], hip: [-20, -100], k1: [90, -14], f1: [150, -44], k2: [106, -57], f2: [232, -14], e1: [-182, -104], h1: [-184, -10], e2: [-174, -296], h2: [-168, -390] },
   // forearm side plank, knee down: elbow under the shoulder, forearm on the mat pointing forward
-  forearm: { head: [-262, -168], sh: [-180, -132], hip: [-20, -64], k1: [94, -16], f1: [190, -64], k2: [104, -42], f2: [232, -14], e1: [-182, -12], h1: [-300, -12], e2: [-174, -226], h2: [-168, -320] },
+  forearm: { head: [-262, -168], sh: [-180, -132], hip: [-20, -70], k1: [90, -14], f1: [150, -44], k2: [106, -42], f2: [232, -14], e1: [-182, -12], h1: [-300, -12], e2: [-174, -226], h2: [-168, -320] },
 };
 const LP = (A, B, k) => { const o = {}; for (const j in A) o[j] = [lerp(A[j][0], B[j][0], k), lerp(A[j][1], B[j][1], k)]; return o; };
 function fig(X, Y, s, color, P, a = 1) {
@@ -198,7 +198,7 @@ function drawInk(t) {
   const z = 1 + 0.035 * cl(u / Math.max(1, d)) + 0.05 * cut * cut;
   x.save(); x.translate(CX, 900); x.scale(z, z); x.translate(-CX, -900);
 
-  const FY = 1150, SC = 1.35, PX = 560; // floor above the caption pill (~1265-1320)
+  const FY = 1150, SC = 1.3, PX = 590; // floor above the caption pill (~1265-1320)
   const shake = (k) => k * 6 * Math.sin(u * 40);
   if (id === "s1") {
     // plank, then on "throw" the body flips up into a thrown side plank (red), with a little impact shake
@@ -220,7 +220,7 @@ function drawInk(t) {
     arrow(sx - 10, FY + 50, hx - 30, FY + 50, RED, on("s2", "ahead", u, 0.05, 0.35), 12);
     tag("AHEAD", 260, 1030, RED, on("s2", "ahead", u, 0.05, 0.3) * (1 - on("s2", "wrist", u, 0.05, 0.2)), 46);
     strain(hx, hy - 20, 80, on("s2", "wrist", u, 0.0, 0.3), u);
-    tag("WRIST TAKES IT", 650, 640, RED, on("s2", "load", u, 0.1, 0.3), 44);
+    tag("WRIST TAKES IT", 720, 760, RED, on("s2", "wrist", u, 0.05, 0.3), 46);
   }
   if (id === "s3") {
     // hips sag toward the mat; the straight body line stays as a dashed ghost
@@ -240,8 +240,8 @@ function drawInk(t) {
     const B = fig(PX, FY, SC, Kn > 0.3 ? GREEN : RED, LP(POSE.sag, POSE.kneeLow, Kn));
     const [kx, ky] = B.knee;
     ring(kx, ky - 4, 56, GREEN, on("s4", "knee", u, 0.05, 0.3), 8);
-    tag("KNEE DOWN", 790, 1010, GREEN, on("s4", "knee", u, 0.05, 0.3), 48);
-    check(800, 800, 0.7, on("s4", "first", u, 0.05, 0.4));
+    tag("KNEE DOWN", 780, 760, GREEN, on("s4", "knee", u, 0.05, 0.3), 50);
+    check(800, 600, 0.6, on("s4", "first", u, 0.05, 0.4));
   }
   if (id === "s5") {
     // stack: plumb shoulder -> wrist, then lift the hips onto the line, top arm up
@@ -251,11 +251,11 @@ function drawInk(t) {
     const [sx, sy] = B.sh, [hx, hy] = B.hand;
     plumb(sx, sy + 30, FY - 6, GREEN, on("s5", "stack", u, 0.05, 0.3) * (1 - Li * 0.6));
     ring(hx, hy - 10, 50, GREEN, on("s5", "wrist", u, 0.05, 0.3) * (1 - Li), 8);
-    tag("STACKED", 270, 1030, GREEN, on("s5", "wrist", u, 0.05, 0.3) * (1 - Li), 46);
+    tag("STACKED", 780, 760, GREEN, on("s5", "wrist", u, 0.05, 0.3) * (1 - Li), 50);
     const [px, py] = B.hip;
     arrow(px + 60, py + 120, px + 60, py - 50, GREEN, on("s5", "lift", u, 0.05, 0.4), 14);
-    tag("HIPS UP", 790, 740, GREEN, Li, 50);
-    check(800, 920, 0.6, on("s5", "hips", u, -0.1, 0.5));
+    tag("HIPS UP", 780, 760, GREEN, Li, 50);
+    check(800, 600, 0.6, on("s5", "hips", u, -0.1, 0.5));
   }
   if (id === "s6") {
     // wrist? ring on the wrist, then come down to the forearm
@@ -266,7 +266,7 @@ function drawInk(t) {
     ring(hx, hy - 10, 56, GREEN, on("s6", "wrist", u, 0.05, 0.3) * (1 - Fo), 8);
     const [ex, ey] = B.elbow;
     ring(lerp(hx, ex, Fo) - 40 * Fo, FY - 14, 80 * Fo + 10, GREEN, on("s6", "forearm", u, 0.05, 0.35) * 0.9, 8);
-    tag("FOREARM", 270, 1030, GREEN, on("s6", "forearm", u, 0.05, 0.3), 50);
+    tag("FOREARM", 780, 760, GREEN, on("s6", "forearm", u, 0.05, 0.3), 50);
   }
   if (id === "s7") {
     mat(CX + 20, 1200, 600, 0.7, GREEN);
