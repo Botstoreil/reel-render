@@ -80,13 +80,14 @@ const P_PILLOW = V3(BED.x + 0.7, 0.62, BED.z);
 // lines, scan, shirt, phone
 const lineDoor = beam(RED, 1.4, 0.014), lineHole = beam(RED, 1.6, 0.01);
 const P_DOOR = V3(CX, 1.2, FRONT + 0.06);
-const scan = box(0.03, 0.3, CD - 0.1, CX - CW / 2 + 0.1, SHY + 0.16, BACK + CD / 2, glow(VIOLET, 2.4), false); scene.add(scan);
+const scan = box(0.012, 0.26, CD - 0.1, CX - CW / 2 + 0.1, SHY + 0.15, BACK + CD / 2, glow(VIOLET, 1.1), false); scene.add(scan);
+const P_BEDC = V3(BED.x - 0.4, 0.55, BED.z);
 const shirt = box(0.5, 0.3, 0.46, BOX1.x, BOX1.y + 0.04, BOX1.z, mat(0x3dbf7a, 0.35), false); scene.add(shirt);
 function bigPhone(hex) {
   const G = new THREE.Group(); G.add(box(0.12, 0.24, 0.018, 0, 0, 0, mat(0x1a1830, 0.1), false));
   const s = box(0.105, 0.21, 0.002, 0, 0, 0.01, glow(hex, 1.6), false); G.add(s); G.userData.screen = s; scene.add(G); return G;
 }
-const GPH = V3(-0.45, 1.55, -1.95);
+const GPH = V3(-0.85, 1.42, -2.0);
 const gph = bigPhone(GREEN);
 
 // rings (face the camera every frame)
@@ -95,7 +96,7 @@ function ringOf(hex, r) {
   const m = new THREE.MeshBasicMaterial({ color: new THREE.Color(hex).multiplyScalar(2), toneMapped: false, transparent: true, opacity: 0, depthTest: false });
   const o = new THREE.Mesh(new THREE.TorusGeometry(r, 0.008, 8, 48), m); o.renderOrder = 21; scene.add(o); RINGS.push(o); return o;
 }
-const rCloset = ringOf(RED, 0.75), rHide = ringOf(RED, 0.5), rB1 = ringOf(VIOLET, 0.26), rB2 = ringOf(VIOLET, 0.24), rHole = ringOf(RED, 0.05), rG = ringOf(GREEN, 0.18);
+const rCloset = ringOf(RED, 0.75), rHide = ringOf(RED, 0.5), rB1 = ringOf(VIOLET, 0.13), rB2 = ringOf(VIOLET, 0.12), rHole = ringOf(RED, 0.05), rG = ringOf(GREEN, 0.09);
 
 // ---------- text ----------
 title("NEVER SKIP THE CLOSET");
@@ -126,9 +127,9 @@ const SH = [
   // s5a: on the box with the hole
   { at: T.s5, K: st([-0.55, 1.8, -1.45, -1.3, 1.78, -2.7, 44], [-0.58, 1.8, -1.55, -1.3, 1.78, -2.7, 42]) },
   // s5b: push in on "closer"
-  { at: T.closer - 0.1, K: st([-0.85, 1.82, -2.05, -1.35, 1.8, -2.8, 36], [-0.88, 1.82, -2.12, -1.35, 1.8, -2.8, 33]) },
+  { at: T.closer - 0.1, K: st([-0.95, 1.83, -1.75, -1.32, 1.81, -2.43, 38], [-1.0, 1.83, -1.85, -1.32, 1.81, -2.43, 34]) },
   // s6: the shirt over the box, the green phone
-  { at: T.s6, K: st([-0.15, 1.65, -0.9, -0.9, 1.65, -2.6, 50], [-0.12, 1.66, -0.8, -0.9, 1.65, -2.6, 51]) },
+  { at: T.s6, K: st([-0.75, 1.6, -0.95, -1.15, 1.6, -2.6, 50], [-0.78, 1.6, -0.9, -1.15, 1.6, -2.6, 51]) },
   // s7-s8: calm wide
   { at: T.s7, calm: 1, K: [[0, WIDE], [5, [1.6, 2.15, 1.8, -0.5, 1.0, -2.2, 58]]] },
 ];
@@ -153,7 +154,7 @@ run("closet", (t) => {
 
   // ---- s3: red line closet -> bed, ring on "hide" ----
   const l3 = sm(T.facing - 0.05, T.bed, t) * (1 - sm(T.s4 - 0.15, T.s4, t));
-  const tip = P_DOOR.clone().lerp(P_PILLOW, sm(T.facing - 0.05, T.bed, t));
+  const tip = P_DOOR.clone().lerp(P_BEDC, sm(T.facing - 0.05, T.bed, t));
   lineDoor.set(P_DOOR, tip, l3 * (0.65 + 0.3 * Math.sin(t * 9)));
   rHide.position.set(CX, 1.0, FRONT + 0.1);
   rHide.material.opacity = sm(T.hide - 0.05, T.hide + 0.12, t) * (1 - sm(T.s4 - 0.15, T.s4, t)) * pul;
@@ -183,7 +184,7 @@ run("closet", (t) => {
   shirt.visible = sd > 0.01;
   shirt.position.y = BOX1.y + 0.04 + 0.5 * (1 - sd);
   const gA = sm(T.tell - 0.1, T.tell + 0.15, t) * (1 - sm(T.s7 - 0.15, T.s7, t));
-  gph.visible = gA > 0.01; gph.scale.setScalar(Math.max(0.001, 1.0 * gA));
+  gph.visible = gA > 0.01; gph.scale.setScalar(Math.max(0.001, 0.8 * gA));
   gph.position.set(GPH.x, GPH.y + 0.03 * Math.sin(t * 2.5), GPH.z);
   gph.userData.screen.material.color.set(GREEN).multiplyScalar(0.45 + 0.35 * flash(t, T.host));
   rG.position.copy(gph.position);
