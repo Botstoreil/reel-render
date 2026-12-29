@@ -174,7 +174,7 @@ function frame(t) {
     pill("UH OH", 300, ORANGE, sm(-LEAD, 0.2, u));
     panel(90, 440, 820, 560, sm(-LEAD, -LEAD + 0.12, u), (w, h) => {
       maya("you were kinda rude", 90, 70, sm(-LEAD + 0.05, 0.15, u), 58);
-      maya("to me earlier.", 90, 270, sm(EA - 0.25, EA, u), 58);
+      maya("to me earlier.", 90, 270, sm(at("s1", "were") - 0.1, at("s1", "were") + 0.1, u), 58);
     });
     burst("OOF.", 760, 1130, 105, sm(RU - 0.05, RU + 0.15, u), YELLOW, INKC, 70, 8);
   }
@@ -182,7 +182,7 @@ function frame(t) {
     const D = at("s2", "don't"), SO = at("s2", "sorry"), WA = at("s2", "way");
     nbox("DON'T SEND THIS", CX, 320, sm(D - 0.1, D + 0.1, u), RED, "#fff", 60);
     maya("kinda rude earlier.", 150, 420, sm(-LEAD, 0.1, u), 50);
-    bubble(quote("s2", 2), 110, 660, 800, u, { a: sm(SO - 0.25, SO, u), color: "#ffd0d5", label: "YOU", tail: "right", px: 72 });
+    bubble(quote("s2", 2), 110, 660, 800, u, { a: sm(SO - 0.08, SO + 0.06, u), color: "#ffd0d5", label: "YOU", tail: "right", px: 72 });
     badge("x", 230, 1180, 64, sm(WA - 0.05, WA + 0.2, u), RED);
   }
   if (id === "s3") {
@@ -190,8 +190,8 @@ function frame(t) {
     mine("sorry you feel that way.", CX, 420, sm(-LEAD, 0.1, u), "#ffd0d5", 50, 2);
     nbox("NOT SORRY", CX, 590, sm(NO - 0.1, NO + 0.1, u), YELLOW, INKC, 64, -3);
     gift(CX, 900, sm(BL - 0.15, BL + 0.1, u), "BLAME", -3);
-    burst("WITH A BOW", 780, 1180, 100, sm(BO - 0.1, BO + 0.1, u), PINK, INKC, 54, 8);
-    badge("x", 220, 1180, 64, sm(BO - 0.05, BO + 0.2, u), RED);
+    nbox("WITH A BOW ON IT", CX, 1140, sm(BO - 0.15, BO + 0.05, u), PINK, INKC, 60, 2);
+    badge("x", 830, 760, 64, sm(BO - 0.05, BO + 0.2, u), RED);
   }
   if (id === "s4") {
     const R = at("s4", "you're"), SO = at("s4", "sorry");
@@ -204,7 +204,8 @@ function frame(t) {
   if (id === "s5") {
     const SK = at("s5", "skip"), BU = at("s5", "but"), AR = at("s5", "are"), OK = at("s5", "okay");
     nbox("NO \"BUT\"", CX, 300, sm(SK - 0.1, SK + 0.1, u), RED, "#fff", 80, -3);
-    mine("...but you were rude too", CX, 470, sm(SK - 0.05, SK + 0.15, u), "#ffd0d5", 46, 2, sm(BU, BU + 0.3, u));
+    mine("...but you were rude too", CX, 490, sm(SK - 0.05, SK + 0.15, u), "#ffd0d5", 56, 2, sm(BU, BU + 0.3, u));
+    badge("x", 860, 400, 50, sm(BU + 0.1, BU + 0.35, u), RED);
     mine("are we okay?", CX, 680, sm(AR - 0.15, AR + 0.05, u), CYAN, 84, -3);
     const ra = sm(OK + 0.15, OK + 0.4, u);
     if (ra > 0.01) {
