@@ -162,9 +162,9 @@ const POSE = {
   // standing tall
   stand: { head: [-6, -560], sh: [0, -468], hip: [8, -282], k1: [2, -145], f1: [-38, -12], k2: [12, -145], f2: [-22, -12], e1: [-8, -370], h1: [-14, -270], e2: [12, -370], h2: [14, -270] },
   // straight-leg forward fold: hips on top, head hanging by the shins, hands on the floor
-  fold:  { head: [-52, -62], sh: [-48, -150], hip: [36, -292], k1: [16, -148], f1: [-30, -12], k2: [26, -148], f2: [-14, -12], e1: [-92, -82], h1: [-100, -16], e2: [-74, -82], h2: [-82, -16] },
-  // knees bent, still folded, belly on the thighs
-  bent:  { head: [-58, -70], sh: [-30, -150], hip: [90, -245], k1: [-34, -150], f1: [-30, -12], k2: [-22, -150], f2: [-14, -12], e1: [-62, -92], h1: [-70, -22], e2: [-48, -92], h2: [-56, -22] },
+  fold:  { head: [-92, -66], sh: [-66, -150], hip: [44, -292], k1: [14, -150], f1: [-16, -12], k2: [26, -150], f2: [-2, -12], e1: [-118, -88], h1: [-168, -16], e2: [-104, -88], h2: [-152, -16] },
+  // knees bent, still folded, chest on the thighs, head in front of the knees
+  bent:  { head: [-128, -86], sh: [-104, -166], hip: [72, -236], k1: [-62, -150], f1: [-26, -12], k2: [-50, -150], f2: [-12, -12], e1: [-136, -96], h1: [-170, -16], e2: [-122, -96], h2: [-156, -16] },
   // halfway up: back rounded, knees soft, head still hanging (comes up last)
   half:  { head: [-150, -268], sh: [-96, -360], hip: [44, -258], k1: [-30, -148], f1: [-30, -12], k2: [-18, -148], f2: [-14, -12], e1: [-112, -268], h1: [-92, -190], e2: [-98, -268], h2: [-78, -190] },
   // almost up, head still a little down
@@ -259,7 +259,7 @@ function drawInk(t) {
     const B = fig(PX, FY, SC, RED, LP(POSE.fold, POSE.stand, Sw));
     ring(PX + POSE.fold.head[0] * SC, FY + POSE.fold.head[1] * SC, 66, RED, on("s2", "head", u, 0.05, 0.2) * (1 - Sw), 8);
     const hx = PX + 20 * SC, hy = FY - 290 * SC;
-    arcArrow(hx, hy, 250 * SC, 1.88, 4.5, RED, sm(at("s2", "swings") - 0.05, at("s2", "swings") + 0.3, u), 12);
+    arcArrow(hx, hy, 250 * SC, 2.03, 4.5, RED, sm(at("s2", "swings") - 0.05, at("s2", "swings") + 0.3, u), 12);
     tag("FAST", 220, 640, RED, on("s2", "fast", u, 0.05, 0.2), 54);
     gap(PX + 170, FY + POSE.stand.head[1] * SC, FY + POSE.fold.head[1] * SC, RED, Bl);
     tag("LOW TO HIGH", 840, 820, RED, Bl, 42);
@@ -282,7 +282,8 @@ function drawInk(t) {
     mat(CX, FY, 760, 1, GREEN);
     const B = fig(PX, FY, SC, Bd > 0.3 ? GREEN : VIOLET, LP(POSE.fold, POSE.bent, Bd));
     const K = B.W2("k1");
-    ring(K[0], K[1], 60, GREEN, on("s4", "knees", u, 0.05, 0.3), 8);
+    ring(K[0] + 6, K[1] - 6, 40, ORANGE, on("s4", "knees", u, 0.05, 0.3), 7);
+    arrow(K[0] - 10, K[1] - 150, K[0] - 4, K[1] - 56, ORANGE, on("s4", "knees", u, 0.05, 0.3), 11);
     tag("BEND YOUR KNEES", 790, 700, GREEN, on("s4", "knees", u, 0.05, 0.25), 44);
     check(250, 720, 0.55, sm(at("s4", "knees") + 0.25, at("s4", "knees") + 0.6, u));
   }
@@ -293,7 +294,7 @@ function drawInk(t) {
     mat(CX, FY, 760, 1, GREEN);
     const B = fig(PX, FY, SC, GREEN, chain(["bent", "half", "high", "stand"], cl((u - t0) / (t1 - t0))));
     tag("SLOWLY", 230, 640, GREEN, on("s5", "slowly", u, 0.05, 0.2), 50);
-    tag("ONE BIT AT A TIME", 760, 1000, GREEN, on("s5", "bit", u, 0.05, 0.2) * (1 - on("s5", "head", u, 0.05, 0.2)), 40);
+    tag("ONE BIT AT A TIME", 800, 650, GREEN, on("s5", "bit", u, 0.05, 0.2) * (1 - on("s5", "head", u, 0.05, 0.2)), 40);
     const Hd = on("s5", "head", u, 0.05, 0.25);
     tag("HEAD LAST", 820, 640, GREEN, Hd, 50);
     arrow(B.head[0] - 110, B.head[1] + 120, B.head[0] - 110, B.head[1] - 20, GREEN, Hd, 12);
@@ -315,7 +316,7 @@ function drawInk(t) {
   }
   if (id === "s7") {
     mat(CX, 1210, 560, 0.7, GREEN);
-    x.save(); x.globalAlpha = 0.85; fig(CX, 1210, 0.55, GREEN, POSE.stand); x.restore();
+    x.save(); x.globalAlpha = 0.85; fig(CX, 1210, 0.34, GREEN, POSE.stand); x.restore();
   }
   x.restore();
 
