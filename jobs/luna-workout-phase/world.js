@@ -171,7 +171,7 @@ function draw(t) {
     const Wo = on("s1", "workout", u, 0.1, 0.3), Lo = on("s1", "lowest", u, 0.05, 0.3), Ph = on("s1", "phase", u, 0.05, 0.3);
     week(860, sm(0, 0.5, u), { label: "THIS WEEK", hi: LOW, hiK: Lo, hiC: RED, bars: 1 });
     const fall = cl(Wo);
-    dumbbell(DX(LOW), lerp(560, 700, back(0, 1, fall)), 0.55, Wo, RED, -0.25 * (1 - fall));
+    dumbbell(DX(LOW), lerp(640, 860, back(0, 1, fall)), 0.42, Wo, RED, -0.25 * (1 - fall));
     tag("LOWEST ENERGY", DX(LOW) + 120, 1010, RED, Lo, 42);
     tag("PHASE?", DX(HIGH), 1110, GOLD, Ph, 46);
   }
