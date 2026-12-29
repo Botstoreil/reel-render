@@ -55,8 +55,8 @@ const glintO = new THREE.Mesh(new THREE.SphereGeometry(0.004, 10, 8), glintM); g
 
 // ---------- cord: from the back of the cube, over the shelf's back edge, down the wall to a socket ----------
 const SOCK = V3(1.38, 0.55, -2.94);
-scene.add(box(0.16, 0.22, 0.03, SOCK.x, SOCK.y, SOCK.z, mat(0xf0f0ff, 0.45), false));
-scene.add(box(0.1, 0.12, 0.08, SOCK.x, SOCK.y, SOCK.z + 0.05, mat(0xffffff, 0.5), false));
+scene.add(box(0.16, 0.22, 0.03, SOCK.x, SOCK.y, SOCK.z, mat(0x8a86b0, 0.08), false));
+scene.add(box(0.1, 0.12, 0.08, SOCK.x, SOCK.y, SOCK.z + 0.05, mat(0x9a96c0, 0.1), false));
 const cordM = mat(0xf4f2ff, 0.45); cordM.transparent = true;
 const cord = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([
   V3(P_BOX.x, P_BOX.y - 0.03, P_BOX.z - 0.06), V3(P_BOX.x, SH_Y + 0.035, -2.93), V3(P_BOX.x, SH_Y - 0.08, -2.94),
@@ -72,7 +72,7 @@ function bigPhone(hex) {
   const G = new THREE.Group(); G.add(box(0.12, 0.24, 0.018, 0, 0, 0, mat(0x1a1830, 0.1), false));
   const s = box(0.105, 0.21, 0.002, 0, 0, 0.01, glow(hex, 1.6), false); G.add(s); G.userData.screen = s; scene.add(G); return G;
 }
-const GPH = V3(1.12, 1.42, -2.45);
+const GPH = V3(1.17, 1.42, -2.45);
 const gph = bigPhone(GREEN);
 
 // rings (face the camera every frame)
@@ -82,7 +82,7 @@ function ringOf(hex, r, tube = 0.008) {
   const o = new THREE.Mesh(new THREE.TorusGeometry(r, tube, 8, 48), m); o.renderOrder = 21; scene.add(o); RINGS.push(o); return o;
 }
 const rCube1 = ringOf(RED, 0.13), rLogo = ringOf(VIOLET, 0.07, 0.004), rLabel = ringOf(VIOLET, 0.05, 0.003), rBtn = ringOf(VIOLET, 0.05, 0.003),
-  rCube3 = ringOf(RED, 0.11, 0.005), rBottom = ringOf(RED, 0.1, 0.004), rHole = ringOf(RED, 0.016, 0.0015), rG = ringOf(GREEN, 0.075, 0.005);
+  rCube3 = ringOf(RED, 0.11, 0.005), rBottom = ringOf(RED, 0.072, 0.004), rHole = ringOf(RED, 0.016, 0.0015), rG = ringOf(GREEN, 0.075, 0.005);
 
 // ---------- text ----------
 title("NEVER IGNORE A GADGET WITH NO BRAND");
@@ -165,9 +165,9 @@ run("no-brand", (t) => {
   // ---- s6: towel drops on "cover", green phone on "host" ----
   const drop = sm(T.cover - 0.05, T.cover + 0.35, t);
   towel.visible = drop > 0.01;
-  towel.position.set(P_BOX.x, P_BOX.y + 0.5 * (1 - drop), P_BOX.z);
+  towel.position.set(P_BOX.x, P_BOX.y + 0.22 * (1 - drop), P_BOX.z);
   const gA = sm(T.host - 0.35, T.host - 0.05, t) * (1 - sm(T.s7 - 0.15, T.s7, t));
-  gph.visible = gA > 0.01; gph.scale.setScalar(Math.max(0.001, 0.8 * gA));
+  gph.visible = gA > 0.15; gph.scale.setScalar(Math.max(0.001, 0.8 * gA));
   gph.position.set(GPH.x, GPH.y + 0.02 * Math.sin(t * 2.5), GPH.z);
   gph.userData.screen.material.color.set(GREEN).multiplyScalar(0.4 + 0.15 * flash(t, T.host));
   rG.position.copy(gph.position);
