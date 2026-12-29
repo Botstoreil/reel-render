@@ -194,7 +194,7 @@ function frame(t) {
   if (id === "s2") {
     const D = at("s2", "don't"), HB = at("s2", "hbd"), SC = at("s2", "scrolling");
     nbox("DON'T ADD:", CX, 320, sm(D - 0.1, D + 0.1, u), RED, "#fff", 60);
-    bubble(quote("s2", 4, 5).map((w) => ({ ...w, text: "hbd" })),300, 470, 480, u, { a: sm(D, D + 0.25, u), color: "#ffd0d5", label: "YOU", tail: "right", px: 110 });
+    bubble(quote("s2", 4, 5).map((w) => ({ ...w, text: "hbd", start: -1 })),300, 470, 480, u, { a: sm(D, D + 0.25, u), color: "#ffd0d5", label: "YOU", tail: "right", px: 110 });
     // scrolling thumb arrow
     const sa = sm(SC - 0.2, SC + 0.1, u);
     if (sa > 0.01) { x.save(); x.globalAlpha *= sa; x.translate(CX, 900 - 120 * sm(SC, SC + 0.6, u)); fill(() => { x.moveTo(-50, 40); x.lineTo(0, -40); x.lineTo(50, 40); x.closePath(); }, "#fff"); ink(() => { x.moveTo(-50, 40); x.lineTo(0, -40); x.lineTo(50, 40); x.closePath(); }, 6); x.restore(); }
@@ -210,9 +210,13 @@ function frame(t) {
         const col = i % 3, row = Math.floor(i / 3), [n, c] = PEOPLE[(i * 3) % PEOPLE.length];
         const me = i === 13;
         const a = sm(FO - 0.25 + i * 0.03, FO - 0.1 + i * 0.03, u);
-        if (me) hbd(160 + col * 250, 60 + row * 80, a, "YOU", LIME, 0.72, lost > 0.5 ? "#ddd8e6" : "#ffd0d5", "#5a5468");
+        if (me) continue;
         else hbd(160 + col * 250, 60 + row * 80, a, n, c, 0.72);
       }
+      // yours: big and lime at first, then shrinks into the wall and turns grey
+      const ma = sm(FO + 0.1, FO + 0.3, u), s = 1.25 - 0.53 * lost;
+      const mx = w / 2 + (410 - w / 2) * lost, my = 330 + (60 + 4 * 80 - 330) * lost;
+      hbd(mx, my, ma, "YOU", LIME, s, lost > 0.6 ? "#ddd8e6" : LIME, lost > 0.6 ? "#5a5468" : INKC);
     });
     burst("LOST.", 770, 1130, 105, sm(LO - 0.05, LO + 0.15, u), RED, "#fff", 70, 8);
     badge("x", 230, 1130, 64, sm(LO - 0.05, LO + 0.2, u), RED);
@@ -220,7 +224,13 @@ function frame(t) {
   if (id === "s4") {
     const AD = at("s4", "add"), HA = at("s4", "happy"), NI = at("s4", "night");
     nbox("ONE REAL THING.", CX, 300, sm(AD - 0.1, AD + 0.1, u), MINT, INKC, 56);
-    bubble(quote("s4", 4), 110, 400, 800, u, { a: sm(HA - 0.25, HA, u), color: CYAN, label: "YOU", tail: "right", px: 66 });
+    // the grey hbd wall slides away while the real message comes in
+    const gone = sm(HA - 0.5, HA, u);
+    for (let i = 0; i < 6; i++) {
+      const col = i % 2, row = Math.floor(i / 2);
+      hbd(330 + col * 340, 470 + row * 130 + gone * 400, sm(-LEAD, 0.1 + i * 0.06, u) * (1 - gone), PEOPLE[i][0], PEOPLE[i][1], 1.1);
+    }
+    bubble(quote("s4", 4), 110, 400, 800, u, { a: sm(HA - 0.25, HA, u),color: CYAN, label: "YOU", tail: "right", px: 66 });
     const ra = sm(NI + 0.1, NI + 0.35, u);
     if (ra > 0.01) {
       x.save(); pop(400, 1000, ra, -3);
