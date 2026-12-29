@@ -32,7 +32,7 @@ scene.add(box(0.5, 0.04, 0.5, 0.6, 3.15, -0.8, glow(0xfff0d8, 0.6), false));
 // ---------- the window in the back wall ----------
 const WX = -0.6, WY = 1.6, WW = 1.6, WH = 1.2, WZ = -2.95;
 const nightM = new THREE.MeshBasicMaterial({ color: new THREE.Color(0x0c1240), toneMapped: false });
-scene.add(new THREE.Mesh(new THREE.PlaneGeometry(WW, WH), nightM)).position.set(WX, WY, WZ);
+const nightP = new THREE.Mesh(new THREE.PlaneGeometry(WW, WH), nightM); nightP.position.set(WX, WY, WZ); scene.add(nightP);
 // outside: neighbour wall on the left with a door + porch light, a fence, a driveway strip
 const outM = (hex) => new THREE.MeshBasicMaterial({ color: new THREE.Color(hex), toneMapped: false });
 const outside = new THREE.Group(); scene.add(outside);
