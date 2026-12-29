@@ -148,15 +148,16 @@ function breath(X, Y, k, u) {
 // Proportions from the standing chalk figure: thigh ~137, shin ~133, torso ~186, neck+head ~92, arm 2 x ~95.
 const POSE = {
   // kneeling tall: hips over the knees, shins flat behind, hands resting on the thighs
-  kneel: { head: [-22, -438], sh: [-16, -346], bk: [-14, -252], hip: [-10, -158], k1: [-10, -22], f1: [122, -14], k2: [2, -22], f2: [134, -14], e1: [-30, -258], h1: [-34, -166], e2: [-18, -258], h2: [-22, -166] },
+  // fc = the way the face points (nose), so a head thrown back reads as a back bend, not a bow
+  kneel: { head: [-22, -438], sh: [-16, -346], bk: [-14, -252], hip: [-10, -158], k1: [-10, -22], f1: [122, -14], k2: [2, -22], f2: [134, -14], e1: [-56, -262], h1: [-70, -170], e2: [-44, -262], h2: [-58, -170], fc: [-1, 0] },
   // dropping back to the heels: hips slid back behind the knees, the bend is all in the low back, head hanging back
-  drop:  { head: [222, -214], sh: [150, -270], bk: [68, -236], hip: [62, -134], k1: [-10, -22], f1: [122, -14], k2: [2, -22], f2: [134, -14], e1: [150, -160], h1: [124, -40], e2: [162, -160], h2: [136, -40] },
+  drop:  { head: [236, -206], sh: [150, -270], bk: [60, -246], hip: [62, -134], k1: [-10, -22], f1: [122, -14], k2: [2, -22], f2: [134, -14], e1: [150, -160], h1: [124, -40], e2: [162, -160], h2: [136, -40], fc: [0.55, -0.85] },
   // hands on the lower back, still upright (fingers down, elbows back)
-  hands: { head: [-22, -438], sh: [-16, -346], bk: [-14, -252], hip: [-10, -158], k1: [-10, -22], f1: [122, -14], k2: [2, -22], f2: [134, -14], e1: [64, -262], h1: [30, -182], e2: [76, -262], h2: [42, -182] },
-  // lifted: hips stay over the knees, chest lifts up and a little back, head in line, hands on the lower back
-  lift:  { head: [36, -432], sh: [22, -342], bk: [-30, -258], hip: [-10, -158], k1: [-10, -22], f1: [122, -14], k2: [2, -22], f2: [134, -14], e1: [104, -260], h1: [44, -190], e2: [116, -260], h2: [56, -190] },
+  hands: { head: [-22, -438], sh: [-16, -346], bk: [-14, -252], hip: [-10, -158], k1: [-10, -22], f1: [122, -14], k2: [2, -22], f2: [134, -14], e1: [64, -262], h1: [30, -182], e2: [76, -262], h2: [42, -182], fc: [-1, 0] },
+  // lifted: hips stay over the knees, chest lifts up and opens forward, upper back bends a little, gaze slightly up
+  lift:  { head: [58, -420], sh: [36, -330], bk: [-34, -258], hip: [-10, -158], k1: [-10, -22], f1: [122, -14], k2: [2, -22], f2: [134, -14], e1: [116, -248], h1: [44, -188], e2: [128, -248], h2: [56, -188], fc: [-0.75, -0.66] },
   // resting: sitting back on the heels, torso tall, hands on the thighs
-  heels: { head: [96, -360], sh: [100, -268], bk: [104, -178], hip: [110, -88], k1: [-10, -22], f1: [122, -14], k2: [2, -22], f2: [134, -14], e1: [80, -176], h1: [6, -112], e2: [92, -176], h2: [18, -112] },
+  heels: { head: [96, -360], sh: [100, -268], bk: [104, -178], hip: [110, -88], k1: [-10, -22], f1: [122, -14], k2: [2, -22], f2: [134, -14], e1: [80, -176], h1: [6, -112], e2: [92, -176], h2: [18, -112], fc: [-1, 0] },
 };
 const LP = (A, B, k) => { const o = {}; for (const j in A) o[j] = [lerp(A[j][0], B[j][0], k), lerp(A[j][1], B[j][1], k)]; return o; };
 // wobble: rotate the upper body around the hips
@@ -179,6 +180,13 @@ function fig(X, Y, s, color, P, a = 1) {
   x.strokeStyle = color; x.lineWidth = 22 * s; x.beginPath(); x.moveTo(sx, sy); x.lineTo(hx - (dx / L) * R, hy - (dy / L) * R); x.stroke();
   limb(color, 24, "hip", "k1", "f1"); limb(color, 22, "sh", "e1", "h1");
   x.lineWidth = 14 * s; x.beginPath(); x.arc(hx, hy, R, 0, Math.PI * 2); x.stroke();
+  if (P.fc) { // nose + eye: which way the face points
+    const fl = Math.hypot(P.fc[0], P.fc[1]) || 1, ux = P.fc[0] / fl, uy = P.fc[1] / fl, px = -uy, py = ux; // p = toward the forehead
+    const bx = hx + ux * R, by = hy + uy * R;
+    x.lineWidth = 11 * s; x.beginPath();
+    x.moveTo(bx + px * 14 * s, by + py * 14 * s); x.lineTo(bx + ux * 22 * s - px * 4 * s, by + uy * 22 * s - py * 4 * s); x.lineTo(bx - px * 6 * s, by - py * 6 * s); x.stroke();
+    x.fillStyle = color; x.beginPath(); x.arc(hx + ux * R * 0.45 + px * R * 0.32, hy + uy * R * 0.45 + py * R * 0.32, 7 * s, 0, Math.PI * 2); x.fill();
+  }
   x.restore();
   return { W2, neck: [lerp(sx, hx, 0.45), lerp(sy, hy, 0.45)], head: [hx, hy], hip: W2("hip"), knee: W2("k1"), sh: [sx, sy] };
 }
@@ -201,7 +209,7 @@ function drawInk(t) {
   const z = 1 + 0.035 * cl(u / Math.max(1, d)) + 0.05 * cut * cut;
   x.save(); x.translate(CX, 900); x.scale(z, z); x.translate(-CX, -900);
 
-  const FY = 1150, SC = 1.4, PX = 420; // floor above the caption pill (~1265-1320)
+  const FY = 1150, SC = 1.2, PX = 470; // floor above the caption pill (~1265-1320)
   // curved dashed line along the back: red = crunched low back
   const spine = (B, c, k) => {
     if (k <= 0) return;
@@ -257,7 +265,7 @@ function drawInk(t) {
     const B = fig(PX, FY, SC, Up > 0.3 ? GREEN : RED, P);
     const [hx, hy] = B.W2("h1");
     ring(hx + 6, hy, 52, GREEN, on("s4", "hands", u, 0.05, 0.3), 8);
-    tag("HANDS ON LOW BACK", 640, 700, GREEN, on("s4", "hands", u, 0.05, 0.25), 40);
+    tag("HANDS HERE", 790, 900, GREEN, on("s4", "hands", u, 0.05, 0.25), 44);
   }
   if (id === "s5") {
     // hips stay over the knees (green plumb line), then the chest lifts first
@@ -265,11 +273,11 @@ function drawInk(t) {
     mat(CX, FY, 820, 1, GREEN);
     const B = fig(PX, FY, SC, GREEN, LP(POSE.hands, POSE.lift, Lf));
     const [kx, ky] = B.knee;
-    plumb(kx, ky - 10, ky - 220, GREEN, on("s5", "hips", u, 0.05, 0.3));
-    tag("HIPS OVER KNEES", 250, 960, GREEN, on("s5", "knees", u, 0.1, 0.25), 40);
+    plumb(kx - 40, ky - 10, ky - 210, VIOLET, on("s5", "hips", u, 0.05, 0.3));
+    tag("HIPS OVER KNEES", 230, 1040, GREEN, on("s5", "knees", u, 0.1, 0.25), 40);
     const [sx, sy] = B.sh;
-    arrow(sx - 70, sy + 60, sx - 70, sy - 110, GREEN, on("s5", "chest", u, 0.05, 0.3), 12);
-    tag("CHEST UP", 760, 640, GREEN, on("s5", "chest", u, 0.05, 0.25), 50);
+    arrow(sx - 80, sy + 70, sx - 80, sy - 120, GREEN, on("s5", "chest", u, 0.05, 0.3), 14);
+    tag("CHEST UP", 790, 720, GREEN, on("s5", "chest", u, 0.05, 0.25), 50);
   }
   if (id === "s6") {
     // pinch? come up slowly to kneeling, then sit back on the heels and breathe
@@ -277,15 +285,15 @@ function drawInk(t) {
     const Rs = sm(at("s6", "rest") - 0.15, at("s6", "rest") + 0.35, u);
     mat(CX, FY, 820, 1, GREEN);
     const B = fig(PX, FY, SC, GREEN, LP(LP(POSE.lift, POSE.kneel, Cu), POSE.heels, Rs));
-    tag("FEEL A PINCH?", 680, 640, GREEN, on("s6", "pinch", u, 0.15, 0.2) * (1 - Cu), 44);
-    tag("COME UP SLOWLY", 680, 640, GREEN, Cu * (1 - Rs), 44);
-    tag("REST", 760, 640, GREEN, Rs, 54);
+    tag("FEEL A PINCH?", 790, 720, GREEN, on("s6", "pinch", u, 0.15, 0.2) * (1 - Cu), 40);
+    tag("COME UP SLOWLY", 790, 720, GREEN, Cu * (1 - Rs), 40);
+    tag("REST", 790, 720, GREEN, Rs, 54);
     const [sx, sy] = B.sh;
     breath(sx - 70, sy + 30, Rs, u);
   }
   if (id === "s7") {
-    mat(CX, 1180, 560, 0.7, GREEN);
-    x.save(); x.globalAlpha = 0.85; fig(CX - 20, 1180, 0.75, GREEN, POSE.lift); x.restore();
+    mat(CX, 1200, 560, 0.7, GREEN);
+    x.save(); x.globalAlpha = 0.85; fig(CX - 20, 1200, 0.7, GREEN, POSE.lift); x.restore();
   }
   x.restore();
 
@@ -298,7 +306,7 @@ function drawInk(t) {
   if (id === "s7") {
     words(["LIFT, DON'T DROP"], ORANGE, 590, 0.0, 1, 150, flash(u, 0.05));
     words(["CHEST LEADS"], ORANGE, 760, at("s7", "chest") - 0.05, 1, 150, flash(u, at("s7", "chest")));
-    underline(860, 640, sm(at("s7", "chest"), at("s7", "chest") + 0.4, u), ORANGE);
+    underline(830, 640, sm(at("s7", "chest"), at("s7", "chest") + 0.4, u), ORANGE);
   }
   if (id === "s8") {
     const [c1 = "DOWNLOAD", c2 = "YOGAFLOW"] = BRAND.cta || [];
