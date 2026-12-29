@@ -162,9 +162,9 @@ const POSE = {
   // standing tall
   stand: { head: [-6, -560], sh: [0, -468], hip: [8, -282], k1: [2, -145], f1: [-38, -12], k2: [12, -145], f2: [-22, -12], e1: [-8, -370], h1: [-14, -270], e2: [12, -370], h2: [14, -270] },
   // straight-leg forward fold: hips on top, head hanging by the shins, hands on the floor
-  fold:  { head: [-92, -66], sh: [-66, -150], hip: [44, -292], k1: [14, -150], f1: [-16, -12], k2: [26, -150], f2: [-2, -12], e1: [-118, -88], h1: [-168, -16], e2: [-104, -88], h2: [-152, -16] },
+  fold:  { head: [-112, -74], sh: [-66, -150], hip: [44, -292], k1: [14, -150], f1: [-16, -12], k2: [26, -150], f2: [-2, -12], e1: [-62, -86], h1: [-50, -14], e2: [-50, -86], h2: [-38, -14] },
   // knees bent, still folded, chest on the thighs, head in front of the knees
-  bent:  { head: [-128, -86], sh: [-104, -166], hip: [72, -236], k1: [-62, -150], f1: [-26, -12], k2: [-50, -150], f2: [-12, -12], e1: [-136, -96], h1: [-170, -16], e2: [-122, -96], h2: [-156, -16] },
+  bent:  { head: [-152, -82], sh: [-104, -166], hip: [72, -236], k1: [-62, -150], f1: [-26, -12], k2: [-50, -150], f2: [-12, -12], e1: [-100, -92], h1: [-86, -14], e2: [-90, -92], h2: [-74, -14] },
   // halfway up: back rounded, knees soft, head still hanging (comes up last)
   half:  { head: [-150, -268], sh: [-96, -360], hip: [44, -258], k1: [-30, -148], f1: [-30, -12], k2: [-18, -148], f2: [-14, -12], e1: [-112, -268], h1: [-92, -190], e2: [-98, -268], h2: [-78, -190] },
   // almost up, head still a little down
@@ -315,8 +315,8 @@ function drawInk(t) {
     check(820, 880, 0.5, sm(at("s6", "breathe") + 0.2, at("s6", "breathe") + 0.5, u));
   }
   if (id === "s7") {
-    mat(CX, 1210, 560, 0.7, GREEN);
-    x.save(); x.globalAlpha = 0.85; fig(CX, 1210, 0.34, GREEN, POSE.stand); x.restore();
+    mat(CX, 1180, 560, 0.7, GREEN);
+    x.save(); x.globalAlpha = 0.85; fig(CX, 1180, 0.45, GREEN, POSE.stand); x.restore();
   }
   x.restore();
 
@@ -327,9 +327,9 @@ function drawInk(t) {
   if (id === "s5") words(["ROLL UP", "HEAD LAST"], GREEN, 330, 0.0, 1, 150, flash(u, at("s5", "head")) * 0.6);
   if (id === "s6") words(["PAUSE", "AND BREATHE"], GREEN, 330, 0.0, 1, 150, flash(u, at("s6", "pause")) * 0.6);
   if (id === "s7") {
-    words(["COME UP SLOWLY"], ORANGE, 640, 0.0, 1, 150, flash(u, 0.05));
-    words(["STAY STEADY"], ORANGE, 840, at("s7", "stay") - 0.05, 1, 150, flash(u, at("s7", "stay")));
-    underline(950, 640, sm(at("s7", "stay"), at("s7", "stay") + 0.4, u), ORANGE);
+    words(["COME UP SLOWLY"], ORANGE, 590, 0.0, 1, 150, flash(u, 0.05));
+    words(["STAY STEADY"], ORANGE, 760, at("s7", "stay") - 0.05, 1, 150, flash(u, at("s7", "stay")));
+    underline(860, 640, sm(at("s7", "stay"), at("s7", "stay") + 0.4, u), ORANGE);
   }
   if (id === "s8") {
     const [c1 = "DOWNLOAD", c2 = "YOGAFLOW"] = BRAND.cta || [];
