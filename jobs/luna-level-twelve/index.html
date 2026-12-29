@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/"
+      } }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #080622; }
+      #world { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="27.507" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="27.507" data-track-index="1" style="position:absolute;inset:0"><canvas id="world" width="1080" height="1920" data-layout-allow-overflow></canvas></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="27.507" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 10"></div>
+      <audio id="vo-s1" class="clip" src="assets/vo/s1.wav" data-start="0.050" data-duration="2.688" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s2" class="clip" src="assets/vo/s2.wav" data-start="2.908" data-duration="3.7546666666666666" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s3" class="clip" src="assets/vo/s3.wav" data-start="6.833" data-duration="3.3493333333333335" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s4" class="clip" src="assets/vo/s4.wav" data-start="10.352" data-duration="3.648" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s5" class="clip" src="assets/vo/s5.wav" data-start="14.170" data-duration="2.6026666666666665" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s6" class="clip" src="assets/vo/s6.wav" data-start="16.943" data-duration="3.84" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s7" class="clip" src="assets/vo/s7.wav" data-start="20.953" data-duration="2.005333333333333" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s8" class="clip" src="assets/vo/s8.wav" data-start="23.128" data-duration="3.1786666666666665" data-track-index="3" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__EV = {"S":{"s1":[0,2.858],"s2":[2.858,3.925],"s3":[6.783,3.519],"s4":[10.302,3.818],"s5":[14.12,2.773],"s6":[16.893,4.01],"s7":[20.903,2.175],"s8":[23.078,4.429]},"W":{"s1":{"dur":2.688,"words":[{"text":"Thinking","start":0,"end":0.374},{"text":"of","start":0.374,"end":0.469},{"text":"quitting","start":0.469,"end":0.843},{"text":"your","start":0.843,"end":1.031},{"text":"tracker?","start":1.031,"end":1.405},{"text":"Never","start":1.405,"end":1.701},{"text":"quit","start":1.701,"end":1.937},{"text":"in","start":1.937,"end":2.056},{"text":"month","start":2.056,"end":2.351},{"text":"one.","start":2.351,"end":2.588}]},"s2":{"dur":3.7546666666666666,"words":[{"text":"Month","start":0,"end":0.352},{"text":"one","start":0.352,"end":0.562},{"text":"is","start":0.562,"end":0.703},{"text":"just","start":0.703,"end":0.984},{"text":"a","start":0.984,"end":1.054},{"text":"few","start":1.054,"end":1.265},{"text":"dates.","start":1.265,"end":1.687},{"text":"A","start":1.687,"end":1.757},{"text":"couple","start":1.757,"end":2.179},{"text":"of","start":2.179,"end":2.319},{"text":"dots.","start":2.319,"end":2.6},{"text":"Feels","start":2.6,"end":2.952},{"text":"pointless.","start":2.952,"end":3.655}]},"s3":{"dur":3.3493333333333335,"words":[{"text":"That's","start":0,"end":0.336},{"text":"where","start":0.336,"end":0.616},{"text":"a","start":0.616,"end":0.673},{"text":"lot","start":0.673,"end":0.84},{"text":"of","start":0.84,"end":0.952},{"text":"us","start":0.952,"end":1.064},{"text":"stop,","start":1.064,"end":1.344},{"text":"right","start":1.344,"end":1.625},{"text":"before","start":1.625,"end":1.96},{"text":"it","start":1.96,"end":2.072},{"text":"starts","start":2.072,"end":2.409},{"text":"to","start":2.409,"end":2.521},{"text":"show","start":2.521,"end":2.745},{"text":"anything.","start":2.745,"end":3.249}]},"s4":{"dur":3.648,"words":[{"text":"By","start":0,"end":0.13},{"text":"month","start":0.13,"end":0.455},{"text":"six,","start":0.455,"end":0.682},{"text":"you","start":0.682,"end":0.923},{"text":"see","start":0.923,"end":1.118},{"text":"your","start":1.118,"end":1.377},{"text":"own","start":1.377,"end":1.572},{"text":"range.","start":1.572,"end":1.898},{"text":"Not","start":1.898,"end":2.132},{"text":"a","start":2.132,"end":2.21},{"text":"textbook","start":2.21,"end":2.755},{"text":"twenty","start":2.755,"end":3.144},{"text":"eight.","start":3.144,"end":3.548}]},"s5":{"dur":2.6026666666666665,"words":[{"text":"A","start":0,"end":0.063},{"text":"year","start":0.063,"end":0.313},{"text":"in,","start":0.313,"end":0.501},{"text":"you","start":0.501,"end":0.688},{"text":"usually","start":0.688,"end":1.126},{"text":"see","start":1.126,"end":1.313},{"text":"your","start":1.313,"end":1.564},{"text":"hard","start":1.564,"end":1.814},{"text":"days","start":1.814,"end":2.065},{"text":"coming.","start":2.065,"end":2.503}]},"s6":{"dur":3.84,"words":[{"text":"And","start":0,"end":0.195},{"text":"Luna","start":0.195,"end":0.455},{"text":"kept","start":0.455,"end":0.715},{"text":"score","start":0.715,"end":1.041},{"text":"the","start":1.041,"end":1.236},{"text":"whole","start":1.236,"end":1.561},{"text":"time.","start":1.561,"end":1.844},{"text":"Level","start":1.844,"end":2.23},{"text":"twelve,","start":2.23,"end":2.736},{"text":"one","start":2.736,"end":2.95},{"text":"log","start":2.95,"end":3.163},{"text":"at","start":3.163,"end":3.305},{"text":"a","start":3.305,"end":3.384},{"text":"time.","start":3.384,"end":3.74}]},"s7":{"dur":2.005333333333333,"words":[{"text":"Month","start":0,"end":0.34},{"text":"one","start":0.34,"end":0.409},{"text":"is","start":0.409,"end":0.544},{"text":"boring.","start":0.544,"end":1.02},{"text":"Month","start":1.02,"end":1.361},{"text":"twelve","start":1.361,"end":1.497},{"text":"is","start":1.497,"end":1.633},{"text":"you.","start":1.633,"end":1.905}]},"s8":{"dur":3.1786666666666665,"words":[{"text":"Get","start":0,"end":0.178},{"text":"Luna,","start":0.178,"end":0.415},{"text":"the","start":0.415,"end":0.593},{"text":"period","start":0.593,"end":0.95},{"text":"tracker","start":0.95,"end":1.365},{"text":"that's","start":1.365,"end":1.721},{"text":"a","start":1.721,"end":1.78},{"text":"game.","start":1.78,"end":2.077},{"text":"Link","start":2.077,"end":2.478},{"text":"in","start":2.478,"end":2.678},{"text":"bio.","start":2.678,"end":3.079}]}},"LEAD":0.05,"BRAND":{"cta":["GET LUNA","PERIOD RPG"],"sub":"LINK IN BIO"}};
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 27.507);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="world.js"></script>
+  </body>
+</html>
