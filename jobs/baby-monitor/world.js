@@ -93,7 +93,7 @@ scene.add(box(0.6, 0.04, 0.25, 2.2, 1.6, -2.85, mat(0x5a4ce0, 0.2)));
 const M2 = babyCam(0xe8e4ff, RED); M2.g.position.set(2.2, 1.62, -2.82); M2.g.rotation.y = Math.PI; M2.head.rotation.x = -0.35;
 
 // the unknown phone the host monitor streams to (floats high by the left wall)
-const UPH = V3(-1.75, 1.9, -0.9);
+const UPH = V3(-1.6, 1.62, -0.85);
 const uph = phone(RED); uph.rotation.set(0, 0.6, 0); uph.scale.setScalar(2.6); uph.position.copy(UPH); scene.add(uph);
 const packets = [0, 1, 2, 3].map(() => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.025, 10, 8), glow(RED, 2.5)); scene.add(m); return m; });
 const link = beam(RED, 1.2, 0.008);
@@ -108,11 +108,10 @@ function ringOf(hex, r) {
 const rHM = ringOf(RED, 0.2), rLens = ringOf(RED, 0.05), rMic = ringOf(RED, 0.045), rOM = ringOf(GREEN, 0.2), rM2 = ringOf(RED, 0.2), rOff = ringOf(GREEN, 0.22);
 const waves = [0, 1, 2].map(() => ringOf(RED, 0.05));
 
-// ---------- the guest (by the crib in s4) ----------
-const P = human({ hex: 0x3d7bff });
-const ph = P.hold(phone(GREEN));
-const GS = [0.85, -2.55];
-const hp = V3(0, 0, 0), wLens = V3(0, 0, 0), wMic = V3(0, 0, 0), wHead = V3(0, 0, 0), wOM = V3(0, 0, 0), wM2 = V3(0, 0, 0);
+// ---------- your phone (green, floats over your own monitor in s4: the mirror of the red unknown phone) ----------
+const GPH = V3(0.25, 1.35, -1.9);
+const ph = phone(GREEN); ph.scale.setScalar(2.6); ph.position.copy(GPH); scene.add(ph);
+const wLens = V3(0, 0, 0), wMic = V3(0, 0, 0), wHead = V3(0, 0, 0), wOM = V3(0, 0, 0), wM2 = V3(0, 0, 0);
 
 // ---------- text ----------
 title("NEVER TRUST THE HOST'S BABY MONITOR");
@@ -139,7 +138,7 @@ const SH = [
   // s4: the crib, your own monitor on the stool, the guest behind it with his phone
   { at: T.s4, K: st([1.9, 1.55, 0.6, -0.5, 0.8, -2.2, 50], [1.8, 1.53, 0.4, -0.5, 0.8, -2.2, 48]) },
   // s5: the host monitor on the dresser and the plug on the floor
-  { at: T.s5, K: st([-0.6, 1.0, -1.5, -2.2, 0.5, -0.9, 54], [-0.65, 0.98, -1.45, -2.2, 0.5, -0.9, 52]) },
+  { at: T.s5, K: st([-0.25, 1.15, -0.95, -2.2, 0.62, -0.95, 58], [-0.3, 1.13, -0.95, -2.2, 0.62, -0.95, 56]) },
   // s6: the bed with the shelf monitor (low enough to stay under the caption), crib out of frame
   { at: T.s6, K: st([1.75, 1.75, 0.5, 2.2, 1.4, -2.4, 50], [1.8, 1.73, 0.3, 2.2, 1.4, -2.4, 48]) },
   // s7-s8: calm wide
@@ -198,11 +197,10 @@ run("baby-monitor", (t) => {
   OM.g.scale.setScalar(Math.max(0.001, 1.5 * om * (1 + 0.25 * Math.sin(Math.min(1, om) * Math.PI))));
   OM.g.visible = om > 0.01;
   rOM.position.copy(wOM); rOM.material.opacity = sm(T.bring, T.bring + 0.2, t) * (1 - sm(T.s5 - 0.15, T.s5, t)) * pul;
-  const inS4 = t >= T.s4 - 0.1 && t < T.s5;
-  P.set({ x: GS[0], z: GS[1], h: face(GS, [CRB.x + 0.6, CRB.z]), t, vis: inS4, phone: sm(T.set - 0.5, T.set - 0.1, t) });
-  P.hands[1].updateWorldMatrix(true, false); P.hands[1].getWorldPosition(hp);
-  const gl = sm(T.set - 0.05, T.set + 0.25, t) * (1 - sm(T.s5 - 0.15, T.s5, t));
-  greenLink.set(wOM, hp, gl * (0.75 + 0.25 * Math.sin(t * 9)));
+  const gl = sm(T.set - 0.2, T.set + 0.15, t) * (1 - sm(T.s5 - 0.15, T.s5, t));
+  ph.visible = gl > 0.01;
+  ph.position.set(GPH.x, GPH.y + 0.03 * Math.sin(t * 2.5), GPH.z);
+  greenLink.set(wOM, GPH, gl * (0.75 + 0.25 * Math.sin(t * 9)));
   ph.userData.screen.material.color.set(GREEN).multiplyScalar(1.2 + 1.5 * gl);
 
   // ---- s5: green ring on the turned-away monitor ----
@@ -217,7 +215,7 @@ run("baby-monitor", (t) => {
 
   const { punch } = shoot(SH, t);
   for (const r of RINGS) r.quaternion.copy(camera.quaternion);
-  uph.lookAt(camera.position);
+  uph.lookAt(camera.position); ph.lookAt(camera.position);
   unclip();
   const spike = overlays(t);
   bloom.strength = 0.8 + 0.6 * punch * punch + spike;
