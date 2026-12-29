@@ -248,7 +248,7 @@ function drawInk(t) {
     const B = fig(PX - 30, FY, 1.35, RED, ROTH(LP(POSE.hover, POSE.forced, Pu * 0.6), 0.012 * Math.sin(u * 9)));
     const [hx, hy] = B.hip;
     plumb(hx + 30, hy + 40, FY - 6, VIOLET, on("s2", "hips", u, 0.1, 0.3) * (1 - Pu));
-    tag("CAN'T REACH", 800, 700, RED, on("s2", "reach", u, 0.05, 0.25) * (1 - Pu), 46);
+    tag("CAN'T REACH", 800, 1010, RED, on("s2", "reach", u, 0.05, 0.25) * (1 - Pu), 46);
     arrow(hx + 120, hy - 200, hx + 120, hy - 60, RED, Pu, 13);
     const [kx, ky] = B.knee;
     strain(kx, ky - 10, 70, on("s2", "give", u, 0.0, 0.3), u);
@@ -281,7 +281,7 @@ function drawInk(t) {
     const B = fig(PX, FY, SC, GREEN, LP(POSE.block, POSE.tall, Tl));
     const [kx, ky] = B.knee;
     ring(kx, ky - 10, 60, GREEN, on("s5", "knees", u, 0.05, 0.3), 8);
-    tag("KNEES TOGETHER", 260, 840, GREEN, on("s5", "knees", u, 0.05, 0.25) * (1 - Tl), 40);
+    tag("KNEES TOGETHER", 260, 770, GREEN, on("s5", "knees", u, 0.05, 0.25) * (1 - Tl), 40);
     const [sx, sy] = B.sh;
     arrow(sx - 170, sy + 90, sx - 170, sy - 110, GREEN, Tl, 14);
     tag("SIT TALL", 790, 720, GREEN, Tl, 50);
@@ -314,7 +314,11 @@ function drawInk(t) {
   if (id === "s3") words(["KNEES", "TAKE IT"], RED, 330, 0.0, 1, 150, flash(u, at("s3", "knees")) * 0.6);
   if (id === "s4") words(["BLOCK UNDER", "YOUR SEAT"], GREEN, 330, 0.0, 1, 150, flash(u, at("s4", "block")) * 0.6);
   if (id === "s5") words(["KNEES IN", "SIT TALL"], GREEN, 330, 0.0, 1, 150, flash(u, at("s5", "tall")) * 0.6);
-  if (id === "s6") words(["KNEES HURT?", "COME OUT"], GREEN, 330, 0.0, 1, 150, flash(u, at("s6", "come")) * 0.6);
+  if (id === "s6") {
+    const Kn = at("s6", "knees") - 0.1;
+    if (u < Kn) words(["ANKLES?", "ADD A TOWEL"], GREEN, 330, 0.0, 1, 150, flash(u, at("s6", "towel")) * 0.6);
+    else words(["KNEES HURT?", "COME OUT"], GREEN, 330, Kn, 1, 150, flash(u, at("s6", "come")) * 0.6);
+  }
   if (id === "s7") {
     words(["LIFT THE FLOOR"], ORANGE, 590, 0.0, 1, 150, flash(u, 0.05));
     words(["SPARE YOUR KNEES"], ORANGE, 760, at("s7", "spare") - 0.05, 1, 150, flash(u, at("s7", "spare")));
