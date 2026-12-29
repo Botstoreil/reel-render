@@ -160,7 +160,7 @@ function frame(t) {
     const LO = at("s1", "long"), RO = at("s1", "rough");
     pill("A LONG MESSAGE", 300, RED, sm(-LEAD, 0.2, u));
     panel(90, 400, 820, 700, sm(-LEAD, -LEAD + 0.12, u), (w, h) => {
-      vent(110, 30, 660, 20 * sm(LO - 0.3, RO + 0.6, u), 1, 30, 20);
+      vent(110, 30, 660, 4 + 16 * sm(-LEAD, RO + 0.6, u), 1, 30, 20);
     });
     burst("ROUGH DAY", 760, 1150, 115, sm(RO - 0.05, RO + 0.15, u), YELLOW, INKC, 58, 8);
   }
@@ -177,13 +177,13 @@ function frame(t) {
   if (id === "s3") {
     const LI = at("s3", "lines"), WO = at("s3", "words"), RE = at("s3", "back");
     panel(90, 400, 820, 640, sm(-LEAD, -LEAD + 0.12, u), (w, h) => {
-      vent(110, 30, 420, 20, 1, 26, 20);
-      mine("that sucks", 640, 540, sm(WO - 0.15, WO + 0.1, u), "#ffd0d5", 40);
+      vent(110, 30, 370, 20, 1, 26, 20);
+      mine("that sucks", 660, 540, sm(WO - 0.15, WO + 0.1, u), "#ffd0d5", 40);
       // size labels
       const la = sm(LI - 0.1, LI + 0.15, u);
-      if (la > 0.01) { x.save(); x.globalAlpha *= la; text("20 LINES", 680, 150, 56, RED, 900); x.restore(); }
+      if (la > 0.01) { x.save(); x.globalAlpha *= la; text("20 LINES", 660, 150, 56, RED, 900); x.restore(); }
       const wa = sm(WO - 0.1, WO + 0.15, u);
-      if (wa > 0.01) { x.save(); x.globalAlpha *= wa; text("2 WORDS", 650, 440, 56, RED, 900); x.restore(); }
+      if (wa > 0.01) { x.save(); x.globalAlpha *= wa; text("2 WORDS", 660, 440, 56, RED, 900); x.restore(); }
     });
     nbox("FEELS UNREAD", CX, 320, sm(RE - 0.1, RE + 0.1, u), YELLOW, INKC, 56);
     burst("OUCH.", 760, 1120, 105, sm(RE - 0.05, RE + 0.15, u), RED, "#fff", 70, 8);
@@ -192,20 +192,27 @@ function frame(t) {
   if (id === "s4") {
     const RP = at("s4", "reply"), WA = W.s4.words[4].start, UN = at("s4", "unfair");
     nbox("ONE DETAIL.", CX, 300, sm(RP - 0.1, RP + 0.1, u), MINT, INKC, 60);
-    bubble(quote("s4", 4), 110, 400, 800, u, { a: sm(WA - 0.25, WA, u), color: CYAN, label: "YOU", tail: "right", px: 64 });
+    // Sam's long message, small, with one line picked out in yellow on "detail"
+    const DE = at("s4", "detail"), fade = sm(WA - 0.2, WA + 0.2, u);
+    x.save(); x.globalAlpha *= 1 - 0.55 * fade;
+    vent(170, 390, 520, 20, sm(-LEAD, 0.1, u), 14, 20);
+    const hl = sm(DE - 0.15, DE + 0.15, u);
+    if (hl > 0.01) { x.save(); x.globalAlpha *= hl; fill(() => rr(196, 390 + 58 + 7 * 14, 470 * hl, 14, 7), YELLOW); ink(() => rr(196, 390 + 58 + 7 * 14, 470 * hl, 14, 7), 3); x.restore(); }
+    x.restore();
+    bubble(quote("s4", 4), 110, 790, 800, u, { a: sm(WA - 0.25, WA, u), color: CYAN, label: "YOU", tail: "right", px: 64 });
     const ra = sm(UN + 0.1, UN + 0.35, u);
     if (ra > 0.01) {
-      x.save(); pop(420, 1000, ra, -3);
+      x.save(); pop(420, 1170, ra, -3);
       fill(() => circ(-230, 0, 40), PINK); ink(() => circ(-230, 0, 40), 5); text("S", -230, 2, 38, INKC, 900);
       fill(() => rr(-175, -50, 500, 100, 40), "#c9f7dd"); ink(() => rr(-175, -50, 500, 100, 40), 6);
       text("YES!! THANK YOU", 75, 3, 46, INKC, 900);
       x.restore();
-      badge("ok", 840, 1000, 60, ra, MINT);
+      badge("ok", 840, 1170, 60, ra, MINT);
     }
   }
   if (id === "s5") {
     const AS = at("s5", "ask"), VE = at("s5", "vent"), ID = at("s5", "ideas");
-    nbox("THEN ASK", CX, 420, sm(AS - 0.15, AS + 0.1, u), LIME, INKC, 90, -3);
+    nbox("THEN ASK", CX, 420, sm(-LEAD, 0.1, u), LIME, INKC, 90, -3);
     mine("vent?", 330, 680, sm(VE - 0.1, VE + 0.15, u), CYAN, 96, -4);
     mine("ideas?", 680, 860, sm(ID - 0.1, ID + 0.15, u), VIOLET, 96, 4);
   }
