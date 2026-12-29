@@ -1,0 +1,44 @@
+[
+  {
+    "text": "Let",
+    "start": 0.04,
+    "end": 0.18,
+    "id": "w0"
+  },
+  {
+    "text": "them",
+    "start": 0.18,
+    "end": 0.42,
+    "id": "w1"
+  },
+  {
+    "text": "shine,",
+    "start": 0.42,
+    "end": 0.79,
+    "id": "w2"
+  },
+  {
+    "text": "your",
+    "start": 0.92,
+    "end": 1.06,
+    "id": "w3"
+  },
+  {
+    "text": "story",
+    "start": 1.06,
+    "end": 1.35,
+    "id": "w4"
+  },
+  {
+    "text": "can",
+    "start": 1.35,
+    "end": 1.53,
+    "id": "w5"
+  },
+  {
+    "text": "wait.",
+    "start": 1.53,
+    "end": 1.81,
+    "id": "w6"
+  }
+]
