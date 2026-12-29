@@ -1,0 +1,8 @@
+s1|Period late this month? Never throw out your tracker.
+s2|You decide the app got it wrong, and delete it.
+s3|Next month you're guessing again, with no history at all.
+s4|Stress, travel, being sick or bad sleep can shift a cycle.
+s5|Log the late one too. One odd month is part of your pattern.
+s6|Very late, or worried? Talk to a doctor.
+s7|One late period isn't failure. Keep logging.
+s8|Get Luna, the period tracker that's a game. Link in bio.
