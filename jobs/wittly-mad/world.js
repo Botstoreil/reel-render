@@ -221,7 +221,7 @@ function frame(t) {
     face(CX, 760, 190, sm(-LEAD, 0.1, u), -1, sm(SO - 0.2, SO + 0.3, u), 2);
     dots(CX, 1060, sm(-LEAD, 0.15, u) * (1 - sm(SO + 0.1, SO + 0.5, u)), sm(SH, SO + 0.3, u));
     nbox("oh... ok. sorry", CX, 1060, sm(SO + 0.1, SO + 0.4, u), "#ece7f5", INKC, 54, -2);
-    burst("SOUNDS LIKE YES", 760, 590, 140, sm(YE - 0.15, YE + 0.1, u), RED, "#fff", 50, 6);
+    burst("YES?", 790, 600, 110, sm(YE - 0.15, YE + 0.1, u), RED, "#fff", 84, 6);
   }
   if (id === "s4") {
     const SA = at("s4", "say"), NT = at("s4", "not"), CR = at("s4", "crazy");
