@@ -221,8 +221,8 @@ function frame(t) {
     const v = lerp(0.12, 0.92, sm(Sl - 0.1, Re + 0.5, u)) + 0.03 * Math.sin(t * 13);
     const blur = sm(Bl - 0.1, Bl + 0.3, u);
     x.filter = blur > 0.02 ? `blur(${(blur * 9).toFixed(1)}px)` : "none";
-    dial(510, 870, 250, v, "REACTION TIME");
-    meter(200, 1100, 620, 64, lerp(0.95, 0.18, sm(Bl, Ju + 0.6, u)), lerp(0, 1, sm(Bl, Ju + 0.4, u)) > 0.5 ? RED : GREEN, "JUDGEMENT");
+    dial(510, 800, 230, v, "REACTION TIME");
+    meter(200, 1130, 620, 64, lerp(0.95, 0.18, sm(Bl, Ju + 0.6, u)), lerp(0, 1, sm(Bl, Ju + 0.4, u)) > 0.5 ? RED : GREEN, "JUDGEMENT");
     if (blur > 0.05) { x.filter = "none"; x.globalAlpha = 0.25 * blur; x.drawImage(cv, 0, 0, 1080, 1920, 24, 0, 1080, 1920); x.globalAlpha = 1; }   // double vision ghost
     x.filter = "none";
     screenClose();
@@ -238,8 +238,7 @@ function frame(t) {
     x.restore();
     const amp = lerp(0.04, 0.34, sm(Th - 0.2, Ba + 0.3, u)), ang = amp * Math.sin(u * 5.2);
     const fall = u > Ba + 0.2 ? 0.25 * sm(Ba + 0.2, Ba + 0.6, u) : 0;
-    bikeRear(510, 1170, 0.95, ang + fall, Math.abs(ang) > 0.17 || fall > 0 ? RED : CYAN);
-    x.save(); x.strokeStyle = WHITE; x.lineWidth = 8; x.translate(510, 1180); x.rotate(ang + fall); x.beginPath(); x.moveTo(0, -620); x.lineTo(0, -680); x.stroke(); x.restore();
+    bikeRear(510, 1180, 0.72, ang + fall, Math.abs(ang) > 0.17 || fall > 0 ? RED : CYAN);
     screenClose();
     L.push(() => tag("ON TWO WHEELS", 510, TY, RED, sm(Tw - 0.15, Tw + 0.1, u) * (1 - sm(Th + 0.2, Th + 0.4, u)), 62));
     L.push(() => tag("BALANCE OFF", 510, TY, RED, sm(Th + 0.25, Th + 0.45, u), 66));
@@ -252,20 +251,20 @@ function frame(t) {
     const on = sm(De + 0.1, De + 0.4, u);
     rr(140, 600, 740, 130, 30, CARD2);
     bikeSide(250, 690, 0.33, GREEN, 0);
-    txt("RIDING TONIGHT", 340, 665, 46, WHITE, "left", 800);
+    txt("RIDING TONIGHT", 330, 665, 38, WHITE, "left", 800);
     rr(700, 630, 140, 70, 35, on > 0.5 ? GREEN : "#3a4466"); x.fillStyle = WHITE; x.beginPath(); x.arc(lerp(735, 805, on), 665, 28, 0, 6.283); x.fill();
     // menu
     const ma = sm(Go - 0.1, Go + 0.2, u);
     x.save(); x.globalAlpha = ma;
-    glass(240, 960, 0.75, "beer", 0.8, 1);
+    glass(230, 960, 0.95, "beer", 0.8, 1);
     const sx = sm(Go + 0.05, Go + 0.3, u);
-    if (sx > 0) { x.save(); x.strokeStyle = RED; x.lineWidth = 18; x.lineCap = "round"; x.shadowColor = RED; x.shadowBlur = 20; x.beginPath(); x.moveTo(150, 870); x.lineTo(150 + 190 * sx, 870 + 200 * sx); x.stroke(); x.restore(); }
-    glass(520, 960, 0.75 * (1 + 0.12 * flash(u, Wa)), "water", 0.75, sm(Wa - 0.2, Wa, u) * 0.6 + 0.4);
-    can(770, 960, 0.8 * (1 + 0.12 * flash(u, So)), sm(So - 0.2, So, u) * 0.6 + 0.4);
+    if (sx > 0) { x.save(); x.strokeStyle = RED; x.lineWidth = 20; x.lineCap = "round"; x.shadowColor = RED; x.shadowBlur = 20; x.beginPath(); x.moveTo(120, 840); x.lineTo(120 + 240 * sx, 840 + 250 * sx); x.stroke(); x.restore(); }
+    glass(510, 960, 0.95 * (1 + 0.12 * flash(u, Wa)), "water", 0.75, sm(Wa - 0.2, Wa, u) * 0.6 + 0.4);
+    can(770, 960, 1.0 * (1 + 0.12 * flash(u, So)), sm(So - 0.2, So, u) * 0.6 + 0.4);
     x.restore();
     screenClose();
-    L.push(() => check(580, 1090, sm(Wa, Wa + 0.25, u), 0.55));
-    L.push(() => check(830, 1090, sm(So, So + 0.25, u), 0.55));
+    L.push(() => check(580, 1120, sm(Wa, Wa + 0.25, u), 0.55));
+    L.push(() => check(840, 1120, sm(So, So + 0.25, u), 0.55));
     L.push(() => tag("DECIDE BEFORE", 510, TY, GREEN, sm(De - 0.1, De + 0.15, u) * (1 - sm(Wa - 0.25, Wa - 0.05, u)), 66));
     L.push(() => tag("WATER OR SODA", 510, TY, GREEN, sm(Wa - 0.05, Wa + 0.15, u), 66));
   }
@@ -301,7 +300,7 @@ function frame(t) {
     x.globalAlpha = 1; x.fillStyle = YEL; x.shadowColor = YEL; x.shadowBlur = 50; x.beginPath(); x.arc(700, lerp(1000, 820, sr), 90, 0, 6.283); x.fill();
     x.restore();
     // reminder notification
-    const na = sm(To - 0.1, To + 0.2, u);
+    const na = sm(0.05, 0.35, u);
     if (na > 0) { x.save(); x.globalAlpha = cl(na * 1.4); x.translate(0, (1 - back(0, 1, na)) * -60);
       rr(130, 640, 760, 150, 34, "rgba(255,255,255,0.95)"); bikeSide(220, 735, 0.28, "#13a85a", 0);
       txt("PICK UP BIKE", 300, 690, 46, "#07101f", "left", 900); txt("9:00", 300, 748, 40, "#3a4466", "left", 800); x.restore(); }
@@ -314,9 +313,8 @@ function frame(t) {
   L.forEach((fn) => fn());
 
   if (id === "s7") {
-    screenOpen(u, "APEX", ORANGE); screenClose();
-    words(["DRINKING?"], ORANGE, 760, 0.0, 1, 170, flash(u, at("s7", "drinking", 1, 0.1)));
-    words(["DON'T RIDE."], ORANGE, 1010, at("s7", "don't", 1, 0.3) - 0.05, 1, 170, flash(u, at("s7", "ride", 1, 0.6) + 0.1));
+    words(["DRINKING?"], ORANGE, 760, -0.1, 1, 150, flash(u, at("s7", "drinking", 1, 0.1)));
+    words(["DON'T RIDE."], ORANGE, 1000, at("s7", "don't", 1, 0.3) - 0.05, 1, 150, flash(u, at("s7", "ride", 1, 0.6) + 0.1));
   }
   if (id === "s8") {
     const [c1 = "DOWNLOAD", c2 = "APEX"] = BRAND.cta || [];
