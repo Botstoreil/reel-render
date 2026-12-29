@@ -192,16 +192,28 @@ function glass(X, Y, s, a, level, c = BLUE) {
   x.beginPath(); x.moveTo(-62, -80); x.lineTo(-50, 80); x.lineTo(50, 80); x.lineTo(62, -80); x.stroke();
   x.restore();
 }
-// a plate with a sandwich (snack / lunch)
+// a lunch bowl with food and a spoon (lunch)
 function snack(X, Y, s, a, c = GOLD) {
   if (a <= 0) return;
   const k = 0.5 + 0.5 * back(0, 1, cl(a));
+  x.save(); x.globalAlpha = cl(a); x.translate(X, Y); x.scale(s * k, s * k); x.lineCap = "round";
+  x.fillStyle = GREEN; glow(GREEN, 10);
+  for (const [fx, fr] of [[-50, 34], [0, 42], [48, 32]]) { x.beginPath(); x.arc(fx, -6, fr, Math.PI, 0); x.fill(); }
+  x.fillStyle = c; x.beginPath(); x.arc(22, -22, 16, 0, 6.28); x.fill(); x.beginPath(); x.arc(-26, -18, 13, 0, 6.28); x.fill();
+  x.fillStyle = "rgba(18,10,42,0.95)"; x.strokeStyle = WHITE; x.lineWidth = 8; glow(WHITE, 10);
+  x.beginPath(); x.moveTo(-105, -4); x.lineTo(105, -4); x.quadraticCurveTo(100, 90, 0, 92); x.quadraticCurveTo(-100, 90, -105, -4); x.closePath(); x.fill(); x.stroke();
+  x.lineWidth = 9; x.beginPath(); x.moveTo(70, -10); x.lineTo(120, -95); x.stroke();
+  x.restore();
+}
+// a green apple (snack)
+function apple(X, Y, s, a, c = GREEN) {
+  if (a <= 0) return;
+  const k = 0.5 + 0.5 * back(0, 1, cl(a));
   x.save(); x.globalAlpha = cl(a); x.translate(X, Y); x.scale(s * k, s * k);
-  x.strokeStyle = WHITE; x.lineWidth = 7; glow(WHITE, 8); x.fillStyle = "rgba(18,10,42,0.9)";
-  x.beginPath(); x.ellipse(0, 40, 110, 34, 0, 0, 6.28); x.fill(); x.stroke();
-  x.fillStyle = mix("#1a0f36", c, 0.6); x.strokeStyle = c; glow(c, 12);
-  x.beginPath(); x.moveTo(-80, 30); x.lineTo(0, -60); x.lineTo(80, 30); x.closePath(); x.fill(); x.stroke();
-  x.strokeStyle = GREEN; x.lineWidth = 8; x.beginPath(); x.moveTo(-60, 14); x.quadraticCurveTo(0, 2, 60, 14); x.stroke();
+  x.fillStyle = mix("#1a0f36", c, 0.6); x.strokeStyle = c; x.lineWidth = 8; glow(c, 14);
+  x.beginPath(); x.moveTo(0, -48); x.bezierCurveTo(40, -80, 95, -50, 85, 10); x.bezierCurveTo(78, 70, 30, 95, 0, 75); x.bezierCurveTo(-30, 95, -78, 70, -85, 10); x.bezierCurveTo(-95, -50, -40, -80, 0, -48); x.closePath(); x.fill(); x.stroke();
+  x.strokeStyle = GOLD; x.lineCap = "round"; x.beginPath(); x.moveTo(0, -48); x.lineTo(8, -95); x.stroke();
+  x.fillStyle = c; x.beginPath(); x.ellipse(32, -86, 26, 12, -0.5, 0, 6.28); x.fill();
   x.restore();
 }
 // a hot water bottle with rising heat waves
@@ -292,7 +304,7 @@ function draw(t) {
     const A = sm(-0.1, 0.15, u), Ba = at("s2", "back", 2), Wa = at("s2", "water"), Lu = at("s2", "lunch"), Sk = at("s2", "skip");
     planner(CX - 200, 880, 340, 520, A, RED, [0, 1, 2, 3, 4, 5, 6, 7].map((i) => [i, 1, RED, sm(-0.1 + i * 0.05, 0.1 + i * 0.05, u)]));
     tag("BACK TO BACK", CX - 200, 1180, RED, sm(Ba - 0.1, Ba + 0.25, u), 36);
-    glass(CX + 230, 720, 0.9, sm(Wa - 0.2, Wa + 0.1, u), 0);
+    glass(CX + 230, 710, 1.1, sm(Wa - 0.2, Wa + 0.1, u), 0);
     cross(CX + 230, 720, 52, sm(Wa + 0.1, Wa + 0.35, u));
     snack(CX + 230, 1000, 0.85, sm(Sk - 0.3, Sk, u));
     cross(CX + 230, 990, 56, sm(Lu - 0.05, Lu + 0.25, u));
@@ -300,8 +312,9 @@ function draw(t) {
   if (id === "s3") {
     // a clock runs to 3 on "afternoon"; on "cramps" a sad face with red zaps; on "tiredness" a battery drains red; HIT HARD
     const A = sm(-0.1, 0.15, u), Af = at("s3", "afternoon"), Cr = at("s3", "cramps"), Ti = at("s3", "tiredness"), Hi = at("s3", "hit");
-    clock(CX - 240, 690, 90, A, lerp(0.5, 3, sm(0, Af + 0.4, u)));
-    tag("3 PM", CX - 240, 830, VIOLET, sm(Af, Af + 0.3, u), 36);
+    const mv = sm(Cr - 0.3, Cr, u), ckx = lerp(CX, CX - 240, mv), cky = lerp(820, 690, mv), ckr = lerp(170, 90, mv);
+    clock(ckx, cky, ckr, A, lerp(0.5, 3, sm(0, Af + 0.4, u)));
+    tag("3 PM", ckx, cky + ckr + 45, VIOLET, sm(Af, Af + 0.3, u), 36);
     face(CX + 180, 760, 110, sm(Cr - 0.25, Cr, u), -1);
     zap(CX + 180, 760, 120, sm(Cr - 0.05, Cr + 0.2, u));
     battery(CX, 1030, sm(Ti - 0.3, Ti, u), lerp(0.9, 0.12, sm(Ti, Hi + 0.2, u)));
@@ -328,7 +341,7 @@ function draw(t) {
     const wa = sm(Wa - 0.1, Wa + 0.25, u);
     glass(CX - 280, 830, 0.95, wa, lerp(0, 0.85, sm(Wa, Wa + 0.6, u)));
     tag("WATER", CX - 280, 1010, GREEN, wa, 34);
-    snack(CX, 870, 0.8, sm(Sn - 0.1, Sn + 0.25, u));
+    apple(CX, 860, 0.9, sm(Sn - 0.1, Sn + 0.25, u));
     tag("SNACK", CX, 1010, GREEN, sm(Sn, Sn + 0.3, u), 34);
     heatPad(CX + 280, 860, 0.85, sm(He - 0.1, He + 0.25, u));
     tag("HEAT", CX + 280, 1010, GREEN, sm(He, He + 0.3, u), 34);
