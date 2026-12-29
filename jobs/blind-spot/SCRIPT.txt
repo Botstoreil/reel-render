@@ -1,8 +1,8 @@
-s1|Riding next to a car? Never sit in its blind spot.
-s2|The driver checks the mirror, and sees nothing.
-s3|They change lanes, right into you.
-s4|Instead, drop back or move ahead. Don't stay beside the car.
-s5|Ride where you can see the driver's face in their mirror.
-s6|If you can see their eyes, they can see you.
-s7|Don't ride beside cars. Be seen in the mirror.
-s8|Download APEX. The link is in our bio.
+s1|In traffic? Never ride in a car's blind spot.
+s2|Just behind the car's back door, the driver can't see you in any mirror.
+s3|They change lanes, and move right into you.
+s4|Instead, don't stay there. Pass the car, or drop back.
+s5|If you can see the driver's eyes in their mirror, they can see you.
+s6|Ride where they can see you, with room to get away.
+s7|Can't see their mirror? Move.
+s8|Download Apex. Three full rides a month are free.
