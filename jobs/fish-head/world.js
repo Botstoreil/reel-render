@@ -138,14 +138,14 @@ function dline(x0, y0, x1, y1, c, a) {
 
 // ---------- chalk person lying on the back, side view. Units, origin on the floor under the hip, y up = negative.
 // f/k = leg (feet to the right), mid = middle of the spine, e/h = near arm, n = face direction in degrees (canvas, -90 = up).
-const LEGS = { hip: [0, -26], k: [160, -20], f: [320, -16] };
+const LEGS = { hip: [0, -26], k: [118, -150], f: [236, -14] }; // knees bent, feet flat (beginner fish)
 const POSE = {
   // lying flat, arms by the sides, face up
   flat: { ...LEGS, mid: [-128, -28], sh: [-255, -30], head: [-352, -46], e: [-102, -18], h: [18, -16], n: -90 },
   // hanging on the head: hard arch, crown on the floor, neck bent way back, arms loose off the floor
   hang: { ...LEGS, mid: [-116, -128], sh: [-212, -178], head: [-282, -50], e: [-118, -62], h: [-6, -48], n: 185 },
   // right way: forearms flat on the floor (elbow under the shoulder), chest lifted, head light with a gap under it
-  good: { ...LEGS, mid: [-112, -132], sh: [-208, -182], head: [-300, -168], e: [-200, -18], h: [-74, -16], n: -150 },
+  good: { ...LEGS, mid: [-112, -132], sh: [-208, -182], head: [-298, -142], e: [-200, -18], h: [-74, -16], n: -150 },
 };
 const PAR = { mid: "hip", sh: "hip", head: "sh", e: "sh", h: "e" };
 const ORDER = ["hip", "mid", "sh", "head", "e", "h"];
@@ -170,7 +170,7 @@ function fig(X, Y, s, color, P, a = 1) {
   const limb = (c, w, ...js) => { x.strokeStyle = c; x.lineWidth = w * s; x.beginPath(); js.forEach((j, i) => { const [px, py] = W2(j); i ? x.lineTo(px, py) : x.moveTo(px, py); }); x.stroke(); };
   // leg + foot pointing up
   limb(color, 24, "hip", "k", "f");
-  { const [fx, fy] = W2("f"); x.strokeStyle = color; x.lineWidth = 16 * s; x.beginPath(); x.moveTo(fx, fy + 6 * s); x.lineTo(fx + 8 * s, fy - 40 * s); x.stroke(); }
+  { const [fx, fy] = W2("f"); x.strokeStyle = color; x.lineWidth = 16 * s; x.beginPath(); x.moveTo(fx - 10 * s, fy); x.lineTo(fx + 44 * s, fy); x.stroke(); }
   // spine: one smooth curve through mid
   { const [hx, hy] = W2("hip"), [mx, my] = W2("mid"), [sx, sy] = W2("sh"); x.strokeStyle = color; x.lineWidth = 30 * s; x.beginPath(); x.moveTo(hx, hy); x.quadraticCurveTo(2 * mx - (hx + sx) / 2, 2 * my - (hy + sy) / 2, sx, sy); x.stroke(); }
   limb(color, 22, "sh", "e", "h");
@@ -180,7 +180,7 @@ function fig(X, Y, s, color, P, a = 1) {
   x.lineWidth = 14 * s; x.beginPath(); x.arc(hx, hy, R, 0, Math.PI * 2); x.stroke();
   // nose shows which way the face points
   const na = (P.n * Math.PI) / 180, cx_ = Math.cos(na), cy_ = Math.sin(na);
-  x.lineWidth = 12 * s; x.beginPath(); x.moveTo(hx + cx_ * R, hy + cy_ * R); x.lineTo(hx + cx_ * (R + 22 * s), hy + cy_ * (R + 22 * s)); x.stroke();
+  x.lineWidth = 14 * s; x.beginPath(); x.moveTo(hx + cx_ * R, hy + cy_ * R); x.lineTo(hx + cx_ * (R + 30 * s), hy + cy_ * (R + 30 * s)); x.stroke();
   x.restore();
   const neck = [lerp(sx, hx - (dx / L) * R, 0.5), lerp(sy, hy - (dy / L) * R, 0.5)];
   return { W2, R, head: [hx, hy], hip: W2("hip"), mid: W2("mid"), sh: [sx, sy], hand: W2("h"), elbow: W2("e"), neck };
@@ -204,7 +204,7 @@ function drawInk(t) {
   const z = 1 + 0.035 * cl(u / Math.max(1, d)) + 0.05 * cut * cut;
   x.save(); x.translate(CX, 900); x.scale(z, z); x.translate(-CX, -900);
 
-  const FY = 1150, SC = 1.15, PX = 570; // floor above the caption pill (~1265-1320); head ~x 160, feet ~x 940
+  const FY = 1150, SC = 1.35, PX = 610; // floor above the caption pill (~1265-1320); head ~x 135, feet ~x 980
   if (id === "s1") {
     // lying flat, then on "hang" arches up and drops onto the crown of the head (red)
     const St = sm(at("s1", "hang") - 0.15, at("s1", "hang") + 0.55, u);
@@ -239,7 +239,6 @@ function drawInk(t) {
     const B = fig(PX, FY, SC, RED, POSE.hang);
     const [nx, ny] = B.neck, [sx, sy] = B.sh, [hx, hy] = B.head;
     const Nk = on("s3", "neck", u, 0.05, 0.3);
-    dline(sx + 60, sy - 60, hx - 30, hy - 120, VIOLET, on("s3", "bends", u, 0.05, 0.4));
     ring(nx, ny, 50, RED, Nk, 8);
     tag("NECK BENT BACK", 360, 720, RED, Nk, 46);
     const Sn = on("s3", "strain", u, 0.05, 0.3);
@@ -254,9 +253,9 @@ function drawInk(t) {
     const [ex, ey] = B.elbow, [hx_, hy_] = B.hand, [mx, my] = B.mid;
     const Fa = on("s4", "forearms", u, 0.05, 0.35);
     const fxm = lerp(ex, hx_, 0.5);
-    arrow(fxm, FY - 230, fxm, FY - 50, GREEN, Fa * Up, 13);
-    tag("FOREARMS DOWN", 330, 700, GREEN, Fa * Up, 44);
     const Li = on("s4", "lift", u, 0.05, 0.35);
+    arrow(fxm, FY - 230, fxm, FY - 50, GREEN, Fa * Up * (1 - Li), 13);
+    tag("FOREARMS DOWN", 330, 700, GREEN, Fa * Up, 44);
     arrow(mx + 20, my - 40, mx + 20, my - 190, GREEN, Li, 13);
     tag("CHEST UP", 760, 790, GREEN, Li, 48);
     check(830, 600, 0.55, on("s4", "chest", u, 0.0, 0.5));
@@ -292,7 +291,7 @@ function drawInk(t) {
   }
   if (id === "s7") {
     mat(CX + 20, 1140, 760, 0.7, GREEN);
-    x.save(); x.globalAlpha = 0.85; fig(CX + 70, 1140, 0.8, GREEN, POSE.good); x.restore();
+    x.save(); x.globalAlpha = 0.85; fig(CX + 80, 1140, 0.95, GREEN, POSE.good); x.restore();
   }
   x.restore();
 
