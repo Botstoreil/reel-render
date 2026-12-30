@@ -204,83 +204,84 @@ function drawInk(t) {
   x.save(); x.translate(CX, 900); x.scale(z, z); x.translate(-CX, -900);
 
   const FY = 1150, SC = 1.35, PX = 610; // floor above the caption pill (~1265-1320); head ~x 140, feet ~x 930
+  const BIG = 1.8, BX = 690; // lifted poses drawn bigger (r1: figure read too small)
   const lowBack = (B) => [lerp(B.hip[0], B.mid[0], 0.45), lerp(B.hip[1], B.mid[1], 0.45) - 26];
   if (id === "s1") {
     // lying on the belly, then on "yank" grabs the feet and yanks up with bent arms (red)
     const St = sm(at("s1", "yank") - 0.15, at("s1", "yank") + 0.55, u);
     mat(CX, FY, 900, 1);
-    const B = fig(PX, FY, SC, St > 0.3 ? RED : VIOLET, LP(POSE.flat, POSE.yank, St));
+    const B = fig(lerp(PX, BX, St), FY, lerp(SC, BIG, St), St > 0.3 ? RED : VIOLET, LP(POSE.flat, POSE.yank, St));
     tag("BOW POSE", 700, 700, VIOLET, (1 - St) * sm(0.0, 0.2, u), 50);
     const Ar = on("s1", "arms", u, 0.05, 0.3);
     const [hx, hy] = B.hand, [sx, sy] = B.sh;
     const j = 5 * Math.sin(u * 14) * Ar;
     arrow(hx - 20, hy - 40 + j, lerp(hx, sx, 0.55), lerp(hy, sy, 0.55) - 40 + j, RED, Ar, 13);
-    tag("YANKING...", 700, 760, RED, on("s1", "yank", u, 0.0, 0.4), 46);
+    tag("YANKING...", 720, 560, RED, on("s1", "yank", u, 0.0, 0.4), 46);
   }
   if (id === "s2") {
     // elbows bend and pull, the legs just hang
     mat(CX, FY, 900, 1);
-    const B = fig(PX, FY, SC, RED, POSE.yank);
+    const B = fig(BX, FY, BIG, RED, POSE.yank);
     const [ex, ey] = B.elbow, [hx, hy] = B.hand, [sx, sy] = B.sh, [kx, ky] = B.knee, [fx, fy] = B.foot;
     const El = on("s2", "elbows", u, 0.05, 0.3);
     ring(ex, ey, 46, RED, El, 8);
-    tag("ELBOWS BENT", 330, 760, RED, El, 44);
+    tag("ELBOWS BENT", 330, 560, RED, El, 44);
     const Pu = on("s2", "pull", u, 0.05, 0.3), j = 6 * Math.sin(u * 14) * Pu;
     arrow(hx - 10, hy - 50 + j, lerp(hx, sx, 0.6), lerp(hy, sy, 0.6) - 50 + j, RED, Pu, 14);
     const Hg = on("s2", "hang", u, 0.05, 0.3);
     ring(fx, fy, 44, RED, Hg, 8);
     arrow(fx + 70, fy - 30, fx + 70, ky - 30, RED, Hg, 12);
-    tag("LEGS JUST HANG", 720, 690, RED, Hg, 44);
+    tag("LEGS JUST HANG", 740, 560, RED, Hg, 44);
   }
   if (id === "s3") {
     // the low back pinches, the neck cranks back
     mat(CX, FY, 900, 1);
-    const B = fig(PX, FY, SC, RED, POSE.yank);
+    const B = fig(BX, FY, BIG, RED, POSE.yank);
     const [lx, ly] = lowBack(B), [nx, ny] = B.neck;
     const Pi = on("s3", "pinch", u, 0.05, 0.3);
     strain(lx, ly, 60, Pi * (0.8 + 0.2 * Math.sin(u * 9)), u);
-    tag("LOW BACK PINCH", 720, 760, RED, Pi, 44);
+    tag("LOW BACK PINCH", 720, 560, RED, Pi, 44);
     const Nk = on("s3", "neck", u, 0.05, 0.3);
     ring(nx, ny, 48, RED, Nk, 8);
     const Cr = on("s3", "cranks", u, 0.05, 0.3);
     strain(nx, ny, 62, Cr * (0.8 + 0.2 * Math.sin(u * 9)), u);
-    tag("NECK CRANKED", 300, 650, RED, Nk, 44);
+    tag("NECK CRANKED", 300, 560, RED, Nk, 44);
   }
   if (id === "s4") {
     // green: arms go straight, the feet kick back into the hands, the body rises into the bow
     const Up = sm(at("s4", "straight") - 0.1, at("s4", "hands") + 0.3, u);
     mat(CX, FY, 900, 1, GREEN);
-    const B = fig(PX, FY, SC, Up > 0.3 ? GREEN : RED, LP(POSE.yank, POSE.good, Up));
+    const B = fig(BX, FY, BIG, Up > 0.3 ? GREEN : RED, LP(POSE.yank, POSE.good, Up));
     const [ex, ey] = B.elbow, [fx, fy] = B.foot;
     const St = on("s4", "straight", u, 0.05, 0.35);
     ring(ex, ey, 44, GREEN, St * Up, 8);
-    tag("ARMS STRAIGHT", 330, 700, GREEN, St * Up, 44);
+    tag("ARMS STRAIGHT", 330, 540, GREEN, St * Up, 44);
     const Kk = on("s4", "kick", u, 0.05, 0.35), j = 6 * Math.sin(u * 10) * Kk;
     arrow(fx + 40, fy - 10, fx + 210 + j, fy - 10, GREEN, Kk, 14);
-    tag("KICK BACK", 760, 760, GREEN, Kk, 48);
-    check(830, 600, 0.55, on("s4", "hands", u, 0.0, 0.5));
+    tag("KICK BACK", 760, 540, GREEN, Kk, 48);
+    check(900, 690, 0.55, on("s4", "hands", u, 0.0, 0.5));
   }
   if (id === "s5") {
     // the kick lifts the chest (up arrow), gaze stays forward (dashed line ahead of the face)
     mat(CX, FY, 900, 1, GREEN);
-    const B = fig(PX, FY, SC, GREEN, POSE.good);
+    const B = fig(BX, FY, BIG, GREEN, POSE.good);
     const [fx, fy] = B.foot, [sx, sy] = B.sh, [hx, hy] = B.head;
     const Kk = on("s5", "kick", u, 0.05, 0.3), j = 5 * Math.sin(u * 10) * Kk;
     arrow(fx + 40, fy - 10, fx + 190 + j, fy - 10, GREEN, Kk, 12);
     const Li = on("s5", "lifts", u, 0.05, 0.35);
     arrow(sx + 30, sy + 150, sx + 30, sy - 20, GREEN, Li, 13);
-    tag("CHEST LIFTS", 760, 700, GREEN, Li, 46);
+    tag("CHEST LIFTS", 760, 540, GREEN, Li, 46);
     const Gz = on("s5", "gaze", u, 0.05, 0.35);
     dline(hx - B.R - 20, hy - 8, 70, hy - 30, GREEN, Gz);
     tag("LOOK FORWARD", 300, hy - 150, GREEN, Gz, 44);
-    check(830, 560, 0.55, on("s5", "forward", u, 0.0, 0.5));
+    check(900, 690, 0.55, on("s5", "forward", u, 0.0, 0.5));
   }
   if (id === "s6") {
     // back feels it? (orange) let go and rest flat on the belly, slow breathing rings
     const Dn = sm(at("s6", "go") - 0.1, at("s6", "belly") + 0.35, u);
     const Bq = on("s6", "back", u, 0.05, 0.3) * (1 - Dn);
     mat(CX, FY, 900, 1, GREEN);
-    const B = fig(PX, FY, SC, Dn > 0.25 ? GREEN : ORANGE, LP(POSE.good, POSE.flat, Dn));
+    const B = fig(lerp(BX, PX, Dn), FY, lerp(BIG, SC, Dn), Dn > 0.25 ? GREEN : ORANGE, LP(POSE.good, POSE.flat, Dn));
     const [lx, ly] = lowBack(B), [mx, my] = B.mid;
     ring(lx, ly, 50, ORANGE, Bq, 8);
     tag("BACK?", 720, 760, ORANGE, Bq, 52);
@@ -291,7 +292,7 @@ function drawInk(t) {
   }
   if (id === "s7") {
     mat(CX + 20, 1140, 760, 0.7, GREEN);
-    x.save(); x.globalAlpha = 0.85; fig(CX + 60, 1140, 0.95, GREEN, POSE.good); x.restore();
+    x.save(); x.globalAlpha = 0.85; fig(CX + 70, 1140, 1.3, GREEN, POSE.good); x.restore();
   }
   x.restore();
 
