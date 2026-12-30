@@ -1,0 +1,38 @@
+[
+  {
+    "text": "Download",
+    "start": 0.04,
+    "end": 0.54,
+    "id": "w0"
+  },
+  {
+    "text": "Hidden",
+    "start": 0.54,
+    "end": 0.94,
+    "id": "w1"
+  },
+  {
+    "text": "Cam,",
+    "start": 0.95,
+    "end": 1.27,
+    "id": "w2"
+  },
+  {
+    "text": "link",
+    "start": 1.35,
+    "end": 1.55,
+    "id": "w3"
+  },
+  {
+    "text": "in",
+    "start": 1.55,
+    "end": 1.67,
+    "id": "w4"
+  },
+  {
+    "text": "bio.",
+    "start": 1.67,
+    "end": 1.92,
+    "id": "w5"
+  }
+]
