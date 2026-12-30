@@ -212,7 +212,7 @@ function frame(t) {
     panel(90, 420, 820, 720, A0(u), (w, h) => {
       text("FROM: LEO  ·  11:20 AM", w / 2, 55, 38, "#8a8498", 900);
       face(w / 2, 280, 120, A0(u), 1);
-      leo(MSG, 30, 470, A0(u) * (0.6 + 0.4 * sm(TH - 0.25, TH, u)), 44);
+      leo(MSG, 30, 470, A0(u) * (0.6 + 0.4 * sm(TH - 0.25, TH, u)), 37);
     });
     burst("SO SWEET!", 790, 1130, 115, sm(YE - 0.05, YE + 0.15, u), YELLOW, INKC, 56, 8);
   }
@@ -245,7 +245,7 @@ function frame(t) {
     const TA = at("s4", "take"), AN = at("s4", "anytime"), FU = at("s4", "fun");
     nbox("TAKE THE THANKS", CX, 300, sm(-LEAD, Math.min(TA + 0.1, 0.15), u), MINT, INKC, 70);
     pizza(CX, 590, 150, A0(u), -6);
-    bubble(quote("s4", 3), 110, 820, 820, u, { a: sm(AN - 0.3, AN - 0.05, u), color: CYAN, label: "YOU", tail: "right", px: 66 });
+    bubble(quote("s4", 3), 110, 820, 820, u, { a: sm(AN - 0.15, AN + 0.05, u), color: CYAN, label: "YOU", tail: "right", px: 66 });
     burst("WARM.", 830, 520, 82, sm(AN - 0.05, AN + 0.15, u), LIME, INKC, 60, 8);
     burst("FUN!", 190, 520, 76, sm(FU - 0.05, FU + 0.15, u), MINT, INKC, 60, -8);
   }
@@ -254,7 +254,8 @@ function frame(t) {
     nbox("THEN ADD THIS", CX, 300, A0(u), YELLOW, INKC, 70, -3);
     mine("Anytime! That was so fun.", CX, 430, A0(u), CYAN, 44, 1);
     mine("Same time next week?", CX, 580, A0(u) * (0.6 + 0.4 * sm(SA - 0.2, SA, u)), CYAN, 62, -2);
-    calendar(800, 1010, 130, sm(NE - 0.2, NE + 0.05, u), sm(WE - 0.05, WE + 0.4, u), 6);
+    calendar(760, 1030, 140, A0(u), sm(WE - 0.05, WE + 0.4, u), 6);
+    burst("PLAN!", 860, 830, 80, sm(NE - 0.05, NE + 0.15, u) * (1 - sm(WE + 0.05, WE + 0.15, u)), LIME, INKC, 60, 8);
     const ra = sm(WE + 0.1, WE + 0.3, u);
     if (ra > 0.01) {
       x.save(); pop(470, 790, ra, -2);
