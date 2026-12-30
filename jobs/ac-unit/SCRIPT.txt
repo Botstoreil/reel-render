@@ -1,0 +1,8 @@
+s1|AC unit above the bed? Never skip it.
+s2|It's high on the wall, always powered, and it faces the bed.
+s3|That's a clear view of the whole room, and nobody looks up at it.
+s4|Turn off the lights and stand back by the bed.
+s5|Sweep your phone flashlight slowly across its front.
+s6|A tiny glint that stays put? Take a photo and tell the host.
+s7|Look up. Check the AC.
+s8|Download Hidden Cam. Link in bio.
