@@ -82,7 +82,7 @@ function bigPhone(hex) {
   const G = new THREE.Group(); G.add(box(0.12, 0.24, 0.018, 0, 0, 0, mat(0x1a1830, 0.1), false));
   const s = box(0.105, 0.21, 0.002, 0, 0, 0.01, glow(hex, 1.6), false); G.add(s); G.userData.screen = s; scene.add(G); return G;
 }
-const GPH = V3(0.05, 2.15, -1.95);
+const GPH = V3(0.47, 1.9, -1.55);
 const gph = bigPhone(GREEN);
 
 // rings (face the camera every frame)
@@ -91,7 +91,7 @@ function ringOf(hex, r) {
   const m = new THREE.MeshBasicMaterial({ color: new THREE.Color(hex).multiplyScalar(2), toneMapped: false, transparent: true, opacity: 0, depthTest: false });
   const o = new THREE.Mesh(new THREE.TorusGeometry(r, 0.006, 8, 40), m); o.renderOrder = 21; scene.add(o); RINGS.push(o); return o;
 }
-const rAC = ringOf(RED, 0.62), rUp = ringOf(VIOLET, 0.62), rHole = ringOf(RED, 0.04), rG = ringOf(GREEN, 0.2);
+const rAC = ringOf(RED, 0.62), rUp = ringOf(VIOLET, 0.62), rHole = ringOf(RED, 0.04), rG = ringOf(GREEN, 0.15);
 
 // all scene lights, dimmed on "off"
 const LIGHTS = []; scene.traverse((o) => { if (o.isLight) LIGHTS.push([o, o.intensity]); });
@@ -120,11 +120,11 @@ const SH = [
   // s2: wide, bed + AC, the height line on the left
   { at: T.s2, K: st([1.8, 1.9, 1.5, 0, 1.5, -2.2, 60], [1.65, 1.85, 1.3, 0, 1.5, -2.2, 58]) },
   // s3: from the AC's side, the view fan into the room
-  { at: T.s3, K: st([-1.7, 2.6, -0.9, 0.3, 1.2, -0.6, 64], [-1.6, 2.55, -0.75, 0.3, 1.2, -0.6, 62]) },
+  { at: T.s3, K: st([-0.35, 2.8, -2.4, 0.2, 0.9, 0.2, 68], [-0.3, 2.78, -2.3, 0.2, 0.9, 0.2, 66]) },
   // s3b: from the foot of the bed, looking up (nobody looks up)
   { at: T.nobody - 0.1, K: st([0.3, 1.3, 0.6, 0, 2.2, -2.6, 58], [0.25, 1.25, 0.45, 0, 2.25, -2.6, 56]) },
   // s4: wide, dimming, the green zone at the foot of the bed
-  { at: T.s4, K: st([1.7, 2.1, 2.3, 0, 1.0, -1.4, 60], [1.6, 2.05, 2.1, 0, 1.0, -1.4, 58]) },
+  { at: T.s4, K: st([1.5, 1.55, 2.1, 0, 1.75, -2.0, 62], [1.4, 1.55, 1.95, 0, 1.75, -2.0, 60]) },
   // s5: from behind the flashlight, looking up at the AC
   { at: T.s5, K: st([0.45, 1.45, 0.35, 0.1, 2.45, -2.85, 48], [0.4, 1.47, 0.2, 0.1, 2.45, -2.85, 46]) },
   // s6a: close on the front, the glint
@@ -186,7 +186,7 @@ run("ac-unit", (t) => {
 
   // ---- s6: the guest's green phone takes a photo, ring on "host" ----
   const gA = sm(T.take - 0.1, T.take + 0.15, t) * (1 - sm(T.s7 - 0.15, T.s7, t));
-  gph.visible = gA > 0.01; gph.scale.setScalar(Math.max(0.001, 0.9 * gA));
+  gph.visible = gA > 0.01; gph.scale.setScalar(Math.max(0.001, 0.7 * gA));
   gph.position.set(GPH.x, GPH.y + 0.02 * Math.sin(t * 2.5), GPH.z);
   gph.userData.screen.material.color.set(GREEN).multiplyScalar(0.45 + 1.2 * flash(t, T.photo) + 0.35 * flash(t, T.host));
   rG.position.copy(gph.position);
