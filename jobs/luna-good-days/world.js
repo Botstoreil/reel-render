@@ -217,11 +217,11 @@ function draw(t) {
     // the log: a week where only the rough days are filled - CRAMPS, TIRED, CRAMPS - frowning faces
     const C1 = on("s2", "cramps", u, 0.05, 0.25, 1), Ti = on("s2", "tired", u, 0.05, 0.25), C2 = on("s2", "cramps", u, 0.05, 0.25, 2), Al = on("s2", "all", u, 0.05, 0.3);
     phone(CX, 840, 880, 520, sm(0, 0.3, u));
-    tag("MY LOG", CX - 260, 640, VIOLET, sm(0, 0.3, u), 36);
+    tag("MY LOG", CX, 640, VIOLET, sm(0, 0.3, u), 36);
     for (let i = 0; i < 7; i++) cell(i, 840, RED, sm(0.05 + i * 0.03, 0.3 + i * 0.03, u), 0);
     const marks = [[1, C1, "CRAMPS", 700], [3, Ti, "TIRED", 1000], [5, C2, "CRAMPS", 700]];
     for (const [i, k, lab, ty] of marks) { cell(i, 840, RED, 1, k); face(DX(i), 840, 34, -1, RED, k); tag(lab, DX(i), ty, RED, k, 38); }
-    tag("THAT'S ALL YOU SEE", CX, 1180, RED, Al, 46);
+    tag("THAT'S ALL YOU SEE", CX, 1150, RED, Al, 46);
   }
   if (id === "s3") {
     // the good days were never logged: a gold smiling face flickers and fades out of an empty cell. GONE.
@@ -240,7 +240,7 @@ function draw(t) {
     arrowUp(230, 820, 720, En, GOLD);
     tag("MOOD", 800, 660, GREEN, Mo, 44);
     face(800, 780, 46, 1, GREEN, Mo);
-    tag("GREAT WORKOUT", CX, 1160, GREEN, Wo, 48);
+    tag("GREAT WORKOUT", CX, 1130, GREEN, Wo, 48);
     check(830, 1010, 0.5, Wo);
   }
   if (id === "s5") {
@@ -252,9 +252,9 @@ function draw(t) {
     for (let i = 0; i < 7; i++) cell(i, 820, i === 4 ? GOLD : VIOLET, sm(0.05 + i * 0.04, 0.3 + i * 0.04, u), i === 4 ? Lo : 0);
     face(DX(4), 820, 36, 1, GOLD, Lo);
     tag("+XP", DX(4) + 120, 700, GOLD, XP, 46);
-    x.save(); x.globalAlpha = sm(0, 0.3, u); x.fillStyle = "rgba(18,10,42,0.9)"; rr(CX - 360, 1080, 720, 50, 25); x.fill(); x.lineWidth = 5; x.strokeStyle = GOLD; x.stroke();
-    x.fillStyle = GOLD; glow(GOLD, 16); rr(CX - 354, 1086, 708 * (0.35 + 0.65 * Le), 38, 19); x.fill(); x.restore();
-    tag("LEVEL UP!", CX, 1200, GOLD, Le, 56 * (1 + 0.12 * flash(u, at("s5", "level"))));
+    x.save(); x.globalAlpha = sm(0, 0.3, u); x.fillStyle = "rgba(18,10,42,0.9)"; rr(CX - 360, 1050, 720, 50, 25); x.fill(); x.lineWidth = 5; x.strokeStyle = GOLD; x.stroke();
+    x.fillStyle = GOLD; glow(GOLD, 16); rr(CX - 354, 1056, 708 * (0.35 + 0.65 * Le), 38, 19); x.fill(); x.restore();
+    tag("LEVEL UP!", CX, 1155, GOLD, Le, 56 * (1 + 0.12 * flash(u, at("s5", "level"))));
   }
   if (id === "s6") {
     // three cycles stacked: the gold best days light up in about the same spot each time -> A PATTERN?
@@ -266,11 +266,11 @@ function draw(t) {
       for (let i = 0; i < 7; i++) { const g = (i === 2 + (r === 1 ? 1 : 0)) || (i === 3 && r !== 1); cell(i, Y, g ? GOLD : VIOLET, cl(ra), g ? Be : 0); if (g) face(DX(i), Y, 30, 1, GOLD, Be); }
     });
     x.save(); x.globalAlpha = Sp * 0.9; x.strokeStyle = GOLD; x.lineWidth = 6; x.setLineDash([16, 14]); glow(GOLD, 14); rr(DX(2) - 70, 610, DX(4) - DX(2) + 140, 500, 30); x.stroke(); x.restore();
-    tag("A PATTERN?", CX, 1190, GOLD, Sp, 52);
+    tag("A PATTERN?", CX, 1160, GOLD, Sp, 52);
   }
   if (id === "s7") {
     const Pl = on("s7", "plan", u, 0.05, 0.3);
-    for (let i = 0; i < 7; i++) { const g = i === 3; cell(i, 1120, g ? GOLD : VIOLET, Pl, g ? Pl : 0); }
+    for (let i = 0; i < 7; i++) { const g = i === 3; cell(i, 1120, g ? GOLD : VIOLET, sm(0.05 + i * 0.04, 0.3 + i * 0.04, u), g ? Pl : 0); }
     face(DX(3), 1120, 34, 1, GOLD, Pl);
   }
   x.restore();
