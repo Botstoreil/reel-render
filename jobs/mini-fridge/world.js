@@ -123,30 +123,30 @@ endCard([["LIGHTS OFF.", 1], ["SWEEP THE FRONT.", 1]]);
 
 // ---------- shots: [cx, cy, cz, lookx, looky, lookz, fov] ----------
 const st = (a, b = a) => [[0, a], [3, b]];
-const WIDE = [0.35, 1.85, 2.4, 0.6, 0.5, -1.8, 64];
-const FRONT = [0.0, 0.62, FZ + 0.12, FX0, 0.36, FZ, 46];           // the whole door, from the room
-const LENSC = [0.5, 0.62, FZ - 0.05, FX0, LENS.y - 0.02, LENS.z, 38];
+const WIDE = [0.6, 1.85, 2.5, 0.85, 0.5, -1.8, 64];
+const FRONT = [-0.75, 0.75, FZ + 0.15, FX0, 0.36, FZ, 44];           // the whole door, from the room
+const LENSC = [0.15, 0.6, FZ - 0.08, FX0, LENS.y - 0.02, LENS.z, 36];
 const SH = [
   // s1: from the bed side toward the fridge, easing back to show the bed
-  { at: 0, K: [[0, [-0.1, 1.2, 0.6, FX0, 0.35, FZ, 52]], [3, [0.1, 1.5, 1.4, 0.7, 0.45, -1.7, 58]]] },
+  { at: 0, K: [[0, [-0.1, 1.2, 0.6, FX0, 0.35, FZ, 52]], [3, [0.3, 1.5, 1.5, 0.95, 0.45, -1.7, 58]]] },
   // s2a: close on the glossy front (shine, lens)
-  { at: T.s2, K: st(FRONT, [0.05, 0.6, FZ + 0.08, FX0, 0.38, FZ, 42]) },
+  { at: T.s2, K: st(FRONT, [-0.7, 0.74, FZ + 0.12, FX0, 0.38, FZ, 42]) },
   // s2b: wide, fridge + bed, the sight line across
-  { at: T.looks - 0.15, K: st(WIDE, [0.3, 1.8, 2.25, 0.6, 0.5, -1.8, 62]) },
+  { at: T.looks - 0.15, K: st(WIDE, [0.55, 1.8, 2.35, 0.85, 0.5, -1.8, 62]) },
   // s3a: close on the lens hole
-  { at: T.s3, K: st(LENSC, [0.55, 0.61, FZ - 0.06, FX0, LENS.y - 0.02, LENS.z, 36]) },
+  { at: T.s3, K: st(LENSC, [0.2, 0.6, FZ - 0.08, FX0, LENS.y - 0.02, LENS.z, 34]) },
   // s3b: the door: logo and handle
-  { at: T.logo - 0.15, K: st([0.2, 0.62, FZ + 0.1, FX0, 0.4, FZ + 0.05, 40], [0.25, 0.6, FZ + 0.08, FX0, 0.4, FZ + 0.05, 38]) },
+  { at: T.logo - 0.15, K: st([-0.55, 0.7, FZ + 0.12, FX0, 0.4, FZ + 0.05, 40], [-0.5, 0.69, FZ + 0.1, FX0, 0.4, FZ + 0.05, 38]) },
   // s4: from behind the flashlight, the sweep across the front
   { at: T.s4, K: st([-0.5, 1.25, -0.4, FX0, 0.42, FZ, 46], [-0.45, 1.22, -0.5, FX0, 0.42, FZ, 44]) },
   // s5: open door, the lit interior
-  { at: T.s5, K: st([0.1, 0.8, FZ + 0.45, FX0 + 0.05, 0.36, FZ - 0.02, 48], [0.2, 0.76, FZ + 0.38, FX0 + 0.05, 0.38, FZ - 0.02, 44]) },
+  { at: T.s5, K: st([-0.45, 0.85, FZ + 0.6, FX0 + 0.05, 0.36, FZ - 0.02, 48], [-0.35, 0.82, FZ + 0.52, FX0 + 0.05, 0.38, FZ - 0.02, 46]) },
   // s6a: close on the lens: glint, sticker
-  { at: T.s6, K: st(LENSC, [0.55, 0.61, FZ - 0.06, FX0, LENS.y - 0.02, LENS.z, 34]) },
+  { at: T.s6, K: st(LENSC, [0.2, 0.6, FZ - 0.08, FX0, LENS.y - 0.02, LENS.z, 33]) },
   // s6b: the phone, call the desk
   { at: T.call - 0.1, K: st([-0.2, 1.0, FZ + 0.75, 0.75, 0.7, FZ - 0.1, 54], [-0.15, 0.98, FZ + 0.68, 0.75, 0.7, FZ - 0.1, 52]) },
   // s7-s8: calm wide
-  { at: T.s7, calm: 1, K: [[0, WIDE], [5, [0.3, 1.9, 2.25, 0.6, 0.5, -1.8, 62]]] },
+  { at: T.s7, calm: 1, K: [[0, WIDE], [5, [0.55, 1.9, 2.35, 0.85, 0.5, -1.8, 62]]] },
 ];
 
 const tmp = V3(0, 0, 0);
@@ -168,7 +168,7 @@ run("mini-fridge", (t) => {
   // ---- s2: shine slides across the glossy front, ring on the lens ----
   const sh = sm(T.glossy - 0.1, T.lens - 0.05, t);
   shine.position.z = 0.02 + (FW - 0.04) * sh;
-  shineM.opacity = 0.75 * Math.sin(Math.PI * sh) * (t < T.lens ? 1 : 0);
+  shineM.opacity = 0.45 * Math.sin(Math.PI * sh) * (t < T.lens ? 1 : 0);
   rLens.position.copy(LENS);
   rLens.material.opacity = Math.max(
     sm(T.lens - 0.05, T.lens + 0.12, t) * (1 - sm(T.looks - 0.2, T.looks, t)),
@@ -196,7 +196,7 @@ run("mini-fridge", (t) => {
   // ---- s5: the door opens, inner light on, rings on the top corners and the light ----
   const op = sm(T.open - 0.05, T.open + 0.45, t) * (1 - sm(T.s6 - 0.35, T.s6 - 0.05, t));
   door.rotation.y = -1.75 * op;
-  bulbM.color.set(0xf4f8ff).multiplyScalar(0.2 + 1.6 * op + 0.8 * flash(t, T.light5));
+  bulbM.color.set(0xf4f8ff).multiplyScalar(0.2 + 0.9 * op + 0.5 * flash(t, T.light5));
   innerM.emissive.set(0xdfe6ff).multiplyScalar(0.15 + 0.35 * op);
   const cA = sm(T.corners - 0.05, T.corners + 0.12, t) * (1 - sm(T.around - 0.15, T.around, t)) * pul;
   rC0.position.copy(CORN[0]); rC1.position.copy(CORN[1]);
