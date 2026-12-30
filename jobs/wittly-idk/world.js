@@ -236,22 +236,25 @@ function frame(t) {
     const Y1 = at("s3", "you", 1), NO = at("s3", "no", 2), HO = at("s3", "hour");
     nbox("THE LOOP", CX, 300, A0(u), RED, "#fff", 72, -2);
     // the you-pick ping-pong: bubbles keep stacking, faster and faster
-    const lines = [["you pick!", "L", Y1 - 0.15], ["no, you pick", "R", NO - 0.15], ["you pick!!", "L", NO + 0.45], ["no YOU pick", "R", NO + 0.8], ["...", "L", HO - 0.3]];
+    const lines = [["you pick!", "L", Math.min(Y1 - 0.15, -LEAD - 0.1)],["no, you pick", "R", NO - 0.15], ["you pick!!", "L", NO + 0.45], ["no YOU pick", "R", NO + 0.8], ["...", "L", HO - 0.3]];
     lines.forEach(([t, side, s0], i) => {
       const a = sm(s0, s0 + 0.15, u), Y = 420 + i * 125;
       if (side === "L") nia(t, 110, Y, a, 40); else mine(t, 640, Y + 55, a, "#ffd0d5", 44, 2);
     });
-    face(250, 1110, 110, A0(u), -1, sm(NO, HO + 0.3, u), 3);
-    burst("1 HOUR!", 720, 1120, 115, sm(HO - 0.05, HO + 0.15, u), RED, "#fff", 64, 8);
+    face(800, 1100, 110, A0(u), -1, sm(NO, HO + 0.3, u), 3);
+    burst("1 HOUR!", 330, 1120, 115, sm(HO - 0.05, HO + 0.15, u), RED, "#fff", 64, -8);
   }
   if (id === "s4") {
     const GI = at("s4", "give"), TA = at("s4", "tacos"), RA = at("s4", "ramen");
     nbox("GIVE TWO OPTIONS", CX, 300, sm(-LEAD, Math.min(GI + 0.1, 0.15), u), MINT, INKC, 70);
-    taco(300, 620, 160, sm(TA - 0.15, TA + 0.1, u));
-    ramen(720, 600, 150, sm(RA - 0.15, RA + 0.1, u), u);
-    text("OR", CX + 10, 620, 64, "#fff", 900);
-    bubble(quote("s4", 3), 110, 820, 820, u, { a: A0(u), color: CYAN, label: "YOU", tail: "right", px: 80 });
-    burst("EASY.", 820, 1180, 95, sm(RA + 0.1, RA + 0.3, u), LIME, INKC, 64, 8);
+    const TW = at("s4", "two"), OP = at("s4", "options");
+    taco(270, 620, 150, sm(TW - 0.25, TW + 0.05, u));
+    ramen(740, 600, 145, sm(OP - 0.2, OP + 0.1, u), u);
+    x.save(); x.globalAlpha = sm(OP - 0.1, OP + 0.2, u); text("OR", CX + 5, 640, 64, "#fff", 900); x.restore();
+    nbox("TACOS", 270, 770, sm(TA - 0.1, TA + 0.1, u), YELLOW, INKC, 44, -3);
+    nbox("RAMEN", 740, 770, sm(RA - 0.1, RA + 0.1, u), YELLOW, INKC, 44, 3);
+    bubble(quote("s4", 3), 110, 870, 820, u, { a: sm(TA - 0.35, TA - 0.1, u), color: CYAN, label: "YOU", tail: "right", px: 80 });
+    burst("EASY.", 230, 1170, 90, sm(RA + 0.1, RA + 0.3, u), LIME, INKC, 64, -8);
   }
   if (id === "s5") {
     const YO = at("s5", "your"), BO = at("s5", "both");
