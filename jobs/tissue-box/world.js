@@ -39,7 +39,7 @@ const pillowM = mat(0xffffff, 0.2);
 bed.add(box(0.55, 0.12, 0.32, BX - 0.38, 0.53, -2.68, pillowM, false));                  // pillows
 bed.add(box(0.55, 0.12, 0.32, BX + 0.38, 0.53, -2.68, pillowM, false));
 bed.add(box(1.54, 0.04, 1.2, BX, 0.49, -1.45, mat(0x7d6cff, 0.25), false));            // blanket
-solid(bed);
+// no solid(bed): every camera here sits above the mattress on purpose; unclip pushed the close shots into the nightstand (r1)
 const P_PILLOW = V3(BX + 0.38, 0.6, -2.62);
 scene.add(box(0.45, 0.5, 0.4, BX - 1.2, 0.25, -2.7, mat(0x5a4ce0, 0.28)));             // night stand left
 const NX = BX + 1.15;
@@ -82,8 +82,8 @@ function ringOf(hex, r) {
   const m = new THREE.MeshBasicMaterial({ color: new THREE.Color(hex).multiplyScalar(2), toneMapped: false, transparent: true, opacity: 0, depthTest: false });
   const o = new THREE.Mesh(new THREE.TorusGeometry(r, 0.005, 8, 40), m); o.renderOrder = 21; scene.add(o); RINGS.push(o); return o;
 }
-const rBox = ringOf(RED, 0.2), rLens = ringOf(RED, 0.035), rSlot = ringOf(RED, 0.1), rSide = ringOf(RED, 0.09), rPil = ringOf(RED, 0.25);
-const gSlot = ringOf(GREEN, 0.1), gSide = ringOf(GREEN, 0.09), gFront = ringOf(GREEN, 0.11), gC = CORN_L.map(() => ringOf(GREEN, 0.025));
+const rBox = ringOf(RED, 0.2), rLens = ringOf(RED, 0.035), rSlot = ringOf(RED, 0.065), rSide = ringOf(RED, 0.06), rPil = ringOf(RED, 0.25);
+const gSlot = ringOf(GREEN, 0.065), gSide = ringOf(GREEN, 0.06), gFront = ringOf(GREEN, 0.07), gC = CORN_L.map(() => ringOf(GREEN, 0.025));
 const rG = ringOf(GREEN, 0.15), rGlint = ringOf(RED, 0.035);
 
 const LIGHTS = []; scene.traverse((o) => { if (o.isLight) LIGHTS.push([o, o.intensity]); });
@@ -113,7 +113,7 @@ const SH = [
   // s1: close on the nightstand, easing back to the wide
   { at: 0, K: [[0, [NX + 0.25, 0.85, -1.85, ...BOXP, 46]], [3, [0.55, 1.4, 0.9, 0.0, 0.6, -2.4, 58]]] },
   // s2: from the foot side, pillow + box together
-  { at: T.s2, K: st([-0.1, 1.15, -1.1, 0.15, 0.56, -2.65, 50], [-0.12, 1.12, -1.2, 0.15, 0.56, -2.65, 48]) },
+  { at: T.s2, K: st([-0.95, 1.05, -1.55, 0.2, 0.56, -2.65, 50], [-0.9, 1.02, -1.62, 0.2, 0.56, -2.65, 48]) },
   // s3a: close on the side with the lens
   { at: T.s3, K: st(LENSC, [NX - 0.56, 0.66, -2.46, NX - TW / 2, 0.565, -2.66, 32]) },
   // s3b: the slot from above
