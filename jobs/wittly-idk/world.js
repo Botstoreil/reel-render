@@ -254,7 +254,7 @@ function frame(t) {
     nbox("TACOS", 270, 770, sm(TA - 0.1, TA + 0.1, u), YELLOW, INKC, 44, -3);
     nbox("RAMEN", 740, 770, sm(RA - 0.1, RA + 0.1, u), YELLOW, INKC, 44, 3);
     bubble(quote("s4", 3), 110, 870, 820, u, { a: sm(TA - 0.35, TA - 0.1, u), color: CYAN, label: "YOU", tail: "right", px: 80 });
-    burst("EASY.", 230, 1170, 90, sm(RA + 0.1, RA + 0.3, u), LIME, INKC, 64, -8);
+    burst("EASY.", CX, 470, 72, sm(RA + 0.1, RA + 0.3, u), LIME, INKC, 56, -8);
   }
   if (id === "s5") {
     const YO = at("s5", "your"), BO = at("s5", "both");
