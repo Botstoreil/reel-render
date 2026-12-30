@@ -1,0 +1,8 @@
+s1|Hotel room with a connecting door? Never ignore it.
+s2|There's a whole other room behind it, and the keyhole faces your bed.
+s3|A gap underneath, a keyhole, and you can't see who's on the other side.
+s4|First, lock it from your side and check the handle won't turn.
+s5|Shine your flashlight into the keyhole and along the gap.
+s6|A glint or a light? Cover the keyhole and call the front desk.
+s7|Lock it. Check the keyhole.
+s8|Download Hidden Cam. Link in bio.
