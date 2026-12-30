@@ -243,15 +243,15 @@ function draw(t) {
   if (id === "s1") {
     // the cycle bar; the week before the period glows violet on "before", LUTEAL PHASE tag on "luteal"
     const Be = on("s1", "before", u, 0.05, 0.3), Lu = on("s1", "luteal", u, 0.05, 0.3);
-    cycleBar(900, sm(0, 0.25, u), Be, VIOLET, 0.25 + 0.5 * cl(u / Math.max(1, d)));
+    cycleBar(900, sm(-LEAD, 0.25 - LEAD, u), Be, VIOLET, 0.25 + 0.5 * cl(u / Math.max(1, d)));
     tag("THE WEEK BEFORE", 700, 1010, VIOLET, Be * (1 - Lu), 38);
     tag("LUTEAL PHASE", 700, 1010, GOLD, Lu, 46);
-    moon(CX, 700, 70, sm(0, 0.3, u));
+    moon(CX, 700, 70, sm(-LEAD, 0.3 - LEAD, u));
   }
   if (id === "s2") {
     // morning: sun rises; a low battery on "energy"; START SLOW; a glass of water fills on "water"
     const En = on("s2", "energy", u, 0.05, 0.3), Sl = on("s2", "slow", u, 0.05, 0.3), Wa = sm(at("s2", "water") - 0.05, at("s2", "first") + 0.4, u);
-    sun(CX, 720 - 60 * sm(0, d, u), 60, sm(0, 0.3, u), u);
+    sun(CX, 720 - 60 * sm(0, d, u), 60, sm(-LEAD, 0.3 - LEAD, u), u);
     battery(390, 930, 2 * En + 0.4 * Math.sin(u * 6) * En * 0.2, En, GOLD);
     tag("START SLOW", 390, 1100, GREEN, Sl, 44);
     glass(790, 930, Wa, on("s2", "water", u, 0.15, 0.1));
@@ -259,8 +259,8 @@ function draw(t) {
   if (id === "s3") {
     // midday: plate fills on "lunch"; a wobbly line calms on "steadier"
     const Lu = sm(at("s3", "lunch") - 0.1, at("s3", "lunch") + 0.5, u), St = on("s3", "steadier", u, 0.1, 0.4);
-    sun(CX, 640, 50, sm(0, 0.3, u), u);
-    plate(CX, 860, sm(0, 0.3, u), Lu);
+    sun(CX, 640, 50, sm(-LEAD, 0.3 - LEAD, u), u);
+    plate(CX, 860, sm(-LEAD, 0.3 - LEAD, u), Lu);
     wobble(160, 860, 1080, 60 * (1 - St), sm(0.1, 0.4, u), u, mix(RED, GREEN, St));
     tag("STEADIER", CX, 1180, GREEN, St, 44);
   }
@@ -277,26 +277,26 @@ function draw(t) {
   if (id === "s5") {
     // evening: a warm mug steams on "warm"; a bed with Z's on "bed"; clock turns back a little on "earlier"
     const Wa = on("s5", "warm", u, 0.1, 0.25), Be = on("s5", "bed", u, 0.05, 0.3), Ea = on("s5", "earlier", u, 0.1, 0.5);
-    moon(820, 620, 50, sm(0, 0.3, u));
+    moon(820, 620, 50, sm(-LEAD, 0.3 - LEAD, u));
     mug(300, 760, 0.9, Wa, u, Wa);
     bed(CX, 1040, Be);
-    zz(CX - 120, 940, Be, u);
+    zz(CX + 20, 960, Be, u);
     clock(760, 790, 90, Be, lerp(11, 10, Ea));
     tag("EARLIER", 760, 920, GOLD, Ea, 38);
   }
   if (id === "s6") {
     // the Luna log: a face per luteal day fills in on "log"; +XP on "XP"
     const Lo = on("s6", "log", u, 0.05, 0.3), Xp = on("s6", "xp", u, 0.05, 0.3);
-    phone(CX, 840, 880, 520, sm(0, 0.3, u));
-    moon(CX - 330, 660, 26, sm(0, 0.3, u));
-    tag("HOW I FELT", CX - 100, 660, VIOLET, sm(0, 0.3, u), 34);
+    phone(CX, 840, 880, 520, sm(-LEAD, 0.3 - LEAD, u));
+    moon(CX - 330, 660, 26, sm(-LEAD, 0.3 - LEAD, u));
+    tag("HOW I FELT", CX - 100, 660, VIOLET, sm(-LEAD, 0.3 - LEAD, u), 34);
     const moods = [0, 1, 0, -1, 0, 1, 1];
-    for (let i = 0; i < 7; i++) { const k = sm(at("s6", "log") - 0.1 + i * 0.14, at("s6", "log") + 0.15 + i * 0.14, u); cell(i, 840, GOLD, sm(0.05, 0.3, u), Xp); face(DX(i), 840, 34, moods[i], moods[i] < 0 ? VIOLET : GREEN, k); }
+    for (let i = 0; i < 7; i++) { const k = sm(at("s6", "log") - 0.1 + i * 0.14, at("s6", "log") + 0.15 + i * 0.14, u); cell(i, 840, GOLD, sm(-LEAD, 0.3 - LEAD, u), Xp); face(DX(i), 840, 34, moods[i], moods[i] < 0 ? VIOLET : GREEN, k); }
     tag("+XP", CX, 980, GOLD, Xp, 56 * (1 + 0.15 * flash(u, at("s6", "xp"))));
   }
   if (id === "s7") {
     // next cycle: the moon walks along the bar toward the luteal week, which glows gold; check on "coming"
-    const Ne = sm(0, 0.3, u), Kn = on("s7", "know", u, 0.05, 0.3), Co = on("s7", "coming", u, 0.05, 0.35);
+    const Ne = sm(-LEAD, 0.3 - LEAD, u), Kn = on("s7", "know", u, 0.05, 0.3), Co = on("s7", "coming", u, 0.05, 0.35);
     tag("NEXT CYCLE", CX, 700, VIOLET, Ne, 44);
     cycleBar(900, Ne, Kn, GOLD, lerp(0.1, 0.7, sm(0, d, u)));
     tag("LUTEAL WEEK", 700, 1010, GOLD, Kn, 40);
@@ -305,12 +305,12 @@ function draw(t) {
   x.restore();
 
   if (id === "s1") words(["A GENTLE", "LUTEAL DAY"], GOLD, 390, 0.0, 1, 140, Math.max(flash(u, 0.05), flash(u, at("s1", "luteal"))));
-  if (id === "s2") words(["MORNING:", "START SLOW"], ORANGE, 400, 0.0, 1, 140, flash(u, at("s2", "slow")) * 0.6);
-  if (id === "s3") words(["MIDDAY:", "REAL LUNCH"], GREEN, 400, 0.0, 1, 140, flash(u, at("s3", "lunch")) * 0.6);
-  if (id === "s4") words(["AFTERNOON:", "SHORT WALK"], GREEN, 400, 0.0, 1, 140, flash(u, at("s4", "walk")) * 0.6);
-  if (id === "s5") words(["EVENING:", "WARM + REST"], VIOLET, 400, 0.0, 1, 140, flash(u, at("s5", "bed")) * 0.6);
-  if (id === "s6") words(["LOG HOW", "YOU FELT"], GOLD, 400, 0.0, 1, 140, flash(u, at("s6", "xp")) * 0.6);
-  if (id === "s7") words(["SEE IT", "COMING"], ORANGE, 400, 0.0, 1, 150, flash(u, at("s7", "coming")));
+  if (id === "s2") words(["MORNING:", "START SLOW"], ORANGE, 400, -LEAD, 1, 140, flash(u, at("s2", "slow")) * 0.6);
+  if (id === "s3") words(["MIDDAY:", "REAL LUNCH"], GREEN, 400, -LEAD, 1, 140, flash(u, at("s3", "lunch")) * 0.6);
+  if (id === "s4") words(["AFTERNOON:", "SHORT WALK"], GREEN, 400, -LEAD, 1, 140, flash(u, at("s4", "walk")) * 0.6);
+  if (id === "s5") words(["EVENING:", "WARM + REST"], VIOLET, 400, -LEAD, 1, 140, flash(u, at("s5", "bed")) * 0.6);
+  if (id === "s6") words(["LOG HOW", "YOU FELT"], GOLD, 400, -LEAD, 1, 140, flash(u, at("s6", "xp")) * 0.6);
+  if (id === "s7") words(["SEE IT", "COMING"], ORANGE, 400, -LEAD, 1, 150, flash(u, at("s7", "coming")));
   if (id === "s8") {
     const [c1 = "GET LUNA", c2 = "PERIOD RPG"] = BRAND.cta || [];
     const k = back(0.0, 0.35, u);
