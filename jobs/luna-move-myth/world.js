@@ -207,14 +207,14 @@ function draw(t) {
 
   if (id === "s1") {
     // a dumbbell + a period drop, crossed out ("can't exercise"), then the whole idea stamped MYTH
-    const Ca = on("s1", "can't", u, 0.05, 0.4), Ex = on("s1", "exercise", u, 0.1, 0.3), Pe = on("s1", "period", u, 0.05, 0.3), My = on("s1", "myth", u, 0.05, 0.25);
+    const Ca = on("s1", "can't", u, 0.05, 0.4), Ex = on("s1", "exercise", u, 0.1, 0.3), Pe = on("s1", "period", u, 0.05, 0.3), My = on("s1", "believe", u, 0.05, 0.3);
     const wob = 0.12 * Math.sin(u * 5);
     dumbbell(CX - 60, 780, 0.9, sm(0, 0.3, u), RED, wob);
     drop(CX + 250, 700, 34, Pe);
     cross(CX - 60, 780, 130, Ca);
     tag("NO EXERCISE?", CX, 990, RED, Ex, 50);
-    const st = back(at("s1", "myth") - 0.05, at("s1", "myth") + 0.3, u);
-    if (My > 0) { x.save(); x.translate(CX, 1130); x.rotate(-0.08); x.scale(0.6 + 0.6 * st, 0.6 + 0.6 * st); tag("MYTH!", 0, 0, GOLD, My, 70); x.restore(); }
+    const pop = 1 + 0.12 * flash(u, at("s1", "myth"));
+    tag("MYTH!", CX, 1130, GOLD, My, 76 * pop);
   }
   if (id === "s2") {
     // curled up on the couch all week; the week's days light red one by one; "WAITING..."
@@ -238,11 +238,11 @@ function draw(t) {
   if (id === "s4") {
     // a green person walking gently; energy arrow up; check on "help"
     const Ma = on("s4", "many", u, 0.05, 0.3), Ge = on("s4", "gentle", u, 0.05, 0.3), Mo = on("s4", "movement", u, 0.05, 0.3), He = on("s4", "help", u, 0.05, 0.3);
-    tag("FOR MANY PEOPLE", CX, 640, VIOLET, Ma, 40);
-    person(CX - 80, 930, 1.15, "walk", mix(VIOLET, GREEN, Ge), sm(0, 0.3, u), u * 5 * (0.3 + 0.7 * Ge));
-    arrowUp(CX + 180, 1000, 790, Mo, GOLD);
-    check(CX + 300, 760, 0.55, He);
-    tag("GENTLE MOVES", CX, 1150, GREEN, Mo, 48);
+    tag("FOR MANY PEOPLE", CX, 605, VIOLET, Ma, 40);
+    person(CX - 80, 960, 1.15, "walk", mix(VIOLET, GREEN, Ge), sm(0, 0.3, u), u * 5 * (0.3 + 0.7 * Ge));
+    arrowUp(CX + 180, 1040, 830, Mo, GOLD);
+    check(CX + 300, 800, 0.55, He);
+    tag("GENTLE MOVES", CX, 1180, GREEN, Mo, 48);
   }
   if (id === "s5") {
     // three easy options pop on their words, then "HOW YOU FEEL" with the moon
