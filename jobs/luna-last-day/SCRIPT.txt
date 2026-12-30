@@ -1,0 +1,8 @@
+s1|Period finally over? Never forget to log the last day.
+s2|You logged day one, then nothing. Your calendar just shows a start.
+s3|So how long was it? Four days? Seven? You can't tell.
+s4|Tap the last day too. One tap when it ends.
+s5|And every log is XP, so the last day counts too.
+s6|After a few cycles, you see your usual length. Much longer than usual? Talk to a doctor.
+s7|Log the start. Log the end.
+s8|Get Luna, the period tracker that's a game. Link in bio.
