@@ -193,8 +193,7 @@ function draw(t) {
     row(800, In, [1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0], RED, [0, 1, 1, 1, 1, 1, 1]);
     bracket(0, 3, 900, ORANGE, Fo * (1 - 0.6 * Se), "4 DAYS?", 38);
     bracket(0, 6, 1010, ORANGE, Se, "7 DAYS?", 38);
-    cross(CX, 800, 120, Te);
-  }
+    cross(CX, 800, 150, sm(at("s3", "tell") - 0.05, at("s3", "tell") + 0.12, u));  }
   if (id === "s4") {
     // inside the Luna phone: 4 drops logged, a tap on cell 5 on "tap", it fills; LAST DAY + check on "ends"
     const Ta = on("s4", "tap", u, 0.05, 0.1), Tk = sm(at("s4", "tap"), at("s4", "tap") + 0.6, u), Ta2 = sm(at("s4", "tap", 2), at("s4", "tap", 2) + 0.6, u), En = on("s4", "ends", u, 0.05, 0.3);
@@ -226,16 +225,17 @@ function draw(t) {
     const lens = [5, 5, 6];
     const rows = [640, 760, 880];
     rows.forEach((Y, r) => {
-      const k = sm(r * 0.22, r * 0.22 + 0.35, Cy) * (1 - 0.7 * Dr);
+      const k = sm(r * 0.22, r * 0.22 + 0.35, Cy) * (1 - 0.88 * Dr);
       for (let i = 0; i < 7; i++) { cell(i, Y, RED, k, 0, 96); drop(DX(i), Y, 0.8, RED, i < lens[r] ? k : 0); }
     });
-    if (Us > 0) { x.save(); x.globalAlpha = cl(Us) * (1 - 0.7 * Dr); x.setLineDash([16, 12]); x.strokeStyle = GREEN; x.lineWidth = 6; glow(GREEN, 12); rr(DX(0) - 62, 575, DX(5) - DX(0) + 124, 370, 26); x.stroke(); x.restore(); }
+    if (Us > 0) { x.save(); x.globalAlpha = cl(Us) * (1 - Dr); x.setLineDash([16, 12]); x.strokeStyle = GREEN; x.lineWidth = 6; glow(GREEN, 12); rr(DX(0) - 62, 575, DX(5) - DX(0) + 124, 370, 26); x.stroke(); x.restore(); }
     tag("YOUR USUAL", DX(5) + 40, 560, GREEN, Us * (1 - Dr), 38);
     const LY = 1010;
-    for (let i = 0; i < 7; i++) { const k = sm(at("s6", "longer") - 0.1 + i * 0.06, at("s6", "longer") + 0.2 + i * 0.06, u); cell(i, LY, ORANGE, k * (1 - 0.5 * Dr), k, 96); drop(DX(i), LY, 0.8, ORANGE, k * (1 - 0.5 * Dr)); }
+    for (let i = 0; i < 7; i++) { const k = sm(at("s6", "longer") - 0.1 + i * 0.06, at("s6", "longer") + 0.2 + i * 0.06, u); cell(i, LY, ORANGE, k * (1 - 0.88 * Dr), k, 96); drop(DX(i), LY, 0.8, ORANGE, k * (1 - 0.88 * Dr)); }
     tag("MUCH LONGER?", CX, LY + 100, ORANGE, Lo * (1 - Dr), 42);
-    medCross(CX, 760, Dr);
-    tag("TALK TO A DOCTOR", CX, 900, GREEN, Dr, 46);
+    if (Dr > 0) { x.save(); x.globalAlpha = 0.85 * cl(Dr); x.fillStyle = "rgba(18,10,42,1)"; rr(CX - 330, 640, 660, 360, 40); x.fill(); x.restore(); }
+    medCross(CX, 750, Dr);
+    tag("TALK TO A DOCTOR", CX, 910, GREEN, Dr, 50);
   }
   if (id === "s7") {
     // a week with a green start and a green end
