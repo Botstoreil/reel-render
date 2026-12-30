@@ -225,13 +225,13 @@ function drawInk(t) {
     const [ex, ey] = B.elbow, [hx, hy] = B.hand, [sx, sy] = B.sh, [kx, ky] = B.knee, [fx, fy] = B.foot;
     const El = on("s2", "elbows", u, 0.05, 0.3);
     ring(ex, ey, 46, RED, El, 8);
-    tag("ELBOWS BENT", 330, 560, RED, El, 44);
+    tag("ELBOWS BENT", 330, 610, RED, El, 44);
     const Pu = on("s2", "pull", u, 0.05, 0.3), j = 6 * Math.sin(u * 14) * Pu;
     arrow(hx - 10, hy - 50 + j, lerp(hx, sx, 0.6), lerp(hy, sy, 0.6) - 50 + j, RED, Pu, 14);
     const Hg = on("s2", "hang", u, 0.05, 0.3);
     ring(fx, fy, 44, RED, Hg, 8);
     arrow(fx + 70, fy - 30, fx + 70, ky - 30, RED, Hg, 12);
-    tag("LEGS JUST HANG", 740, 560, RED, Hg, 44);
+    tag("LEGS JUST HANG", 740, 610, RED, Hg, 44);
   }
   if (id === "s3") {
     // the low back pinches, the neck cranks back
@@ -240,12 +240,12 @@ function drawInk(t) {
     const [lx, ly] = lowBack(B), [nx, ny] = B.neck;
     const Pi = on("s3", "pinch", u, 0.05, 0.3);
     strain(lx, ly, 60, Pi * (0.8 + 0.2 * Math.sin(u * 9)), u);
-    tag("LOW BACK PINCH", 720, 560, RED, Pi, 44);
+    tag("LOW BACK PINCH", 760, 600, RED, Pi, 44);
     const Nk = on("s3", "neck", u, 0.05, 0.3);
     ring(nx, ny, 48, RED, Nk, 8);
     const Cr = on("s3", "cranks", u, 0.05, 0.3);
     strain(nx, ny, 62, Cr * (0.8 + 0.2 * Math.sin(u * 9)), u);
-    tag("NECK CRANKED", 300, 560, RED, Nk, 44);
+    tag("NECK CRANKED", 290, 650, RED, Nk, 44);
   }
   if (id === "s4") {
     // green: arms go straight, the feet kick back into the hands, the body rises into the bow
@@ -255,10 +255,10 @@ function drawInk(t) {
     const [ex, ey] = B.elbow, [fx, fy] = B.foot;
     const St = on("s4", "straight", u, 0.05, 0.35);
     ring(ex, ey, 44, GREEN, St * Up, 8);
-    tag("ARMS STRAIGHT", 330, 540, GREEN, St * Up, 44);
+    tag("ARMS STRAIGHT", 330, 600, GREEN, St * Up, 44);
     const Kk = on("s4", "kick", u, 0.05, 0.35), j = 6 * Math.sin(u * 10) * Kk;
-    arrow(fx + 40, fy - 10, fx + 210 + j, fy - 10, GREEN, Kk, 14);
-    tag("KICK BACK", 760, 540, GREEN, Kk, 48);
+    arrow(fx + 40, fy - 10, fx + 150 + j, fy - 10, GREEN, Kk, 14);
+    tag("KICK BACK", 760, 600, GREEN, Kk, 48);
     check(900, 690, 0.55, on("s4", "hands", u, 0.0, 0.5));
   }
   if (id === "s5") {
@@ -267,10 +267,10 @@ function drawInk(t) {
     const B = fig(BX, FY, BIG, GREEN, POSE.good);
     const [fx, fy] = B.foot, [sx, sy] = B.sh, [hx, hy] = B.head;
     const Kk = on("s5", "kick", u, 0.05, 0.3), j = 5 * Math.sin(u * 10) * Kk;
-    arrow(fx + 40, fy - 10, fx + 190 + j, fy - 10, GREEN, Kk, 12);
+    arrow(fx + 40, fy - 10, fx + 140 + j, fy - 10, GREEN, Kk, 12);
     const Li = on("s5", "lifts", u, 0.05, 0.35);
     arrow(sx + 30, sy + 150, sx + 30, sy - 20, GREEN, Li, 13);
-    tag("CHEST LIFTS", 760, 540, GREEN, Li, 46);
+    tag("CHEST LIFTS", 760, 600, GREEN, Li, 46);
     const Gz = on("s5", "gaze", u, 0.05, 0.35);
     dline(hx - B.R - 20, hy - 8, 70, hy - 30, GREEN, Gz);
     tag("LOOK FORWARD", 300, hy - 150, GREEN, Gz, 44);
