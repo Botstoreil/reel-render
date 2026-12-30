@@ -276,7 +276,7 @@ function drawInk(t) {
     dline(hx - 20, hy + B.R, hx - 50, FY - 6, GREEN, Gz);
     ring(hx - 50, FY - 6, 30, GREEN, on("s5", "mat", u, 0.05, 0.3), 7);
     tag("GAZE DOWN", 280, 860, GREEN, Gz, 44);
-    check(840, 680, 0.55, on("s5", "mat", u, 0.0, 0.5));
+    check(870, 600, 0.55, on("s5", "mat", u, 0.0, 0.5));
   }
   if (id === "s6") {
     // back feels it? (orange) lower down flat and rest the forehead on the mat, slow breathing rings at the head
