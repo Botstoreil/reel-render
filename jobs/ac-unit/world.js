@@ -72,7 +72,7 @@ const cordRed = beam(RED, 2.2, 0.02);
 const height = beam(RED, 2.4, 0.016);
 const P_FLOOR = V3(-0.75, 0.02, -2.75), P_UNDER = V3(-0.75, AC.y - 0.16, -2.75);
 const sight = beam(RED, 3.0, 0.014);
-const FAN = [V3(-1.6, 0.4, 0.6), V3(1.6, 0.4, 0.6), V3(0, 0.3, 1.2), V3(-2.4, 1.0, -0.6), V3(2.4, 1.0, -0.6)].map((p) => [p, beam(RED, 1.6, 0.01)]);
+const FAN = [V3(-1.6, 0.4, 0.6), V3(1.6, 0.4, 0.6), V3(0, 0.3, 1.2), V3(-2.4, 1.0, -0.6), V3(2.4, 1.0, -0.6)].map((p) => [p, beam(RED, 2.2, 0.014)]);
 const zoneM = new THREE.MeshBasicMaterial({ color: new THREE.Color(GREEN).multiplyScalar(1.2), toneMapped: false, transparent: true, opacity: 0, depthWrite: false });
 const zone = new THREE.Mesh(new THREE.CircleGeometry(0.5, 40), zoneM); zone.rotation.x = -Math.PI / 2; zone.position.set(0, 0.015, 0.0); scene.add(zone);
 const FL = V3(0.25, 1.3, -0.1);
@@ -120,7 +120,7 @@ const SH = [
   // s2: wide, bed + AC, the height line on the left
   { at: T.s2, K: st([1.8, 1.9, 1.5, 0, 1.5, -2.2, 60], [1.65, 1.85, 1.3, 0, 1.5, -2.2, 58]) },
   // s3: from the AC's side, the view fan into the room
-  { at: T.s3, K: st([-0.35, 2.8, -2.4, 0.2, 0.9, 0.2, 68], [-0.3, 2.78, -2.3, 0.2, 0.9, 0.2, 66]) },
+  { at: T.s3, K: st([2.2, 2.3, 2.6, 0, 1.9, -1.5, 62], [2.05, 2.28, 2.4, 0, 1.9, -1.5, 60]) },
   // s3b: from the foot of the bed, looking up (nobody looks up)
   { at: T.nobody - 0.1, K: st([0.3, 1.3, 0.6, 0, 2.2, -2.6, 58], [0.25, 1.25, 0.45, 0, 2.25, -2.6, 56]) },
   // s4: wide, dimming, the green zone at the foot of the bed
