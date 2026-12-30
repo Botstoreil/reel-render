@@ -82,9 +82,9 @@ function ringOf(hex, r) {
   const m = new THREE.MeshBasicMaterial({ color: new THREE.Color(hex).multiplyScalar(2), toneMapped: false, transparent: true, opacity: 0, depthTest: false });
   const o = new THREE.Mesh(new THREE.TorusGeometry(r, 0.005, 8, 40), m); o.renderOrder = 21; scene.add(o); RINGS.push(o); return o;
 }
-const rBox = ringOf(RED, 0.2), rLens = ringOf(RED, 0.035), rSlot = ringOf(RED, 0.065), rSide = ringOf(RED, 0.06), rPil = ringOf(RED, 0.25);
-const gSlot = ringOf(GREEN, 0.065), gSide = ringOf(GREEN, 0.06), gFront = ringOf(GREEN, 0.07), gC = CORN_L.map(() => ringOf(GREEN, 0.025));
-const rG = ringOf(GREEN, 0.15), rGlint = ringOf(RED, 0.035);
+const rBox = ringOf(RED, 0.2), rLens = ringOf(RED, 0.035), rSlot = ringOf(RED, 0.065), rSide = ringOf(RED, 0.045), rPil = ringOf(RED, 0.25);
+const gSlot = ringOf(GREEN, 0.065), gSide = ringOf(GREEN, 0.05), gFront = ringOf(GREEN, 0.055), gC = CORN_L.map(() => ringOf(GREEN, 0.025));
+const rG = ringOf(GREEN, 0.1), rGlint = ringOf(RED, 0.035);
 
 const LIGHTS = []; scene.traverse((o) => { if (o.isLight) LIGHTS.push([o, o.intensity]); });
 
@@ -108,24 +108,26 @@ endCard([["LIGHTS OFF.", 1], ["LIGHT UP THE BOX.", 1]]);
 const st = (a, b = a) => [[0, a], [3, b]];
 const BOXP = [NX, 0.56, -2.68];
 const WIDE = [0.6, 1.6, 1.6, 0.0, 0.6, -2.4, 60];
-const LENSC = [NX - 0.6, 0.66, -2.45, NX - TW / 2, 0.565, -2.66, 34];
+const LY = 0.61;                                                                          // aim above the lens: the tissue stays under the title (r2)
+const LENSC = [NX - 0.6, 0.66, -2.45, NX - TW / 2, LY, -2.66, 36];
+const LENSC2 = [NX - 0.56, 0.66, -2.46, NX - TW / 2, LY, -2.66, 34];
 const SH = [
   // s1: close on the nightstand, easing back to the wide
   { at: 0, K: [[0, [NX + 0.25, 0.85, -1.85, ...BOXP, 46]], [3, [0.55, 1.4, 0.9, 0.0, 0.6, -2.4, 58]]] },
   // s2: from the foot side, pillow + box together
   { at: T.s2, K: st([-0.95, 1.05, -1.55, 0.2, 0.56, -2.65, 50], [-0.9, 1.02, -1.62, 0.2, 0.56, -2.65, 48]) },
   // s3a: close on the side with the lens
-  { at: T.s3, K: st(LENSC, [NX - 0.56, 0.66, -2.46, NX - TW / 2, 0.565, -2.66, 32]) },
+  { at: T.s3, K: st(LENSC, LENSC2) },
   // s3b: the slot from above
   { at: T.slot3 - 0.15, K: st([NX - 0.3, 0.95, -2.25, NX, 0.6, -2.68, 40], [NX - 0.28, 0.93, -2.27, NX, 0.6, -2.68, 38]) },
   // s3c: back on the side
-  { at: T.side3 - 0.15, K: st(LENSC, [NX - 0.56, 0.66, -2.46, NX - TW / 2, 0.565, -2.66, 32]) },
+  { at: T.side3 - 0.15, K: st(LENSC, LENSC2) },
   // s4: from behind the flashlight on the bed
   { at: T.s4, K: st([BX - 0.1, 1.05, -1.0, ...BOXP, 44], [BX - 0.08, 1.03, -1.05, ...BOXP, 42]) },
   // s5: close three-quarter: slot, side, front, corners
-  { at: T.s5, K: st([NX - 0.45, 0.85, -2.15, ...BOXP, 40], [NX - 0.42, 0.84, -2.18, ...BOXP, 38]) },
+  { at: T.s5, K: st([NX - 0.62, 0.98, -2.0, NX, 0.6, -2.68, 46], [NX - 0.58, 0.96, -2.04, NX, 0.6, -2.68, 44]) },
   // s6a: close on the lens: glint
-  { at: T.s6, K: st(LENSC, [NX - 0.56, 0.66, -2.46, NX - TW / 2, 0.565, -2.66, 31]) },
+  { at: T.s6, K: st(LENSC, LENSC2) },
   // s6b: the box turns away, then the phone
   { at: T.turn - 0.15, K: st([NX - 0.5, 0.95, -1.95, ...BOXP, 44], [NX - 0.6, 1.0, -1.85, NX - 0.3, 0.7, -2.5, 48]) },
   // s7-s8: calm wide
@@ -198,9 +200,9 @@ run("tissue-box", (t) => {
   rGlint.material.opacity = sm(T.glint - 0.05, T.glint + 0.12, t) * (1 - sm(T.turn - 0.25, T.turn - 0.05, t)) * pul;
   rGlint.scale.setScalar(1 + 0.5 * flash(t, T.glint) + 0.4 * flash(t, T.open));
   const gA = sm(T.host - 0.25, T.host, t) * (1 - sm(T.s7 - 0.15, T.s7, t));
-  gph.visible = gA > 0.01; gph.scale.setScalar(Math.max(0.001, 0.75 * gA));
+  gph.visible = gA > 0.01; gph.scale.setScalar(Math.max(0.001, 0.5 * gA));
   gph.position.set(GPH.x, GPH.y + 0.02 * Math.sin(t * 2.5), GPH.z);
-  gph.userData.screen.material.color.set(GREEN).multiplyScalar(0.5 + 1.2 * flash(t, T.host));
+  gph.userData.screen.material.color.set(GREEN).multiplyScalar(0.3 + 0.4 * flash(t, T.host));     // r2: full glow blew out the frame
   rG.position.copy(gph.position);
   rG.material.opacity = sm(T.host - 0.05, T.host + 0.1, t) * (1 - sm(T.s7 - 0.15, T.s7, t)) * pul;
 
