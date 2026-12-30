@@ -1,8 +1,8 @@
-s1|Tissue box on the desk facing the bed? Never ignore it.
-s2|Hidden cameras are sold built into tissue boxes.
-s3|The lens hides in a small hole in the side of the box.
-s4|Instead, pick it up and look at every side.
-s5|Look for a small hole, a wire, or a box that feels too heavy.
-s6|Shine your torch on it and watch for a glint.
-s7|Check the tissue box. Look at every side.
-s8|Save this for your next stay. Download Hidden Cam.
+s1|Tissue box on the nightstand, facing the bed? Never trust it blindly.
+s2|It sits right by the pillow, and nobody looks twice at a tissue box.
+s3|A tiny dark hole in the slot or the side, and you'd never notice it.
+s4|Lights off, and shine your flashlight straight at the box.
+s5|Check the slot, the sides and the corners.
+s6|A steady glint that doesn't belong? Don't open it. Turn it away and tell the host.
+s7|Lights off. Light up the box.
+s8|Download Hidden Cam. Link in bio.
