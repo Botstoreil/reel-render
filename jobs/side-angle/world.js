@@ -180,7 +180,7 @@ const POSE = {
   // good: knee over the ankle, forearm light, chest open, top arm long over the ear
   good: { ...LEGS, mid: [-112, -254], sh: [-28, -303], head: [52, -352], e1: [-22, -212], h1: [-118, -216], e2: [28, -415], h2: [118, -470] },
   // top arm tired: hand on the top hip
-  hand: { ...LEGS, mid: [-112, -254], sh: [-28, -303], head: [52, -352], e1: [-22, -212], h1: [-118, -216], e2: [-100, -372], h2: [-188, -232] },
+  hand: { ...LEGS, mid: [-112, -254], sh: [-28, -303], head: [52, -352], e1: [-22, -212], h1: [-118, -216], e2: [-132, -326], h2: [-198, -238] },
 };
 // legs: plain lerp (both feet stay planted); upper body: lerp by bone angle and length so arms never shrink mid-move
 const PAR = { mid: "hip", sh: "hip", head: "sh", e1: "sh", h1: "e1", e2: "sh", h2: "e2" };
@@ -241,7 +241,7 @@ function drawInk(t) {
   const z = 1 + 0.035 * cl(u / Math.max(1, d)) + 0.05 * cut * cut;
   x.save(); x.translate(CX, 900); x.scale(z, z); x.translate(-CX, -900);
 
-  const FY = 1150, SC = 1.08, PX = 712; // floor above the caption pill (~1265-1320); back foot ~x 130
+  const FY = 1150, SC = 1.2, PX = 760; // floor above the caption pill (~1265-1320); back foot ~x 118
   if (id === "s1") {
     // warrior two, then on "sink" folds over and sinks into the front thigh (red)
     const St = sm(at("s1", "sink") - 0.15, at("s1", "sink") + 0.5, u);
@@ -266,7 +266,7 @@ function drawInk(t) {
     strain(ex, ey + 8, 58, E * (1 - Ch * 0.5), u);
     tag("HEAVY ELBOW", 300, 680, RED, E, 46);
     const [sx, sy] = B.sh;
-    arrow(sx + 40, sy - 70, sx + 40, FY - 60, RED, Ch, 13);
+    arrow(sx + 95, sy - 40, sx + 95, FY - 50, RED, Ch, 13);
     tag("CHEST CAVES", 300, 780, RED, Ch, 46);
   }
   if (id === "s3") {
@@ -288,9 +288,9 @@ function drawInk(t) {
     const [ex, ey] = B.elbow, [hx, hy] = B.hand;
     arrow(lerp(ex, hx, 0.5), ey + 70, lerp(ex, hx, 0.5), ey + 5, GREEN, on("s4", "light", u, 0.0, 0.35), 12);
     const F = on("s4", "feather", u, 0.15, 0.3);
-    feather(300, 800 - 20 * Math.sin(u * 3), 1.3, F, GREEN, u);
+    feather(310, 830 - 20 * Math.sin(u * 3), 2.0, F, GREEN, u);
     tag("LIGHT", 300, 680, GREEN, on("s4", "light", u, 0.0, 0.3), 50);
-    check(820, 560, 0.55, F);
+    check(560, 600, 0.55, F);
   }
   if (id === "s5") {
     // knee slides over the ankle (plumb), then the chest turns open
@@ -304,10 +304,17 @@ function drawInk(t) {
     ring(kx, ky, 46, GREEN, on("s5", "ankle", u, 0.0, 0.3) * (1 - Op * 0.6), 8);
     tag("KNEE OVER ANKLE", 300, 680, GREEN, Kn * (1 - Op * 0.8), 44);
     const [sx, sy] = B.sh;
-    x.save(); x.globalAlpha = on("s5", "open", u, 0.05, 0.3); x.strokeStyle = GREEN; x.lineWidth = 12; x.lineCap = "round";
-    x.beginPath(); x.arc(sx, sy, 120, Math.PI * 0.55, Math.PI * 1.05); x.stroke(); x.restore();
+    const Oa = on("s5", "open", u, 0.05, 0.3);
+    if (Oa > 0) {
+      x.save(); x.globalAlpha = Oa; x.strokeStyle = GREEN; x.lineWidth = 12; x.lineCap = "round";
+      const a0 = Math.PI * 0.95, a1 = Math.PI * 1.45, R = 150;
+      x.beginPath(); x.arc(sx, sy, R, a0, a1); x.stroke();
+      const tx = sx + Math.cos(a1) * R, ty = sy + Math.sin(a1) * R;
+      x.beginPath(); x.moveTo(tx - 30, ty - 18); x.lineTo(tx, ty); x.lineTo(tx - 26, ty + 26); x.stroke();
+      x.restore();
+    }
     tag("CHEST OPEN", 300, 780, GREEN, Op, 46);
-    check(820, 560, 0.55, on("s5", "open", u, -0.1, 0.5));
+    check(560, 600, 0.55, on("s5", "open", u, -0.1, 0.5));
   }
   if (id === "s6") {
     // top arm tired: the hand comes down to rest on the top hip
@@ -319,12 +326,12 @@ function drawInk(t) {
     tag("TIRED?", 300, 700, ORANGE, on("s6", "tired", u, 0.05, 0.3) * (1 - Hd), 50);
     const [px, py] = B.hip;
     ring(px, py, 50, GREEN, on("s6", "hip", u, 0.0, 0.3), 9);
-    tag("HAND ON HIP", 300, 700, GREEN, Hd, 46);
-    check(820, 560, 0.55, on("s6", "hip", u, 0.0, 0.5));
+    tag("HAND ON HIP", 300, 790, GREEN, Hd, 46);
+    check(560, 600, 0.55, on("s6", "hip", u, 0.0, 0.5));
   }
   if (id === "s7") {
-    mat(CX + 20, 1200, 640, 0.7, GREEN);
-    x.save(); x.globalAlpha = 0.85; fig(CX + 160, 1200, 0.72, GREEN, POSE.good); x.restore();
+    mat(CX + 20, 1140, 700, 0.7, GREEN);
+    x.save(); x.globalAlpha = 0.85; fig(CX + 190, 1140, 0.8, GREEN, POSE.good); x.restore();
   }
   x.restore();
 
@@ -335,9 +342,9 @@ function drawInk(t) {
   if (id === "s5") words(["KNEE OVER ANKLE,", "CHEST OPEN"], GREEN, 330, 0.0, 1, 150, flash(u, at("s5", "open")) * 0.6);
   if (id === "s6") words(["TIRED?", "HAND ON HIP"], GREEN, 330, 0.0, 1, 150, flash(u, at("s6", "hip")) * 0.6);
   if (id === "s7") {
-    words(["LIGHT ARM."], ORANGE, 590, 0.0, 1, 150, flash(u, 0.05));
-    words(["OPEN CHEST."], ORANGE, 760, at("s7", "open") - 0.05, 1, 150, flash(u, at("s7", "open")));
-    underline(850, 640, sm(at("s7", "open"), at("s7", "open") + 0.4, u), ORANGE);
+    words(["LIGHT ARM."], ORANGE, 440, 0.0, 1, 150, flash(u, 0.05));
+    words(["OPEN CHEST."], ORANGE, 600, at("s7", "open") - 0.05, 1, 150, flash(u, at("s7", "open")));
+    underline(690, 640, sm(at("s7", "open"), at("s7", "open") + 0.4, u), ORANGE);
   }
   if (id === "s8") {
     const [c1 = "DOWNLOAD", c2 = "YOGAFLOW"] = BRAND.cta || [];
