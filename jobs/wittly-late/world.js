@@ -270,14 +270,15 @@ function frame(t) {
     mine("ugh. again?", 660, 450, A0(u), "#ffd0d5", 48, 2);
     nia("so sorry!! i know", 110, 540, sm(ST - 0.3, ST - 0.05, u), 40);
     nia("running!! almost there", 110, 680, sm(RU - 0.3, RU - 0.05, u), 40);
-    face(800, 1100, 110, A0(u), -1, sm(ST - 0.2, TE + 0.3, u), 3);
-    burst("TENSE.", 330, 1120, 115, sm(TE - 0.05, TE + 0.15, u), RED, "#fff", 64, -8);
+    face(760, 960, 140, A0(u), -1, sm(ST - 0.2, TE + 0.3, u), 3);
+    burst("TENSE.", 300, 990, 115, sm(TE - 0.05, TE + 0.15, u), RED, "#fff", 64, -8);
   }
   if (id === "s4") {
     const KE = at("s4", "keep"), GR = at("s4", "grab"), TA = at("s4", "table"), NO = at("s4", "no");
     nbox("KEEP IT EASY", CX, 300, sm(-LEAD, Math.min(KE + 0.1, 0.15), u), MINT, INKC, 70);
-    table(CX, 620, 170, sm(GR - 0.3, GR, u), sm(TA - 0.1, TA + 0.1, u));
-    bubble(quote("s4", 3), 110, 860, 820, u, { a: sm(NO - 0.35, NO - 0.1, u), color: CYAN, label: "YOU", tail: "right", px: 70 });
+    table(CX, 620, 170, A0(u), sm(TA - 0.1, TA + 0.1, u));
+    bubble(quote("s4", 3), 110, 860, 820, u, { a: A0(u), color: CYAN, label: "YOU", tail: "right", px: 70 });
+    burst("BREATHE.", 220, 470, 78, sm(KE + 0.1, KE + 0.3, u) * (1 - sm(NO - 0.1, NO + 0.1, u)), MINT, INKC, 50, -8);
     burst("CALM.", 840, 470, 72, sm(TA + 0.05, TA + 0.25, u), LIME, INKC, 56, 8);
   }
   if (id === "s5") {
