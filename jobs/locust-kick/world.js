@@ -144,7 +144,7 @@ const POSE = {
   // kicking: thighs stay on the floor, knees bend, feet flick up high, chest jerked up, low back crunched, head up
   yank: { hip: [0, -28], k: [116, -30], f: [136, -150], mid: [-112, -50], sh: [-205, -118], head: [-262, -198], e: [-112, -92], h: [-14, -84], n: -140 },
   // right way: legs straight and long, lifted a little, chest a little off the floor, arms long back, gaze down at the mat
-  good: { hip: [0, -28], k: [124, -44], f: [246, -64], mid: [-124, -36], sh: [-248, -62], head: [-342, -88], e: [-140, -70], h: [-30, -66], n: 148 },
+  good: { hip: [0, -28], k: [122, -62], f: [242, -106], mid: [-124, -40], sh: [-246, -86], head: [-338, -126], e: [-140, -96], h: [-30, -100], n: 148 },
 };
 const PAR = { mid: "hip", sh: "hip", head: "sh", e: "sh", h: "e" };
 const ORDER = ["hip", "mid", "sh", "head", "e", "h"];
@@ -224,15 +224,15 @@ function drawInk(t) {
     const [hpx, hpy] = B.hip, [kx, ky] = B.knee, [fx, fy] = B.foot;
     const Kn = on("s2", "knees", u, 0.05, 0.3);
     ring(kx, ky, 46, RED, Kn, 8);
-    tag("KNEES BEND", 700, 790, RED, Kn, 44);
+    tag("KNEES BEND", 720, 770, RED, Kn, 44);
     const Fl = on("s2", "flick", u, 0.05, 0.3), j = 6 * Math.sin(u * 14) * Fl;
     arrow(fx + 50, fy + 90 + j, fx + 50, fy - 50 + j, RED, Fl, 13);
-    tag("FEET FLICK UP", 700, 640, RED, Fl, 44);
+    tag("FEET FLICK UP", 720, 640, RED, Fl, 44);
     const Hv = on("s2", "heavy", u, 0.05, 0.3);
     const tx = lerp(hpx, kx, 0.5), ty = lerp(hpy, ky, 0.5);
     ring(tx, ty, 54, RED, Hv, 8);
     arrow(tx - 110, ty - 170, tx - 110, ty - 40, RED, Hv, 12);
-    tag("LEGS STAY HEAVY", 340, 760, RED, Hv, 44);
+    tag("LEGS STAY HEAVY", 320, 560, RED, Hv, 44);
   }
   if (id === "s3") {
     // the low back pinches (strain star) to fake the height (ring on the raised feet = not real lift)
@@ -243,10 +243,10 @@ function drawInk(t) {
     ring(lx, ly, 56, RED, Lb, 8);
     const Pi = on("s3", "pinches", u, 0.05, 0.3);
     strain(lx, ly, 64, Pi * (0.8 + 0.2 * Math.sin(u * 9)), u);
-    tag("LOW BACK PINCH", 330, 700, RED, Pi, 44);
+    tag("LOW BACK PINCH", 360, 580, RED, Pi, 44);
     const Fk = on("s3", "fake", u, 0.05, 0.3);
     ring(fx + 10, fy - 10, 58, RED, Fk, 8);
-    tag("FAKE HEIGHT", 700, 640, RED, Fk, 46);
+    tag("FAKE HEIGHT", 720, 730, RED, Fk, 46);
   }
   if (id === "s4") {
     // green: the knees straighten and the legs reach long behind, the body settles into a low, long locust
@@ -271,11 +271,11 @@ function drawInk(t) {
     const [sx, sy] = B.sh, [kx, ky] = B.knee, [hx, hy] = B.head;
     arrow(sx + 40, sy - 20, sx + 40, sy - 110, GREEN, Li, 12);
     arrow(kx + 40, ky - 20, kx + 40, ky - 110, GREEN, Li, 12);
-    tag("JUST A LITTLE", 520, 820, GREEN, on("s5", "little", u, 0.05, 0.3), 46);
+    tag("JUST A LITTLE", 620, 740, GREEN, on("s5", "little", u, 0.05, 0.3), 46);
     const Gz = on("s5", "gaze", u, 0.05, 0.35);
     dline(hx - 20, hy + B.R, hx - 50, FY - 6, GREEN, Gz);
     ring(hx - 50, FY - 6, 30, GREEN, on("s5", "mat", u, 0.05, 0.3), 7);
-    tag("GAZE DOWN", 260, 900, GREEN, Gz, 44);
+    tag("GAZE DOWN", 280, 860, GREEN, Gz, 44);
     check(840, 680, 0.55, on("s5", "mat", u, 0.0, 0.5));
   }
   if (id === "s6") {
@@ -286,10 +286,10 @@ function drawInk(t) {
     const B = fig(PX, FY, SC, Dn > 0.25 ? GREEN : ORANGE, LP(POSE.good, POSE.flat, Dn));
     const [lx, ly] = lowBack(B), [hx, hy] = B.head;
     ring(lx, ly, 50, ORANGE, Bq, 8);
-    tag("BACK?", 560, 820, ORANGE, Bq, 52);
+    tag("BACK?", 560, 740, ORANGE, Bq, 52);
     const Rf = on("s6", "rest", u, 0.05, 0.35);
     for (let i = 0; i < 2; i++) { const ph = ((u * 0.7 + i * 0.5) % 1); ring(hx, hy, 60 + 80 * ph, GREEN, Rf * (1 - ph) * 0.8, 6); }
-    tag("REST YOUR HEAD", 520, 860, GREEN, Rf, 46);
+    tag("REST YOUR HEAD", 480, 880, GREEN, Rf, 46);
     check(840, 680, 0.55, on("s6", "forehead", u, 0.0, 0.5));
   }
   if (id === "s7") {
