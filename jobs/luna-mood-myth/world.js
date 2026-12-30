@@ -206,9 +206,9 @@ function draw(t) {
     const Mo = on("s1", "mood", u, 0.05, 0.3), He = on("s1", "head", u, 0.05, 0.3), Ne = on("s1", "never", u, 0.05, 0.3), My = on("s1", "myth", u, 0.05, 0.35);
     face(CX, 860, 130, -1, VIOLET, sm(0, 0.25, u));
     cloud(CX, 640, 0.9, Mo, RED, Mo * (0.6 + 0.4 * Math.sin(u * 18)));
-    tag("ALL IN YOUR HEAD?", CX, 1080, RED, He * (1 - 0.5 * Ne), 50);
-    tag("MYTH", 780, 1200, RED, Ne, 64);
-    cross(780, 1200, 70, My);
+    tag("ALL IN YOUR HEAD?", CX, 1050, RED, He * (1 - 0.5 * Ne), 50);
+    tag("MYTH", 760, 1150, RED, Ne, 64);
+    cross(760, 1150, 62, My);
   }
   if (id === "s2") {
     // the face blames itself: DRAMATIC and MY FAULT tags arrow back onto it
@@ -242,7 +242,7 @@ function draw(t) {
     tag("HORMONES", CX, 640, VIOLET, Ho, 50);
     wave(X0, X1, 800, 90, Sh, VIOLET, u);
     for (let p = 0; p < 3; p++) mini(CX - 160 + p * 160, 1190, 0.7, GREEN, sm(at("s4", "many") - 0.05 + p * 0.08, at("s4", "many") + 0.25 + p * 0.08, u) * (1 - 0.7 * Be), u * 4 + p);
-    tag("BEFORE PERIOD", 700, 1130, VIOLET, Be, 40);
+    tag("BEFORE PERIOD", 700, 1078, VIOLET, Be, 40);
   }
   if (id === "s5") {
     // the Luna log: a mood face per day fills in on "log"; the low days get a gold ring and +XP; IT MAKES SENSE + check
