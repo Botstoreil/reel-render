@@ -52,7 +52,7 @@ const FC = V3(FX, CY, FZ);
 const bronze = mat(0x5a4a7a, 0.16);
 scene.add(box(0.2, 0.05, 0.2, FX, 3.17, FZ, bronze, false));                             // canopy
 scene.add(box(0.035, 0.38, 0.035, FX, 2.97, FZ, bronze, false));                         // downrod
-const capM = new THREE.MeshStandardMaterial({ color: 0x241c34, roughness: 0.3, metalness: 0.5, emissive: new THREE.Color(0x120c22) });
+const capM = new THREE.MeshStandardMaterial({ color: 0x241c34, roughness: 0.8, metalness: 0.1, emissive: new THREE.Color(0x120c22) });
 const capMesh = new THREE.Mesh(new THREE.CylinderGeometry(CR, CR, CH, 40), capM); capMesh.position.copy(FC); scene.add(capMesh);
 const rimM = glow(0x6a5ce0, 0.5);
 const rim = new THREE.Mesh(new THREE.TorusGeometry(CR, 0.004, 6, 48), rimM); rim.rotation.x = Math.PI / 2; rim.position.set(FX, CY - CH / 2, FZ); scene.add(rim);
@@ -76,7 +76,7 @@ const LENS = V3(FX + (CR + 0.002) * Math.sin(LA), CY - 0.02, FZ + (CR + 0.002) *
 const lensDot = new THREE.Mesh(new THREE.SphereGeometry(0.009, 12, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(0x000004), toneMapped: false }));
 lensDot.position.copy(LENS); scene.add(lensDot);
 const glintM = glow(WHITE, 2.4);
-const glint = new THREE.Mesh(new THREE.SphereGeometry(0.008, 12, 8), glintM);
+const glint = new THREE.Mesh(new THREE.SphereGeometry(0.005, 12, 8), glintM);
 glint.position.set(FX + (CR + 0.008) * Math.sin(LA), LENS.y, FZ + (CR + 0.008) * Math.cos(LA)); scene.add(glint);
 
 // lines, flashlight, phone
@@ -121,7 +121,7 @@ endCard([["FAN OFF.", 1], ["LIGHT UP THE CENTER.", 1]]);
 const st = (a, b = a) => [[0, a], [3, b]];
 const WIDE = [0.7, 1.7, 2.6, -0.45, 1.5, -1.9, 64];
 const UNDER = [FX + 0.55, 1.55, FZ + 0.75, FX, CY - 0.05, FZ, 46];                        // from the bed, looking up
-const LENSC = [FX + 0.35, 2.25, FZ + 0.55, LENS.x, LENS.y, LENS.z, 34];
+const LENSC = [FX + 0.6, 2.0, FZ + 0.95, LENS.x, LENS.y - 0.03, LENS.z, 40];
 const SH = [
   // s1: from the foot of the bed, the fan spinning over it, easing back to the wide
   { at: 0, K: [[0, [0.1, 1.3, 0.6, FX, 2.2, FZ, 56]], [3, [0.5, 1.55, 1.9, -0.45, 1.6, -1.9, 60]]] },
@@ -130,15 +130,15 @@ const SH = [
   // s2b: wide, fan + bed, the sight line down
   { at: T.down - 0.15, K: st(WIDE, [0.65, 1.75, 2.45, -0.45, 1.5, -1.9, 62]) },
   // s3a: close on the lens hole
-  { at: T.s3, K: st(LENSC, [FX + 0.32, 2.28, FZ + 0.5, LENS.x, LENS.y, LENS.z, 32]) },
+  { at: T.s3, K: st(LENSC, [FX + 0.56, 2.03, FZ + 0.9, LENS.x, LENS.y - 0.03, LENS.z, 38]) },
   // s3b: the light bowl
   { at: T.light3 - 0.15, K: st([FX + 0.45, 2.0, FZ + 0.6, FX, CY - 0.08, FZ, 40], [FX + 0.42, 2.02, FZ + 0.56, FX, CY - 0.08, FZ, 38]) },
   // s4: from behind the flashlight on the bed, looking up
   { at: T.s4, K: st([FX + 0.75, 1.05, FZ + 1.3, FX, CY - 0.1, FZ, 48], [FX + 0.7, 1.08, FZ + 1.2, FX, CY - 0.1, FZ, 46]) },
   // s5: under the cap: cap, bowl, screws
-  { at: T.s5, K: st([FX + 0.4, 1.85, FZ + 0.5, FX, CY - 0.06, FZ, 44], [FX + 0.36, 1.9, FZ + 0.46, FX, CY - 0.06, FZ, 42]) },
+  { at: T.s5, K: st([FX + 0.6, 1.65, FZ + 0.8, FX, CY - 0.06, FZ, 46], [FX + 0.55, 1.7, FZ + 0.74, FX, CY - 0.06, FZ, 44]) },
   // s6a: close on the lens: glint
-  { at: T.s6, K: st(LENSC, [FX + 0.32, 2.28, FZ + 0.5, LENS.x, LENS.y, LENS.z, 31]) },
+  { at: T.s6, K: st(LENSC, [FX + 0.56, 2.03, FZ + 0.9, LENS.x, LENS.y - 0.03, LENS.z, 37]) },
   // s6b: the phone, call the desk
   { at: T.call - 0.1, K: st([FX + 1.0, 1.45, -0.2, FX + 0.4, 1.5, -1.5, 54], [FX + 0.95, 1.45, -0.28, FX + 0.4, 1.5, -1.5, 52]) },
   // s7-s8: calm wide
