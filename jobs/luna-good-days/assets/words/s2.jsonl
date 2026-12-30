@@ -1,0 +1,3 @@
+{"type":"words","model":"small.en","words":[{"text":"Your","start":0,"end":0.302},{"text":"log","start":0.302,"end":0.528},{"text":"turns","start":0.528,"end":0.905},{"text":"into","start":0.905,"end":1.207},{"text":"cramps,","start":1.207,"end":1.735},{"text":"tired","start":1.735,"end":2.112},{"text":"cramps.","start":2.112,"end":2.64}],"through":2.64}
+{"type":"words","model":"small.en","words":[{"text":"That's","start":2.64,"end":3.053},{"text":"all","start":3.053,"end":3.259},{"text":"you","start":3.259,"end":3.465},{"text":"see.","start":3.465,"end":3.74}],"through":3.74}
+{"type":"words","model":"small.en","words":[],"through":3.7998125}
