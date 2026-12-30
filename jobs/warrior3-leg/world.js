@@ -173,9 +173,9 @@ const POSE = {
   // same, standing knee pushed back and locked
   lock:  { toe: [40, 0], an: [0, -16], heel: [-22, -4], k: [-22, -126], hip: [0, -250], mid: [70, -212], sh: [128, -160], head: [180, -100], e: [160, -80], h: [172, -8], e2: [150, -86], h2: [162, -14], k2: [-90, -345], an2: [-170, -440], f2: [-199, -416] },
   // right: soft bend in the standing knee
-  soft:  { toe: [40, 0], an: [0, -16], heel: [-22, -4], k: [30, -124], hip: [2, -242], mid: [82, -250], sh: [162, -256], head: [244, -268], e: [232, -202], h: [312, -168], e2: [222, -208], h2: [302, -176], k2: [-118, -250], an2: [-234, -258], f2: [-250, -220] },
+  soft:  { toe: [40, 0], an: [0, -16], heel: [-22, -4], k: [52, -116], hip: [4, -234], mid: [82, -250], sh: [162, -256], head: [244, -268], e: [232, -202], h: [312, -168], e2: [222, -208], h2: [302, -176], k2: [-118, -250], an2: [-234, -258], f2: [-250, -220] },
   // hands straight down onto two blocks
-  blocks:{ toe: [40, 0], an: [0, -16], heel: [-22, -4], k: [30, -124], hip: [2, -242], mid: [82, -250], sh: [162, -256], head: [244, -268], e: [172, -170], h: [180, -84], e2: [164, -172], h2: [172, -86], k2: [-118, -250], an2: [-234, -258], f2: [-250, -220] },
+  blocks:{ toe: [40, 0], an: [0, -16], heel: [-22, -4], k: [52, -116], hip: [4, -234], mid: [82, -250], sh: [162, -256], head: [244, -268], e: [172, -170], h: [180, -84], e2: [164, -172], h2: [172, -86], k2: [-118, -250], an2: [-234, -258], f2: [-250, -220] },
 };
 const PAR = { an: "toe", heel: "an", k: "an", hip: "k", mid: "hip", sh: "hip", head: "sh", e: "sh", h: "e", e2: "sh", h2: "e2", k2: "hip", an2: "k2", f2: "an2" };
 const ORDER = ["toe", "an", "heel", "k", "hip", "mid", "sh", "head", "e", "h", "e2", "h2", "k2", "an2", "f2"];
@@ -267,16 +267,16 @@ function drawInk(t) {
     // the standing knee snaps back and locks (ring), wobble, then the body tips forward and lands on the floor
     const Lk = sm(at("s3", "lock") - 0.1, at("s3", "knee") + 0.2, u);
     const Wb = on("s3", "wobble", u, 0.2, 0.2);
-    const Tp = sm(at("s3", "tip") - 0.05, at("s3", "tip") + 0.45, u);
+    const Tp = sm(at("s3", "and", 1) + 0.35, at("s3", "tip") + 0.15, u);
     const wob = Wb * (1 - Tp) * 0.06 * Math.sin(u * 15);
     mat(CX, FY, 860, 1);
     const B = fig(PX - 60, FY, SC, RED, LP(POSE.high2, POSE.lock, Lk), 1, wob + 0.7 * Tp, Tp);
     const [kx, ky] = B.knee;
     ring(kx, ky, 54, RED, on("s3", "knee", u, 0.2, 0.3) * (1 - Tp), 9);
-    tag("LOCKED KNEE", LT[0], LT[1] - 150, RED, on("s3", "knee", u, 0.05, 0.3) * (1 - Wb * 0.0) * (1 - Tp), 46);
+    tag("LOCKED KNEE", LT[0], LT[1], RED, on("s3", "knee", u, 0.05, 0.3) * (1 - Tp), 46);
     tag("WOBBLE...", RT[0], RT[1], ORANGE, Wb * (1 - Tp), 48);
-    impact(B.head[0], FY - 50, on("s3", "tip", u, -0.3, 0.45));
-    tag("TIPPED OVER", RT[0], RT[1], RED, on("s3", "tip", u, 0.15, 0.3), 46);
+    impact(B.head[0], FY - 50, sm(at("s3", "tip") - 0.1, at("s3", "tip") + 0.4, u));
+    tag("TIPPED OVER", RT[0], RT[1], RED, sm(at("s3", "tip") - 0.05, at("s3", "tip") + 0.2, u), 46);
   }
   if (id === "s4") {
     // green: the leg comes down to hip height, the chest rises level with it; dashed level line + check
@@ -297,7 +297,7 @@ function drawInk(t) {
     const B = fig(PX, FY, SC, GREEN, LP(POSE.good, POSE.soft, Bd));
     const [kx, ky] = B.knee;
     ring(kx, ky, 54, GREEN, on("s5", "knee", u, 0.3, 0.3), 9);
-    tag("SOFT KNEE", LT[0], LT[1] - 170, GREEN, on("s5", "bend", u, 0.05, 0.3), 46);
+    tag("SOFT KNEE", LT[0], LT[1], GREEN, on("s5", "bend", u, 0.05, 0.3), 46);
     tag("NOT LOCKED", RT[0], RT[1], GREEN, on("s5", "knee", u, 0.05, 0.3), 44);
     check(840, 860, 0.55, on("s5", "knee", u, 0.0, 0.5));
   }
@@ -308,10 +308,11 @@ function drawInk(t) {
     const sway = (1 - Hd) * 0.045 * Math.sin(u * 13);
     mat(CX, FY, 860, 1, GREEN);
     const bx = PX + 176 * SC, bh = 84 * SC;
-    block(bx + 14, FY, 54, bh, Bl * 0.6, mix(BLUE, BG, 0.3));
-    block(bx, lerp(FY + 300, FY, Bl), 54, bh, Bl > 0 ? 1 : 0);
+    // blocks grow up out of the floor line (never drawn below the floor, where the captions sit)
+    block(bx + 14, FY, 54, bh * Bl, Bl * 0.6, mix(BLUE, BG, 0.3));
+    block(bx, FY, 54, bh * Bl, Bl > 0.02 ? 1 : 0);
     const B = fig(PX, FY, SC, Hd > 0.5 ? GREEN : ORANGE, LP(POSE.soft, POSE.blocks, Hd), 1, sway);
-    tag("WOBBLY?", LT[0], LT[1] - 170, ORANGE, sm(-0.3, 0.0, u) * (1 - Hd), 50);
+    tag("WOBBLY?", LT[0], LT[1], ORANGE, sm(-0.3, 0.0, u) * (1 - Hd), 50);
     tag("TWO BLOCKS", RT[0], RT[1], BLUE, on("s6", "blocks", u, 0.05, 0.3), 46);
     check(840, 860, 0.5, on("s6", "blocks", u, 0.0, 0.4));
   }
