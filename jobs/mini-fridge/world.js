@@ -130,13 +130,13 @@ const SH = [
   // s1: from the bed side toward the fridge, easing back to show the bed
   { at: 0, K: [[0, [-0.1, 1.2, 0.6, FX0, 0.35, FZ, 52]], [3, [0.3, 1.5, 1.5, 0.95, 0.45, -1.7, 58]]] },
   // s2a: close on the glossy front (shine, lens)
-  { at: T.s2, K: st(FRONT, [-0.7, 0.74, FZ + 0.12, FX0, 0.38, FZ, 42]) },
+  { at: T.s2, K: st([-0.75, 0.8, FZ + 0.15, FX0, 0.46, FZ, 48], [-0.7, 0.79, FZ + 0.12, FX0, 0.48, FZ, 46]) },
   // s2b: wide, fridge + bed, the sight line across
   { at: T.looks - 0.15, K: st(WIDE, [0.55, 1.8, 2.35, 0.85, 0.5, -1.8, 62]) },
   // s3a: close on the lens hole
   { at: T.s3, K: st(LENSC, [0.2, 0.6, FZ - 0.08, FX0, LENS.y - 0.02, LENS.z, 34]) },
   // s3b: the door: logo and handle
-  { at: T.logo - 0.15, K: st([-0.55, 0.7, FZ + 0.12, FX0, 0.4, FZ + 0.05, 40], [-0.5, 0.69, FZ + 0.1, FX0, 0.4, FZ + 0.05, 38]) },
+  { at: T.logo - 0.15, K: st([-0.55, 0.76, FZ + 0.12, FX0, 0.5, FZ + 0.05, 44], [-0.5, 0.75, FZ + 0.1, FX0, 0.5, FZ + 0.05, 42]) },
   // s4: from behind the flashlight, the sweep across the front
   { at: T.s4, K: st([-0.5, 1.25, -0.4, FX0, 0.42, FZ, 46], [-0.45, 1.22, -0.5, FX0, 0.42, FZ, 44]) },
   // s5: open door, the lit interior
