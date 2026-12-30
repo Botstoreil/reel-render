@@ -248,7 +248,8 @@ function frame(t) {
     const SA = at("s4", "say"), ME = at("s4", "meeting"), SI = at("s4", "six");
     nbox("SAY WHEN", CX, 300, sm(-LEAD, Math.min(SA + 0.1, 0.15), u), MINT, INKC, 76);
     clock(CX, 590, 150, A0(u), sm(SI - 0.5, SI + 0.1, u));
-    bubble(quote("s4", 2), 110, 820, 820, u, { a: A0(u), color: CYAN, label: "YOU", tail: "right", px: 66 });
+    const IN = at("s4", "in");
+    bubble(quote("s4", 2), 110, 820, 820, u, { a: sm(IN - 0.3, IN - 0.05, u), color: CYAN, label: "YOU", tail: "right", px: 66 });
     burst("6 PM", 830, 500, 82, sm(SI - 0.05, SI + 0.15, u), LIME, INKC, 60, 8);
     burst("CLEAR.", 200, 500, 76, sm(ME + 0.05, ME + 0.25, u), MINT, INKC, 56, -8);
   }
@@ -256,7 +257,7 @@ function frame(t) {
     const TH = at("s5", "then"), LO = at("s5", "love");
     nbox("THEN ADD THIS", CX, 300, A0(u), YELLOW, INKC, 70, -3);
     mine("In a meeting! I'll call at six.", CX, 430, A0(u), CYAN, 40, 1);
-    mine("Love you!", 600, 580, sm(Math.min(TH + 0.3, LO - 0.2), LO + 0.02, u), CYAN, 76, -2);
+    mine("Love you!", 600, 580, A0(u), CYAN, 76, -2);
     heart(870, 560, 46, sm(LO - 0.05, LO + 0.15, u), 10);
     const ra = sm(LO + 0.1, LO + 0.3, u);
     if (ra > 0.01) {
