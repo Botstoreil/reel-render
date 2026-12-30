@@ -253,7 +253,7 @@ function frame(t) {
       x.restore();
     }
     const rd = sm(QU - 0.1, QU + 0.15, u);
-    if (rd > 0.01) { x.save(); x.globalAlpha *= rd; text("Read 9:07 AM", 830, 690, 34, "#bdb6cc", 800, "right"); x.restore(); }
+    if (rd > 0.01) { x.save(); x.globalAlpha *= rd; text("Read 9:07 AM", 830, 745, 34, "#bdb6cc", 800, "right"); x.restore(); }
     face(770, 1040, 130, A0(u), -1, 1, 3);
     burst("QUIET.", 300, 1060, 110, sm(QU - 0.05, QU + 0.15, u), VIOLET, INKC, 66, -8);
   }
