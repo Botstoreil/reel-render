@@ -164,7 +164,7 @@ const POSE = {
   yank:   { toe: [40, 0], an: [0, -16], heel: [-22, -4], k: [8, -130], hip: [10, -250], mid: [34, -322], sh: [-14, -398], head: [-30, -478], e: [40, -470], h: [70, -570], k2: [-90, -200], an2: [-130, -310], f2: [-122, -350] },
   crunch: { toe: [40, 0], an: [0, -16], heel: [-22, -4], k: [10, -130], hip: [14, -250], mid: [48, -318], sh: [-34, -390], head: [-60, -466], e: [20, -460], h: [40, -560], k2: [-100, -215], an2: [-128, -330], f2: [-115, -372] },
   kick:   { toe: [40, 0], an: [0, -16], heel: [-22, -4], k: [4, -130], hip: [0, -250], mid: [8, -330], sh: [18, -406], head: [30, -488], e: [80, -490], h: [125, -585], k2: [-30, -148], an2: [-118, -228], f2: [-146, -252] },
-  fwd:    { toe: [40, 0], an: [0, -16], heel: [-22, -4], k: [4, -130], hip: [0, -250], mid: [30, -322], sh: [62, -388], head: [118, -446], e: [140, -430], h: [220, -480], k2: [-100, -205], an2: [-150, -310], f2: [-150, -352] },
+  fwd:    { toe: [40, 0], an: [0, -16], heel: [-22, -4], k: [4, -130], hip: [0, -250], mid: [30, -322], sh: [62, -388], head: [118, -446], e: [152, -378], h: [242, -400], k2: [-100, -205], an2: [-150, -310], f2: [-150, -352] },
   wall:   { toe: [40, 0], an: [0, -16], heel: [-22, -4], k: [4, -130], hip: [0, -250], mid: [30, -322], sh: [62, -388], head: [118, -446], e: [160, -395], h: [262, -400], k2: [-100, -205], an2: [-150, -310], f2: [-150, -352] },
 };
 const PAR = { an: "toe", heel: "an", k: "an", hip: "k", mid: "hip", sh: "hip", head: "sh", e: "sh", h: "e", k2: "hip", an2: "k2", f2: "an2" };
@@ -254,7 +254,7 @@ function drawInk(t) {
     const Cr = sm(at("s2", "hard") - 0.1, at("s2", "crunches") + 0.3, u);
     mat(CX, FY, 860, 1);
     const B = fig(PX, FY, SC, RED, LP(POSE.yank, POSE.crunch, Cr));
-    tag("TOO HARD", RT[0], RT[1], RED, on("s2", "hard", u, 0.05, 0.3) * (1 - on("s2", "lower", u, 0.0, 0.2)), 46);
+    tag("TOO HARD", RT[0], RT[1], RED, on("s2", "hard", u, 0.05, 0.3) * (1 - sm(at("s2", "lower") - 0.25, at("s2", "lower") - 0.05, u)), 46);
     const [hx, hy] = B.hip, [mx, my] = B.mid;
     strain(lerp(hx, mx, 0.55) - 46, lerp(hy, my, 0.55), 52, on("s2", "crunches", u, 0.15, 0.3), u);
     tag("LOWER BACK", RT[0], RT[1], RED, on("s2", "lower", u, 0.05, 0.3), 46);
@@ -280,7 +280,7 @@ function drawInk(t) {
     const B = fig(PX, FY, SC, GREEN, LP(POSE.tall, POSE.kick, Kk));
     const [fx, fy] = B.foot;
     arrow(fx + 60, fy + 10, fx - 110, fy + 10, GREEN, on("s4", "kick", u, 0.05, 0.4), 13);
-    tag("KICK BACK", RT[0], RT[1], GREEN, on("s4", "kick", u, 0.05, 0.3) * (1 - on("s4", "into", u, 0.0, 0.2)), 46);
+    tag("KICK BACK", RT[0], RT[1], GREEN, on("s4", "kick", u, 0.05, 0.3) * (1 - sm(at("s4", "into") - 0.25, at("s4", "into") - 0.05, u)), 46);
     ring(fx, fy, 56, BLUE, on("s4", "hand", u, 0.2, 0.3), 8);
     tag("INTO YOUR HAND", RT[0], RT[1], BLUE, on("s4", "into", u, 0.05, 0.3), 44);
     check(840, 900, 0.6, on("s4", "hand", u, 0.0, 0.4));
@@ -290,11 +290,11 @@ function drawInk(t) {
     const Tp = sm(at("s5", "tip") - 0.1, at("s5", "slowly") + 0.35, u);
     mat(CX, FY, 860, 1, GREEN);
     const B = fig(PX, FY, SC, GREEN, LP(POSE.kick, POSE.fwd, Tp));
-    const St = on("s5", "tall", u, 0.2, 0.3) * (1 - Tp);
-    arrow(PX + 190, FY - 200, PX + 190, FY - 520, GREEN, St, 13);
-    tag("STAND TALL", RT[0], RT[1], GREEN, St, 46);
+    const St = on("s5", "tall", u, 0.2, 0.3), Sf = 1 - cl(Tp * 3);
+    if (Sf > 0) { x.save(); x.globalAlpha = Sf; arrow(PX + 190, FY - 200, PX + 190, FY - 520, GREEN, St, 13); x.restore(); }
+    tag("STAND TALL", RT[0], RT[1], GREEN, St * Sf, 46);
     const [hx, hy] = B.hip;
-    carrow(hx, hy, 230, -1.62, -0.95, GREEN, on("s5", "tip", u, 0.05, 0.9), 12);
+    carrow(hx, hy, 345, -1.5, -0.85, GREEN, on("s5", "tip", u, 0.05, 0.9), 12);
     tag("SLOWLY", RT[0], RT[1], GREEN, on("s5", "chest", u, 0.05, 0.3), 50);
     check(840, 900, 0.55, on("s5", "slowly", u, 0.0, 0.5));
   }
