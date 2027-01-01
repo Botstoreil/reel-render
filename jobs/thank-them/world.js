@@ -316,12 +316,14 @@ const LIE = { head: [1.3, 0.14], sh: [1.1, 0.13], hip: [0.55, 0.13], kn: [0.12, 
 const SITS = { head: [0.57, 0.86], sh: [0.55, 0.68], hip: [0.55, 0.2], kn: [0.9, 0.12], ft: [0.62, 0.07], toe: [0.7, 0.04], el: [0.67, 0.45], hd: [0.85, 0.3] };
 const SHAKE = { ...STAND, elR: [0.2, 1.15], hdR: [0.42, 1.12] };
 const CLASS = shot(0.15, 0.55, -2.0, 2.5, 0.05, 0.32, 0.07);
-SH.s1 = CLASS;
-SH.s2 = shot(0.05, 0.55, -2.1, 2.3, -0.06, 0.3, 0.1);
-SH.s3 = one(0.55, 0.5, 1.2, 0.14, 0.2, 0.1);
+// fix 2: s1/s2/s5 lifted so heads sit below the title; s3 pulled back; s6 = two-shot on the new student and the teacher
+const PACK = { ...KNEEL, head: [0.2, 1.05], sh: [0.14, 0.9], el: [0.24, 0.5], hd: [0.42, 0.14] };
+SH.s1 = shot(0.15, 0.8, -2.0, 2.5, 0.05, 0.32, 0.07);
+SH.s2 = shot(0.05, 0.78, -2.1, 2.3, -0.06, 0.3, 0.1);
+SH.s3 = one(0.55, 0.75, 1.9, 0.12, 0.2, 0.1);
 SH.s4 = shot(0.1, 0.5, -2.1, 2.4, 0.07, 0.34, 0.08);
-SH.s5 = one(1.0, 0.95, 1.6, 0.08, 0.14, 0.08);
-SH.s6 = CLASS;
+SH.s5 = one(1.0, 1.2, 1.6, 0.08, 0.14, 0.08);
+SH.s6 = shot(0.85, 1.1, -3.1, 1.7, -0.05, 0.18, 0.1);
 SH.s7 = CLASS; SH.s8 = CLASS;
 
 function frame(t) {
@@ -346,13 +348,13 @@ function frame(t) {
     const ks = sm(U("ends") - 0.2, U("ends") + 0.6, u);
     renderer.toneMappingExposure = lerp(0.72, 1.12, sm(U("lights") - 0.05, U("lights") + 0.2, u));
     student.setPose(pose(LIE, SITS, ks)); clA.setPose(pose(LIE, SITS, ks)); clB.setPose(pose(LIE, SITS, ks));
-    teacher.setPose(pose(STAND, FOLD, sm(U("packing") - 0.2, U("packing") + 0.4, u)));
+    teacher.setPose(pose(STAND, PACK, sm(U("packing") - 0.2, U("packing") + 0.4, u)));
   }
   if (id === "s3") {
     // close on the student, still sitting, the teacher packing behind her
     renderer.toneMappingExposure = 1.12;
     student.setPose(SITS); clA.setPose(SITS); clB.setPose(SITS);
-    teacher.setPose(FOLD);
+    teacher.setPose(PACK);
   }
   if (id === "s4") {
     // everyone sits, the teacher too, one slow breath together
@@ -387,14 +389,14 @@ function frame(t) {
   // ---------- text ----------
   x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, 1080, 1920); curU = u;
   if (id === "s1") {
-    words(["NEVER RUSH", "THE END OF CLASS"], RED, 400, 0.0, 1, 150, flash(u, 0.05) + flash(u, U("never")) * 0.7);
+    words(["NEVER RUSH", "THE END OF CLASS"], RED, 340, 0.0, 1, 150, flash(u, 0.05) + flash(u, U("never")) * 0.7);
     tag("TEACHING YOGA?", CX, 1180, RED, 1 - sm(U("never") - 0.05, U("never") + 0.1, u), 46);
     tag("EVERYONE OUT THE DOOR", CX, 1180, RED, sm(U("door") - 0.15, U("door") + 0.1, u), 40);
   }
   if (id === "s2") {
-    words(["LIGHTS ON.", "ALREADY PACKING"], RED, 380, 0.0, 1, 140, flash(u, U("lights")) * 0.7);
-    const [hx, hy] = scr(teacher.world("head"));
-    ring(hx, hy, 60, sm(U("packing") - 0.1, U("packing") + 0.2, u), RED);
+    words(["LIGHTS ON.", "ALREADY PACKING"], RED, 340, 0.0, 1, 140, flash(u, U("lights")) * 0.7);
+    const [hx, hy] = scr(teacher.world("hd"));
+    ring(hx, hy, 70, sm(U("packing") - 0.1, U("packing") + 0.2, u), RED);
   }
   if (id === "s3") {
     words(["THEY FEEL", "THE HURRY"], RED, 360, 0.0, 1, 150, flash(u, U("hurry")) * 0.7);
@@ -407,11 +409,11 @@ function frame(t) {
     breath(sx2, sy2, u, sm(U("breath") - 0.2, U("breath") + 0.2, u), GREEN, 2.2);
   }
   if (id === "s5") {
-    words(["THANK THEM", "FOR COMING"], GREEN, 380, 0.0, 1, 150, flash(u, U("thank")) * 0.7);
+    words(["THANK THEM", "FOR COMING"], GREEN, 340, 0.0, 1, 150, flash(u, U("thank")) * 0.7);
     tag("OFF YOUR MAT, FACE TO FACE", CX, 1180, GREEN, sm(U("door") - 0.1, U("mat") + 0.1, u), 38);
   }
   if (id === "s6") {
-    words(["ESPECIALLY THE", "NEW STUDENT"], GREEN, 380, 0.0, 1, 150, flash(u, U("new")) * 0.7);
+    words(["ESPECIALLY THE", "NEW STUDENT"], GREEN, 330, 0.0, 1, 150, flash(u, U("new")) * 0.7);
     const [bx, by] = scr(clB.world("head"));
     ring(bx, by, 60, sm(U("new") - 0.1, U("new") + 0.2, u), GREEN);
     tag("IN THE BACK ROW", CX, 1180, GREEN, sm(U("back") - 0.1, U("back") + 0.1, u), 42);
