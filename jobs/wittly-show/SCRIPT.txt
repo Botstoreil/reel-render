@@ -1,0 +1,8 @@
+s1|Ari texts, "Started the show you told me about. Hooked!"
+s2|Don't answer, "told you."
+s3|Two words. Sounds like you're keeping score.
+s4|Share the fun: "YES! Wait till episode four."
+s5|Then add: "Text me when you get there!"
+s6|Screenshot it. Wittly writes three replies.
+s7|Share the fun. Keep it going.
+s8|Follow wittlychat. App coming soon.

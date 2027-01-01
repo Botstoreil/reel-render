@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/"
+      } }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #080622; }
+      #world { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="19.485" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="19.485" data-track-index="1" style="position:absolute;inset:0"><canvas id="world" width="1080" height="1920" data-layout-allow-overflow></canvas></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="19.485" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 10"></div>
+      <audio id="vo-s1" class="clip" src="assets/vo/s1.wav" data-start="0.050" data-duration="2.944" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s2" class="clip" src="assets/vo/s2.wav" data-start="3.164" data-duration="1.3226666666666667" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s3" class="clip" src="assets/vo/s3.wav" data-start="4.657" data-duration="2.0693333333333332" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s4" class="clip" src="assets/vo/s4.wav" data-start="6.896" data-duration="2.752" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s5" class="clip" src="assets/vo/s5.wav" data-start="9.818" data-duration="1.8773333333333333" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s6" class="clip" src="assets/vo/s6.wav" data-start="11.865" data-duration="2.3253333333333335" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s7" class="clip" src="assets/vo/s7.wav" data-start="14.360" data-duration="1.6" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s8" class="clip" src="assets/vo/s8.wav" data-start="16.130" data-duration="2.1546666666666665" data-track-index="3" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__EV = {"S":{"s1":[0,3.114],"s2":[3.114,1.493],"s3":[4.607,2.239],"s4":[6.846,2.922],"s5":[9.768,2.047],"s6":[11.815,2.495],"s7":[14.31,1.77],"s8":[16.08,3.405]},"W":{"s1":{"dur":2.944,"words":[{"text":"Ari","start":0,"end":0.194},{"text":"texts,","start":0.194,"end":0.517},{"text":"\"Started","start":0.517,"end":0.97},{"text":"the","start":0.97,"end":1.163},{"text":"show","start":1.163,"end":1.422},{"text":"you","start":1.422,"end":1.616},{"text":"told","start":1.616,"end":1.874},{"text":"me","start":1.874,"end":2.004},{"text":"about.","start":2.004,"end":2.392},{"text":"Hooked!\"","start":2.392,"end":2.844}]},"s2":{"dur":1.3226666666666667,"words":[{"text":"Don't","start":0,"end":0.295},{"text":"answer,","start":0.295,"end":0.708},{"text":"\"told","start":0.708,"end":0.944},{"text":"you.\"","start":0.944,"end":1.18}]},"s3":{"dur":2.0693333333333332,"words":[{"text":"Two","start":0,"end":0.169},{"text":"words.","start":0.169,"end":0.45},{"text":"Sounds","start":0.45,"end":0.788},{"text":"like","start":0.788,"end":1.012},{"text":"you're","start":1.012,"end":1.238},{"text":"keeping","start":1.238,"end":1.632},{"text":"score.","start":1.632,"end":1.969}]},"s4":{"dur":2.752,"words":[{"text":"Share","start":0,"end":0.402},{"text":"the","start":0.402,"end":0.643},{"text":"fun:","start":0.643,"end":0.964},{"text":"\"YES!","start":0.964,"end":1.286},{"text":"Wait","start":1.286,"end":1.607},{"text":"till","start":1.607,"end":1.929},{"text":"episode","start":1.929,"end":2.491},{"text":"four.\"","start":2.491,"end":2.652}]},"s5":{"dur":1.8773333333333333,"words":[{"text":"Then","start":0,"end":0.237},{"text":"add:","start":0.237,"end":0.474},{"text":"\"Text","start":0.474,"end":0.711},{"text":"me","start":0.711,"end":0.829},{"text":"when","start":0.829,"end":1.066},{"text":"you","start":1.066,"end":1.244},{"text":"get","start":1.244,"end":1.422},{"text":"there!\"","start":1.422,"end":1.777}]},"s6":{"dur":2.3253333333333335,"words":[{"text":"Screenshot","start":0,"end":0.571},{"text":"it.","start":0.571,"end":0.742},{"text":"Wittly","start":0.742,"end":1.141},{"text":"writes","start":1.141,"end":1.483},{"text":"three","start":1.483,"end":1.769},{"text":"replies.","start":1.769,"end":2.225}]},"s7":{"dur":1.6,"words":[{"text":"Share","start":0,"end":0.417},{"text":"the","start":0.417,"end":0.667},{"text":"fun.","start":0.667,"end":1},{"text":"Keep","start":1,"end":1.167},{"text":"it","start":1.167,"end":1.25},{"text":"going.","start":1.25,"end":1.5}]},"s8":{"dur":2.1546666666666665,"words":[{"text":"Follow","start":0,"end":0.386},{"text":"wittlychat.","start":0.386,"end":1.156},{"text":"App","start":1.156,"end":1.349},{"text":"coming","start":1.349,"end":1.733},{"text":"soon.","start":1.733,"end":2.055}]}},"LEAD":0.05,"BRAND":{"cta":["FOLLOW","@WITTLYCHAT"],"sub":"APP COMING SOON"}};
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 19.485);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="world.js"></script>
+  </body>
+</html>
