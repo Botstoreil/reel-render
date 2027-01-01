@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/"
+      } }
+    </script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #080622; }
+      #world { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="27.657" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="27.657" data-track-index="1" style="position:absolute;inset:0"><canvas id="world" width="1080" height="1920" data-layout-allow-overflow></canvas></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="27.657" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 10"></div>
+      <audio id="vo-s1" class="clip" src="assets/vo/s1.wav" data-start="0.050" data-duration="3.904" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s2" class="clip" src="assets/vo/s2.wav" data-start="4.124" data-duration="3.3706666666666667" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s3" class="clip" src="assets/vo/s3.wav" data-start="7.665" data-duration="2.56" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s4" class="clip" src="assets/vo/s4.wav" data-start="10.395" data-duration="3.498666666666667" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s5" class="clip" src="assets/vo/s5.wav" data-start="14.064" data-duration="3.1786666666666665" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s6" class="clip" src="assets/vo/s6.wav" data-start="17.413" data-duration="2.965333333333333" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s7" class="clip" src="assets/vo/s7.wav" data-start="20.548" data-duration="1.5786666666666667" data-track-index="3" data-volume="1"></audio>
+      <audio id="vo-s8" class="clip" src="assets/vo/s8.wav" data-start="22.297" data-duration="4.16" data-track-index="3" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__EV = {"S":{"s1":[0,4.074],"s2":[4.074,3.541],"s3":[7.615,2.73],"s4":[10.345,3.669],"s5":[14.014,3.349],"s6":[17.363,3.135],"s7":[20.498,1.749],"s8":[22.247,5.41]},"W":{"s1":{"dur":3.904,"words":[{"text":"Checking","start":0,"end":0.475},{"text":"your","start":0.475,"end":0.714},{"text":"fasting","start":0.714,"end":1.129},{"text":"timer","start":1.129,"end":1.427},{"text":"every","start":1.427,"end":1.724},{"text":"ten","start":1.724,"end":1.842},{"text":"minutes?","start":1.842,"end":2.318},{"text":"It","start":2.318,"end":2.437},{"text":"makes","start":2.437,"end":2.734},{"text":"the","start":2.734,"end":2.913},{"text":"wait","start":2.913,"end":3.15},{"text":"feel","start":3.15,"end":3.388},{"text":"longer.","start":3.388,"end":3.804}]},"s2":{"dur":3.3706666666666667,"words":[{"text":"The","start":0,"end":0.166},{"text":"wrong","start":0.166,"end":0.444},{"text":"way:","start":0.444,"end":0.665},{"text":"you","start":0.665,"end":0.831},{"text":"open","start":0.831,"end":1.054},{"text":"the","start":1.054,"end":1.219},{"text":"app","start":1.219,"end":1.386},{"text":"again","start":1.386,"end":1.663},{"text":"and","start":1.663,"end":1.829},{"text":"again,","start":1.829,"end":2.162},{"text":"counting","start":2.162,"end":2.606},{"text":"every","start":2.606,"end":2.883},{"text":"minute.","start":2.883,"end":3.271}]},"s3":{"dur":2.56,"words":[{"text":"Food","start":0,"end":0.246},{"text":"stays","start":0.246,"end":0.554},{"text":"on","start":0.554,"end":0.677},{"text":"your","start":0.677,"end":0.923},{"text":"mind,","start":0.923,"end":1.169},{"text":"and","start":1.169,"end":1.353},{"text":"the","start":1.353,"end":1.538},{"text":"afternoon","start":1.538,"end":2.091},{"text":"drags.","start":2.091,"end":2.46}]},"s4":{"dur":3.498666666666667,"words":[{"text":"The","start":0,"end":0.176},{"text":"right","start":0.176,"end":0.469},{"text":"way:","start":0.469,"end":0.703},{"text":"look","start":0.703,"end":0.937},{"text":"once,","start":0.937,"end":1.231},{"text":"see","start":1.231,"end":1.407},{"text":"when","start":1.407,"end":1.64},{"text":"your","start":1.64,"end":1.875},{"text":"window","start":1.875,"end":2.227},{"text":"opens,","start":2.227,"end":2.52},{"text":"and","start":2.52,"end":2.695},{"text":"close","start":2.695,"end":2.988},{"text":"the","start":2.988,"end":3.164},{"text":"app.","start":3.164,"end":3.399}]},"s5":{"dur":3.1786666666666665,"words":[{"text":"Set","start":0,"end":0.178},{"text":"one","start":0.178,"end":0.355},{"text":"alarm","start":0.355,"end":0.651},{"text":"for","start":0.651,"end":0.829},{"text":"that","start":0.829,"end":1.066},{"text":"time,","start":1.066,"end":1.362},{"text":"then","start":1.362,"end":1.599},{"text":"get","start":1.599,"end":1.776},{"text":"busy","start":1.776,"end":2.013},{"text":"with","start":2.013,"end":2.25},{"text":"something","start":2.25,"end":2.783},{"text":"else.","start":2.783,"end":3.079}]},"s6":{"dur":2.965333333333333,"words":[{"text":"The","start":0,"end":0.166},{"text":"timer","start":0.166,"end":0.441},{"text":"keeps","start":0.441,"end":0.716},{"text":"counting","start":0.716,"end":1.157},{"text":"for","start":1.157,"end":1.323},{"text":"you,","start":1.323,"end":1.543},{"text":"even","start":1.543,"end":1.763},{"text":"when","start":1.763,"end":1.983},{"text":"you","start":1.983,"end":2.149},{"text":"don't","start":2.149,"end":2.425},{"text":"watch","start":2.425,"end":2.7},{"text":"it.","start":2.7,"end":2.865}]},"s7":{"dur":1.5786666666666667,"words":[{"text":"Look","start":0,"end":0.246},{"text":"once.","start":0.246,"end":0.493},{"text":"Then","start":0.493,"end":0.739},{"text":"live","start":0.739,"end":0.985},{"text":"your","start":0.985,"end":1.233},{"text":"day.","start":1.233,"end":1.479}]},"s8":{"dur":4.16,"words":[{"text":"Download","start":0,"end":0.613},{"text":"DoFast.","start":0.613,"end":1.149},{"text":"Link","start":1.149,"end":1.455},{"text":"in","start":1.455,"end":1.608},{"text":"bio.","start":1.608,"end":1.915},{"text":"General","start":1.915,"end":2.452},{"text":"info,","start":2.452,"end":2.758},{"text":"not","start":2.758,"end":2.987},{"text":"medical","start":2.987,"end":3.524},{"text":"advice.","start":3.524,"end":4.06}]}},"LEAD":0.05,"BRAND":{"cta":["DOWNLOAD","DOFAST"],"sub":"LINK IN BIO"}};
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 27.657);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="world.js"></script>
+  </body>
+</html>
