@@ -1,0 +1,8 @@
+s1|Filled the tank to the very top? In the sun, it can overflow.
+s2|Fuel expands as it warms up, and there's no room left inside.
+s3|It seeps out by the cap, onto a hot engine and your seat.
+s4|Instead, stop at the first click of the pump.
+s5|Leave a little space at the top, and close the cap firmly.
+s6|Parking in the sun all day? Leave the tank a little less full.
+s7|First click. Then stop.
+s8|Download Apex. Three full rides a month are free.
