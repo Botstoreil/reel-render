@@ -1,0 +1,32 @@
+[
+  {
+    "text": "Follow",
+    "start": 0.12,
+    "end": 0.42,
+    "id": "w0"
+  },
+  {
+    "text": "WhitletChat,",
+    "start": 0.43,
+    "end": 1.35,
+    "id": "w1"
+  },
+  {
+    "text": "app",
+    "start": 1.35,
+    "end": 1.56,
+    "id": "w2"
+  },
+  {
+    "text": "coming",
+    "start": 1.56,
+    "end": 1.99,
+    "id": "w3"
+  },
+  {
+    "text": "soon.",
+    "start": 1.99,
+    "end": 2.45,
+    "id": "w4"
+  }
+]
