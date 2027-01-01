@@ -237,7 +237,7 @@ function frame(t) {
     if (tw > 0.01) { x.save(); x.globalAlpha *= tw; text("2 WORDS", 720, 785, 40, "#ffd0d5", 900); x.restore(); }
     scoreboard(300, 1050, 170, sm(SC - 0.35, SC - 0.05, u), -5);
     face(790, 1060, 120, A0(u), u < SC - 0.2 ? 0 : -1, 3);
-    burst("AWKWARD.", 520, 1290, 110, sm(SC - 0.05, SC + 0.15, u), VIOLET, INKC, 56, -6);
+    burst("AWKWARD.", 330, 840, 110, sm(SC - 0.05, SC + 0.15, u), VIOLET, INKC, 56, -6);
   }
   if (id === "s4") {
     const SH = at("s4", "share"), YE = at("s4", "yes"), FO = at("s4", "four");
