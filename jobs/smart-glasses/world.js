@@ -540,7 +540,8 @@ function person(X, Y, s, a, o = {}) {
   shape(() => { x.beginPath(); x.ellipse(0, 0, 118, 138, 0, 0, TAU); }, SKIN, 10);
   shape(() => { x.beginPath(); x.moveTo(-120, -10); x.quadraticCurveTo(-130, -150, 0, -150); x.quadraticCurveTo(130, -150, 120, -10); x.quadraticCurveTo(80, -100, -120, -10); x.closePath(); }, o.hair || "#3a2414", 9);
   ink(7); x.beginPath(); x.moveTo(-30, 80); x.quadraticCurveTo(0, 92, 30, 80); x.stroke();
-  glasses(0, -5, 0.5, 1, { smart: true, cam: 1, led: o.led || 0 });
+  if (!o.bare) glasses(0, -5, 0.5, 1, { smart: true, cam: 1, led: o.led || 0 });
+  else { x.fillStyle = INK; for (const ex of [-42, 42]) { circ(ex, -10, 11); x.fill(); } }
   x.restore();
 }
 function lockers(a = 1) {
@@ -581,7 +582,7 @@ function frame(t) {
   if (id === "s1") {
     // big smart glasses; the corner lens appears and gets a red ring on "camera", again on "corner"
     const tC = at("s1", "camera"), tK = at("s1", "corner");
-    const GX = CX, GY = 840, GS = 1.75;
+    const GX = CX + 20, GY = 840, GS = 1.5;
     const [cx, cy] = gPt(GX, GY, GS, G_CAM);
     inner = () => {
       glasses(GX, GY, GS, 1, { smart: true, cam: 0.6 + 0.4 * sm(tC - 0.2, tC, u) });
@@ -648,7 +649,7 @@ function frame(t) {
     inner = () => {
       person(760, 880, 0.9, 1, { led: 1, shirt: VIOLET });
       // "you": a second person who steps to the left
-      person(lerp(320, 190, away), 900, 0.9, 1, { shirt: GREEN, hair: "#7a4a1a" });
+      person(lerp(320, 190, away), 900, 0.9, 1, { shirt: GREEN, hair: "#7a4a1a", bare: true });
       arrow(460, 1120, 160, 1120, sm(tS - 0.1, tS + 0.2, u), GREEN);
     };
     over = () => {
