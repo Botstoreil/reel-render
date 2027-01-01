@@ -334,7 +334,7 @@ SH.s2 = shot(0.05, 0.55, -2.1, 2.3, -0.06, 0.3, 0.1);
 SH.s3 = one(0.2, 0.45, 1.3, 0.14, 0.22, 0.1);
 SH.s4 = shot(0.1, 0.5, -2.1, 2.4, 0.07, 0.34, 0.08);
 SH.s5 = CLASS;
-SH.s6 = one(-0.3, 0.55, 1.7, 0.1, 0.2, 0.08);
+SH.s6 = one(0.55, 0.55, 1.8, 0.08, 0.2, 0.08);
 SH.s7 = CLASS; SH.s8 = CLASS;
 
 function frame_old(t) { // invite-rest story, kept for reference, never called
@@ -496,7 +496,8 @@ function frame(t) {
   }
   if (id === "s6") {
     // the teacher kneels beside her mat and says it quietly
-    teacher.position.set(ST.x - 0.45, 0, ST.z - 0.62); teacher.rotation.y = 0.35;
+    // kneels at the head end of her mat (student faces +x, head at ~+0.78), facing her, a little behind so she never overlaps
+    teacher.position.set(ST.x + 1.35, 0, ST.z - 0.45); teacher.rotation.y = Math.PI - 0.4;
     teacher.setPose(pose(STAND, KNEEL, sm(U("walk") - 0.2, U("walk") + 0.5, u)));
     student.setPose(KPLANK); clA.setPose(KPLANK); clB.setPose(PLANK);
   }
