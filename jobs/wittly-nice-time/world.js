@@ -140,7 +140,7 @@ function face(X, Y, R, a, mood = 0, tilt = 0) {
   x.save(); pop(X, Y, a, tilt);
   const HAIR = "#3a2340";
   // long hair behind the head, down to the shoulders
-  fill(() => rr(-R * 1.15, -R * 0.9, R * 2.3, R * 2.15, R * 0.9), HAIR); ink(() => rr(-R * 1.15, -R * 0.9, R * 2.3, R * 2.15, R * 0.9), 6);
+  fill(() => rr(-R * 1.15, -R * 0.2, R * 2.3, R * 1.45, R * 0.5), HAIR); ink(() => rr(-R * 1.15, -R * 0.2, R * 2.3, R * 1.45, R * 0.5), 6);
   fill(() => circ(0, R * 0.05, R), "#e9b48e"); ink(() => circ(0, R * 0.05, R), 7);
   // side fringe
   const fr = () => { x.moveTo(-R * 0.95, -R * 0.1); x.quadraticCurveTo(-R * 0.8, -R * 1.05, R * 0.2, -R * 0.98); x.quadraticCurveTo(R * 0.95, -R * 0.8, R * 0.98, -R * 0.05); x.quadraticCurveTo(R * 0.5, -R * 0.55, -R * 0.2, -R * 0.45); x.quadraticCurveTo(-R * 0.7, -R * 0.35, -R * 0.95, -R * 0.1); x.closePath(); };
@@ -268,8 +268,8 @@ function frame(t) {
   if (id === "s6") shotScene(u);
   if (id === "s7") {
     const SA = at("s7", "say"), AS = at("s7", "ask");
-    nbox("SAY WHAT YOU LIKED.", CX, 640, sm(SA - 0.25, SA, u), ORANGE, "#fff", 80, -3);
-    nbox("ASK FOR ROUND TWO.", CX, 880, sm(AS - 0.25, AS, u), LIME, INKC, 84, 2);
+    nbox("SAY WHAT YOU LIKED.", CX, 640, sm(SA - 0.25, SA, u), ORANGE, "#fff", 70, -3);
+    nbox("ASK FOR ROUND TWO.", CX, 880, sm(AS - 0.25, AS, u), LIME, INKC, 72, 2);
   }
   x.restore();
 }
