@@ -1065,7 +1065,7 @@ function frame(t) {
     // a message to the rental company: "Does it record inside?" then "How do I turn it off?"
     const tA = at("s5", "ask"), tR = at("s5", "records"), tO = at("s5", "off");
     inner = () => {
-      phone(CX, 880, 1.6, back(tA - 0.3, tA, u), 0, 0, 0, sm(tA, tO + 0.3, u));
+      phone(CX, 880, 1.6, back(-0.1, 0.25, u), 0, 0, 0, sm(tA, tO + 0.3, u));
     };
     over = () => {
       tag("RENTAL COMPANY", CX, 640, VIOLET, sm(tA - 0.2, tA + 0.05, u), 42);
