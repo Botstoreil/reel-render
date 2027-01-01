@@ -779,10 +779,11 @@ function frame(t) {
       halftone(PX0, 960, PW, 400, "#8a5a2a", 20, 7, "b", 0.8);
       fob(FX, FY, FS, 1, { spy: true, pin: sm(tC - 0.25, tC, u), rot: -0.08 });
       ring(px, py - 12, 50, sm(tC - 0.1, tC + 0.15, u), RED, u, true);
+      glint(px, py - 12, sm(tC, tC + 0.2, u), u, 0.8);
     };
     over = () => {
       tag("RENTAL DRESSER", 340, 1110, INK, sm(tR - 0.2, tR + 0.05, u), 40);
-      burst("CAMERA?", 740, 640, pop(u, tC - 0.05), -0.1, 70);
+      burst("CAMERA?", 330, 640, pop(u, tC - 0.05), -0.1, 70);
     };
   }
   if (id === "s2") {
