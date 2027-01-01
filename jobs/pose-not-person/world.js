@@ -329,8 +329,8 @@ SH.s7 = CLASS; SH.s8 = CLASS;
 const SAG = { ...PLANK, hip: [-0.12, 0.3], kn: [-0.5, 0.18] };
 const KPLANK = { head: [0.74, 0.6], sh: [0.52, 0.55], hip: [-0.1, 0.34], kn: [-0.42, 0.07], ft: [-0.8, 0.12], toe: [-0.84, 0.03], el: [0.53, 0.3], hd: [0.55, 0.06] };
 const POINT = { ...STAND, elR: [0.25, 1.32], hdR: [0.52, 1.36] };
-SH.s1 = CLASS;
-SH.s2 = shot(0.05, 0.55, -2.1, 2.3, -0.06, 0.3, 0.1);
+SH.s1 = shot(0.15, 0.77, -2.0, 2.5, 0.05, 0.32, 0.07); // CLASS lifted: keeps the teacher's head below the title
+SH.s2 = shot(0.05, 0.75, -2.1, 2.3, -0.06, 0.3, 0.1);
 SH.s3 = one(0.2, 0.45, 1.3, 0.14, 0.22, 0.1);
 SH.s4 = shot(0.1, 0.5, -2.1, 2.4, 0.07, 0.34, 0.08);
 SH.s5 = CLASS;
@@ -509,14 +509,14 @@ function frame(t) {
   // ---------- text ----------
   x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, 1080, 1920); curU = u;
   if (id === "s1") {
-    words(["NEVER CALL", "ONE STUDENT OUT"], RED, 400, 0.0, 1, 150, flash(u, 0.05) + flash(u, U("correct")) * 0.7);
+    words(["NEVER CALL", "ONE STUDENT OUT"], RED, 350, 0.0, 1, 150, flash(u, 0.05) + flash(u, U("correct")) * 0.7);
     tag("TEACHING YOGA?", CX, 1180, RED, 1 - sm(U("never") - 0.05, U("never") + 0.1, u), 46);
     const [hx, hy] = scr(student.world("hip"));
     tag("IN FRONT OF EVERYONE", CX, hy - 170, RED, sm(U("whole") - 0.1, U("room") + 0.1, u), 38);
   }
   if (id === "s2") {
-    words(["\"MAYA, HIPS UP!\""], RED, 380, 0.0, 1, 140, flash(u, U("name")) * 0.7);
-    const [sx2, sy2] = scr(student.world("hip"));
+    words(["\"MAYA, HIPS UP!\""], RED, 330, 0.0, 1, 140, flash(u, U("name")) * 0.7);
+    const [sx2, sy2] = scr(student.world("hip").lerp(student.world("sh"), 0.3));
     ring(sx2, sy2, 70, sm(U("name") - 0.1, U("name") + 0.15, u), RED);
     tag("EVERYONE LOOKS", CX, 1180, RED, sm(U("turns") - 0.05, U("look") + 0.1, u), 46);
   }
